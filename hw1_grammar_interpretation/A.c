@@ -16,6 +16,8 @@ void func2(int d[]) {
 }
 
 int main() {
+    static int x;
+    static int y, z;
     printf("23373273\n"); //1
     printf("2\n");
     printf("3\n");
