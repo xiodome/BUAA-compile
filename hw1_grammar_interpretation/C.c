@@ -4,8 +4,6 @@ const int a = 1;
 const int b = 2, c = 3, d = 4;
 int e = a;
 int f, g;
-static int h;
-static int m, n;
 
 void func1() {
     printf("23373273\n"); //1
