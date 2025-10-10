@@ -71,7 +71,7 @@ struct Buf {
 #define LINE_COMMENT 2  //单行注释   //
 
 
-void Lexer(FILE* IN, FILE* OUT);
+void Lexer(FILE* IN);
 void skipSpace();
 void skipComment(int commentType);
 void skipStringConst();

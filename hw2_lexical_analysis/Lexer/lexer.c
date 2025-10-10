@@ -13,7 +13,6 @@ int errorLine = -1;
 int errorCode;
 
 FILE* INPUT;
-FILE* OUTPUT;
 int lineCount = 1;
 char ch;
 
@@ -251,16 +250,16 @@ void dealIdent(char* buf) { //处理全英文的标识符
     count++;
 }
 
-void Lexer(FILE* IN, FILE* OUT) {
+void Lexer(FILE* IN) {
     INPUT = IN;
-    OUTPUT = OUT;
     ch = newGetc();
+    /*-----------------------------------处理部分-----------------------------------*/
     while (ch != EOF) {
         getcUsed = 0;
-        //skip space
+        /*----------skip space----------*/
         skipSpace(); //处理完后ch指向第一个非空白符
 
-        //skip comment
+        /*----------skip comment----------*/
         if (ch == '/') {
             ch = newGetc(); /********/
             if (ch == '/') { commentType = LINE_COMMENT; }
@@ -275,30 +274,32 @@ void Lexer(FILE* IN, FILE* OUT) {
         skipComment(commentType); //处理完后ch指向第一个非注释符
         commentType = NO_COMMENT;
         
-        //skip StringConst
+        /*----------skip StringConst----------*/
         if (ch == '"') skipStringConst(); //处理完后ch指向第一个非字符串符
         //skip IntConst
         if (isdigit(ch)) skipIntConst(); //处理完后ch指向第一个非常数符
 
-        //skip dent 
+        /*----------skip Ident----------*/
         //标识符分两种，定义的标识符和固定标识符
         if (isalpha(ch) || ch == '_') skipIdent(); //处理完后ch指向第一个非标识符符
 
-        //skip symbol
+        /*----------skip symbol----------*/
         //不处理除号/，除号在注释处单独处理
         if (ch != '/') skipSymbol(); //此处处理完指向下一个字符   
 
         if (getcUsed == 0) ch = newGetc(); //若是没有前进的话自动更新
     }
-
+    /*-----------------------------------输出部分-----------------------------------*/
     if (isError == true) {
         FILE *ERROR = fopen("error.txt", "w");
         fprintf(ERROR, "%d %c\n", errorLine, errorCode);
         fclose(ERROR);
     } else {
+        FILE *OUTPUT = fopen("lexer.txt", "w");
         for (int i = 0; i < count; i++) {
             fprintf(OUTPUT, "%s %s\n", tokens[i].code, tokens[i].tkName);
         }
+        fclose(OUTPUT);
     }
 }
 

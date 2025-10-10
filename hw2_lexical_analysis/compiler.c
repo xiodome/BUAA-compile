@@ -13,16 +13,10 @@ int main() {
         printf("can't open testfile.txt!\n");
         return 1;
     }
-    FILE *OUTPUT = fopen("lexer.txt", "w");
-    if (OUTPUT == NULL) {
-        printf("can't creat lexer.txt!\n");
-        return 1;
-    }
-
-    Lexer(INPUT, OUTPUT);
+    
+    Lexer(INPUT);
 
     fclose(INPUT);
-    fclose(OUTPUT);
 
     return 0;   
 }
