@@ -3,7 +3,7 @@ CFLAGS = -g -Wall -I. -I..
 SRC = compiler.c Lexer/lexer.c
 
 OBJ = $(SRC:.c=.o)
-TARGET = main.exe
+TARGET = Compiler.exe
 
 $(TARGET): $(OBJ)
 	$(CC) $(CFLAGS) -o $@ $^

@@ -62,7 +62,7 @@ token tokenMap[MAXTOKENTYPE] = {
 
 char newGetc() {
     char temp = getc(INPUT);
-    if (ch == '\n') lineCount++;
+    if (temp == '\n') lineCount++;
     return temp;
 }
 
@@ -197,6 +197,7 @@ void skipSymbol() {
     if (lastCh == '&' || lastCh == '|') {
         fprintf(OUTPUT, "%d a\n", lineCount);
         isError = true;
+        return;
     }
     char str2[2] = {lastCh, '\0'};
     for (int i = DOUBLEEND; i < MAXTOKENTYPE; i++) { //处理单目运算符
