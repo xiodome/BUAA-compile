@@ -292,7 +292,9 @@ void Lexer(FILE* IN, FILE* OUT) {
     }
 
     if (isError == true) {
-        fprintf(OUTPUT, "%d %c\n", errorLine, errorCode);
+        FILE *ERROR = fopen("error.txt", "w");
+        fprintf(ERROR, "%d %c\n", errorLine, errorCode);
+        fclose(ERROR);
     } else {
         for (int i = 0; i < count; i++) {
             fprintf(OUTPUT, "%s %s\n", tokens[i].code, tokens[i].tkName);

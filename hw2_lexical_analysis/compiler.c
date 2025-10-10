@@ -8,12 +8,12 @@ int main() {
      * 平时输入用： D:\\Workspace\\github\\BUAA-compile\\hw2_lexical_analysis\\testfile.txt
      * 平时输出用： D:\\Workspace\\github\\BUAA-compile\\hw2_lexical_analysis\\lexer.txt
      */
-    FILE *INPUT = fopen("D:\\Workspace\\github\\BUAA-compile\\hw2_lexical_analysis\\testfile.txt", "r");
+    FILE *INPUT = fopen("testfile.txt", "r");
     if (INPUT == NULL) {
         printf("can't open testfile.txt!\n");
         return 1;
     }
-    FILE *OUTPUT = fopen("D:\\Workspace\\github\\BUAA-compile\\hw2_lexical_analysis\\lexer.txt", "w");
+    FILE *OUTPUT = fopen("lexer.txt", "w");
     if (OUTPUT == NULL) {
         printf("can't creat lexer.txt!\n");
         return 1;
