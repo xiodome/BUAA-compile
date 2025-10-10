@@ -262,7 +262,7 @@ void Lexer(FILE* IN, FILE* OUT) {
 
         //skip comment
         if (ch == '/') {
-            ch = newGetc();/************/
+            ch = newGetc(); /********/
             if (ch == '/') { commentType = LINE_COMMENT; }
             else if (ch == '*') { commentType = BLOCK_COMMENT; }
             else { //不构成注释 应为除号 此时ch指向除号下一个字符
@@ -277,7 +277,6 @@ void Lexer(FILE* IN, FILE* OUT) {
         
         //skip StringConst
         if (ch == '"') skipStringConst(); //处理完后ch指向第一个非字符串符
-    
         //skip IntConst
         if (isdigit(ch)) skipIntConst(); //处理完后ch指向第一个非常数符
 
@@ -288,8 +287,6 @@ void Lexer(FILE* IN, FILE* OUT) {
         //skip symbol
         //不处理除号/，除号在注释处单独处理
         if (ch != '/') skipSymbol(); //此处处理完指向下一个字符   
-
-        if (isError == true) return;
 
         if (getcUsed == 0) ch = newGetc(); //若是没有前进的话自动更新
     }
