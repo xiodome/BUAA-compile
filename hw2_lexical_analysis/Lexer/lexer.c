@@ -17,6 +17,8 @@ FILE* OUTPUT;
 int lineCount = 1;
 char ch;
 
+int getcUsed = 0;
+
 int commentType = NO_COMMENT;
 bool isStringConst = false;
 
@@ -64,6 +66,7 @@ token tokenMap[MAXTOKENTYPE] = {
 
 char newGetc() {
     char temp = getc(INPUT);
+    getcUsed++;
     if (temp == '\n') lineCount++;
     return temp;
 }
@@ -187,23 +190,27 @@ void skipIdent() {
 void skipSymbol() {
     char lastCh = ch;
     ch = newGetc(); /************/
-    char str1[3] = {lastCh, ch, '\0'};  //处理双目运算符
-    for (int i = CONIDENTEND; i < DOUBLEEND; i++) {
-        if (strcmp(str1, tokenMap[i].tkName) == 0) {
-            tokens[count].tkCode = tokenMap[i].tkCode;
-            strcpy(tokens[count].code, tokenMap[i].code); 
-            strcpy(tokens[count].tkName, tokenMap[i].tkName);
-            count++;
-            ch = newGetc(); //跳到下一个ch
-            return;
+    if (ch != EOF) {
+        char str1[3] = {lastCh, ch, '\0'};  //处理双目运算符
+        for (int i = CONIDENTEND; i < DOUBLEEND; i++) {
+            if (strcmp(str1, tokenMap[i].tkName) == 0) {
+                tokens[count].tkCode = tokenMap[i].tkCode;
+                strcpy(tokens[count].code, tokenMap[i].code); 
+                strcpy(tokens[count].tkName, tokenMap[i].tkName);
+                count++;
+                ch = newGetc(); //跳到下一个ch
+                return;
+            }
         }
     }
+
+    char str2[2] = {lastCh, '\0'};
     //error a
     if (lastCh == '&' || lastCh == '|') {
         int i = (lastCh == '&')? AND : OR;
         tokens[count].tkCode = tokenMap[i].tkCode;
         strcpy(tokens[count].code, tokenMap[i].code); 
-        strcpy(tokens[count].tkName, tokenMap[i].tkName);
+        strcpy(tokens[count].tkName, str2);
         count++;
 
         isError = true;
@@ -212,7 +219,6 @@ void skipSymbol() {
         return;
     }
 
-    char str2[2] = {lastCh, '\0'};
     for (int i = DOUBLEEND; i < MAXTOKENTYPE; i++) { //处理单目运算符
         if (strcmp(str2, tokenMap[i].tkName) == 0) {
             tokens[count].tkCode = tokenMap[i].tkCode;
@@ -250,7 +256,7 @@ void Lexer(FILE* IN, FILE* OUT) {
     OUTPUT = OUT;
     ch = newGetc();
     while (ch != EOF) {
-        char beforeCh = ch;
+        getcUsed = 0;
         //skip space
         skipSpace(); //处理完后ch指向第一个非空白符
 
@@ -285,7 +291,7 @@ void Lexer(FILE* IN, FILE* OUT) {
 
         if (isError == true) return;
 
-        //if (beforeCh == ch) ch = newGetc(); //若是没有前进的话自动更新
+        if (getcUsed == 0) ch = newGetc(); //若是没有前进的话自动更新
     }
 
     if (isError == true) {
