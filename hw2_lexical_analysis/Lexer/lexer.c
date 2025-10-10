@@ -9,6 +9,8 @@ token tokens[MAXTOKENCOUNT];
 int count = 0;
 
 bool isError = false;
+int errorLine = -1;
+int errorCode;
 
 FILE* INPUT;
 FILE* OUTPUT;
@@ -118,7 +120,10 @@ void skipStringConst() {
     int index = 0;
     
     buf->buf[index++] = ch;
-    while ((ch = newGetc()) != '"') buf->buf[index++] = ch;
+    while ((ch = newGetc()) != '"') {
+        if (ch == EOF) return;
+        buf->buf[index++] = ch;
+    }
     buf->buf[index++] = ch;
     buf->buf[index] = '\0';
     
@@ -195,10 +200,18 @@ void skipSymbol() {
     }
     //error a
     if (lastCh == '&' || lastCh == '|') {
-        fprintf(OUTPUT, "%d a\n", lineCount);
+        int i = (lastCh == '&')? AND : OR;
+        tokens[count].tkCode = tokenMap[i].tkCode;
+        strcpy(tokens[count].code, tokenMap[i].code); 
+        strcpy(tokens[count].tkName, tokenMap[i].tkName);
+        count++;
+
         isError = true;
+        errorLine = lineCount;
+        errorCode = 'a';
         return;
     }
+
     char str2[2] = {lastCh, '\0'};
     for (int i = DOUBLEEND; i < MAXTOKENTYPE; i++) { //处理单目运算符
         if (strcmp(str2, tokenMap[i].tkName) == 0) {
@@ -237,6 +250,7 @@ void Lexer(FILE* IN, FILE* OUT) {
     OUTPUT = OUT;
     ch = newGetc();
     while (ch != EOF) {
+        char beforeCh = ch;
         //skip space
         skipSpace(); //处理完后ch指向第一个非空白符
 
@@ -270,13 +284,17 @@ void Lexer(FILE* IN, FILE* OUT) {
         if (ch != '/') skipSymbol(); //此处处理完指向下一个字符   
 
         if (isError == true) return;
+
+        //if (beforeCh == ch) ch = newGetc(); //若是没有前进的话自动更新
     }
 
-
-    for (int i = 0; i < count; i++) {
-        fprintf(OUTPUT, "%s %s\n", tokens[i].code, tokens[i].tkName);
+    if (isError == true) {
+        fprintf(OUTPUT, "%d %c\n", errorLine, errorCode);
+    } else {
+        for (int i = 0; i < count; i++) {
+            fprintf(OUTPUT, "%s %s\n", tokens[i].code, tokens[i].tkName);
+        }
     }
-
 }
 
 
