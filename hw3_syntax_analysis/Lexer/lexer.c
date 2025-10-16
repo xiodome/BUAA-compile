@@ -17,6 +17,7 @@ void Lexer() {
     
     if (isError == true) {
         fprintfErrors();
+        //fprintfLexer();
     } else {
         fprintfLexer();
     }
@@ -30,8 +31,11 @@ char newGetc() {
     return temp;
 }
 
+/*
+ *D:\\Workspace\\github\\BUAA-compile\\hw3_syntax_analysis\\
+ */
 void fprintfLexer() {
-    LEXER = fopen("D:\\Workspace\\github\\BUAA-compile\\hw3_syntax_analysis\\lexer.txt", "w");
+    LEXER = fopen("lexer.txt", "w");
     if (LEXER == NULL) {
         printf("can't open lexer.txt!\n");
     }

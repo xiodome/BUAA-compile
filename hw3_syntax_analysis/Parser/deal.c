@@ -51,7 +51,7 @@ Node* dealToken(Node* father, int TkCode, char* content) {
         idx++;/********************************************/
         return Token;
     } else {
-        printf("can't dealToken!! expected:%d,true:%d\n", TkCode, tokens[idx].tkCode);
+        printf("can't dealToken!! idx:%d,expected:%d,true:%d\n", idx, TkCode, tokens[idx].tkCode);
         return NULL;
     }
 }
@@ -97,7 +97,7 @@ void dealConstDecl(Node* ConstDecl) {
     Node* ConstDef = initialNode(ConstDefNd, "<ConstDef>", ConstDecl, "");
     dealConstDef(ConstDef);
 
-    while(tokens[idx].tkCode != SEMICN) { // loop till ;
+    while(tokens[idx].tkCode == COMMA) { // loop till ;
         dealToken(ConstDecl, COMMA, ",");
 
         Node* ConstDef = initialNode(ConstDefNd, "<ConstDef>", ConstDecl, "");
@@ -128,7 +128,13 @@ void dealConstDef(Node* ConstDef) {
         Node* ConstExp = initialNode(ConstExpNd, "<ConstExp>", ConstDef, "");
         dealConstExp(ConstExp);
 
-        dealToken(ConstDef, RBRACK, "]");
+        //error k
+        if (tokens[idx].tkCode != RBRACK) {
+            isError = true;
+            setErrors(tokens[idx - 1].tkLine, 'k');
+        } else {
+            dealToken(ConstDef, RBRACK, "]");
+        }       
     }
 
     dealToken(ConstDef, ASSIGN, "=");
@@ -173,7 +179,7 @@ void dealVarDecl(Node* VarDecl) {
     Node* VarDef = initialNode(VarDefNd, "<VarDef>", VarDecl, "");
     dealVarDef(VarDef);
 
-    while (tokens[idx].tkCode != SEMICN) { //loop till ;
+    while (tokens[idx].tkCode == COMMA) { //loop till ;
         dealToken(VarDecl, COMMA, ",");
 
         Node* VarDef = initialNode(VarDefNd, "<VarDef>", VarDecl, "");
@@ -199,7 +205,13 @@ void dealVarDef(Node* VarDef) {
         Node* ConstExp = initialNode(ConstExpNd, "<ConstExp>", VarDef, "");
         dealConstExp(ConstExp);
 
-        dealToken(VarDef, RBRACK, "]");
+        //error k
+        if (tokens[idx].tkCode != RBRACK) {
+            isError = true;
+            setErrors(tokens[idx - 1].tkLine, 'k');
+        } else {
+            dealToken(VarDef, RBRACK, "]");
+        }
     }    
 
     if (tokens[idx].tkCode == ASSIGN) {
@@ -243,13 +255,19 @@ void dealFuncDef(Node* FuncDef) {
 
     dealToken(FuncDef, LPARENT, "(");
 
-    if (tokens[idx].tkCode != RPARENT) {
+    if (tokens[idx].tkCode == INTTK) {
         Node* FuncFParams = initialNode(FuncFParamNd, "<FuncFParams>", FuncDef, "");
         dealFuncFParams(FuncFParams);
     }
 
-    dealToken(FuncDef, RPARENT, ")");
-
+    //error j
+    if (tokens[idx].tkCode != RPARENT) {
+        isError = true;
+        setErrors(tokens[idx - 1].tkLine, 'j');
+    } else {
+        dealToken(FuncDef, RPARENT, ")");
+    }
+    
     Node* Block = initialNode(BlockNd, "<Block>", FuncDef, "");
     dealBlock(Block);
 }
@@ -262,7 +280,14 @@ void dealMainFuncDef(Node* MainFuncDef) {
 
     dealToken(MainFuncDef, LPARENT, "(");
 
-    dealToken(MainFuncDef, RPARENT, ")");
+    //error j
+    if (tokens[idx].tkCode != RPARENT) {
+        isError = true;
+        setErrors(tokens[idx - 1].tkLine, 'j');
+    } else {
+        dealToken(MainFuncDef, RPARENT, ")");
+    }
+    
     Node* Block = initialNode(BlockNd, "<Block>", MainFuncDef, "");
     dealBlock(Block);
 }
@@ -274,7 +299,7 @@ void dealFuncType(Node* FuncType) {
     } else if (tokens[idx].tkCode == INTTK) {
         dealToken(FuncType, INTTK, "int");
     } else {
-        printf ("unkown type for FuncType!\n");
+        printf ("unknown type for FuncType!\n");
     }
 }
 
@@ -301,6 +326,12 @@ void dealFuncFParam(Node* FuncFParam) {
     if (tokens[idx].tkCode == LBRACK) {
         dealToken(FuncFParam, LBRACK, "[");
 
+        //error k
+        if (tokens[idx].tkCode != RBRACK) {
+            isError = true;
+            setErrors(tokens[idx - 1].tkLine, 'k');
+            return;
+        }
         dealToken(FuncFParam, RBRACK, "]");
     }
 }
@@ -335,7 +366,7 @@ void dealStmt(Node* Stmt) {
     if (isLValStmt()) {
         Node* LValStmt = initialNode(LValStmtNd, "<LValStmt>", Stmt, "");
         dealLValStmt(LValStmt);
-    } else if (isEmptyStmt()) {
+    } else if (isEmptyStmt()) { //特殊情况
         Node* EmptyStmt = initialNode(EmptyStmtNd, "<EmptyStmt>", Stmt, "");
         dealEmptyStmt(EmptyStmt);
     } else if (isBlockStmt()) {
@@ -385,7 +416,7 @@ void dealLValStmt(Node* LValStmt) {
 
 //EmptyStmt → [Exp] ';'
 void dealEmptyStmt(Node* EmptyStmt) {
-    if (tokens[idx].tkCode != SEMICN) {
+    if (isExp()) {
         Node* Exp = initialNode(ExpNd, "<Exp>", EmptyStmt, "");
         dealExp(Exp);
     }
@@ -414,7 +445,13 @@ void dealIfStmt(Node* IfStmt) {
     Node* Cond = initialNode(CondNd, "<Cond>", IfStmt, "");
     dealCond(Cond);
 
-    dealToken(IfStmt, RPARENT, ")");
+    //error j
+    if (tokens[idx].tkCode != RPARENT) {
+        isError = true;
+        setErrors(tokens[idx - 1].tkLine, 'j');
+    } else {
+        dealToken(IfStmt, RPARENT, ")");
+    }
 
     Node* Stmt = initialNode(StmtNd, "<Stmt>", IfStmt, "");
     dealStmt(Stmt);
@@ -488,7 +525,7 @@ void dealContinueStmt(Node* ContinueStmt) {
 void dealReturnStmt(Node* ReturnStmt) {
     dealToken(ReturnStmt, RETURNTK, "return");
 
-    if (tokens[idx].tkCode != SEMICN) {
+    if (isExp()) {
         Node* Exp = initialNode(ExpNd, "<Exp>", ReturnStmt, "");
         dealExp(Exp);
     }
@@ -517,7 +554,13 @@ void dealPrintfStmt(Node* PrintfStmt) {
         dealExp(Exp);
     }
 
-    dealToken(PrintfStmt, RPARENT, ")");
+    //error j
+    if (tokens[idx].tkCode != RPARENT) {
+        isError = true;
+        setErrors(tokens[idx - 1].tkLine, 'j');
+    } else {
+        dealToken(PrintfStmt, RPARENT, ")");
+    }
 
     //error i
     if (tokens[idx].tkCode != SEMICN) {
@@ -575,6 +618,12 @@ void dealLVal(Node* LVal) {
         Node* Exp = initialNode(ExpNd, "<Exp>", LVal, "");
         dealExp(Exp);
 
+        //error k
+        if (tokens[idx].tkCode != RBRACK) {
+            isError = true;
+            setErrors(tokens[idx - 1].tkLine, 'k');
+            return;
+        }
         dealToken(LVal, RBRACK, "]");
     }
 }
@@ -587,6 +636,12 @@ void dealPrimaryExp(Node* PrimaryExp) {
         Node* Exp = initialNode(ExpNd, "<Exp>", PrimaryExp, "");
         dealExp(Exp);
 
+        //error j
+        if (tokens[idx].tkCode != RPARENT) {
+            isError = true;
+            setErrors(tokens[idx - 1].tkLine, 'j');
+            return;
+        }
         dealToken(PrimaryExp, RPARENT, ")");
     } else if (tokens[idx].tkCode == IDENFR) {
         Node* LVal = initialNode(LValNd, "<LVal>", PrimaryExp, "");
@@ -594,6 +649,8 @@ void dealPrimaryExp(Node* PrimaryExp) {
     } else if (tokens[idx].tkCode == INTCON) {
         Node* Number = initialNode(NumberNd, "<Number>", PrimaryExp, "");
         dealNumber(Number);
+    } else {
+        printf ("unknown Primary type!\n");
     }
 }
 
@@ -613,11 +670,17 @@ void dealUnaryExp(Node* UnaryExp) {
 
         dealToken(UnaryExp, LPARENT, "(");
 
-        while (tokens[idx].tkCode != RPARENT) {//loop till )
+        if (isFuncRParams()) {//loop till )
             Node* FuncRParams = initialNode(FuncRParamsNd, "<FuncRParams>", UnaryExp, "");
             dealFuncRParams(FuncRParams);
         }
 
+        //error j
+        if (tokens[idx].tkCode != RPARENT) {
+            isError = true;
+            setErrors(tokens[idx - 1].tkLine, 'j');
+            return;
+        } 
         dealToken(UnaryExp, RPARENT, ")");
     } else if (isUnaryOp()) {
         Node* UnaryOp = initialNode(UnaryOpNd, "<UnaryOp>", UnaryExp, "");

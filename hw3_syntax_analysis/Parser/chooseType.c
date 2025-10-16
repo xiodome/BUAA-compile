@@ -76,6 +76,12 @@ bool isEqOp() {
     return false;
 }
 
+//dealEmptyStmt
+bool isExp() {
+    if (tokens[idx].tkCode == LPARENT || tokens[idx].tkCode == IDENFR || tokens[idx].tkCode == INTCON || isUnaryOp()) return true;
+    return false;
+}
+
 //dealUnaryExp
 /*-------------------------------------------BEGIN-------------------------------------------*/
 bool isUnaryOp() {
@@ -93,6 +99,12 @@ bool isFuncUsed() {
     if ((idx + 1 < tokenCount) && (tokens[idx].tkCode == IDENFR && tokens[idx + 1].tkCode == LPARENT)) return true;
     return false;
 }
+
+bool isFuncRParams() {
+    if (tokens[idx].tkCode == LPARENT || tokens[idx].tkCode == IDENFR || tokens[idx].tkCode == INTCON || isUnaryOp()) return true;
+    return false;
+}
+
 /*--------------------------------------------END--------------------------------------------*/
 
 
@@ -109,6 +121,7 @@ bool isLValStmt() {
     return false;
 }
 
+//若是出现错误i且，stmt全空怎么办
 bool isEmptyStmt() {
     if (tokens[idx].tkCode == SEMICN || isUnaryOp() || tokens[idx].tkCode == LPARENT || tokens[idx].tkCode == INTCON) return true;
     if (tokens[idx].tkCode != IDENFR) return false;

@@ -28,13 +28,16 @@ void setErrors(int ErrorLine, char ErrorCode) {
     errorCount++;
 }
 
+/*
+ *D:\\Workspace\\github\\BUAA-compile\\hw3_syntax_analysis\\
+ */
 void fprintfErrors() {
-    ERROR = fopen("D:\\Workspace\\github\\BUAA-compile\\hw3_syntax_analysis\\error.txt", "w");
+    ERROR = fopen("error.txt", "w");
     if (ERROR == NULL) {
         printf("can't open error.txt!\n");
     }
 
-    qsort(errors, errorCount, sizeof(Error*), cmp);
+    qsort(errors, errorCount, sizeof(Error), cmp);
 
     for (int i = 0; i < errorCount; i++) {
         fprintf(ERROR, "%d %c\n", errors[i].errorLine, errors[i].errorCode);
@@ -50,5 +53,7 @@ void freeError() {
 }
 
 int cmp(const void *a, const void *b) {
-    return *(int*)a - *(int*)b; //由小到大排序
+    const Error *ea = (const Error *)a;
+    const Error *eb = (const Error *)b;
+    return ea->errorLine - eb->errorLine; //由小到大排序
 }

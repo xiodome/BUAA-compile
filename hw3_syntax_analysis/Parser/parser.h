@@ -136,10 +136,12 @@ bool isMulOp();
 bool isAddOp();
 bool isRelOp();
 bool isEqOp();
+bool isExp();
 
 bool isUnaryOp();
 bool isPrimaryExp();
 bool isFuncUsed();
+bool isFuncRParams();
 
 bool isLValStmt();
 bool isEmptyStmt();

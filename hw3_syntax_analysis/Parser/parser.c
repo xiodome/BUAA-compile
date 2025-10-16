@@ -9,8 +9,11 @@ FILE* PARSER = NULL;
 Node* CompUnit = NULL;
 int idx = 0;
 
+/*
+ *D:\\Workspace\\github\\BUAA-compile\\hw3_syntax_analysis\\
+ */
 void fprintfParser() {
-    PARSER = fopen("D:\\Workspace\\github\\BUAA-compile\\hw3_syntax_analysis\\parser.txt", "w");
+    PARSER = fopen("parser.txt", "w");
     if (PARSER == NULL) {
         printf("can't open parser.txt!\n");
     }   
@@ -24,6 +27,7 @@ void Parser() {
 
     if (isError == true) {
         fprintfErrors();
+        //fprintfParser();
     } else {
         fprintfParser();
     }   

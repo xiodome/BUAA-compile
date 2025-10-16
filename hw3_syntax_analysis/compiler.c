@@ -13,7 +13,7 @@ int main() {
      * 平时输入用： D:\\Workspace\\github\\BUAA-compile\\hw3_syntax_analysis\\testfile.txt
      * 平时输出用： D:\\Workspace\\github\\BUAA-compile\\hw3_syntax_analysis\\lexer.txt
      */
-    TESTFILE = fopen("D:\\Workspace\\github\\BUAA-compile\\hw3_syntax_analysis\\testfile.txt", "r");
+    TESTFILE = fopen("testfile.txt", "r");
     if (TESTFILE == NULL) {
         printf("can't open testfile.txt!\n");
         return 1;
