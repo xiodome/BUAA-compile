@@ -110,8 +110,8 @@ bool isLValStmt() {
 }
 
 bool isEmptyStmt() {
-    if (tokens[idx].tkCode != IDENFR) return false;
     if (tokens[idx].tkCode == SEMICN || isUnaryOp() || tokens[idx].tkCode == LPARENT || tokens[idx].tkCode == INTCON) return true;
+    if (tokens[idx].tkCode != IDENFR) return false;
     if (tokens[idx].tkCode == IDENFR && (idx + 1 < tokenCount)) {
         int i = idx + 1;
         while(tokens[i].tkCode != SEMICN) {
@@ -123,7 +123,7 @@ bool isEmptyStmt() {
 }
 
 bool isBlockStmt() {
-    if (tokens[idx].tkCode == LBRACK) return true;
+    if (tokens[idx].tkCode == LBRACE) return true;
     return false;
 }
 

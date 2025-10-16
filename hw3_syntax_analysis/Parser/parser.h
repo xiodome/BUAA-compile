@@ -75,7 +75,10 @@ void freeNodes(Node* node);
 void freeParser();
 //deal.c
 Node* initialNode(int Type, char* Content, Node* Father, char* TkCode);
-void dealToken(Node* father, int TkCode, char* content);
+void setFather(Node* son, Node* father);
+void eliminateTree(Node* head, Node* nodes[], int nodeSum);
+
+Node* dealToken(Node* father, int TkCode, char* content);
 void dealCompUnit(Node* CompUnit);
 void dealDecl(Node* Decl);
 void dealConstDecl(Node* ConstDecl);

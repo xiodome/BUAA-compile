@@ -41,8 +41,8 @@ void traverse(Node* node) {
         fprintf(PARSER, "%s %s\n", node->TkCode, node->content);
     } else {
         // 非叶子节点
-        //if (needPrintf(node)) fprintf(PARSER, "%s\n", node->content);
-        fprintf(PARSER, "%s\n", node->content);
+        if (needPrintf(node)) fprintf(PARSER, "%s\n", node->content);
+        //fprintf(PARSER, "%s\n", node->content);
     }
 }
 

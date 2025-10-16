@@ -7,31 +7,52 @@
 Node* initialNode(int Type, char* Content, Node* Father, char* TkCode) {
     Node* node = malloc(sizeof(Node));
     node->type = Type;
-    node->father = Father;
     node->children = NULL;
     node->childCount = 0;
     strcpy(node->content, Content);
-
-    if (Father != NULL) {
-        Father->children = realloc(Father->children, sizeof(Node*) * (Father->childCount + 1));
-        Father->children[Father->childCount] = node;
-        Father->childCount++;
-    }
-
+    setFather(node, Father);
     strcpy(node->TkCode, TkCode);
-
     return node;
+}
+
+void setFather(Node* son, Node* father) {
+    son->father = father;
+    if (father != NULL) {
+        father->children = realloc(father->children, sizeof(Node*) * (father->childCount + 1));
+        father->children[father->childCount] = son;
+        father->childCount++;
+    }
+}
+
+  
+void eliminateTree(Node* head, Node* nodes[], int nodeSum) { //还原左递归
+    if (nodeSum == 1) {
+        setFather(nodes[0], head);
+        return;
+    }
+    Node* left = initialNode(head->type, head->content, NULL, "");
+    setFather(nodes[0], left);
+    for (int i = 1; i < nodeSum; i+= 2) {
+        Node* now = (i == nodeSum - 2) ? head : initialNode(head->type, head->content, NULL, "");
+        setFather(left, now);
+        setFather(nodes[i], now);
+        setFather(nodes[i + 1], now);
+        left = now;
+    }
+    memset(nodes, 0, 256 * sizeof(Node*));
+    nodeSum = 0;
 }
 
 /*------------------DEAL NODE------------------*/
 /*--------------------BEGIN--------------------*/
-void dealToken(Node* father, int TkCode, char* content) {
+Node* dealToken(Node* father, int TkCode, char* content) {
     if (tokens[idx].tkCode == TkCode) {
-        initialNode(TokenNd, content, father, tokens[idx].code);
+        Node* Token = initialNode(TokenNd, content, father, tokens[idx].code);
         idx++;/********************************************/
-        return;
+        return Token;
     } else {
         printf("can't dealToken!! expected:%d,true:%d\n", TkCode, tokens[idx].tkCode);
+        return NULL;
     }
 }
 
@@ -115,8 +136,10 @@ void dealConstInitVal(Node* ConstInitVal) {
     if (tokens[idx].tkCode == LBRACE) {
         dealToken(ConstInitVal, LBRACE, "{");
 
-        Node* ConstExp = initialNode(ConstExpNd, "<ConstExp>", ConstInitVal, "");
-        dealConstExp(ConstExp);
+        if (tokens[idx].tkCode != RBRACE) {
+            Node* ConstExp = initialNode(ConstExpNd, "<ConstExp>", ConstInitVal, "");
+            dealConstExp(ConstExp);
+        }
 
         while (tokens[idx].tkCode != RBRACE) { //loop till }
             dealToken(ConstInitVal, COMMA, ",");
@@ -180,8 +203,10 @@ void dealInitVal(Node* InitVal) {
     if (tokens[idx].tkCode == LBRACE) {
         dealToken(InitVal, LBRACE, "{");
 
-        Node* Exp = initialNode(ExpNd, "<Exp>", InitVal, "");
-        dealExp(Exp);
+        if (tokens[idx].tkCode != RBRACE) {
+            Node* Exp = initialNode(ExpNd, "<Exp>", InitVal, "");
+            dealExp(Exp);
+        }
 
         while (tokens[idx].tkCode != RBRACE) { //loop till }
             dealToken(InitVal, COMMA, ",");
@@ -464,6 +489,9 @@ void dealForStmt(Node* ForStmt) {
 
     dealToken(ForStmt, ASSIGN, "=");
 
+    Node* Exp = initialNode(ExpNd, "<Exp>", ForStmt, "");
+    dealExp(Exp);
+
     while (tokens[idx].tkCode == COMMA) {//loop till no ,
         dealToken(ForStmt, COMMA, ",");
 
@@ -485,7 +513,7 @@ void dealExp(Node* Exp) {
 
 //Cond → LOrExp
 void dealCond(Node* Cond) {
-    Node* LOrExp = initialNode(LOrExpNd, "<AddExp>", Cond, "");
+    Node* LOrExp = initialNode(LOrExpNd, "<LOrExp>", Cond, "");
     dealLOrExp(LOrExp);
 }
 
@@ -572,89 +600,122 @@ void dealFuncRParams(Node* FuncRParams) {
     }
 }
 
+/*------------------------------------需要还原左递归------------------------------------*/
+/*-----------------------------------------BEGIN-----------------------------------------*/
 //MulExp → UnaryExp | MulExp ('*' | '/' | '%') UnaryExp
 //MulExp → UnaryExp { ('*' | '/' | '%') UnaryExp }
 void dealMulExp(Node* MulExp) {
-    Node* UnaryExp = initialNode(UnaryExpNd, "<UnaryExp>", MulExp, "");
-    dealUnaryExp(UnaryExp);
+    Node* nodes[256] = { NULL };
+    int nodeSum = 0;  
+
+    nodes[nodeSum] = initialNode(UnaryExpNd, "<UnaryExp>", NULL, "");
+    dealUnaryExp(nodes[nodeSum++]);
 
     while (isMulOp()) { //loop till no ('*' | '/' | '%')
-        dealToken(MulExp, tokens[idx].tkCode, tokens[idx].tkName);
+        nodes[nodeSum++] =  dealToken(NULL, tokens[idx].tkCode, tokens[idx].tkName);
 
-        Node* UnaryExp = initialNode(UnaryExpNd, "<UnaryExp>", MulExp, "");
-        dealUnaryExp(UnaryExp);
+        nodes[nodeSum] = initialNode(UnaryExpNd, "<UnaryExp>", NULL, "");
+        dealUnaryExp(nodes[nodeSum++]);
     }
+
+    eliminateTree(MulExp, nodes, nodeSum);
 }
 
 //AddExp → MulExp | AddExp ('+' | '−') MulExp
 //AddExp → MulExp { ('+' | '−') MulExp }
 void dealAddExp(Node* AddExp) {
-    Node* MulExp = initialNode(MulExpNd, "<MulExp>", AddExp, "");
-    dealMulExp(MulExp);
+    Node* nodes[256] = { NULL };
+    int nodeSum = 0; 
+
+    nodes[nodeSum] = initialNode(MulExpNd, "<MulExp>", NULL, "");
+    dealMulExp(nodes[nodeSum++]);
 
     while (isAddOp()) { //loop till no ('+' | '−')
-        dealToken(AddExp, tokens[idx].tkCode, tokens[idx].tkName);
+        nodes[nodeSum++] = dealToken(NULL, tokens[idx].tkCode, tokens[idx].tkName);
 
-        Node* MulExp = initialNode(MulExpNd, "<MulExp>", AddExp, "");
-        dealMulExp(MulExp);
+        nodes[nodeSum] = initialNode(MulExpNd, "<MulExp>", NULL, "");
+        dealMulExp(nodes[nodeSum++]);
     }
+
+    eliminateTree(AddExp, nodes, nodeSum);
 }
 
 //RelExp → AddExp | RelExp ('<' | '>' | '<=' | '>=') AddExp
 //RelExp → AddExp { ('<' | '>' | '<=' | '>=') AddExp }
 void dealRelExp(Node* RelExp) {
-    Node* AddExp = initialNode(AddExpNd, "<AddExp>", RelExp, "");
-    dealAddExp(AddExp);
+    Node* nodes[256] = { NULL };
+    int nodeSum = 0; 
+
+    nodes[nodeSum] = initialNode(AddExpNd, "<AddExp>", NULL, "");
+    dealAddExp(nodes[nodeSum++]);
 
     while (isRelOp()) { //loop till no ('<' | '>' | '<=' | '>=')
-        dealToken(RelExp, tokens[idx].tkCode, tokens[idx].tkName);
+        nodes[nodeSum++] =  dealToken(NULL, tokens[idx].tkCode, tokens[idx].tkName);
 
-        Node* AddExp = initialNode(AddExpNd, "<AddExp>", RelExp, "");
-        dealAddExp(AddExp);
+        nodes[nodeSum] = initialNode(AddExpNd, "<AddExp>", NULL, "");
+        dealAddExp(nodes[nodeSum++]);
     }
+
+    eliminateTree(RelExp, nodes, nodeSum);
 }
 
 //EqExp → RelExp | EqExp ('==' | '!=') RelExp
 //EqExp → RelExp { ('==' | '!=') RelExp }
 void dealEqExp(Node* EqExp) {
-    Node* RelExp = initialNode(RelExpNd, "<RelExp>", EqExp, "");
-    dealRelExp(RelExp);
+    Node* nodes[256] = { NULL };
+    int nodeSum = 0; 
+
+    nodes[nodeSum] = initialNode(RelExpNd, "<RelExp>", NULL, "");
+    dealRelExp(nodes[nodeSum++]);
 
     while (isEqOp()) { //loop till no ('==' | '!=')
-        dealToken(EqExp, tokens[idx].tkCode, tokens[idx].tkName);
+        nodes[nodeSum++] =  dealToken(NULL, tokens[idx].tkCode, tokens[idx].tkName);
 
-        Node* RelExp = initialNode(RelExpNd, "<RelExp>", EqExp, "");
-        dealRelExp(RelExp);
+        nodes[nodeSum] = initialNode(RelExpNd, "<RelExp>", NULL, "");
+        dealRelExp(nodes[nodeSum++]);
     }
+
+    eliminateTree(EqExp, nodes, nodeSum);
 }
 
 //LAndExp → EqExp | LAndExp '&&' EqExp
 //LAndExp → EqExp { '&&' EqExp }
 void dealLAndExp(Node* LAndExp) {
-    Node* EqExp = initialNode(EqExpNd, "<EqExp>", LAndExp, "");
-    dealEqExp(EqExp);
+    Node* nodes[256] = { NULL };
+    int nodeSum = 0; 
+
+    nodes[nodeSum] = initialNode(EqExpNd, "<EqExp>", NULL, "");
+    dealEqExp(nodes[nodeSum++]);
 
     while (tokens[idx].tkCode == AND) { //loop till no &&
-        dealToken(LAndExp, AND, "&&");
+        nodes[nodeSum++] = dealToken(NULL, AND, "&&");
 
-        Node* EqExp = initialNode(EqExpNd, "<EqExp>", LAndExp, "");
-        dealEqExp(EqExp);
+        nodes[nodeSum] = initialNode(EqExpNd, "<EqExp>", NULL, "");
+        dealEqExp(nodes[nodeSum++]);
     }
+
+    eliminateTree(LAndExp, nodes, nodeSum);
 }
 
 //LOrExp → LAndExp | LOrExp '||' LAndExp
 //LOrExp → LAndExp { '||' LAndExp }
 void dealLOrExp(Node* LOrExp) {
-    Node* LAndExp = initialNode(LAndExpNd, "<LAndExp>", LOrExp, "");
-    dealLAndExp(LAndExp);
+    Node* nodes[256] = { NULL };
+    int nodeSum = 0;
+
+    nodes[nodeSum] = initialNode(LAndExpNd, "<LAndExp>", NULL, "");
+    dealLAndExp(nodes[nodeSum++]);
 
     while (tokens[idx].tkCode == OR) { //loop till no ||
-        dealToken(LOrExp, OR, "||");
+        nodes[nodeSum++] = dealToken(NULL, OR, "||");
 
-        Node* LAndExp = initialNode(LAndExpNd, "<LAndExp>", LOrExp, "");
-        dealLAndExp(LAndExp);
+        nodes[nodeSum] = initialNode(LAndExpNd, "<LAndExp>", NULL, "");
+        dealLAndExp(nodes[nodeSum++]);
     }
+
+    eliminateTree(LOrExp, nodes, nodeSum);
 }
+/*------------------------------------------END------------------------------------------*/
 
 //ConstExp → AddExp
 void dealConstExp(Node* ConstExp) {
