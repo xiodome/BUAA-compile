@@ -6,12 +6,10 @@
 /*--------------GLOBAL--------------*/
 FILE* TESTFILE = NULL;
 
-
 int main() {
     /* 当前工作目录是：E:\gcc15.2.0\mingw64\bin
      * fopen中的路径如上，提交时要改成相对路径
-     * 平时输入用： D:\\Workspace\\github\\BUAA-compile\\hw3_syntax_analysis\\testfile.txt
-     * 平时输出用： D:\\Workspace\\github\\BUAA-compile\\hw3_syntax_analysis\\lexer.txt
+     * 平时输入： D:\\Workspace\\github\\BUAA-compile\\hw3_syntax_analysis\\Output\\testfile.txt
      */
     TESTFILE = fopen("testfile.txt", "r");
     if (TESTFILE == NULL) {

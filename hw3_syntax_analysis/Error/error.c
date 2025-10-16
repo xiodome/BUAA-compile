@@ -29,7 +29,7 @@ void setErrors(int ErrorLine, char ErrorCode) {
 }
 
 /*
- *D:\\Workspace\\github\\BUAA-compile\\hw3_syntax_analysis\\
+ *D:\\Workspace\\github\\BUAA-compile\\hw3_syntax_analysis\\Output
  */
 void fprintfErrors() {
     ERROR = fopen("error.txt", "w");

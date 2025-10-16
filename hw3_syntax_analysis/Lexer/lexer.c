@@ -32,7 +32,7 @@ char newGetc() {
 }
 
 /*
- *D:\\Workspace\\github\\BUAA-compile\\hw3_syntax_analysis\\
+ *D:\\Workspace\\github\\BUAA-compile\\hw3_syntax_analysis\\Output
  */
 void fprintfLexer() {
     LEXER = fopen("lexer.txt", "w");
@@ -48,7 +48,6 @@ void fprintfLexer() {
 
 void loop() {
     ch = newGetc();
-    /*-----------------------------------处理部分-----------------------------------*/
     while (ch != EOF) {
         getcUsed = 0;
         /*----------skip space----------*/

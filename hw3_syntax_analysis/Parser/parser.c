@@ -10,7 +10,7 @@ Node* CompUnit = NULL;
 int idx = 0;
 
 /*
- *D:\\Workspace\\github\\BUAA-compile\\hw3_syntax_analysis\\
+ *D:\\Workspace\\github\\BUAA-compile\\hw3_syntax_analysis\\Output
  */
 void fprintfParser() {
     PARSER = fopen("parser.txt", "w");
@@ -35,18 +35,13 @@ void Parser() {
 
 void traverse(Node* node) {
     if (node == NULL) return;
-    // 遍历所有子节点（递归调用）
-    for (int i = 0; i < node->childCount; i++) {
+    for (int i = 0; i < node->childCount; i++) { //reverse
         traverse(node->children[i]);
     }
-    // 输出信息
-    if (node->childCount == 0) {
-        // 叶子节点
+    if (node->childCount == 0) { //no children
         fprintf(PARSER, "%s %s\n", node->TkCode, node->content);
     } else {
-        // 非叶子节点
         if (needPrintf(node)) fprintf(PARSER, "%s\n", node->content);
-        //fprintf(PARSER, "%s\n", node->content);
     }
 }
 
@@ -58,13 +53,11 @@ bool needPrintf(Node* node) {
 
 void freeNodes(Node* node) {
     if (node == NULL) return;
-    //递归释放所有子结点
+    
     for (int i = 0; i < node->childCount; i++) {
-        freeNodes(node->children[i]); // 递归释放子节点
+        freeNodes(node->children[i]); 
     }
-    //释放子节点指针数组
     free(node->children);
-    //释放自己
     free(node);
 }
 
