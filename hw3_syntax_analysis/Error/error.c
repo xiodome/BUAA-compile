@@ -34,6 +34,8 @@ void fprintfErrors() {
         printf("can't open error.txt!\n");
     }
 
+    qsort(errors, errorCount, sizeof(Error*), cmp);
+
     for (int i = 0; i < errorCount; i++) {
         fprintf(ERROR, "%d %c\n", errors[i].errorLine, errors[i].errorCode);
     }
@@ -45,4 +47,8 @@ void freeError() {
     errors = NULL;
     isError = false;
     errorCount = 0;
+}
+
+int cmp(const void *a, const void *b) {
+    return *(int*)a - *(int*)b; //由小到大排序
 }

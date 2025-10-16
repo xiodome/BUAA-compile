@@ -47,6 +47,8 @@ token tokenMap[MAXTOKENTYPE] = {
     {37, "ASSIGN", "="}
 };
 
+int nowLine = -1;
+
 int commentType = NO_COMMENT;
 
 int tokenCapacity = 0; // 当前已分配容量
@@ -62,14 +64,15 @@ void setToken(int TkCoke, char* Code, char* TkName) {
         }
     }
     tokens[tokenCount].tkCode = TkCoke;
-    tokens[tokenCount].tkLine = lineCount;
+    tokens[tokenCount].tkLine = nowLine;
     strcpy(tokens[tokenCount].code, Code);
     strcpy(tokens[tokenCount].tkName, TkName);
     tokenCount++;
 }
 
 void dealComment() { //处理注释
-    if (ch == '/') {
+    if (ch == '/') { 
+            nowLine = lineCount;
             ch = newGetc(); /********/
             if (ch == '/') { commentType = LINE_COMMENT; }
             else if (ch == '*') { commentType = BLOCK_COMMENT; }
@@ -150,7 +153,8 @@ void skipStringConst() {
     int index = 0;
     
     buf->buf[index++] = ch;
-    while ((ch = newGetc()) != '"') {
+    while ((ch = newGetc()) != '"') { /************/
+        nowLine = lineCount;
         if (ch == EOF) {
             free(buf);
             return;
@@ -172,7 +176,8 @@ void skipIntConst() {
 
     buf->buf[index++] = ch;
     ch = newGetc();
-    while (isdigit(ch)) {    
+    while (isdigit(ch)) {  
+        nowLine = lineCount;  
         buf->buf[index++] = ch;
         ch = newGetc(); /*****************/
     }
@@ -192,7 +197,8 @@ void skipIdent() {
     Buf* buf = initialBuf();
     int index = 0;
 
-    buf->buf[index++] = ch;
+    nowLine = lineCount;
+    buf->buf[index++] = ch;   
     ch = newGetc();
     while (isdigit(ch) || isalpha(ch) || ch == '_') {    
         buf->buf[index++] = ch;
@@ -210,6 +216,7 @@ void skipIdent() {
 }
 
 void skipSymbol() {
+    nowLine = lineCount;
     char lastCh = ch;
     ch = newGetc(); /************/
     if (ch != EOF) {

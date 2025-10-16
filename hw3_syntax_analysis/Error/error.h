@@ -13,5 +13,6 @@ struct Error {
 void setErrors(int ErrorLine, char ErrorCode);
 void fprintfErrors();
 void freeError();
+int cmp(const void *a, const void *b);
 
 #endif

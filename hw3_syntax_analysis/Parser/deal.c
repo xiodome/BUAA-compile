@@ -104,6 +104,12 @@ void dealConstDecl(Node* ConstDecl) {
         dealConstDef(ConstDef);
     }
 
+    //error i
+    if (tokens[idx].tkCode != SEMICN) {
+        isError = true;
+        setErrors(tokens[idx - 1].tkLine, 'i');
+        return;
+    }
     dealToken(ConstDecl, SEMICN, ";");
 }
 
@@ -174,6 +180,12 @@ void dealVarDecl(Node* VarDecl) {
         dealVarDef(VarDef);
     }
     
+    //error i
+    if (tokens[idx].tkCode != SEMICN) {
+        isError = true;
+        setErrors(tokens[idx - 1].tkLine, 'i');
+        return;
+    }
     dealToken(VarDecl, SEMICN, ";");
 }
 
@@ -362,6 +374,12 @@ void dealLValStmt(Node* LValStmt) {
     Node* Exp = initialNode(ExpNd, "<Exp>", LValStmt, "");
     dealExp(Exp);
 
+    //error i
+    if (tokens[idx].tkCode != SEMICN) {
+        isError = true;
+        setErrors(tokens[idx - 1].tkLine, 'i');
+        return;
+    }
     dealToken(LValStmt, SEMICN, ";");
 }
 
@@ -372,6 +390,12 @@ void dealEmptyStmt(Node* EmptyStmt) {
         dealExp(Exp);
     }
     
+    //error i
+    if (tokens[idx].tkCode != SEMICN) {
+        isError = true;
+        setErrors(tokens[idx - 1].tkLine, 'i');
+        return;
+    }
     dealToken(EmptyStmt, SEMICN, ";");
 }
 
@@ -438,6 +462,12 @@ void dealForsStmt(Node* ForsStmt) {
 void dealBreakStmt(Node* BreakStmt) {
     dealToken(BreakStmt, BREAKTK, "break");
 
+    //error i
+    if (tokens[idx].tkCode != SEMICN) {
+        isError = true;
+        setErrors(tokens[idx - 1].tkLine, 'i');
+        return;
+    }
     dealToken(BreakStmt, SEMICN, ";");
 }
 
@@ -445,6 +475,12 @@ void dealBreakStmt(Node* BreakStmt) {
 void dealContinueStmt(Node* ContinueStmt) {
     dealToken(ContinueStmt, CONTINUETK, "continue");
 
+    //error i
+    if (tokens[idx].tkCode != SEMICN) {
+        isError = true;
+        setErrors(tokens[idx - 1].tkLine, 'i');
+        return;
+    }
     dealToken(ContinueStmt, SEMICN, ";");
 }
 
@@ -457,6 +493,12 @@ void dealReturnStmt(Node* ReturnStmt) {
         dealExp(Exp);
     }
 
+    //error i
+    if (tokens[idx].tkCode != SEMICN) {
+        isError = true;
+        setErrors(tokens[idx - 1].tkLine, 'i');
+        return;
+    }
     dealToken(ReturnStmt, SEMICN, ";");
 }
 
@@ -477,6 +519,12 @@ void dealPrintfStmt(Node* PrintfStmt) {
 
     dealToken(PrintfStmt, RPARENT, ")");
 
+    //error i
+    if (tokens[idx].tkCode != SEMICN) {
+        isError = true;
+        setErrors(tokens[idx - 1].tkLine, 'i');
+        return;
+    }
     dealToken(PrintfStmt, SEMICN, ";");
 }
 
