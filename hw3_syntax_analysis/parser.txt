@@ -1,0 +1,8 @@
+INTTK int
+<BType>
+IDENFR i
+<VarDef>
+SEMICN ;
+<VarDecl>
+<Decl>
+<CompUnit>
