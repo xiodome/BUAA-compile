@@ -39,8 +39,6 @@ void eliminateTree(Node* head, Node* nodes[], int nodeSum) { //还原左递归
         setFather(nodes[i + 1], now);
         left = now;
     }
-    memset(nodes, 0, 256 * sizeof(Node*));
-    nodeSum = 0;
 }
 
 /*------------------DEAL NODE------------------*/
@@ -82,8 +80,8 @@ void dealDecl(Node* Decl) {
     } else if (isVarDecl()) {
         Node* VarDecl = initialNode(VarDeclNd, "<VarDecl>", Decl, "");
         dealVarDecl(VarDecl);
-    } else { //error
-        printf("illeagl Decl!\n");
+    } else {
+        printf("unknown Decl type! idx:%d\n", idx);
     }
 }
 
@@ -97,7 +95,7 @@ void dealConstDecl(Node* ConstDecl) {
     Node* ConstDef = initialNode(ConstDefNd, "<ConstDef>", ConstDecl, "");
     dealConstDef(ConstDef);
 
-    while(tokens[idx].tkCode == COMMA) { // loop till ;
+    while(tokens[idx].tkCode == COMMA) { // loop till no ,
         dealToken(ConstDecl, COMMA, ",");
 
         Node* ConstDef = initialNode(ConstDefNd, "<ConstDef>", ConstDecl, "");
@@ -153,7 +151,7 @@ void dealConstInitVal(Node* ConstInitVal) {
             dealConstExp(ConstExp);
         }
 
-        while (tokens[idx].tkCode != RBRACE) { //loop till }
+        while (tokens[idx].tkCode == COMMA) { //loop till no ,
             dealToken(ConstInitVal, COMMA, ",");
 
             Node* ConstExp = initialNode(ConstExpNd, "<ConstExp>", ConstInitVal, "");
@@ -161,9 +159,11 @@ void dealConstInitVal(Node* ConstInitVal) {
         }
         
         dealToken(ConstInitVal, RBRACE, "}");
-    } else {
+    } else if (isConstExp()) {
         Node* ConstExp = initialNode(ConstExpNd, "<ConstExp>", ConstInitVal, "");
         dealConstExp(ConstExp);
+    } else {
+        printf("unknown ConstInitVal type! idx:%d\n", idx);
     }
 }
 
@@ -179,7 +179,7 @@ void dealVarDecl(Node* VarDecl) {
     Node* VarDef = initialNode(VarDefNd, "<VarDef>", VarDecl, "");
     dealVarDef(VarDef);
 
-    while (tokens[idx].tkCode == COMMA) { //loop till ;
+    while (tokens[idx].tkCode == COMMA) { //loop till no ,
         dealToken(VarDecl, COMMA, ",");
 
         Node* VarDef = initialNode(VarDefNd, "<VarDef>", VarDecl, "");
@@ -240,9 +240,11 @@ void dealInitVal(Node* InitVal) {
         }
 
         dealToken(InitVal, RBRACE, "}");
-    } else {
+    } else if (isExp()) {
         Node* Exp = initialNode(ExpNd, "<Exp>", InitVal, "");
         dealExp(Exp);
+    } else {
+        printf("unknown InitVal type! idx:%d", idx);
     }
 }
 
@@ -299,7 +301,7 @@ void dealFuncType(Node* FuncType) {
     } else if (tokens[idx].tkCode == INTTK) {
         dealToken(FuncType, INTTK, "int");
     } else {
-        printf ("unknown type for FuncType!\n");
+        printf ("unknown FuncType type! idx:%d\n", idx);
     }
 }
 
@@ -356,7 +358,7 @@ void dealBlockItem(Node* BlockItem) {
         Node* Stmt = initialNode(StmtNd, "<Stmt>", BlockItem, "");
         dealStmt(Stmt);
     } else {
-        printf("unknown BlockItem type!\n");
+        printf("unknown BlockItem type! idx:%d\n", idx);
     }
 }
 
@@ -391,7 +393,7 @@ void dealStmt(Node* Stmt) {
         Node* PrintfStmt = initialNode(PrintfStmtNd, "<PrintfStmt>", Stmt, "");
         dealPrintfStmt(PrintfStmt);
     } else {
-        printf("unkown Stmt type!!\n");
+        printf("unkown Stmt type! idx:%d\n", idx);
     } 
 }
 
@@ -470,21 +472,21 @@ void dealForsStmt(Node* ForsStmt) {
 
     dealToken(ForsStmt, LPARENT, "(");
 
-    if (tokens[idx].tkCode != SEMICN) {
+    if (tokens[idx].tkCode == IDENFR) {
         Node* ForStmt = initialNode(ForStmtNd, "<ForStmt>", ForsStmt, "");
         dealForStmt(ForStmt);
     }
 
     dealToken(ForsStmt, SEMICN, ";");
 
-    if (tokens[idx].tkCode != SEMICN) {
+    if (isCond()) {
         Node* Cond = initialNode(CondNd, "<Cond>", ForsStmt, "");
         dealCond(Cond);
     }
 
     dealToken(ForsStmt, SEMICN, ";");
 
-    if (tokens[idx].tkCode != RPARENT) {
+    if (tokens[idx].tkCode == IDENFR) {
         Node* ForStmt = initialNode(ForStmtNd, "<ForStmt>", ForsStmt, "");
         dealForStmt(ForStmt);
     }
@@ -650,7 +652,7 @@ void dealPrimaryExp(Node* PrimaryExp) {
         Node* Number = initialNode(NumberNd, "<Number>", PrimaryExp, "");
         dealNumber(Number);
     } else {
-        printf ("unknown Primary type!\n");
+        printf ("unknown PrimaryExp type! idx:%d\n", idx);
     }
 }
 
@@ -670,7 +672,7 @@ void dealUnaryExp(Node* UnaryExp) {
 
         dealToken(UnaryExp, LPARENT, "(");
 
-        if (isFuncRParams()) {//loop till )
+        if (isFuncRParams()) {
             Node* FuncRParams = initialNode(FuncRParamsNd, "<FuncRParams>", UnaryExp, "");
             dealFuncRParams(FuncRParams);
         }
@@ -689,7 +691,7 @@ void dealUnaryExp(Node* UnaryExp) {
         Node* TempUnaryExp = initialNode(UnaryExpNd, "<UnaryExp>", UnaryExp, "");
         dealUnaryExp(TempUnaryExp);
     } else {
-        printf("unkown UnaryExp type!\n");
+        printf("unkown UnaryExp type! idx:%d\n", idx);
     }
 }
 

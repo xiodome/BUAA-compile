@@ -1,70 +1,118 @@
-const int a = 2, b[3 = {1, 2, 3};
-int arr1[3] = {1};
-int c = b[a;
+//test C
+/*
+ int main(){}
+ //******
+ ****
+ ***
+ *
+ a = 1;
+ */
 
-int getNumber({
-    static int x = 0;
-    x = x + 1;
-    if( x==1 || x==2 || x==3 || x==4{
-        printf("bingo\n");
+const int c=10;
+int x;
+void f1(){
+    int i;
+    for(i=0;i<5;i=i+1){
+        x=x+1;
     }
-    return getint();
 }
-
-int min(int a, int b, int flag){
-    if(flag && a > b){
-        return b;
-    }else if(a > b{
+int f2(){
+    if(x>0){
+        return -1;
+    }
+    else{
+        return 1;
+    }
+    return x;
+}
+void f3(int a){
+    x=a;
+}
+int f4(int a){
+    if(a>0) return +a;
+    return -a;
+}
+int f5(int a,int b,int c){
+    if(a>b){
+        if(a>c) return a;
+        else return c;
+    }
+    if(b>c){
+        if(b>a) return b;
+        else return a;
+    }
+    if(c>a){
+        if(c>b) return c;
+        else return b;
+    }
+    return f4(a);
+}
+int f6(int a){
+    x=x+a;
+    if(a==0){
         return 0;
-    }else return a;
-
-    return 0;
-}
-int max(int a, int b, int flag){
-    if(flag && a < b){
-        return b;
-    }else if(a < b){
-        return 0
-    }else return b;
-    return 0;
+    }
+    return f6(a-1);
 }
 
-int fib(int x){
-    if(x==1 | x==0)return 1;
-    return fib(x-1) + fib(x-2);
-}
-
-int func0(){
-    c = c + 1;
-    return 1;
-}
 int main(){
-    printf("hello bingo test\n");
-    int p1 = getNumber();
-    static int p2 = b[c-1];
-    arr1[1] = p2 * 2 + 3 - a*b[a] + c/3*3;
-    ;
-    222;
-    static int p3 = 1;
-    p3 = min(p1, 2, 1);
-    p3 = max(min(p1, 2, 1), max(1, 2, 0, 0);
-    printf("p3 is %d\n", p3);
-    int fib_test = fib(4) + min(fib(2), p1, 1;
-    printf("fib_test is %d\n", fib_test);
-
-    if(0 && func0() == 1){
-        printf("no here\n")
+    printf("hello\n");
+    int i,j=5,k;
+    for(i=0;i<5;i=i+1) ;
+    if(i==5) printf("Empty for pass!\n");
+    for(i=0;i<2;) i=i+1;
+    for(i=2;;i=i+1){
+        if(i==4) break;
     }
-    if(c==3 || func0()){
-        printf("right here\n");
-        printf("c should be 3, and your answer is %d\n", c);
+    for(;i<5;i=i+1){
+        if(i<5) continue;
+        i=i+2;
     }
-    for(c = 2; c == 2 && func0() == 1 || func0() > 1; c = c + 1){
-        printf("only for once and c should be print as 3, your c is %d\n", c);
+    for(i=5;;){
+        i=i+1;
+        if(i==6) break;
     }
-    if(c==4 | func0() == 1){
-        printf("here c should be 6, and your c is %d\n", c);
+    for(;i<7;){
+        i=i+1;
     }
-
+    for(;;i=i+1){
+        if(i==8) break;
+    }
+    for(;;){
+        i=i+1;
+        if(i==10){
+            printf("One stmt for pass!\n");
+            break;
+        }
+    }
+    f1();
+    if(x==5){
+        if(f2()==-1) printf("Basic for and no params function pass!\n");
+    }
+    printf("Please input 5 number (no zero)\n");
+    x=-1;
+    for(i=0;i*i<j*j/(5-4);i=i+1){
+        k=getint();
+        f3(f4(k));
+        if(x<0){
+            break;
+        }
+        if(x>0){
+            continue;
+        }
+        i=i+1;
+    }
+    if(x>=0){
+        printf("Basic for and one params function pass!\n");
+    }
+    i=10;
+    j=5;
+    k=7;
+    if(f5(i,j,k)==i) printf("Basic for and multiple params function pass!\n");
+    x=0;
+    f6(c);
+    printf("Recursive Success, count = %d\n",x);
+    printf("This C level file include decl, if, for ,continue, break, basic cond. No block\n");
+    printf("Pass Success!");
     return 0;
 }

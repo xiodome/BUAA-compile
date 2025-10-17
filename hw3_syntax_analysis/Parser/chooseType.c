@@ -82,6 +82,18 @@ bool isExp() {
     return false;
 }
 
+//dealConstInitVal
+bool isConstExp() {
+    if (tokens[idx].tkCode == LPARENT || tokens[idx].tkCode == IDENFR || tokens[idx].tkCode == INTCON || isUnaryOp()) return true;
+    return false;
+}
+
+//dealForsStmt
+bool isCond() {
+    if (tokens[idx].tkCode == LPARENT || tokens[idx].tkCode == IDENFR || tokens[idx].tkCode == INTCON || isUnaryOp()) return true;
+    return false;
+}
+
 //dealUnaryExp
 /*-------------------------------------------BEGIN-------------------------------------------*/
 bool isUnaryOp() {

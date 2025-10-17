@@ -32,7 +32,7 @@ char newGetc() {
 }
 
 /*
- *D:\\Workspace\\github\\BUAA-compile\\hw3_syntax_analysis\\Output
+ *D:\\Workspace\\github\\BUAA-compile\\hw3_syntax_analysis\\Output\\
  */
 void fprintfLexer() {
     LEXER = fopen("lexer.txt", "w");

@@ -137,6 +137,8 @@ bool isAddOp();
 bool isRelOp();
 bool isEqOp();
 bool isExp();
+bool isConstExp();
+bool isCond();
 
 bool isUnaryOp();
 bool isPrimaryExp();

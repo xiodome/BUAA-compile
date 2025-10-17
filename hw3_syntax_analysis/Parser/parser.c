@@ -10,7 +10,7 @@ Node* CompUnit = NULL;
 int idx = 0;
 
 /*
- *D:\\Workspace\\github\\BUAA-compile\\hw3_syntax_analysis\\Output
+ *D:\\Workspace\\github\\BUAA-compile\\hw3_syntax_analysis\\Output\\
  */
 void fprintfParser() {
     PARSER = fopen("parser.txt", "w");
