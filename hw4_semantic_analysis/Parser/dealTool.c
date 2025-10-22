@@ -1,0 +1,42 @@
+#include<stdlib.h>
+#include<string.h>
+#include<stdio.h>
+
+#include"../global.h"
+
+Node* initialNode(int Type, char* Content, Node* Father, char* TkCode) {
+    Node* node = malloc(sizeof(Node));
+    node->type = Type;
+    node->children = NULL;
+    node->childCount = 0;
+    strcpy(node->content, Content);
+    setFather(node, Father);
+    strcpy(node->TkCode, TkCode);
+    return node;
+}
+
+void setFather(Node* son, Node* father) {
+    son->father = father;
+    if (father != NULL) {
+        father->children = realloc(father->children, sizeof(Node*) * (father->childCount + 1));
+        father->children[father->childCount] = son;
+        father->childCount++;
+    }
+}
+
+  
+void eliminateTree(Node* head, Node* nodes[], int nodeSum) { //还原左递归
+    if (nodeSum == 1) {
+        setFather(nodes[0], head);
+        return;
+    }
+    Node* left = initialNode(head->type, head->content, NULL, "");
+    setFather(nodes[0], left);
+    for (int i = 1; i < nodeSum; i+= 2) {
+        Node* now = (i == nodeSum - 2) ? head : initialNode(head->type, head->content, NULL, "");
+        setFather(left, now);
+        setFather(nodes[i], now);
+        setFather(nodes[i + 1], now);
+        left = now;
+    }
+}

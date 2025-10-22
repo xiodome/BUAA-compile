@@ -1,0 +1,24 @@
+#include<stdlib.h>
+#include<string.h>
+#include<stdio.h>
+
+#include "../global.h"
+
+//EqExp → RelExp | EqExp ('==' | '!=') RelExp
+//EqExp → RelExp { ('==' | '!=') RelExp }
+void dealEqExp(Node* EqExp) {
+    Node* nodes[256] = { NULL };
+    int nodeSum = 0; 
+
+    nodes[nodeSum] = initialNode(RelExpNd, "<RelExp>", NULL, "");
+    dealRelExp(nodes[nodeSum++]);
+
+    while (isEqOp()) { //loop till no ('==' | '!=')
+        nodes[nodeSum++] =  dealToken(NULL, tokens[idx].tkCode, tokens[idx].tkName);
+
+        nodes[nodeSum] = initialNode(RelExpNd, "<RelExp>", NULL, "");
+        dealRelExp(nodes[nodeSum++]);
+    }
+
+    eliminateTree(EqExp, nodes, nodeSum);
+}

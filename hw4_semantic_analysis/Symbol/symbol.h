@@ -46,8 +46,7 @@ void fprintfSymbol();
 void initialSerial0();
 
 
-//process.c
-void process();
+//processTool.c
 void initialSerial();
 int getLastSameLevel();
 void setNotation(int Type, char* TypeName, char* Name);

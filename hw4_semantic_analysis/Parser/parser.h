@@ -73,54 +73,12 @@ void fprintfParser();
 bool needPrintf(Node* node);
 void freeNodes(Node* node);
 void freeParser();
-//deal.c
+
+//dealTool.c
 Node* initialNode(int Type, char* Content, Node* Father, char* TkCode);
 void setFather(Node* son, Node* father);
 void eliminateTree(Node* head, Node* nodes[], int nodeSum);
 
-Node* dealToken(Node* father, int TkCode, char* content);
-void dealCompUnit(Node* CompUnit);
-void dealDecl(Node* Decl);
-void dealConstDecl(Node* ConstDecl);
-void dealBType(Node* Btype);
-void dealConstDef(Node* ConstDef);
-void dealConstInitVal(Node* ConstInitVal);
-void dealVarDecl(Node* VarDecl);
-void dealVarDef(Node* VarDef);
-void dealInitVal(Node* InitVal);
-void dealFuncDef(Node* FuncDef);
-void dealMainFuncDef(Node* MainFuncDef);
-void dealFuncType(Node* FuncType);
-void dealFuncFParams(Node* FuncFParams);
-void dealFuncFParam(Node* FuncFParam);
-void dealBlock(Node* Block);
-void dealBlockItem(Node* BlockItem);
-void dealStmt(Node* Stmt);
-void dealLValStmt(Node* LValStmt);
-void dealEmptyStmt(Node* EmptyStmt);
-void dealBlockStmt(Node* BlockStmt);
-void dealIfStmt(Node* IfStmt);
-void dealForsStmt(Node* ForsStmt);
-void dealBreakStmt(Node* BreakStmt);
-void dealContinueStmt(Node* ContinueStmt);
-void dealReturnStmt(Node* ReturnStmt);
-void dealPrintfStmt(Node* PrintfStmt);
-void dealForStmt(Node* ForStmt);
-void dealExp(Node* Exp);
-void dealCond(Node* Cond);
-void dealLVal(Node* LVal);
-void dealPrimaryExp(Node* PrimaryExp);
-void dealNumber(Node* Number);
-void dealUnaryExp(Node* UnaryExp);
-void dealUnaryOp(Node* UnaryOp);
-void dealFuncRParams(Node* FuncRParams);
-void dealMulExp(Node* MulExp);
-void dealAddExp(Node* AddExp);
-void dealRelExp(Node* RelExp);
-void dealEqExp(Node* EqExp);
-void dealLAndExp(Node* LAndExp);
-void dealLOrExp(Node* LOrExp);
-void dealConstExp(Node* ConstExp);
 //chooseType.c
 int hasContent(int Type);
 

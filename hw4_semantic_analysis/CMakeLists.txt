@@ -9,12 +9,15 @@ add_compile_options(-g -Wall)
 
 include_directories(. ..)
 
+file(GLOB ELEMENT_SRC "Element/*.c")
+
 set(SOURCES
     compiler.c
+    ${ELEMENT_SRC}
     Lexer/lexer.c
     Lexer/skip.c
     Parser/parser.c 
-    Parser/deal.c 
+    Parser/dealTool.c 
     Parser/chooseType.c
     Error/error.c
 )
