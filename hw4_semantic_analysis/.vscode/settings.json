@@ -1,0 +1,10 @@
+{
+    "files.associations": {
+        "stdlib.h": "c",
+        "lexer.h": "c",
+        "parser.h": "c",
+        "error.h": "c",
+        "string.h": "c",
+        "global.h": "c"
+    }
+}

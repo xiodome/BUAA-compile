@@ -1,0 +1,37 @@
+#ifndef GLOBAL_H
+#define GLOBAL_H
+
+#include"Lexer/lexer.h"
+#include"Parser/parser.h"
+#include"Error/error.h"
+#include"Symbol/symbol.h"
+#include"Element/element.h"
+
+extern FILE *TESTFILE;
+
+extern FILE* LEXER;
+extern FILE* PARSER;
+extern FILE* ERROR;
+extern FILE* SYMBOL;
+
+//Lexer
+extern token* tokens;
+extern int tokenCount;
+extern int lineCount;
+extern char ch;
+
+//Parser
+extern Node* CompUnit;
+extern int idx;
+
+//Symbol
+extern int serial;
+extern int level;
+extern SymbolTable* symbolTable;
+
+//error
+extern bool isError;
+extern Error* errors;
+extern int errorCount;
+
+#endif

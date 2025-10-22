@@ -1,0 +1,33 @@
+cmake_minimum_required(VERSION 3.10)
+
+project(Compiler C)
+
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED True)
+
+add_compile_options(-g -Wall)
+
+include_directories(. ..)
+
+set(SOURCES
+    compiler.c
+    Lexer/lexer.c
+    Lexer/skip.c
+    Parser/parser.c 
+    Parser/deal.c 
+    Parser/chooseType.c
+    Error/error.c
+)
+
+add_executable(Compiler ${SOURCES})
+
+add_custom_target(run
+    COMMAND Compiler
+    DEPENDS Compiler
+    WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+)
+
+add_custom_target(clean_all
+    COMMAND ${CMAKE_COMMAND} -E rm -f ${CMAKE_CURRENT_BINARY_DIR}/Compiler.exe
+    COMMAND ${CMAKE_COMMAND} -E rm -f ${CMAKE_CURRENT_BINARY_DIR}/*.o
+)
