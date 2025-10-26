@@ -126,6 +126,7 @@ void skipComment(int commentType) {
         break;
 
     case BLOCK_COMMENT: 
+        ;
         int commentDepth = 1;
         char lastCh = newGetc();
         ch = newGetc();
