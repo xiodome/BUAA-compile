@@ -10,7 +10,7 @@ void dealForsStmt(Node* ForsStmt) {
 
     dealToken(ForsStmt, LPARENT, "(");
 
-    if (tokens[idx].tkCode == IDENFR) {
+    if (tokens[idx].tkCodeVal == IDENFR) {
         Node* ForStmt = initialNode(ForStmtNd, "<ForStmt>", ForsStmt, "");
         dealForStmt(ForStmt);
     }
@@ -24,7 +24,7 @@ void dealForsStmt(Node* ForsStmt) {
 
     dealToken(ForsStmt, SEMICN, ";");
 
-    if (tokens[idx].tkCode == IDENFR) {
+    if (tokens[idx].tkCodeVal == IDENFR) {
         Node* ForStmt = initialNode(ForStmtNd, "<ForStmt>", ForsStmt, "");
         dealForStmt(ForStmt);
     }

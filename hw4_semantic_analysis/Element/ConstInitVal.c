@@ -6,15 +6,15 @@
 
 //ConstInitVal → ConstExp | '{' [ ConstExp { ',' ConstExp } ] '}'
 void dealConstInitVal(Node* ConstInitVal) {
-    if (tokens[idx].tkCode == LBRACE) {
+    if (tokens[idx].tkCodeVal == LBRACE) {
         dealToken(ConstInitVal, LBRACE, "{");
 
-        if (tokens[idx].tkCode != RBRACE) {
+        if (tokens[idx].tkCodeVal != RBRACE) {
             Node* ConstExp = initialNode(ConstExpNd, "<ConstExp>", ConstInitVal, "");
             dealConstExp(ConstExp);
         }
 
-        while (tokens[idx].tkCode == COMMA) { //loop till no ,
+        while (tokens[idx].tkCodeVal == COMMA) { //loop till no ,
             dealToken(ConstInitVal, COMMA, ",");
 
             Node* ConstExp = initialNode(ConstExpNd, "<ConstExp>", ConstInitVal, "");

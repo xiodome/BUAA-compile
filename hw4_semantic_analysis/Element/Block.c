@@ -7,7 +7,7 @@
 //Block → '{' { BlockItem } '}'
 void dealBlock(Node* Block) {
     dealToken(Block, LBRACE, "{");
-    while (tokens[idx].tkCode != RBRACE) { //loop till }
+    while (tokens[idx].tkCodeVal != RBRACE) { //loop till }
         Node* BlockItem = initialNode(BlockItemNd, "<BlockItem>", Block, "");
         dealBlockItem(BlockItem);
     }

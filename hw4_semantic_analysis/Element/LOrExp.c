@@ -13,7 +13,7 @@ void dealLOrExp(Node* LOrExp) {
     nodes[nodeSum] = initialNode(LAndExpNd, "<LAndExp>", NULL, "");
     dealLAndExp(nodes[nodeSum++]);
 
-    while (tokens[idx].tkCode == OR) { //loop till no ||
+    while (tokens[idx].tkCodeVal == OR) { //loop till no ||
         nodes[nodeSum++] = dealToken(NULL, OR, "||");
 
         nodes[nodeSum] = initialNode(LAndExpNd, "<LAndExp>", NULL, "");

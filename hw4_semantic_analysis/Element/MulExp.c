@@ -14,7 +14,7 @@ void dealMulExp(Node* MulExp) {
     dealUnaryExp(nodes[nodeSum++]);
 
     while (isMulOp()) { //loop till no ('*' | '/' | '%')
-        nodes[nodeSum++] =  dealToken(NULL, tokens[idx].tkCode, tokens[idx].tkName);
+        nodes[nodeSum++] =  dealToken(NULL, tokens[idx].tkCodeVal, tokens[idx].tkName);
 
         nodes[nodeSum] = initialNode(UnaryExpNd, "<UnaryExp>", NULL, "");
         dealUnaryExp(nodes[nodeSum++]);

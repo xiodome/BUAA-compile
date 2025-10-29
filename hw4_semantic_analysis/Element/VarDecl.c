@@ -6,7 +6,7 @@
 
 //VarDecl → [ 'static' ] BType VarDef { ',' VarDef } ';'
 void dealVarDecl(Node* VarDecl) {
-    if (tokens[idx].tkCode == STATICTK) {
+    if (tokens[idx].tkCodeVal == STATICTK) {
         dealToken(VarDecl, STATICTK, "static");
     }
 
@@ -16,7 +16,7 @@ void dealVarDecl(Node* VarDecl) {
     Node* VarDef = initialNode(VarDefNd, "<VarDef>", VarDecl, "");
     dealVarDef(VarDef);
 
-    while (tokens[idx].tkCode == COMMA) { //loop till no ,
+    while (tokens[idx].tkCodeVal == COMMA) { //loop till no ,
         dealToken(VarDecl, COMMA, ",");
 
         Node* VarDef = initialNode(VarDefNd, "<VarDef>", VarDecl, "");
@@ -24,7 +24,8 @@ void dealVarDecl(Node* VarDecl) {
     }
     
     //error i
-    if (tokens[idx].tkCode != SEMICN) {
+    if (tokens[idx].tkCodeVal != SEMICN) {
+        VarDecl->ndError = true;
         isError = true;
         setErrors(tokens[idx - 1].tkLine, 'i');
         return;

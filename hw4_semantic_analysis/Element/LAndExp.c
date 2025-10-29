@@ -13,7 +13,7 @@ void dealLAndExp(Node* LAndExp) {
     nodes[nodeSum] = initialNode(EqExpNd, "<EqExp>", NULL, "");
     dealEqExp(nodes[nodeSum++]);
 
-    while (tokens[idx].tkCode == AND) { //loop till no &&
+    while (tokens[idx].tkCodeVal == AND) { //loop till no &&
         nodes[nodeSum++] = dealToken(NULL, AND, "&&");
 
         nodes[nodeSum] = initialNode(EqExpNd, "<EqExp>", NULL, "");

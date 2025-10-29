@@ -14,7 +14,7 @@ void dealAddExp(Node* AddExp) {
     dealMulExp(nodes[nodeSum++]);
 
     while (isAddOp()) { //loop till no ('+' | '−')
-        nodes[nodeSum++] = dealToken(NULL, tokens[idx].tkCode, tokens[idx].tkName);
+        nodes[nodeSum++] = dealToken(NULL, tokens[idx].tkCodeVal, tokens[idx].tkName);
 
         nodes[nodeSum] = initialNode(MulExpNd, "<MulExp>", NULL, "");
         dealMulExp(nodes[nodeSum++]);

@@ -15,7 +15,8 @@ void dealLValStmt(Node* LValStmt) {
     dealExp(Exp);
 
     //error i
-    if (tokens[idx].tkCode != SEMICN) {
+    if (tokens[idx].tkCodeVal != SEMICN) {
+        LValStmt->ndError = true;
         isError = true;
         setErrors(tokens[idx - 1].tkLine, 'i');
         return;

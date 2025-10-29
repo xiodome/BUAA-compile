@@ -2,52 +2,67 @@
 #define ELEMENT_H
 
 //Token.c
-Node* dealToken(Node* father, int TkCode, char* content);
+Node* dealToken(Node* father, int TkCode, char* NdContent);
 
 //CompUnit.c
 void dealCompUnit(Node* CompUnit);
+void processCompUnit(Node* CompUnit);
 
 //Decl.c
 void dealDecl(Node* Decl);
+void processDecl(Node* Decl);
 
 //ConstDecl.c
 void dealConstDecl(Node* ConstDecl);
+void processConstDecl(Node* ConstDecl);
 
 //Btype.c
 void dealBType(Node* Btype);
+void processBType(Node* BType);
 
 //ConstDef.c
 void dealConstDef(Node* ConstDef);
+void processConstDef(Node* ConstDef);
 
 //ConstInitVal.c
 void dealConstInitVal(Node* ConstInitVal);
+void processConstInitValNd(Node* ConstInitVal);
 
 //VarDecl.c
 void dealVarDecl(Node* VarDecl);
+void processVarDecl(Node* VarDecl);
 
 //VarDef.c
 void dealVarDef(Node* VarDef);
+void processVarDef(Node* VarDef, int Type);
 
 //InitVal.c
 void dealInitVal(Node* InitVal);
+void processInitVal(Node* InitVal);
 
 //FuncDef.c
 void dealFuncDef(Node* FuncDef);
+void proceessFuncDef(Node* FuncDef);
 
 //MainFuncDef.c
 void dealMainFuncDef(Node* MainFuncDef);
+void processMainFuncDef(Node* MainFuncDef);
 
 //FuncType.c
 void dealFuncType(Node* FuncType);
+int processFuncType(Node* FuncType);
 
 //FuncFParams.c
 void dealFuncFParams(Node* FuncFParams);
+void processFuncFParams(Node* FuncFRarams);
 
 //FuncFParam.c
 void dealFuncFParam(Node* FuncFParam);
+void processFuncFRaram(Node* FuncFRaram);
 
 //Block.c
 void dealBlock(Node* Block);
+void processBlock(Node* Block);
 
 //BlockItem.c
 void dealBlockItem(Node* BlockItem);

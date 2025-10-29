@@ -13,7 +13,8 @@ void dealMainFuncDef(Node* MainFuncDef) {
     dealToken(MainFuncDef, LPARENT, "(");
 
     //error j
-    if (tokens[idx].tkCode != RPARENT) {
+    if (tokens[idx].tkCodeVal != RPARENT) {
+        MainFuncDef->ndError = true;
         isError = true;
         setErrors(tokens[idx - 1].tkLine, 'j');
     } else {

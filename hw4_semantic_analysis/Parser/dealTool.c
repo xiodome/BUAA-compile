@@ -4,12 +4,14 @@
 
 #include"../global.h"
 
-Node* initialNode(int Type, char* Content, Node* Father, char* TkCode) {
+Node* initialNode(int Type, char* NdContent, Node* Father, char* TkCode) {
     Node* node = malloc(sizeof(Node));
     node->type = Type;
     node->children = NULL;
     node->childCount = 0;
-    strcpy(node->content, Content);
+    node->ndError = false;
+    node->ndTkIdx = idx;
+    strcpy(node->content, NdContent);
     setFather(node, Father);
     strcpy(node->TkCode, TkCode);
     return node;

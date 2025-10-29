@@ -64,6 +64,8 @@ struct Node{
     Node* father;
     Node** children;
     int childCount;
+    bool ndError;
+    int ndTkIdx;
 };
 
 //parser.c
@@ -75,7 +77,7 @@ void freeNodes(Node* node);
 void freeParser();
 
 //dealTool.c
-Node* initialNode(int Type, char* Content, Node* Father, char* TkCode);
+Node* initialNode(int Type, char* NdContent, Node* Father, char* TkCode);
 void setFather(Node* son, Node* father);
 void eliminateTree(Node* head, Node* nodes[], int nodeSum);
 

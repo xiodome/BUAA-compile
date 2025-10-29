@@ -14,7 +14,7 @@ void dealConstDecl(Node* ConstDecl) {
     Node* ConstDef = initialNode(ConstDefNd, "<ConstDef>", ConstDecl, "");
     dealConstDef(ConstDef);
 
-    while(tokens[idx].tkCode == COMMA) { // loop till no ,
+    while(tokens[idx].tkCodeVal == COMMA) { // loop till no ,
         dealToken(ConstDecl, COMMA, ",");
 
         Node* ConstDef = initialNode(ConstDefNd, "<ConstDef>", ConstDecl, "");
@@ -22,7 +22,8 @@ void dealConstDecl(Node* ConstDecl) {
     }
 
     //error i
-    if (tokens[idx].tkCode != SEMICN) {
+    if (tokens[idx].tkCodeVal != SEMICN) {
+        ConstDecl->ndError = true;
         isError = true;
         setErrors(tokens[idx - 1].tkLine, 'i');
         return;

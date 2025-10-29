@@ -41,7 +41,7 @@ void fprintfLexer() {
     }
         
     for (int i = 0; i < tokenCount; i++) {
-        fprintf(LEXER, "%s %s\n", tokens[i].code, tokens[i].tkName);
+        fprintf(LEXER, "%s %s\n", tokens[i].tkCode, tokens[i].tkName);
     }
     fclose(LEXER);
 }

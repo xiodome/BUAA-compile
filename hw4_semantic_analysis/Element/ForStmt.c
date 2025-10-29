@@ -14,7 +14,7 @@ void dealForStmt(Node* ForStmt) {
     Node* Exp = initialNode(ExpNd, "<Exp>", ForStmt, "");
     dealExp(Exp);
 
-    while (tokens[idx].tkCode == COMMA) {//loop till no ,
+    while (tokens[idx].tkCodeVal == COMMA) {//loop till no ,
         dealToken(ForStmt, COMMA, ",");
 
         Node* LVal = initialNode(LValNd, "<LVal>", ForStmt, "");

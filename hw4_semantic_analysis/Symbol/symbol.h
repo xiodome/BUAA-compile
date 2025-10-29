@@ -45,14 +45,12 @@ void Symbol();
 void fprintfSymbol();
 void initialSerial0();
 
-
 //processTool.c
 void initialSerial();
 int getLastSameLevel();
 void setNotation(int Type, char* TypeName, char* Name);
 bool hasSameNameNotationSameSerial(char* Name);
+int isNotationDefinded(char* Name);
 void undateLevel(int type);
-
-
 
 #endif

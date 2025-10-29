@@ -9,7 +9,7 @@ void dealFuncRParams(Node* FuncRParams) {
     Node* Exp = initialNode(ExpNd, "<Exp>", FuncRParams, "");
     dealExp(Exp);
 
-    while (tokens[idx].tkCode == COMMA) {//loop till no ,
+    while (tokens[idx].tkCodeVal == COMMA) {//loop till no ,
         dealToken(FuncRParams, COMMA, ",");
 
         Node* Exp = initialNode(ExpNd, "<Exp>", FuncRParams, "");

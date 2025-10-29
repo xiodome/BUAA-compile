@@ -34,3 +34,27 @@ add_custom_target(clean_all
     COMMAND ${CMAKE_COMMAND} -E rm -f ${CMAKE_CURRENT_BINARY_DIR}/Compiler.exe
     COMMAND ${CMAKE_COMMAND} -E rm -f ${CMAKE_CURRENT_BINARY_DIR}/*.o
 )
+
+#Makefile
+#CC = gcc
+#CFLAGS = -g -Wall -I. -I..
+#SRC = compiler.c 												\
+#	  $(wildcard Element/*.c)									\
+#	  Lexer/lexer.c Lexer/skip.c 								\
+#	  Parser/parser.c Parser/dealTool.c Parser/chooseType.c		\
+#	  Error/error.c												\
+#
+#OBJ = $(SRC:.c=.o)
+#TARGET = Compiler.exe
+#
+#$(TARGET): $(OBJ)
+#	$(CC) $(CFLAGS) -o $@ $^
+#
+#%.o: %.c
+#	$(CC) $(CFLAGS) -c $< -o $@
+#
+#run:
+#	./$(TARGET)
+#
+#clean:
+#	del /S /Q *.o $(TARGET)

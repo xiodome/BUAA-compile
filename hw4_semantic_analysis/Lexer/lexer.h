@@ -50,10 +50,10 @@ enum classesCode {
 
 typedef struct token token;
 struct token {
-    int  tkCode;
-    char code[MAXTOKENCODESIZE];
-    char tkName[MAXTOKENSIZE];
-    int  tkLine;
+    int  tkCodeVal;                 // token的类别码对应的值
+    char tkCode[MAXTOKENCODESIZE];  // token的类别码
+    char tkName[MAXTOKENSIZE];      // token的名称
+    int  tkLine;                    // token所在源程序的行数
 };
 
 #define MAXTOKENTYPE 36
@@ -63,13 +63,13 @@ struct token {
 
 typedef struct Buf Buf;
 struct Buf {
-    char buf[MAXTOKENSIZE];
-    bool hasDigit;
+    char buf[MAXTOKENSIZE];         // 缓冲区
+    bool hasDigit;                  // 是否含义数字
 };
 
-#define NO_COMMENT 0    //当前不在注释状态
-#define BLOCK_COMMENT 1 //多行注释： /* */
-#define LINE_COMMENT 2  //单行注释   //
+#define NO_COMMENT 0                //当前不在注释状态
+#define BLOCK_COMMENT 1             //多行注释： /* */
+#define LINE_COMMENT 2              //单行注释:  //
 
 
 //lexer.c

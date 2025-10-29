@@ -8,14 +8,15 @@
 void dealConstDef(Node* ConstDef) {
     dealToken(ConstDef, IDENFR, tokens[idx].tkName);
 
-    if (tokens[idx].tkCode == LBRACK) {
+    if (tokens[idx].tkCodeVal == LBRACK) {
         dealToken(ConstDef, LBRACK, "[");
 
         Node* ConstExp = initialNode(ConstExpNd, "<ConstExp>", ConstDef, "");
         dealConstExp(ConstExp);
 
         //error k
-        if (tokens[idx].tkCode != RBRACK) {
+        if (tokens[idx].tkCodeVal != RBRACK) {
+            ConstDef->ndError = true;
             isError = true;
             setErrors(tokens[idx - 1].tkLine, 'k');
         } else {

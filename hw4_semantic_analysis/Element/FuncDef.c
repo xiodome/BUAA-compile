@@ -13,13 +13,14 @@ void dealFuncDef(Node* FuncDef) {
 
     dealToken(FuncDef, LPARENT, "(");
 
-    if (tokens[idx].tkCode == INTTK) {
+    if (tokens[idx].tkCodeVal == INTTK) {
         Node* FuncFParams = initialNode(FuncFParamNd, "<FuncFParams>", FuncDef, "");
         dealFuncFParams(FuncFParams);
     }
 
     //error j
-    if (tokens[idx].tkCode != RPARENT) {
+    if (tokens[idx].tkCodeVal != RPARENT) {
+        FuncDef->ndError = true;
         isError = true;
         setErrors(tokens[idx - 1].tkLine, 'j');
     } else {

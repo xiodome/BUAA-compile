@@ -6,15 +6,15 @@
 
 //InitVal → Exp | '{' [ Exp { ',' Exp } ] '}'
 void dealInitVal(Node* InitVal) {
-    if (tokens[idx].tkCode == LBRACE) {
+    if (tokens[idx].tkCodeVal == LBRACE) {
         dealToken(InitVal, LBRACE, "{");
 
-        if (tokens[idx].tkCode != RBRACE) {
+        if (tokens[idx].tkCodeVal != RBRACE) {
             Node* Exp = initialNode(ExpNd, "<Exp>", InitVal, "");
             dealExp(Exp);
         }
 
-        while (tokens[idx].tkCode != RBRACE) { //loop till }
+        while (tokens[idx].tkCodeVal != RBRACE) { //loop till }
             dealToken(InitVal, COMMA, ",");
 
             Node* Exp = initialNode(ExpNd, "<Exp>", InitVal, "");

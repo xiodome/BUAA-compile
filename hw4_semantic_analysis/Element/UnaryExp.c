@@ -21,7 +21,8 @@ void dealUnaryExp(Node* UnaryExp) {
         }
 
         //error j
-        if (tokens[idx].tkCode != RPARENT) {
+        if (tokens[idx].tkCodeVal != RPARENT) {
+            UnaryExp->ndError = true;
             isError = true;
             setErrors(tokens[idx - 1].tkLine, 'j');
             return;

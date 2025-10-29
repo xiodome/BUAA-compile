@@ -14,7 +14,8 @@ void dealReturnStmt(Node* ReturnStmt) {
     }
 
     //error i
-    if (tokens[idx].tkCode != SEMICN) {
+    if (tokens[idx].tkCodeVal != SEMICN) {
+        ReturnStmt->ndError = true;
         isError = true;
         setErrors(tokens[idx - 1].tkLine, 'i');
         return;

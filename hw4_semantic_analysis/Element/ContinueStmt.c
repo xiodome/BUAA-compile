@@ -9,7 +9,8 @@ void dealContinueStmt(Node* ContinueStmt) {
     dealToken(ContinueStmt, CONTINUETK, "continue");
 
     //error i
-    if (tokens[idx].tkCode != SEMICN) {
+    if (tokens[idx].tkCodeVal != SEMICN) {
+        ContinueStmt->ndError = true;
         isError = true;
         setErrors(tokens[idx - 1].tkLine, 'i');
         return;

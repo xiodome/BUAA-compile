@@ -9,7 +9,7 @@ void dealFuncFParams(Node* FuncFParams) {
     Node* FuncFParam = initialNode(FuncFParamNd, "<FuncFParam>", FuncFParams, "");
     dealFuncFParam(FuncFParam);
 
-    while (tokens[idx].tkCode == COMMA) { //loop till no ,
+    while (tokens[idx].tkCodeVal == COMMA) { //loop till no ,
         dealToken(FuncFParams, COMMA, ",");
 
         Node* FuncFParam = initialNode(FuncFParamNd, "<FuncFParam>", FuncFParams, "");

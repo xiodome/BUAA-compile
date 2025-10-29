@@ -53,20 +53,19 @@ int commentType = NO_COMMENT;
 
 int tokenCapacity = 0; // 当前已分配容量
 
-void setToken(int TkCoke, char* Code, char* TkName) {
+void setToken(int TkCodeVal, char* TkCode, char* TkName) {
     // 如果空间不够，就扩容（例如每次扩大一倍）
     if (tokenCount >= tokenCapacity) {
         tokenCapacity = (tokenCapacity == 0) ? 8 : tokenCapacity * 2;
         tokens = realloc(tokens, tokenCapacity * sizeof(token));
         if (tokens == NULL) {
-            fprintf(stderr, "Memory allocation failed!\n");
-            exit(EXIT_FAILURE);
+            printf("Token Memory allocation failed!\n");
         }
     }
-    tokens[tokenCount].tkCode = TkCoke;
-    tokens[tokenCount].tkLine = nowLine;
-    strcpy(tokens[tokenCount].code, Code);
+    tokens[tokenCount].tkCodeVal = TkCodeVal;
+    strcpy(tokens[tokenCount].tkCode, TkCode);
     strcpy(tokens[tokenCount].tkName, TkName);
+    tokens[tokenCount].tkLine = nowLine;
     tokenCount++;
 }
 
@@ -87,7 +86,7 @@ void dealComment() { //处理注释
 void dealIdent(char* buf) { //处理全英文的标识符
     for (int i = 0; i < CONIDENTEND; i++) {
         if (strcmp(buf, tokenMap[i].tkName) == 0) {
-            setToken(tokenMap[i].tkCode, tokenMap[i].code, buf);
+            setToken(tokenMap[i].tkCodeVal, tokenMap[i].tkCode, buf);
             return;
         }
     }
@@ -223,7 +222,7 @@ void skipSymbol() {
         char str1[3] = {lastCh, ch, '\0'};  //处理双目运算符
         for (int i = CONIDENTEND; i < DOUBLEEND; i++) {
             if (strcmp(str1, tokenMap[i].tkName) == 0) {
-                setToken(tokenMap[i].tkCode, tokenMap[i].code, str1);
+                setToken(tokenMap[i].tkCodeVal, tokenMap[i].tkCode, str1);
                 ch = newGetc(); //跳到下一个ch
                 return;
             }
@@ -234,7 +233,7 @@ void skipSymbol() {
     //error a
     if (lastCh == '&' || lastCh == '|') {
         int i = (lastCh == '&')? AND : OR;
-        setToken(tokenMap[i].tkCode, tokenMap[i].code, str2);
+        setToken(tokenMap[i].tkCodeVal, tokenMap[i].tkCode, str2);
 
         isError = true;
         setErrors(lineCount, 'a');
@@ -243,7 +242,7 @@ void skipSymbol() {
 
     for (int i = DOUBLEEND; i < MAXTOKENTYPE; i++) { //处理单目运算符
         if (strcmp(str2, tokenMap[i].tkName) == 0) {
-            setToken(tokenMap[i].tkCode, tokenMap[i].code, str2);
+            setToken(tokenMap[i].tkCodeVal, tokenMap[i].tkCode, str2);
             return;
         }
     }

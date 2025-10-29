@@ -9,7 +9,8 @@ void dealBreakStmt(Node* BreakStmt) {
     dealToken(BreakStmt, BREAKTK, "break");
 
     //error i
-    if (tokens[idx].tkCode != SEMICN) {
+    if (tokens[idx].tkCodeVal != SEMICN) {
+        BreakStmt->ndError = true;
         isError = true;
         setErrors(tokens[idx - 1].tkLine, 'i');
         return;

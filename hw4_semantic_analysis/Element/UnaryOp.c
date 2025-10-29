@@ -6,5 +6,5 @@
 
 //UnaryOp → '+' | '−' | '!'
 void dealUnaryOp(Node* UnaryOp) {
-    dealToken(UnaryOp, tokens[idx].tkCode, tokens[idx].tkName);
+    dealToken(UnaryOp, tokens[idx].tkCodeVal, tokens[idx].tkName);
 }

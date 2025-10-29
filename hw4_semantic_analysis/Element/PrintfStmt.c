@@ -12,7 +12,7 @@ void dealPrintfStmt(Node* PrintfStmt) {
 
     dealToken(PrintfStmt, STRCON, tokens[idx].tkName);
 
-    while (tokens[idx].tkCode == COMMA) {//loop till no ,
+    while (tokens[idx].tkCodeVal == COMMA) {//loop till no ,
         dealToken(PrintfStmt, COMMA, ",");
 
         Node* Exp = initialNode(ExpNd, "<Exp>", PrintfStmt, "");
@@ -20,7 +20,8 @@ void dealPrintfStmt(Node* PrintfStmt) {
     }
 
     //error j
-    if (tokens[idx].tkCode != RPARENT) {
+    if (tokens[idx].tkCodeVal != RPARENT) {
+        PrintfStmt->ndError = true;
         isError = true;
         setErrors(tokens[idx - 1].tkLine, 'j');
     } else {
@@ -28,7 +29,8 @@ void dealPrintfStmt(Node* PrintfStmt) {
     }
 
     //error i
-    if (tokens[idx].tkCode != SEMICN) {
+    if (tokens[idx].tkCodeVal != SEMICN) {
+        PrintfStmt->ndError = true;
         isError = true;
         setErrors(tokens[idx - 1].tkLine, 'i');
         return;

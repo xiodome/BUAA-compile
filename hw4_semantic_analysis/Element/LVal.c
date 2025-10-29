@@ -8,14 +8,14 @@
 void dealLVal(Node* LVal) {
     dealToken(LVal, IDENFR, tokens[idx].tkName);
 
-    if (tokens[idx].tkCode == LBRACK) {
+    if (tokens[idx].tkCodeVal == LBRACK) {
         dealToken(LVal, LBRACK, "[");
 
         Node* Exp = initialNode(ExpNd, "<Exp>", LVal, "");
         dealExp(Exp);
 
         //error k
-        if (tokens[idx].tkCode != RBRACK) {
+        if (tokens[idx].tkCodeVal != RBRACK) {
             isError = true;
             setErrors(tokens[idx - 1].tkLine, 'k');
             return;

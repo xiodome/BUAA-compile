@@ -11,11 +11,11 @@ void dealFuncFParam(Node* FuncFParam) {
 
     dealToken(FuncFParam, IDENFR, tokens[idx].tkName);
 
-    if (tokens[idx].tkCode == LBRACK) {
+    if (tokens[idx].tkCodeVal == LBRACK) {
         dealToken(FuncFParam, LBRACK, "[");
 
         //error k
-        if (tokens[idx].tkCode != RBRACK) {
+        if (tokens[idx].tkCodeVal != RBRACK) {
             isError = true;
             setErrors(tokens[idx - 1].tkLine, 'k');
             return;

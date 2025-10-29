@@ -6,9 +6,9 @@
 
 //FuncType → 'void' | 'int'
 void dealFuncType(Node* FuncType) {
-    if (tokens[idx].tkCode ==VOIDTK) {
+    if (tokens[idx].tkCodeVal ==VOIDTK) {
         dealToken(FuncType, VOIDTK, "void");
-    } else if (tokens[idx].tkCode == INTTK) {
+    } else if (tokens[idx].tkCodeVal == INTTK) {
         dealToken(FuncType, INTTK, "int");
     } else {
         printf ("unknown FuncType type! idx:%d\n", idx);

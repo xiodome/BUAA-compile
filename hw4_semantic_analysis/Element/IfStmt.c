@@ -14,7 +14,8 @@ void dealIfStmt(Node* IfStmt) {
     dealCond(Cond);
 
     //error j
-    if (tokens[idx].tkCode != RPARENT) {
+    if (tokens[idx].tkCodeVal != RPARENT) {
+        IfStmt->ndError = true;
         isError = true;
         setErrors(tokens[idx - 1].tkLine, 'j');
     } else {
@@ -24,7 +25,7 @@ void dealIfStmt(Node* IfStmt) {
     Node* Stmt = initialNode(StmtNd, "<Stmt>", IfStmt, "");
     dealStmt(Stmt);
 
-    if (tokens[idx].tkCode == ELSETK) {
+    if (tokens[idx].tkCodeVal == ELSETK) {
         dealToken(IfStmt, ELSETK, "else");
 
         Node* Stmt = initialNode(StmtNd, "<Stmt>", IfStmt, "");

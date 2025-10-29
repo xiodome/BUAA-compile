@@ -12,7 +12,8 @@ void dealEmptyStmt(Node* EmptyStmt) {
     }
     
     //error i
-    if (tokens[idx].tkCode != SEMICN) {
+    if (tokens[idx].tkCodeVal != SEMICN) {
+        EmptyStmt->ndError = true;
         isError = true;
         setErrors(tokens[idx - 1].tkLine, 'i');
         return;

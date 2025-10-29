@@ -14,7 +14,7 @@ void dealEqExp(Node* EqExp) {
     dealRelExp(nodes[nodeSum++]);
 
     while (isEqOp()) { //loop till no ('==' | '!=')
-        nodes[nodeSum++] =  dealToken(NULL, tokens[idx].tkCode, tokens[idx].tkName);
+        nodes[nodeSum++] =  dealToken(NULL, tokens[idx].tkCodeVal, tokens[idx].tkName);
 
         nodes[nodeSum] = initialNode(RelExpNd, "<RelExp>", NULL, "");
         dealRelExp(nodes[nodeSum++]);
