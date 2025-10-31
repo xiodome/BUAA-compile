@@ -58,14 +58,14 @@ enum nodeType{
 //not every Node has content and children
 typedef struct Node Node;
 struct Node{
-    int type;
-    char TkCode[MAXNODECODESIZE];
-    char content[MAXNODESIZE];
-    Node* father;
-    Node** children;
-    int childCount;
-    bool ndError;
-    int ndTkIdx;
+    int type;                           // node的类型
+    char TkCode[MAXNODECODESIZE];       // node为叶节点时对应token的类型码
+    char content[MAXNODESIZE];          // node的内容：非叶节点时为语法成分、叶节点时为token的名字
+    Node* father;                       // node的父节点
+    Node** children;                    // node的子节点的指针
+    int childCount;                     // node的子节点数量
+    bool ndError;                       // node是否有错
+    int ndTkIdx;                        // node对应的token的idx
 };
 
 //parser.c
@@ -82,8 +82,6 @@ void setFather(Node* son, Node* father);
 void eliminateTree(Node* head, Node* nodes[], int nodeSum);
 
 //chooseType.c
-int hasContent(int Type);
-
 bool isDecl();
 bool isFuncDef();
 bool isMainFuncDef();

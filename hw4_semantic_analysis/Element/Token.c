@@ -14,3 +14,14 @@ Node* dealToken(Node* father, int TkCodeVal, char* NdContent) {
         return NULL;
     }
 }
+
+int processToken(Node* token, char* expectTkCode) {
+    int tkIdx = token->ndTkIdx;
+    if (strcmp(token->TkCode, expectTkCode) == 0) {
+        //printf("%d: %s\n",tkIdx+1, tokens[tkIdx].tkName);
+        return tokens[tkIdx].tkCodeVal;
+    } else {
+        printf("can't processToken!! expect:%s,true:%s, name:%s, idx:%d\n", expectTkCode, token->TkCode, tokens[tkIdx].tkName, tkIdx);
+        return -1;
+    }    
+}

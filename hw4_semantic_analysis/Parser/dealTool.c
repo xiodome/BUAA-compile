@@ -26,7 +26,6 @@ void setFather(Node* son, Node* father) {
     }
 }
 
-  
 void eliminateTree(Node* head, Node* nodes[], int nodeSum) { //还原左递归
     if (nodeSum == 1) {
         setFather(nodes[0], head);

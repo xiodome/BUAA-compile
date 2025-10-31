@@ -4,7 +4,7 @@
 
 #include "../global.h"
 
-//IfStmt → 'if' '(' Cond ')' Stmt [ 'else' Stmt ]
+//IfStmt → 'if' '(' Cond ')' Stmt [ 'else' Stmt ] // j
 void dealIfStmt(Node* IfStmt) {
     dealToken(IfStmt, IFTK, "if");
 
@@ -31,4 +31,19 @@ void dealIfStmt(Node* IfStmt) {
         Node* Stmt = initialNode(StmtNd, "<Stmt>", IfStmt, "");
         dealStmt(Stmt);
     }
+}
+
+int processIfStmt(Node* IfStmt) {
+    int i = 0;
+    processToken(IfStmt->children[i++], "IFTK");
+    processToken(IfStmt->children[i++], "LPARENT");
+    processCond(IfStmt->children[i++]);
+    if (IfStmt->ndError == false) processToken(IfStmt->children[i++], "RPARENT");
+    processStmt(IfStmt->children[i++]);
+    if (i != IfStmt->childCount && strcmp(IfStmt->children[i]->content, "else") == 0) {
+        processToken(IfStmt->children[i++], "ELSETK");
+        processStmt(IfStmt->children[i++]);
+    }
+
+    return 0;
 }

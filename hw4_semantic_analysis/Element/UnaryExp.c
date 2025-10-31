@@ -4,7 +4,7 @@
 
 #include "../global.h"
 
-//UnaryExp → PrimaryExp | Ident '(' [FuncRParams] ')' | UnaryOp UnaryExp
+//UnaryExp → PrimaryExp | Ident '(' [FuncRParams] ')' | UnaryOp UnaryExp // c, d, e, j
 void dealUnaryExp(Node* UnaryExp) {
     if (isPrimaryExp()) {
         Node* PrimaryExp = initialNode(PrimaryExpNd, "<PrimaryExp>", UnaryExp, "");
@@ -27,6 +27,7 @@ void dealUnaryExp(Node* UnaryExp) {
             setErrors(tokens[idx - 1].tkLine, 'j');
             return;
         } 
+
         dealToken(UnaryExp, RPARENT, ")");
     } else if (isUnaryOp()) {
         Node* UnaryOp = initialNode(UnaryOpNd, "<UnaryOp>", UnaryExp, "");
@@ -37,4 +38,44 @@ void dealUnaryExp(Node* UnaryExp) {
     } else {
         printf("unkown UnaryExp type! idx:%d\n", idx);
     }
+}
+
+int processUnaryExp(Node* UnaryExp) {
+    int i = 0;
+
+    if (UnaryExp->children[0]->type == PrimaryExpNd) processPrimaryExp(UnaryExp->children[0]);
+    else if (strcmp(UnaryExp->children[0]->TkCode, "IDENFR") == 0) {
+        char funcName[128];
+        int funcFParamsCount, funcRParamsCount = 0;
+        strcpy(funcName, UnaryExp->children[i]->content);
+        processToken(UnaryExp->children[i++], "IDENFR");
+
+        // error c
+        int funcIdx = hasFunc(funcName);
+        if (funcIdx != DONTHASFUNC) {
+            if (funcIdx == PRINTFFUNC || funcIdx == GETINTFUNC || funcIdx == STRLENFUNC) funcFParamsCount = 0;
+            else funcFParamsCount = symbolTable->functionDefs[funcIdx]->funcFParamsCount;
+        } else {
+            int errorLine = tokens[UnaryExp->ndTkIdx].tkLine;
+            setErrors(errorLine, 'c');
+        }
+
+        processToken(UnaryExp->children[i++], "LPARENT");
+        if (UnaryExp->children[i]->type == FuncRParamsNd) funcRParamsCount = processFuncRParams(UnaryExp->children[i++]);
+        processToken(UnaryExp->children[i++], "RPARENT");
+
+        // error d
+        if (funcFParamsCount != funcRParamsCount) {
+            int errorLine = tokens[UnaryExp->ndTkIdx].tkLine;
+            setErrors(errorLine, 'd');
+        }
+
+        // error e
+        
+    } else {
+        processUnaryOp(UnaryExp->children[i++]);
+        processUnaryExp(UnaryExp->children[i++]);
+    }
+
+    return 0;
 }

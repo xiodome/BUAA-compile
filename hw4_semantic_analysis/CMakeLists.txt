@@ -19,6 +19,8 @@ set(SOURCES
     Parser/parser.c 
     Parser/dealTool.c 
     Parser/chooseType.c
+    Symbol/symbol.c
+    Symbol/processTool.c
     Error/error.c
 )
 

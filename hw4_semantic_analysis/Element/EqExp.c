@@ -22,3 +22,18 @@ void dealEqExp(Node* EqExp) {
 
     eliminateTree(EqExp, nodes, nodeSum);
 }
+
+int processEqExp(Node* EqExp) {
+    int i = 0;
+    char TkCode[20];
+
+    if (EqExp->children[0]->type == EqExpNd) {
+        processEqExp(EqExp->children[i++]);
+        if (strcmp(EqExp->children[i]->content, "==") == 0) strcpy(TkCode, "EQL");
+        else strcpy(TkCode, "NEQ");
+        processToken(EqExp->children[i++], TkCode);
+        processRelExp(EqExp->children[i++]);
+    } else processRelExp(EqExp->children[0]);
+
+    return 0;
+}

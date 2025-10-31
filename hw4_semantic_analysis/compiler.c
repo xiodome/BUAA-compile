@@ -18,10 +18,13 @@ int main() {
     }
     
     Lexer();
-    //printf("Lexer finished!\n");
+    printf("Lexer finished!\n");
 
     Parser();
-    //printf("Parser finished!\n");
+    printf("Parser finished!\n");
+
+    Symbol();
+    printf("Symbol finished!\n");
 
     fclose(TESTFILE);
     freeLexer();

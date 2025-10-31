@@ -23,6 +23,7 @@ void setErrors(int ErrorLine, char ErrorCode) {
             exit(EXIT_FAILURE);
         }
     }
+    isError = true;
     errors[errorCount].errorLine = ErrorLine;
     errors[errorCount].errorCode = ErrorCode;
     errorCount++;

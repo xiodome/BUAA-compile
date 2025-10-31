@@ -4,7 +4,7 @@
 
 #include "../global.h"
 
-//BreakStmt → 'break' ';' 
+//BreakStmt → 'break' ';' // i, m
 void dealBreakStmt(Node* BreakStmt) {
     dealToken(BreakStmt, BREAKTK, "break");
 
@@ -16,4 +16,12 @@ void dealBreakStmt(Node* BreakStmt) {
         return;
     }
     dealToken(BreakStmt, SEMICN, ";");
+}
+
+int processBreakStmt(Node* BreakStmt) {
+    int i = 0;
+    processToken(BreakStmt->children[i++], "BREAKTK");
+    if (BreakStmt->ndError == false) processToken(BreakStmt->children[i++], "SEMICN");
+
+    return 0;
 }

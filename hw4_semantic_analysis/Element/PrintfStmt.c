@@ -4,7 +4,7 @@
 
 #include "../global.h"
 
-//PrintfStmt → 'printf''('StringConst {','Exp}')'';'
+//PrintfStmt → 'printf''('StringConst {','Exp}')'';' // i, j, l
 void dealPrintfStmt(Node* PrintfStmt) {
     dealToken(PrintfStmt, PRINTFTK, "printf");
 
@@ -36,4 +36,24 @@ void dealPrintfStmt(Node* PrintfStmt) {
         return;
     }
     dealToken(PrintfStmt, SEMICN, ";");
+}
+
+int processPrintfStmt(Node* PrintfStmt) {
+    int i = 0;
+    processToken(PrintfStmt->children[i++], "PRINTFTK");
+    processToken(PrintfStmt->children[i++], "LPARENT");
+    processToken(PrintfStmt->children[i++], "STRCON");
+    while(strcmp(PrintfStmt->children[i]->content, ",") == 0) {
+        processToken(PrintfStmt->children[i++], "COMMA");
+        processExp(PrintfStmt->children[i++]);
+    }
+    if (PrintfStmt->ndError == false) {
+        processToken(PrintfStmt->children[i++], "RPARENT");
+        processToken(PrintfStmt->children[i++], "SEMICN");
+    } else if (i == PrintfStmt->childCount - 1) {
+        if (strcmp(PrintfStmt->children[i]->content, ")") == 0) processToken(PrintfStmt->children[i++], "RPARENT");
+        else processToken(PrintfStmt->children[i++], "SEMICN");
+    }
+
+    return 0;
 }

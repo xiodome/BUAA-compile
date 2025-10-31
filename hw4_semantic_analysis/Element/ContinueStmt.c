@@ -4,7 +4,7 @@
 
 #include "../global.h"
 
-//ContinueStmt → 'continue' ';' 
+//ContinueStmt → 'continue' ';' // i, m
 void dealContinueStmt(Node* ContinueStmt) {
     dealToken(ContinueStmt, CONTINUETK, "continue");
 
@@ -16,4 +16,12 @@ void dealContinueStmt(Node* ContinueStmt) {
         return;
     }
     dealToken(ContinueStmt, SEMICN, ";");
+}
+
+int processContinueStmt(Node* ContinueStmt){
+    int i = 0;
+    processToken(ContinueStmt->children[i++], "CONTINUETK");
+    if (ContinueStmt->ndError == false) processToken(ContinueStmt->children[i++], "SEMICN");
+
+    return 0;
 }

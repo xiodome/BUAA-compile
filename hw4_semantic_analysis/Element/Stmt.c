@@ -37,3 +37,17 @@ void dealStmt(Node* Stmt) {
         printf("unkown Stmt type! idx:%d\n", idx);
     } 
 }
+
+int processStmt(Node* Stmt) {
+    if      (Stmt->children[0]->type == LValStmtNd)     processLValStmt(Stmt->children[0]);
+    else if (Stmt->children[0]->type == EmptyStmtNd)    processEmptyStmt(Stmt->children[0]);
+    else if (Stmt->children[0]->type == BlockStmtNd)    processBlockStmt(Stmt->children[0]);
+    else if (Stmt->children[0]->type == IfStmtNd)       processIfStmt(Stmt->children[0]);
+    else if (Stmt->children[0]->type == ForsStmtNd)     processForsStmt(Stmt->children[0]);
+    else if (Stmt->children[0]->type == BreakStmtNd)    processBreakStmt(Stmt->children[0]);
+    else if (Stmt->children[0]->type == ContinueStmtNd) processContinueStmt(Stmt->children[0]);
+    else if (Stmt->children[0]->type == ReturnStmtNd)   processReturnStmt(Stmt->children[0]);
+    else                                                processPrintfStmt(Stmt->children[0]);
+
+    return 0;
+}

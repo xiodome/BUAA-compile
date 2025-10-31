@@ -5,11 +5,6 @@
 
 #include"../global.h"
 
-int hasContent(int Type) {
-    return (Type == TokenNd || Type == BTypeNd || Type == FuncTypeNd || Type == NumberNd 
-        || Type == UnaryOpNd || Type == BreakStmtNd || Type == ContinueStmtNd);
-}
-
 //dealCompUnit
 /*-------------------------------------------BEGIN-------------------------------------------*/
 bool isDecl() {

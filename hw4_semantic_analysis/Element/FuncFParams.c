@@ -16,3 +16,17 @@ void dealFuncFParams(Node* FuncFParams) {
         dealFuncFParam(FuncFParam);
     }
 }
+
+int processFuncFParams(Node* FuncFParams) {
+    int i = 0;
+    int funcFParamsCount = 0;
+    processFuncFParam(FuncFParams->children[i++]);
+    funcFParamsCount++;
+    while (strcmp(FuncFParams->children[i]->content, ",") == 0) {
+        processToken(FuncFParams->children[i++], "COMMA");
+        processFuncFParam(FuncFParams->children[i++]);
+        funcFParamsCount++;
+    }
+
+    return funcFParamsCount;
+}

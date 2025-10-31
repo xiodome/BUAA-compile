@@ -14,3 +14,8 @@ void dealFuncType(Node* FuncType) {
         printf ("unknown FuncType type! idx:%d\n", idx);
     }
 }
+
+int processFuncType(Node* FuncType) {
+    if (strcmp(FuncType->children[0]->content, "void") == 0) return VOIDFUNC;
+    else return INTFUNC;
+}

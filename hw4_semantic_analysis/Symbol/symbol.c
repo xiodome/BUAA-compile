@@ -6,13 +6,11 @@
 
 /*--------------GLOBAL--------------*/
 FILE* SYMBOL = NULL;
-int serial = 0;
-int level = 0;
 SymbolTable* symbolTable = NULL;
 
 void Symbol() {
-    intiialSerial0();
-    process();
+    initialSymbolTable();
+    processCompUnit(CompUnit);
 
     if (isError == true) {
         fprintfErrors();
@@ -31,21 +29,22 @@ void fprintfSymbol() {
         printf("can't open symbol.txt!\n");
     }   
     
-    for (int i = 0; i < serial; i++) {
-        for (int j = 0; j < symbolTable[i].notationsCount; j++) {
-            fprintf(SYMBOL, "%d %s %s\n", i + 1, symbolTable[i].notations[j]->name, symbolTable[i].notations[j]->typeName);
-        }       
+    int serial = 1;
+    for (int i = 0; i < symbolTable->globalVarSize; i++) {
+        fprintf(SYMBOL, "%d %s %s\n", serial, symbolTable->globalVars[i]->name, symbolTable->globalVars[i]->type);
+    }
+    for (int i = 0; i < symbolTable->functionDefSize - 1; i++) { // main 函数不用
+        fprintf(SYMBOL, "%d %s %s\n", serial, symbolTable->functionDefs[i]->name, symbolTable->functionDefs[i]->type);
+    }
+    serial++;
+    for (int i = 0; i < symbolTable->functionDefSize; i++) {
+        for (int j = 0; j < symbolTable->funcSymMap[i]->mapSize; j++) {
+            for (int k = 0; k < symbolTable->funcSymMap[i]->mapColSize[j]; k++) {
+                fprintf(SYMBOL, "%d %s %s\n", serial, symbolTable->funcSymMap[i]->ntMap[j][k]->name, symbolTable->funcSymMap[i]->ntMap[j][k]->type);
+            }
+            serial++;
+        }
     }
 
     fclose(SYMBOL);
-}
-
-void initialSerial0() {
-    symbolTable = malloc(sizeof(SymbolTable));
-    symbolTable[0].nowLevel = level;
-    symbolTable[0].lastSameLevel = NOLASTSAMELEVEL;
-    symbolTable[0].nextSameLevel = UNKNOWN;
-    symbolTable[0].notations = NULL;
-    symbolTable[0].notationsCount = 0;
-    symbolTable[0].notationsCapacity = 8;
 }

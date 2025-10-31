@@ -4,7 +4,7 @@
 
 #include "../global.h"
 
-//LVal → Ident ['[' Exp ']']
+//LVal → Ident ['[' Exp ']'] // c, k
 void dealLVal(Node* LVal) {
     dealToken(LVal, IDENFR, tokens[idx].tkName);
 
@@ -22,4 +22,29 @@ void dealLVal(Node* LVal) {
         }
         dealToken(LVal, RBRACK, "]");
     }
+}
+
+int processLVal(Node* LVal) {
+    int i = 0;
+    int varTypeVal;
+    char varName[128];
+
+    strcpy(varName, LVal->children[i]->content);
+    varTypeVal = canVarUsed(varName);
+    
+    // error c
+    if (varTypeVal == EMPTY) {
+        int errorLine = tokens[LVal->ndTkIdx].tkLine;
+        setErrors(errorLine, 'c');
+    }
+
+    processToken(LVal->children[i++], "IDENFR");
+    if (i != LVal->childCount && strcmp(LVal->children[i]->content, "[") == 0) {
+        processToken(LVal->children[i++], "LBRACK");
+        processExp(LVal->children[i++]);
+        if (LVal->ndError == false) processToken(LVal->children[i++], "LBRACK");
+    }
+
+    if (varTypeVal == CONSTINT || varTypeVal == CONSTINTARRAY) return 1;
+    else return 0;
 }

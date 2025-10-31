@@ -22,3 +22,18 @@ void dealAddExp(Node* AddExp) {
 
     eliminateTree(AddExp, nodes, nodeSum);
 }
+
+int processAddExp(Node* AddExp) {
+    int i = 0;
+    char TkCode[20];
+
+    if (AddExp->children[0]->type == AddExpNd) {
+        processAddExp(AddExp->children[i++]);
+        if (strcmp(AddExp->children[i]->content, "+") == 0) strcpy(TkCode, "PLUS");
+        else strcpy(TkCode, "MINU");
+        processToken(AddExp->children[i++], TkCode);
+        processMulExp(AddExp->children[i++]);
+    } else processMulExp(AddExp->children[0]);
+
+    return 0;
+}

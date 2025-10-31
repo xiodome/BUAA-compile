@@ -3,50 +3,51 @@
 
 //Token.c
 Node* dealToken(Node* father, int TkCode, char* NdContent);
+int processToken(Node* token, char* expectTkCode);
 
 //CompUnit.c
 void dealCompUnit(Node* CompUnit);
-void processCompUnit(Node* CompUnit);
+int processCompUnit(Node* CompUnit);
 
 //Decl.c
 void dealDecl(Node* Decl);
-void processDecl(Node* Decl);
+int processDecl(Node* Decl);
 
 //ConstDecl.c
 void dealConstDecl(Node* ConstDecl);
-void processConstDecl(Node* ConstDecl);
+int processConstDecl(Node* ConstDecl);
 
 //Btype.c
 void dealBType(Node* Btype);
-void processBType(Node* BType);
+int processBType(Node* BType);
 
 //ConstDef.c
 void dealConstDef(Node* ConstDef);
-void processConstDef(Node* ConstDef);
+int processConstDef(Node* ConstDef, int NtTypeVal);
 
 //ConstInitVal.c
 void dealConstInitVal(Node* ConstInitVal);
-void processConstInitValNd(Node* ConstInitVal);
+int processConstInitVal(Node* ConstInitVal);
 
 //VarDecl.c
 void dealVarDecl(Node* VarDecl);
-void processVarDecl(Node* VarDecl);
+int processVarDecl(Node* VarDecl);
 
 //VarDef.c
 void dealVarDef(Node* VarDef);
-void processVarDef(Node* VarDef, int Type);
+int processVarDef(Node* VarDef, int NtTypeVal);
 
 //InitVal.c
 void dealInitVal(Node* InitVal);
-void processInitVal(Node* InitVal);
+int processInitVal(Node* InitVal);
 
 //FuncDef.c
 void dealFuncDef(Node* FuncDef);
-void proceessFuncDef(Node* FuncDef);
+int processFuncDef(Node* FuncDef);
 
 //MainFuncDef.c
 void dealMainFuncDef(Node* MainFuncDef);
-void processMainFuncDef(Node* MainFuncDef);
+int processMainFuncDef(Node* MainFuncDef);
 
 //FuncType.c
 void dealFuncType(Node* FuncType);
@@ -54,94 +55,121 @@ int processFuncType(Node* FuncType);
 
 //FuncFParams.c
 void dealFuncFParams(Node* FuncFParams);
-void processFuncFParams(Node* FuncFRarams);
+int processFuncFParams(Node* FuncFRarams);
 
 //FuncFParam.c
 void dealFuncFParam(Node* FuncFParam);
-void processFuncFRaram(Node* FuncFRaram);
+int processFuncFParam(Node* FuncFRaram);
 
 //Block.c
 void dealBlock(Node* Block);
-void processBlock(Node* Block);
+int processBlock(Node* Block, bool needUpdateDepth);
 
 //BlockItem.c
 void dealBlockItem(Node* BlockItem);
+int processBlockItem(Node* BlockItem);
 
 //Stmt.c
 void dealStmt(Node* Stmt);
+int processStmt(Node* Stmt);
 
 //LValStmt.c
 void dealLValStmt(Node* LValStmt);
+int processLValStmt(Node* LValStmt);
 
 //EmptyStmt.c
 void dealEmptyStmt(Node* EmptyStmt);
+int processEmptyStmt(Node* EmptyStmt);
 
 //BlockStmt.c
 void dealBlockStmt(Node* BlockStmt);
+int processBlockStmt(Node* BlockStmt);
 
 //IfStmt.c
 void dealIfStmt(Node* IfStmt);
+int processIfStmt(Node* IfStmt);
 
 //ForsStmt.c
 void dealForsStmt(Node* ForsStmt);
+int processForsStmt(Node* ForsStmt);
 
 //BreakStmt.c
 void dealBreakStmt(Node* BreakStmt);
+int processBreakStmt(Node* BreakStmt);
 
 //ContinueStmt.c
 void dealContinueStmt(Node* ContinueStmt);
+int processContinueStmt(Node* ContinueStmt);
 
 //ReturnStmt.c
 void dealReturnStmt(Node* ReturnStmt);
+int processReturnStmt(Node* ReturnStmt);
 
 //PrintfStmt.c
 void dealPrintfStmt(Node* PrintfStmt);
+int processPrintfStmt(Node* PrintfStmt);
 
 //ForStmt.c
 void dealForStmt(Node* ForStmt);
+int processForStmt(Node* ForStmt);
 
 //Exp.c
 void dealExp(Node* Exp);
+int processExp(Node* Exp);
 
 //Cond.c
 void dealCond(Node* Cond);
+int processCond(Node* Cond);
 
 //LVal.c
 void dealLVal(Node* LVal);
+int processLVal(Node* LVal);
 
 //PrimaryExp.c
 void dealPrimaryExp(Node* PrimaryExp);
+int processPrimaryExp(Node* PrimaryExp);
 
 //Number.c
 void dealNumber(Node* Number);
+int processNumber(Node* Number);
 
 //UnaryExp.c
 void dealUnaryExp(Node* UnaryExp);
+int processUnaryExp(Node* UnaryExp);
 
 //UnaryOp.c
 void dealUnaryOp(Node* UnaryOp);
+int processUnaryOp(Node* UnaryOp);
 
 //FuncRParams.c
 void dealFuncRParams(Node* FuncRParams);
+int processFuncRParams(Node* FuncRParams);
 
 //MulExp.c
 void dealMulExp(Node* MulExp);
+int processMulExp(Node* MulExp);
 
 //AddExp.c
 void dealAddExp(Node* AddExp);
+int processAddExp(Node* AddExp);
 
 //RelExp.c
 void dealRelExp(Node* RelExp);
+int processRelExp(Node* RelExpNd);
 
 //EqExp.c
 void dealEqExp(Node* EqExp);
+int processEqExp(Node* EqExp);
 
 //LAndExp.c
 void dealLAndExp(Node* LAndExp);
+int processLAndExp(Node* LAndExp);
 
 //LOrExp.c
 void dealLOrExp(Node* LOrExp);
+int processLOrExp(Node* LOrExp);
 
 //ConstExp.c
 void dealConstExp(Node* ConstExp);
+int processConstExp(Node* ConstExp);
 #endif

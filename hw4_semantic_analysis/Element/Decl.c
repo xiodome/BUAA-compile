@@ -16,3 +16,10 @@ void dealDecl(Node* Decl) {
         printf("unknown Decl type! idx:%d\n", idx);
     }
 }
+
+int processDecl(Node* Decl) {
+    if (Decl->children[0]->type == ConstDeclNd) processConstDecl(Decl->children[0]);
+    else processVarDecl(Decl->children[0]);
+    
+    return 0;
+}

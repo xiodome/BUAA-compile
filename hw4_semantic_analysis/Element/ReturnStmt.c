@@ -4,7 +4,7 @@
 
 #include "../global.h"
 
-//ReturnStmt → 'return' [Exp] ';'
+//ReturnStmt → 'return' [Exp] ';' // f, i
 void dealReturnStmt(Node* ReturnStmt) {
     dealToken(ReturnStmt, RETURNTK, "return");
 
@@ -21,4 +21,13 @@ void dealReturnStmt(Node* ReturnStmt) {
         return;
     }
     dealToken(ReturnStmt, SEMICN, ";");
+}
+
+int processReturnStmt(Node* ReturnStmt) {
+    int i = 0;
+    processToken(ReturnStmt->children[i++], "RETURNTK");
+    if (ReturnStmt->children[i]->type == ExpNd) processExp(ReturnStmt->children[i++]);
+    processToken(ReturnStmt->children[i++], "SEMICN");
+
+    return 0;
 }

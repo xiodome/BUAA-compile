@@ -4,7 +4,7 @@
 
 #include "../global.h"
 
-//PrimaryExp → '(' Exp ')' | LVal | Number
+//PrimaryExp → '(' Exp ')' | LVal | Number // j
 void dealPrimaryExp(Node* PrimaryExp) {
     if (tokens[idx].tkCodeVal == LPARENT) {
         dealToken(PrimaryExp, LPARENT, "(");
@@ -29,4 +29,17 @@ void dealPrimaryExp(Node* PrimaryExp) {
     } else {
         printf ("unknown PrimaryExp type! idx:%d\n", idx);
     }
+}
+
+int processPrimaryExp(Node* PrimaryExp) {
+    int i = 0;
+
+    if (strcmp(PrimaryExp->children[0]->content, "(") == 0) {
+        processToken(PrimaryExp->children[i++], "LPARENT");
+        processExp(PrimaryExp->children[i++]);
+        if (PrimaryExp->ndError == false) processToken(PrimaryExp->children[i++], "RPARENT");
+    } else if (PrimaryExp->children[0]->type == LValNd) processLVal(PrimaryExp->children[0]);
+    else processNumber(PrimaryExp->children[0]);
+
+    return 0;
 }

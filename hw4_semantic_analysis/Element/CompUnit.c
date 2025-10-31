@@ -21,3 +21,12 @@ void dealCompUnit(Node* CompUnit) {
         printf("no MainFuncDef!\n");
     }
 }
+
+int processCompUnit(Node* CompUnit) {
+    int i = 0;
+    while (CompUnit->children[i]->type == DeclNd) processDecl(CompUnit->children[i++]);
+    while (CompUnit->children[i]->type == FuncDefNd) processFuncDef(CompUnit->children[i++]);
+    processMainFuncDef(CompUnit->children[i++]);
+    
+    return 0;
+}

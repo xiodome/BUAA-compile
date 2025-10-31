@@ -29,3 +29,19 @@ void dealConstInitVal(Node* ConstInitVal) {
         printf("unknown ConstInitVal type! idx:%d\n", idx);
     }
 }
+
+int processConstInitVal(Node* ConstInitVal) {
+    int i = 0;
+    if (ConstInitVal->children[i]->type == ConstExpNd) processConstExp(ConstInitVal->children[i++]);
+    else {
+        processToken(ConstInitVal->children[i++], "LBRACE");
+        if (ConstInitVal->children[i]->type == ConstExpNd) processConstExp(ConstInitVal->children[i++]);
+        while (strcmp(ConstInitVal->children[i]->content, ",") == 0) {
+            processToken(ConstInitVal->children[i++], "COMMA");
+            processConstExp(ConstInitVal->children[i++]);
+        }
+        processToken(ConstInitVal->children[i++], "RBRACE");
+    }
+
+    return 0;
+}

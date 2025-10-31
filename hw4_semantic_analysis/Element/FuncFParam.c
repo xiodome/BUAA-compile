@@ -4,7 +4,7 @@
 
 #include "../global.h"
 
-//FuncFParam → BType Ident ['[' ']']
+//FuncFParam → BType Ident ['[' ']'] // b, k
 void dealFuncFParam(Node* FuncFParam) {
     Node* BType = initialNode(BTypeNd, "<BType>", FuncFParam, "");
     dealBType(BType);
@@ -22,4 +22,30 @@ void dealFuncFParam(Node* FuncFParam) {
         }
         dealToken(FuncFParam, RBRACK, "]");
     }
+}
+
+int processFuncFParam(Node* FuncFParam) {
+    int i = 0;
+    int NtTypeVal = EMPTY;
+    char NtType[20] = {'I', 'N', 'T', '\0'};
+    char NtName[128];
+    if (processBType(FuncFParam->children[i++]) == INTTK) NtTypeVal = INT;
+    processToken(FuncFParam->children[i], "IDENFR");
+    strcpy(NtName, FuncFParam->children[i++]->content);
+    if (strcmp(FuncFParam->children[i]->content, "[") == 0) {
+        processToken(FuncFParam->children[i++], "LBRACK");
+        NtTypeVal = INTARRAY;
+        strcat(NtType, "ARRAY");
+        if (FuncFParam->ndError == false) processToken(FuncFParam->children[i++], "RBRACK");
+    }
+
+    // error b
+    if (canVarDefined(NtName) == false) {
+        int errorLine = tokens[FuncFParam->ndTkIdx].tkLine;
+        setErrors(errorLine, 'b');
+    } else {
+        setLocalVar(NtTypeVal, NtType, NtName);
+    }
+
+    return 0;
 }

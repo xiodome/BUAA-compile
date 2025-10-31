@@ -4,7 +4,7 @@
 
 #include "../global.h"
 
-//LOrExp → LAndExp | LOrExp '||' LAndExp
+//LOrExp → LAndExp | LOrExp '||' LAndExp // a
 //LOrExp → LAndExp { '||' LAndExp }
 void dealLOrExp(Node* LOrExp) {
     Node* nodes[256] = { NULL };
@@ -21,4 +21,16 @@ void dealLOrExp(Node* LOrExp) {
     }
 
     eliminateTree(LOrExp, nodes, nodeSum);
+}
+
+int processLOrExp(Node* LOrExp) {
+    int i = 0;
+
+    if (LOrExp->children[0]->type == LOrExpNd) {
+        processLOrExp(LOrExp->children[i++]);
+        processToken(LOrExp->children[i++], "OR");
+        processLAndExp(LOrExp->children[i++]);
+    } else processLAndExp(LOrExp->children[0]);
+
+    return 0;
 }

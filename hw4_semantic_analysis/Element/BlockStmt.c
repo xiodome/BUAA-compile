@@ -9,3 +9,9 @@ void dealBlockStmt(Node* BlockStmt) {
     Node* Block = initialNode(BlockNd, "<Block>", BlockStmt, "");
     dealBlock(Block);
 }
+
+int processBlockStmt(Node* BlockStmt) {
+    processBlock(BlockStmt->children[0], true);
+
+    return 0;
+}

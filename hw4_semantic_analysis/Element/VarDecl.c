@@ -4,7 +4,7 @@
 
 #include "../global.h"
 
-//VarDecl → [ 'static' ] BType VarDef { ',' VarDef } ';'
+//VarDecl → [ 'static' ] BType VarDef { ',' VarDef } ';' //i
 void dealVarDecl(Node* VarDecl) {
     if (tokens[idx].tkCodeVal == STATICTK) {
         dealToken(VarDecl, STATICTK, "static");
@@ -31,4 +31,23 @@ void dealVarDecl(Node* VarDecl) {
         return;
     }
     dealToken(VarDecl, SEMICN, ";");
+}
+
+int processVarDecl(Node* VarDecl) {
+    int i = 0;
+    int ntTypeVal = EMPTY;
+
+    if (strcmp(VarDecl->children[i]->content, "static") == 0) {
+        processToken(VarDecl->children[i++], "STATICTK");
+        ntTypeVal = STATIC;
+    }
+    if (processBType(VarDecl->children[i++]) == INTTK) ntTypeVal = (ntTypeVal != EMPTY) ? STATICINT : INT;
+    processVarDef(VarDecl->children[i++], ntTypeVal);
+    while (strcmp(VarDecl->children[i]->content, ",") == 0) {
+        processToken(VarDecl->children[i++], "COMMA");
+        processVarDef(VarDecl->children[i++], ntTypeVal);
+    }
+    if (VarDecl->ndError == false) processToken(VarDecl->children[i++], "SEMICN");
+
+    return 0;
 }

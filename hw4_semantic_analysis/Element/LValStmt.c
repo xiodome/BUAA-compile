@@ -4,7 +4,7 @@
 
 #include "../global.h"
 
-//LValStmt → LVal '=' Exp ';'
+//LValStmt → LVal '=' Exp ';' // h, i
 void dealLValStmt(Node* LValStmt) {
     Node* LVal = initialNode(LValNd, "<LVal>", LValStmt, "");
     dealLVal(LVal);
@@ -22,4 +22,23 @@ void dealLValStmt(Node* LValStmt) {
         return;
     }
     dealToken(LValStmt, SEMICN, ";");
+}
+
+int processLValStmt(Node* LValStmt) {
+    int i = 0;
+    int isConst;
+
+    isConst = processLVal(LValStmt->children[i++]);
+
+    // error h
+    if (isConst) {
+        int errorLine = tokens[LValStmt->ndTkIdx].tkLine;
+        setErrors(errorLine, 'h');
+    }
+
+    processToken(LValStmt->children[i++], "ASSIGN");
+    processExp(LValStmt->children[i++]);
+    if (LValStmt->ndError == false) processToken(LValStmt->children[i++], "SEMICN");
+
+    return 0;
 }

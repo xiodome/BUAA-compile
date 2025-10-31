@@ -4,7 +4,7 @@
 
 #include "../global.h"
 
-//ConstDecl → 'const' BType ConstDef { ',' ConstDef } ';'
+//ConstDecl → 'const' BType ConstDef { ',' ConstDef } ';'  //i
 void dealConstDecl(Node* ConstDecl) {
     dealToken(ConstDecl, CONSTTK, "const");
 
@@ -29,4 +29,19 @@ void dealConstDecl(Node* ConstDecl) {
         return;
     }
     dealToken(ConstDecl, SEMICN, ";");
+}
+
+int processConstDecl(Node* ConstDecl) {
+    int NtTypeVal = EMPTY;
+    int i = 0;
+    if (processToken(ConstDecl->children[i++], "CONSTTK") == CONSTTK) NtTypeVal = CONST;
+    if (processBType(ConstDecl->children[i++]) == INTTK) NtTypeVal = CONSTINT;
+    processConstDef(ConstDecl->children[i++], NtTypeVal);
+    while (strcmp(ConstDecl->children[i]->content, ",") == 0) {
+        processToken(ConstDecl->children[i++], "COMMA");
+        processConstDef(ConstDecl->children[i++], NtTypeVal);
+    }
+    if (ConstDecl->ndError == false) processToken(ConstDecl->children[i++], "SEMICN");
+
+    return 0;
 }

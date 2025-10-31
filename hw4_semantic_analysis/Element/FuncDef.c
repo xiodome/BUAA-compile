@@ -4,7 +4,7 @@
 
 #include "../global.h"
 
-//FuncDef → FuncType Ident '(' [FuncFParams] ')' Block
+//FuncDef → FuncType Ident '(' [FuncFParams] ')' Block //b, g, j
 void dealFuncDef(Node* FuncDef) {
     Node* FuncType = initialNode(FuncTypeNd, "<FuncType>", FuncDef, "");
     dealFuncType(FuncType);
@@ -29,4 +29,34 @@ void dealFuncDef(Node* FuncDef) {
     
     Node* Block = initialNode(BlockNd, "<Block>", FuncDef, "");
     dealBlock(Block);
+}
+
+int processFuncDef(Node* FuncDef) {
+    int i = 0;
+    int ntTypeVal = EMPTY;
+    char ntType[20] = {'I', 'n', 't', 'F', 'u', 'n', 'c', '\0'};
+    char ntName[128];
+
+    ntTypeVal = processFuncType(FuncDef->children[i++]);
+    if (ntTypeVal == VOIDFUNC) strcpy(ntType, "VoidFunc");
+    processToken(FuncDef->children[i], "IDENFR");
+    strcpy(ntName, FuncDef->children[i++]->content);
+
+    // error b
+    if (hasFunc(ntName) != DONTHASFUNC) {
+        int errorLine = tokens[FuncDef->ndTkIdx].tkLine;
+        setErrors(errorLine, 'b');
+    } else {
+        setFunctionDef(ntTypeVal, ntType, ntName);
+    }
+
+    processToken(FuncDef->children[i++], "LPARENT");
+    if (FuncDef->children[i]->type == FuncFParamsNd) {
+        Notation* functionDef = symbolTable->functionDefs[symbolTable->functionDefSize - 1];
+        functionDef->funcFParamsCount = processFuncFParams(FuncDef->children[i++]);       
+    } 
+    if (FuncDef->ndError == false) processToken(FuncDef->children[i++], "RPARENT");
+    processBlock(FuncDef->children[i++], false);
+    
+    return 0;
 }

@@ -25,8 +25,6 @@ extern Node* CompUnit;
 extern int idx;
 
 //Symbol
-extern int serial;
-extern int level;
 extern SymbolTable* symbolTable;
 
 //error

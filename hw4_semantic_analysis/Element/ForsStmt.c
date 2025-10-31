@@ -4,7 +4,7 @@
 
 #include "../global.h"
 
-//ForsStmt → 'for' '(' [ForStmt] ';' [Cond] ';' [ForStmt] ')' Stmt
+//ForsStmt → 'for' '(' [ForStmt] ';' [Cond] ';' [ForStmt] ')' Stmt // h
 void dealForsStmt(Node* ForsStmt) {
     dealToken(ForsStmt, FORTK, "for");
 
@@ -33,4 +33,18 @@ void dealForsStmt(Node* ForsStmt) {
 
     Node* Stmt = initialNode(StmtNd, "<Stmt>", ForsStmt, "");
     dealStmt(Stmt);
+}
+
+int processForsStmt(Node* ForsStmt) {
+    int i = 0;
+    processToken(ForsStmt->children[i++], "FORTK");
+    processToken(ForsStmt->children[i++], "LPARENT");
+    if (ForsStmt->children[i]->type == ForStmtNd) processForStmt(ForsStmt->children[i++]);
+    processToken(ForsStmt->children[i++], "SEMICN");
+    if (ForsStmt->children[i]->type == CondNd) processCond(ForsStmt->children[i++]);
+    processToken(ForsStmt->children[i++], "SEMICN");
+    if (ForsStmt->children[i]->type == ForStmtNd) processForStmt(ForsStmt->children[i++]);
+    processToken(ForsStmt->children[i++], "RPARENT");
+
+    return 0;
 }

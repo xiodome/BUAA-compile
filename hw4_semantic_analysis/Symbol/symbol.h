@@ -2,14 +2,23 @@
 #define SYMBOL_H
 
 enum symbolType{
-    CONSTINT,       //0 int型常量
-    CONSTINTARRAY,  //1 int型常量数组
-    STATICINT,      //2 int型静态变量
-    INT,            //3 int型变量
-    INTARRAY,       //4 int型变量数组
-    STATICINTARRAY, //5 int型静态变量数组
-    VOIDFUNC,       //6 void型函数
-    INTFUNC         //7 int型函数
+    EMPTY,          //0 空（默认值）
+    // 真实形式
+    CONSTINT,       //1 int型常量
+    CONSTINTARRAY,  //2 int型常量数组
+    STATICINT,      //3 int型静态变量
+    INT,            //4 int型变量
+    INTARRAY,       //5 int型变量数组
+    STATICINTARRAY, //6 int型静态变量数组
+    VOIDFUNC,       //7 void型函数
+    INTFUNC,        //8 int型函数
+
+    // 下面是用来记录中间过程的
+    VAR,            //9 变量
+    FUNC,           //10 函数
+    CONST,          //11 常量
+    STATIC,         //12 静态
+    VOID            //13 空型
 };
 
 #define MAXNOTATIONTYPENAMESIZE 20
@@ -17,40 +26,53 @@ enum symbolType{
 
 typedef struct Notation Notation;
 struct Notation {
-    int type;
-    char typeName[MAXNOTATIONTYPENAMESIZE];
-    char* name[MAXNOTATIONNAMESIZE];
+    int typeVal;                        // 符号类型值
+    char type[MAXNOTATIONTYPENAMESIZE]; // 符号类型
+    char name[MAXNOTATIONNAMESIZE];     // 符号名字
     //后续会有其他属性
+    int funcFParamsCount;               // 若为函数，要存形参个数
 };
 
-#define NONEXTSAMELEVEL -1
-#define NOLASTSAMELEVEL -2
-#define UNKNOWN -3
+#define MAXFUNCNAME 128
+
+typedef struct FuncSymMap FuncSymMap;
+struct FuncSymMap {
+    char funcName[MAXFUNCNAME]; // 函数名
+    Notation*** ntMap;          // 函数对应的符号表：一个元素为Ntation的二维数组
+    int mapSize;                // 符号表深度
+    int* mapColSize;            // 符号表每一行的深度         
+    int nowDepth;               // 现在所在深度
+
+    int mapCapacity;            // 符号表容量
+    int* mapColCapacity;        // 符号表每一行容量
+};
 
 typedef struct SymbolTable SymbolTable;
 struct SymbolTable {
-    int nowLevel;
-    int nextSameLevel;
-    int lastSameLevel;
-    Notation** notations; //符号本体
-    int notationsCount;
-    int notationsCapacity; //当前已分配容量
+    Notation** globalVars;       // 全局变量
+    int globalVarSize;          // 全局变量个数
+    Notation** functionDefs;     // 函数定义
+    FuncSymMap** funcSymMap;    // 函数符号表(存局部变量)
+    int functionDefSize;        // 函数定义个数
 };
 
-#define INBLOCK 1
-#define OUTBLOCK 2
+#define GETINTFUNC -3
+#define PRINTFFUNC -2
+#define DONTHASFUNC -1
 
 //symbol.c
 void Symbol();
 void fprintfSymbol();
-void initialSerial0();
 
 //processTool.c
-void initialSerial();
-int getLastSameLevel();
-void setNotation(int Type, char* TypeName, char* Name);
-bool hasSameNameNotationSameSerial(char* Name);
-int isNotationDefinded(char* Name);
-void undateLevel(int type);
+void initialSymbolTable();
+FuncSymMap* newFuncSymMap(char* FuncName);
+Notation* newNotation(int TypeVal, char* Type, char* Name);
+void setGlobalVar(int TypeVal, char* Type, char* Name);
+void setFunctionDef(int TypeVal, char* Type, char* Name);
+void setLocalVar(int TypeVal, char* Type, char* Name);
+bool canVarDefined(char* VarName);
+int canVarUsed(char* VarName);
+int hasFunc(char *FuncName);
 
 #endif

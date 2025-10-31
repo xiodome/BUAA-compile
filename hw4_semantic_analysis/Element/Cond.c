@@ -9,3 +9,9 @@ void dealCond(Node* Cond) {
     Node* LOrExp = initialNode(LOrExpNd, "<LOrExp>", Cond, "");
     dealLOrExp(LOrExp);
 }
+
+int processCond(Node* Cond) {
+    processLOrExp(Cond->children[0]);
+
+    return 0;
+}

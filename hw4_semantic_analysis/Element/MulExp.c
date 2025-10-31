@@ -22,3 +22,19 @@ void dealMulExp(Node* MulExp) {
 
     eliminateTree(MulExp, nodes, nodeSum);
 }
+
+int processMulExp(Node* MulExp) {
+    int i = 0;
+    char TkCode[20];
+
+    if (MulExp->children[0]->type == MulExpNd) {
+        processMulExp(MulExp->children[i++]);
+        if (strcmp(MulExp->children[i]->content, "*") == 0) strcpy(TkCode, "MULT");
+        else if (strcmp(MulExp->children[i]->content, "/") == 0) strcpy(TkCode, "DIV");
+        else strcpy(TkCode, "MOD");
+        processToken(MulExp->children[i++], TkCode);
+        processUnaryExp(MulExp->children[i++]);
+    } else processUnaryExp(MulExp->children[0]);
+
+    return 0;
+}

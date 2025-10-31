@@ -16,3 +16,18 @@ void dealFuncRParams(Node* FuncRParams) {
         dealExp(Exp);
     }
 }
+
+int processFuncRParams(Node* FuncRParams) {
+    int i = 0;
+    int funcRParamsCount = 0;
+
+    processExp(FuncRParams->children[i++]);
+    funcRParamsCount++;
+    while (strcmp(FuncRParams->children[i]->content, ",") == 0) {
+        processToken(FuncRParams->children[i++], "COMMA");
+        processExp(FuncRParams->children[i++]);
+        funcRParamsCount++;
+    }
+
+    return funcRParamsCount;
+}

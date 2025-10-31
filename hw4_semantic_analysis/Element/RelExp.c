@@ -22,3 +22,20 @@ void dealRelExp(Node* RelExp) {
 
     eliminateTree(RelExp, nodes, nodeSum);
 }
+
+int processRelExp(Node* RelExp) {
+    int i = 0;
+    char TkCode[20];
+
+    if (RelExp->children[0]->type == RelExpNd) {
+        processRelExp(RelExp->children[i++]);
+        if (strcmp(RelExp->children[i]->content, ">") == 0) strcpy(TkCode, "GRE");
+        else if (strcmp(RelExp->children[i]->content, "<") == 0) strcpy(TkCode, "LSS");
+        else if (strcmp(RelExp->children[i]->content, "<=") == 0) strcpy(TkCode, "LEQ");
+        else strcpy(TkCode, "GEQ");
+        processToken(RelExp->children[i++], TkCode);
+        processAddExp(RelExp->children[i++]);
+    } else processAddExp(RelExp->children[0]);
+
+    return 0;
+}

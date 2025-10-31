@@ -4,7 +4,7 @@
 
 #include "../global.h"
 
-//EmptyStmt → [Exp] ';'
+//EmptyStmt → [Exp] ';' // i, l
 void dealEmptyStmt(Node* EmptyStmt) {
     if (isExp()) {
         Node* Exp = initialNode(ExpNd, "<Exp>", EmptyStmt, "");
@@ -19,4 +19,12 @@ void dealEmptyStmt(Node* EmptyStmt) {
         return;
     }
     dealToken(EmptyStmt, SEMICN, ";");
+}
+
+int processEmptyStmt(Node* EmptyStmt) {
+    int i = 0;
+    if (EmptyStmt->children[i]->type == ExpNd) processExp(EmptyStmt->children[i++]);
+    if (EmptyStmt->ndError == false) processToken(EmptyStmt->children[i++], "SEMICN");
+
+    return 0;
 }

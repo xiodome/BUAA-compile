@@ -9,3 +9,9 @@ void dealConstExp(Node* ConstExp) {
     Node* AddExp = initialNode(AddExpNd, "<AddExp>", ConstExp, "");
     dealAddExp(AddExp);
 }
+
+int processConstExp(Node* ConstExp) {
+    processAddExp(ConstExp->children[0]);
+
+    return 0;
+}
