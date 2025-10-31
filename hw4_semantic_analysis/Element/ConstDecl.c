@@ -37,7 +37,7 @@ int processConstDecl(Node* ConstDecl) {
     if (processToken(ConstDecl->children[i++], "CONSTTK") == CONSTTK) NtTypeVal = CONST;
     if (processBType(ConstDecl->children[i++]) == INTTK) NtTypeVal = CONSTINT;
     processConstDef(ConstDecl->children[i++], NtTypeVal);
-    while (strcmp(ConstDecl->children[i]->content, ",") == 0) {
+    while (i != ConstDecl->childCount && strcmp(ConstDecl->children[i]->content, ",") == 0) {
         processToken(ConstDecl->children[i++], "COMMA");
         processConstDef(ConstDecl->children[i++], NtTypeVal);
     }

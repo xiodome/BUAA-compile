@@ -43,7 +43,7 @@ int processPrintfStmt(Node* PrintfStmt) {
     processToken(PrintfStmt->children[i++], "PRINTFTK");
     processToken(PrintfStmt->children[i++], "LPARENT");
     processToken(PrintfStmt->children[i++], "STRCON");
-    while(strcmp(PrintfStmt->children[i]->content, ",") == 0) {
+    while(i != PrintfStmt->childCount && strcmp(PrintfStmt->children[i]->content, ",") == 0) {
         processToken(PrintfStmt->children[i++], "COMMA");
         processExp(PrintfStmt->children[i++]);
     }

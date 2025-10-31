@@ -41,6 +41,24 @@ Notation* newNotation(int TypeVal, char* Type, char* Name) {
     return notation;
 }
 
+void undateMapSize() {
+    FuncSymMap* funcSymMap = symbolTable->funcSymMap[symbolTable->functionDefSize - 1];
+    if (funcSymMap->mapSize >= funcSymMap->mapCapacity) {
+        funcSymMap->mapCapacity *= 2;
+        funcSymMap->ntMap = realloc(funcSymMap->ntMap, funcSymMap->mapCapacity * sizeof(Notation**));
+        funcSymMap->mapColSize = realloc(funcSymMap->mapColSize, funcSymMap->mapCapacity * sizeof(int));
+        funcSymMap->mapColCapacity = realloc(funcSymMap->mapColCapacity, funcSymMap->mapCapacity * sizeof(int));
+        if (funcSymMap->ntMap == NULL) printf("ntMap Memory allocation failed!\n");
+        if (funcSymMap->mapColSize == NULL) printf("mapColSize Memory allocation failed!\n");
+        if (funcSymMap->mapColCapacity == NULL) printf("mapColCapacity Memory allocation failed!\n");
+        for (int i = funcSymMap->mapSize; i < funcSymMap->mapCapacity; i++) {
+            funcSymMap->ntMap[i] = malloc(8 * sizeof(Notation*));
+            funcSymMap->mapColSize[i] = 0;
+            funcSymMap->mapColCapacity[i] = 8;
+        }
+    }
+}
+
 void setGlobalVar(int TypeVal, char* Type, char* Name) {
     if (symbolTable->globalVarSize >= globalVarsCapacity) {
         globalVarsCapacity *= 2;
@@ -69,16 +87,6 @@ void setFunctionDef(int TypeVal, char* Type, char* Name) {
 void setLocalVar(int TypeVal, char* Type, char* Name) {
     FuncSymMap* funcSymMap = symbolTable->funcSymMap[symbolTable->functionDefSize - 1];
     int nowDepth = funcSymMap->nowDepth;
-    if (funcSymMap->mapSize >= funcSymMap->mapCapacity) {
-        funcSymMap->mapCapacity *= 2;
-        funcSymMap->ntMap = realloc(funcSymMap->ntMap, funcSymMap->mapCapacity * sizeof(Notation**));
-        funcSymMap->mapColSize = realloc(funcSymMap->mapColSize, funcSymMap->mapCapacity * sizeof(int));
-        funcSymMap->mapColCapacity = realloc(funcSymMap->mapColCapacity, funcSymMap->mapCapacity * sizeof(int));
-        if (funcSymMap->ntMap == NULL) printf("ntMap Memory allocation failed!\n");
-        if (funcSymMap->mapColSize == NULL) printf("mapColSize Memory allocation failed!\n");
-        if (funcSymMap->mapColCapacity == NULL) printf("mapColCapacity Memory allocation failed!\n");
-        for (int i = funcSymMap->mapSize; i < funcSymMap->mapCapacity; i++) funcSymMap->mapColSize[i] = 8;
-    }
     if (funcSymMap->mapColSize[nowDepth] >= funcSymMap->mapColCapacity[nowDepth]) {
         funcSymMap->mapColCapacity[nowDepth] *= 2;
         funcSymMap->ntMap[nowDepth] = realloc(funcSymMap->ntMap[nowDepth], funcSymMap->mapColCapacity[nowDepth] * sizeof(Notation*));

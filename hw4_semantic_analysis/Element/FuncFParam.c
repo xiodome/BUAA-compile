@@ -27,15 +27,15 @@ void dealFuncFParam(Node* FuncFParam) {
 int processFuncFParam(Node* FuncFParam) {
     int i = 0;
     int NtTypeVal = EMPTY;
-    char NtType[20] = {'I', 'N', 'T', '\0'};
+    char NtType[20] = {'I', 'n', 't', '\0'};
     char NtName[128];
     if (processBType(FuncFParam->children[i++]) == INTTK) NtTypeVal = INT;
     processToken(FuncFParam->children[i], "IDENFR");
     strcpy(NtName, FuncFParam->children[i++]->content);
-    if (strcmp(FuncFParam->children[i]->content, "[") == 0) {
+    if (i != FuncFParam->childCount && strcmp(FuncFParam->children[i]->content, "[") == 0) {
         processToken(FuncFParam->children[i++], "LBRACK");
         NtTypeVal = INTARRAY;
-        strcat(NtType, "ARRAY");
+        strcat(NtType, "Array");
         if (FuncFParam->ndError == false) processToken(FuncFParam->children[i++], "RBRACK");
     }
 

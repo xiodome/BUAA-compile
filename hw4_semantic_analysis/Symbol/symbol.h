@@ -68,6 +68,7 @@ void fprintfSymbol();
 void initialSymbolTable();
 FuncSymMap* newFuncSymMap(char* FuncName);
 Notation* newNotation(int TypeVal, char* Type, char* Name);
+void undateMapSize();
 void setGlobalVar(int TypeVal, char* Type, char* Name);
 void setFunctionDef(int TypeVal, char* Type, char* Name);
 void setLocalVar(int TypeVal, char* Type, char* Name);

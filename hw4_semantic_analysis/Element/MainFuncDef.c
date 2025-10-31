@@ -39,6 +39,5 @@ int processMainFuncDef(Node* MainFuncDef) {
     processToken(MainFuncDef->children[i++], "LPARENT");
     if (MainFuncDef->ndError == false) processToken(MainFuncDef->children[i++], "RPARENT");
     processBlock(MainFuncDef->children[i++], false);
-
     return 0;
 }

@@ -17,11 +17,13 @@ void dealBlock(Node* Block) {
 
 int processBlock(Node* Block, bool needUpdateDepth) {
     int i = 0;
+    int lastDepth = symbolTable->funcSymMap[symbolTable->functionDefSize - 1]->nowDepth;
     processToken(Block->children[i++], "LBRACE");
 
     if (needUpdateDepth) {
         symbolTable->funcSymMap[symbolTable->functionDefSize - 1]->mapSize++;
-        symbolTable->funcSymMap[symbolTable->functionDefSize - 1]->nowDepth++;
+        undateMapSize();
+        symbolTable->funcSymMap[symbolTable->functionDefSize - 1]->nowDepth = symbolTable->funcSymMap[symbolTable->functionDefSize - 1]->mapSize - 1;
     }
 
     while (Block->children[i]->type == BlockItemNd) {
@@ -29,7 +31,7 @@ int processBlock(Node* Block, bool needUpdateDepth) {
     }
     processToken(Block->children[i++], "RBRACE");
 
-    symbolTable->funcSymMap[symbolTable->functionDefSize - 1]->nowDepth--;
+    symbolTable->funcSymMap[symbolTable->functionDefSize - 1]->nowDepth = lastDepth;
 
     return 0;
 }

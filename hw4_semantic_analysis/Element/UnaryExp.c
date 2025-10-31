@@ -53,7 +53,7 @@ int processUnaryExp(Node* UnaryExp) {
         // error c
         int funcIdx = hasFunc(funcName);
         if (funcIdx != DONTHASFUNC) {
-            if (funcIdx == PRINTFFUNC || funcIdx == GETINTFUNC || funcIdx == STRLENFUNC) funcFParamsCount = 0;
+            if (funcIdx == PRINTFFUNC || funcIdx == GETINTFUNC) funcFParamsCount = 0;
             else funcFParamsCount = symbolTable->functionDefs[funcIdx]->funcFParamsCount;
         } else {
             int errorLine = tokens[UnaryExp->ndTkIdx].tkLine;
@@ -61,7 +61,7 @@ int processUnaryExp(Node* UnaryExp) {
         }
 
         processToken(UnaryExp->children[i++], "LPARENT");
-        if (UnaryExp->children[i]->type == FuncRParamsNd) funcRParamsCount = processFuncRParams(UnaryExp->children[i++]);
+        if (i != UnaryExp->childCount && UnaryExp->children[i]->type == FuncRParamsNd) funcRParamsCount = processFuncRParams(UnaryExp->children[i++]);
         processToken(UnaryExp->children[i++], "RPARENT");
 
         // error d

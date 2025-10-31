@@ -43,7 +43,7 @@ int processVarDecl(Node* VarDecl) {
     }
     if (processBType(VarDecl->children[i++]) == INTTK) ntTypeVal = (ntTypeVal != EMPTY) ? STATICINT : INT;
     processVarDef(VarDecl->children[i++], ntTypeVal);
-    while (strcmp(VarDecl->children[i]->content, ",") == 0) {
+    while (i != VarDecl->childCount && strcmp(VarDecl->children[i]->content, ",") == 0) {
         processToken(VarDecl->children[i++], "COMMA");
         processVarDef(VarDecl->children[i++], ntTypeVal);
     }

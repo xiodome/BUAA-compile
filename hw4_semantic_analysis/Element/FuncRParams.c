@@ -23,7 +23,7 @@ int processFuncRParams(Node* FuncRParams) {
 
     processExp(FuncRParams->children[i++]);
     funcRParamsCount++;
-    while (strcmp(FuncRParams->children[i]->content, ",") == 0) {
+    while (i != FuncRParams->childCount && strcmp(FuncRParams->children[i]->content, ",") == 0) {
         processToken(FuncRParams->children[i++], "COMMA");
         processExp(FuncRParams->children[i++]);
         funcRParamsCount++;

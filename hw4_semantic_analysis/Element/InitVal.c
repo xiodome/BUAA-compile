@@ -34,13 +34,13 @@ int processInitVal(Node* InitVal) {
     int i = 0;
     if (InitVal->children[i]->type == ExpNd) processExp(InitVal->children[i++]);
     else {
-        processToken(InitVal->children[i++], "LBRACK");
+        processToken(InitVal->children[i++], "LBRACE");
         if (InitVal->children[i]->type == ExpNd) processExp(InitVal->children[i++]);
         while (strcmp(InitVal->children[i]->content, ",") == 0) {
             processToken(InitVal->children[i++], "COMMA");
             processExp(InitVal->children[i++]);
         }
-        processToken(InitVal->children[i++], "RBRACK");
+        processToken(InitVal->children[i++], "RBRACE");
     }
 
     return 0;

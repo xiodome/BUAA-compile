@@ -40,7 +40,7 @@ int processForStmt(Node* ForStmt) {
 
     processToken(ForStmt->children[i++], "ASSIGN");
     processExp(ForStmt->children[i++]);
-    while(strcmp(ForStmt->children[i]->content, ",") == 0) {
+    while(i != ForStmt->childCount && strcmp(ForStmt->children[i]->content, ",") == 0) {
         processToken(ForStmt->children[i++], "COMMA");
         isConst = processLVal(ForStmt->children[i++]);
 

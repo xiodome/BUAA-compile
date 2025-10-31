@@ -26,7 +26,7 @@ void dealReturnStmt(Node* ReturnStmt) {
 int processReturnStmt(Node* ReturnStmt) {
     int i = 0;
     processToken(ReturnStmt->children[i++], "RETURNTK");
-    if (ReturnStmt->children[i]->type == ExpNd) processExp(ReturnStmt->children[i++]);
+    if (i != ReturnStmt->childCount && ReturnStmt->children[i]->type == ExpNd) processExp(ReturnStmt->children[i++]);
     processToken(ReturnStmt->children[i++], "SEMICN");
 
     return 0;

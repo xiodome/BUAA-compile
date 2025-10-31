@@ -42,7 +42,7 @@ int processLVal(Node* LVal) {
     if (i != LVal->childCount && strcmp(LVal->children[i]->content, "[") == 0) {
         processToken(LVal->children[i++], "LBRACK");
         processExp(LVal->children[i++]);
-        if (LVal->ndError == false) processToken(LVal->children[i++], "LBRACK");
+        if (LVal->ndError == false) processToken(LVal->children[i++], "RBRACK");
     }
 
     if (varTypeVal == CONSTINT || varTypeVal == CONSTINTARRAY) return 1;
