@@ -130,8 +130,23 @@ int hasFunc(char *FuncName) { // 函数是否已定义，有则返回下标，�
     for (int i = symbolTable->functionDefSize - 1; i >= 0; i--) {
         if (strcmp(FuncName, symbolTable->functionDefs[i]->name) == 0) return i;
     } 
+    for (int i = symbolTable->globalVarSize - 1; i >= 0; i--) { // 函数不能和全局变量同名
+        if (strcmp(FuncName, symbolTable->globalVars[i]->name) == 0) return HASGLOBALVAR;
+    }
     // printf getint 不用定义
     if (strcmp(FuncName, "printf") == 0) return PRINTFFUNC;
     if (strcmp(FuncName, "getint") == 0) return GETINTFUNC;
     return DONTHASFUNC;
+}
+
+int getFormatSignCount(char* str) {
+    int FormatSignCount = 0;
+    int len = strlen(str);
+    for (int i = 0; i < len - 1; i++) {
+        if (str[i] == '%' && str[i + 1] == 'd') {
+            FormatSignCount++;
+            i++;
+        }
+    }
+    return FormatSignCount;
 }

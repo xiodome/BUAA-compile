@@ -39,5 +39,14 @@ int processMainFuncDef(Node* MainFuncDef) {
     processToken(MainFuncDef->children[i++], "LPARENT");
     if (MainFuncDef->ndError == false) processToken(MainFuncDef->children[i++], "RPARENT");
     processBlock(MainFuncDef->children[i++], false);
+
+    // error g
+    Node* Block = MainFuncDef->children[i - 1];
+    if (Block->childCount == 2 || Block->children[Block->childCount - 2]->children[0]->children[0]->type != ReturnStmtNd) {
+        int tkIdx = Block->children[Block->childCount - 1]->ndTkIdx;
+        int errorLine = tokens[tkIdx].tkLine;
+        setErrors(errorLine, 'g');
+    }
+
     return 0;
 }

@@ -15,7 +15,7 @@ void Parser() {
 
     if (isError == true) {
         fprintfErrors();
-        //fprintfParser();
+        fprintfParser();
     } else {
         fprintfParser();
     }   
@@ -41,7 +41,8 @@ void traverse(Node* node) {
     if (node->childCount == 0) { //no children
         fprintf(PARSER, "%s %s\n", node->TkCode, node->content);
     } else {
-        if (needPrintf(node)) fprintf(PARSER, "%s\n", node->content);
+        //if (needPrintf(node)) fprintf(PARSER, "%s\n", node->content);
+        fprintf(PARSER, "%s\n", node->content);
     }
 }
 

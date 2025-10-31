@@ -16,6 +16,7 @@ void dealLVal(Node* LVal) {
 
         //error k
         if (tokens[idx].tkCodeVal != RBRACK) {
+            LVal->ndError = true;
             isError = true;
             setErrors(tokens[idx - 1].tkLine, 'k');
             return;

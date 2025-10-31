@@ -16,6 +16,7 @@ void dealFuncFParam(Node* FuncFParam) {
 
         //error k
         if (tokens[idx].tkCodeVal != RBRACK) {
+            FuncFParam->ndError = true;
             isError = true;
             setErrors(tokens[idx - 1].tkLine, 'k');
             return;

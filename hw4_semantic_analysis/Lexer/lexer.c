@@ -17,7 +17,7 @@ void Lexer() {
     
     if (isError == true) {
         fprintfErrors();
-        //fprintfLexer();
+        fprintfLexer();
     } else {
         fprintfLexer();
     }

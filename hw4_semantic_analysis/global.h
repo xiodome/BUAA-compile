@@ -25,6 +25,7 @@ extern Node* CompUnit;
 extern int idx;
 
 //Symbol
+extern int isInVoidFunc;
 extern SymbolTable* symbolTable;
 
 //error

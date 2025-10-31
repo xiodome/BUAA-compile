@@ -56,6 +56,7 @@ struct SymbolTable {
     int functionDefSize;        // 函数定义个数
 };
 
+#define HASGLOBALVAR -4
 #define GETINTFUNC -3
 #define PRINTFFUNC -2
 #define DONTHASFUNC -1
@@ -75,5 +76,6 @@ void setLocalVar(int TypeVal, char* Type, char* Name);
 bool canVarDefined(char* VarName);
 int canVarUsed(char* VarName);
 int hasFunc(char *FuncName);
+int getFormatSignCount(char* str);
 
 #endif

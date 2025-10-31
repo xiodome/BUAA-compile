@@ -46,13 +46,13 @@ int processUnaryExp(Node* UnaryExp) {
     if (UnaryExp->children[0]->type == PrimaryExpNd) processPrimaryExp(UnaryExp->children[0]);
     else if (strcmp(UnaryExp->children[0]->TkCode, "IDENFR") == 0) {
         char funcName[128];
-        int funcFParamsCount, funcRParamsCount = 0;
+        int funcFParamsCount = -1, funcRParamsCount = 0;
         strcpy(funcName, UnaryExp->children[i]->content);
         processToken(UnaryExp->children[i++], "IDENFR");
 
         // error c
         int funcIdx = hasFunc(funcName);
-        if (funcIdx != DONTHASFUNC) {
+        if (funcIdx != DONTHASFUNC && funcIdx != HASGLOBALVAR) {
             if (funcIdx == PRINTFFUNC || funcIdx == GETINTFUNC) funcFParamsCount = 0;
             else funcFParamsCount = symbolTable->functionDefs[funcIdx]->funcFParamsCount;
         } else {
@@ -65,7 +65,7 @@ int processUnaryExp(Node* UnaryExp) {
         processToken(UnaryExp->children[i++], "RPARENT");
 
         // error d
-        if (funcFParamsCount != funcRParamsCount) {
+        if (funcFParamsCount != funcRParamsCount && funcFParamsCount != -1) {
             int errorLine = tokens[UnaryExp->ndTkIdx].tkLine;
             setErrors(errorLine, 'd');
         }

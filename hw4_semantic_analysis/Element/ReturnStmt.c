@@ -26,7 +26,15 @@ void dealReturnStmt(Node* ReturnStmt) {
 int processReturnStmt(Node* ReturnStmt) {
     int i = 0;
     processToken(ReturnStmt->children[i++], "RETURNTK");
-    if (i != ReturnStmt->childCount && ReturnStmt->children[i]->type == ExpNd) processExp(ReturnStmt->children[i++]);
+    if (i != ReturnStmt->childCount && ReturnStmt->children[i]->type == ExpNd) {
+        // error f
+        if (isInVoidFunc == 1) {
+            int errorLine = tokens[ReturnStmt->ndTkIdx].tkLine;
+            setErrors(errorLine, 'f');
+        }
+
+        processExp(ReturnStmt->children[i++]);
+    }
     processToken(ReturnStmt->children[i++], "SEMICN");
 
     return 0;

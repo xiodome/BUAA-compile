@@ -40,12 +40,15 @@ void dealPrintfStmt(Node* PrintfStmt) {
 
 int processPrintfStmt(Node* PrintfStmt) {
     int i = 0;
+    int expectFormatSignCount, trueFormatSignCount = 0;
     processToken(PrintfStmt->children[i++], "PRINTFTK");
     processToken(PrintfStmt->children[i++], "LPARENT");
-    processToken(PrintfStmt->children[i++], "STRCON");
+    processToken(PrintfStmt->children[i], "STRCON");
+    expectFormatSignCount = getFormatSignCount(PrintfStmt->children[i++]->content);
     while(i != PrintfStmt->childCount && strcmp(PrintfStmt->children[i]->content, ",") == 0) {
         processToken(PrintfStmt->children[i++], "COMMA");
         processExp(PrintfStmt->children[i++]);
+        trueFormatSignCount++;
     }
     if (PrintfStmt->ndError == false) {
         processToken(PrintfStmt->children[i++], "RPARENT");
@@ -53,6 +56,12 @@ int processPrintfStmt(Node* PrintfStmt) {
     } else if (i == PrintfStmt->childCount - 1) {
         if (strcmp(PrintfStmt->children[i]->content, ")") == 0) processToken(PrintfStmt->children[i++], "RPARENT");
         else processToken(PrintfStmt->children[i++], "SEMICN");
+    }
+
+    // error l
+    if (expectFormatSignCount != trueFormatSignCount) {
+        int errorLine = tokens[PrintfStmt->ndTkIdx].tkLine;
+        setErrors(errorLine, 'l');
     }
 
     return 0;

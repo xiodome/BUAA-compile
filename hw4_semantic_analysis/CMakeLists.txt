@@ -44,6 +44,7 @@ add_custom_target(clean_all
 #	  $(wildcard Element/*.c)									\
 #	  Lexer/lexer.c Lexer/skip.c 								\
 #	  Parser/parser.c Parser/dealTool.c Parser/chooseType.c		\
+#	  Symbol/symbol.c Symbol/processTool.c                      \
 #	  Error/error.c												\
 #
 #OBJ = $(SRC:.c=.o)
