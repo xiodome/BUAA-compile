@@ -43,8 +43,7 @@ int processPrimaryExp(Node* PrimaryExp) { //返回类型
         primaryExpType = processLVal(PrimaryExp->children[0]);
         if (primaryExpType == INTARRAY || primaryExpType == STATICINTARRAY || primaryExpType == CONSTINTARRAY) primaryExpType = ARRAY;
         else if (primaryExpType == INT || primaryExpType == STATICINT || primaryExpType == CONSTINT) primaryExpType = INT;
-    }
-    else {
+    } else {
         primaryExpType = INT;
         processNumber(PrimaryExp->children[0]);
     }

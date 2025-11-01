@@ -59,7 +59,6 @@ struct SymbolTable {
 
 #define HASGLOBALVAR -4
 #define GETINTFUNC -3
-#define PRINTFFUNC -2
 #define DONTHASFUNC -1
 
 //symbol.c

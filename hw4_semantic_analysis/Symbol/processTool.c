@@ -21,7 +21,7 @@ FuncSymMap* newFuncSymMap(char* FuncName) {
     FuncSymMap* funcSymMap = malloc(sizeof(FuncSymMap));
     strcpy(funcSymMap->funcName, FuncName);
     funcSymMap->ntMap = malloc(8 * sizeof(Notation**));
-    for (int i = 0; i < 8; i++) funcSymMap->ntMap[i] = malloc(8 * sizeof(Notation*));
+    for (int i = 0; i < 8; i++) funcSymMap->ntMap[i] = calloc(8, sizeof(Notation*));
     funcSymMap->mapSize = 1;
     funcSymMap->mapColSize = calloc(8, sizeof(int));
     funcSymMap->nowDepth = 0;
@@ -52,7 +52,7 @@ void undateMapSize() {
         if (funcSymMap->mapColSize == NULL) printf("mapColSize Memory allocation failed!\n");
         if (funcSymMap->mapColCapacity == NULL) printf("mapColCapacity Memory allocation failed!\n");
         for (int i = funcSymMap->mapSize; i < funcSymMap->mapCapacity; i++) {
-            funcSymMap->ntMap[i] = malloc(8 * sizeof(Notation*));
+            funcSymMap->ntMap[i] = calloc(8, sizeof(Notation*));
             funcSymMap->mapColSize[i] = 0;
             funcSymMap->mapColCapacity[i] = 8;
         }
@@ -133,8 +133,7 @@ int hasFunc(char *FuncName) { // 函数是否已定义，有则返回下标，�
     for (int i = symbolTable->globalVarSize - 1; i >= 0; i--) { // 函数不能和全局变量同名
         if (strcmp(FuncName, symbolTable->globalVars[i]->name) == 0) return HASGLOBALVAR;
     }
-    // printf getint 不用定义
-    if (strcmp(FuncName, "printf") == 0) return PRINTFFUNC;
+    // getint 不用定义
     if (strcmp(FuncName, "getint") == 0) return GETINTFUNC;
     return DONTHASFUNC;
 }

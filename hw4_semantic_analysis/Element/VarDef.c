@@ -39,8 +39,8 @@ int processVarDef(Node* VarDef, int NtTypeVal) {
     if (ntTypeVal == STATICINT) strcpy(ntType, "StaticInt"); 
     char ntName[128];
 
-    processToken(VarDef->children[i], "IDENFR");
-    strcpy(ntName, VarDef->children[i++]->content);
+    strcpy(ntName, VarDef->children[i]->content);
+    processToken(VarDef->children[i++], "IDENFR"); 
     if (i != VarDef->childCount && strcmp(VarDef->children[i]->content, "[") == 0) {
         processToken(VarDef->children[i++], "LBRACK");
         ntTypeVal = (ntTypeVal == INT) ? INTARRAY : STATICINTARRAY;

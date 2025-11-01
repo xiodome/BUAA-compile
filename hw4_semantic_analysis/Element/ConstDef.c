@@ -33,14 +33,14 @@ void dealConstDef(Node* ConstDef) {
 int processConstDef(Node* ConstDef, int NtTypeVal) {
     int i = 0;
     int ntTypeVal = NtTypeVal;
-    char ntType[20] = {'C','o','n','s','t','I','n','t', '\0'};
+    char ntType[20] = {'C', 'o', 'n', 's', 't', 'I', 'n', 't', '\0'};
     char ntName[128];
 
     processToken(ConstDef->children[i], "IDENFR");
     strcpy(ntName, ConstDef->children[i++]->content);
     if (strcmp(ConstDef->children[i]->content, "[") == 0) {
         processToken(ConstDef->children[i++], "LBRACK");
-        NtTypeVal = CONSTINTARRAY;
+        ntTypeVal = CONSTINTARRAY;
         strcat(ntType, "Array");
         processConstExp(ConstDef->children[i++]);
         if (ConstDef->ndError == false) processToken(ConstDef->children[i++], "RBRACK");

@@ -32,7 +32,7 @@ void dealConstInitVal(Node* ConstInitVal) {
 
 int processConstInitVal(Node* ConstInitVal) {
     int i = 0;
-    if (ConstInitVal->children[i]->type == ConstExpNd) processConstExp(ConstInitVal->children[i++]);
+    if (ConstInitVal->children[0]->type == ConstExpNd) processConstExp(ConstInitVal->children[0]);
     else {
         processToken(ConstInitVal->children[i++], "LBRACE");
         if (ConstInitVal->children[i]->type == ConstExpNd) processConstExp(ConstInitVal->children[i++]);

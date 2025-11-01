@@ -35,7 +35,7 @@ int processReturnStmt(Node* ReturnStmt) {
 
         processExp(ReturnStmt->children[i++]);
     }
-    processToken(ReturnStmt->children[i++], "SEMICN");
+    if (ReturnStmt->ndError == false) processToken(ReturnStmt->children[i++], "SEMICN");
 
     return 0;
 }

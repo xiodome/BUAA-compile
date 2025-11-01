@@ -72,7 +72,6 @@ int processFuncDef(Node* FuncDef) {
             setErrors(errorLine, 'g');
         }
     }
-    
-    
+
     return 0;
 }

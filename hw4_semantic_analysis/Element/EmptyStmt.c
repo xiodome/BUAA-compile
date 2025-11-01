@@ -23,6 +23,7 @@ void dealEmptyStmt(Node* EmptyStmt) {
 
 int processEmptyStmt(Node* EmptyStmt) {
     int i = 0;
+    if (EmptyStmt->childCount == 0) return 0;
     if (EmptyStmt->children[i]->type == ExpNd) processExp(EmptyStmt->children[i++]);
     if (EmptyStmt->ndError == false) processToken(EmptyStmt->children[i++], "SEMICN");
 
