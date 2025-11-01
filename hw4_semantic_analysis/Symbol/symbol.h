@@ -18,7 +18,8 @@ enum symbolType{
     FUNC,           //10 函数
     CONST,          //11 常量
     STATIC,         //12 静态
-    VOID            //13 空型
+    ARRAY,          //13 数组
+    VOID            //14 空型
 };
 
 #define MAXNOTATIONTYPENAMESIZE 20

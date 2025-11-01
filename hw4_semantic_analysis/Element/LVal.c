@@ -25,7 +25,7 @@ void dealLVal(Node* LVal) {
     }
 }
 
-int processLVal(Node* LVal) {
+int processLVal(Node* LVal) { // 返回调用的类型
     int i = 0;
     int varTypeVal;
     char varName[128];
@@ -41,11 +41,15 @@ int processLVal(Node* LVal) {
 
     processToken(LVal->children[i++], "IDENFR");
     if (i != LVal->childCount && strcmp(LVal->children[i]->content, "[") == 0) {
+        // 调用数组元素
+        if (varTypeVal == INTARRAY) varTypeVal = INT;
+        if (varTypeVal == STATICINTARRAY) varTypeVal = STATICINT;
+        if (varTypeVal == CONSTINTARRAY) varTypeVal = CONSTINT;
+
         processToken(LVal->children[i++], "LBRACK");
         processExp(LVal->children[i++]);
         if (LVal->ndError == false) processToken(LVal->children[i++], "RBRACK");
     }
 
-    if (varTypeVal == CONSTINT || varTypeVal == CONSTINTARRAY) return 1;
-    else return 0;
+    return varTypeVal;
 }

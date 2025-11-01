@@ -29,11 +29,11 @@ void dealForStmt(Node* ForStmt) {
 
 int processForStmt(Node* ForStmt) {
     int i = 0;
-    int isConst;
-    isConst = processLVal(ForStmt->children[i++]);
+    int varType;
+    varType = processLVal(ForStmt->children[i++]);
     
     // error h
-    if (isConst) {
+    if (varType == CONSTINT || varType == CONSTINTARRAY) {
         int errorLine = tokens[ForStmt->ndTkIdx].tkLine;
         setErrors(errorLine, 'h');
     }
@@ -42,10 +42,10 @@ int processForStmt(Node* ForStmt) {
     processExp(ForStmt->children[i++]);
     while(i != ForStmt->childCount && strcmp(ForStmt->children[i]->content, ",") == 0) {
         processToken(ForStmt->children[i++], "COMMA");
-        isConst = processLVal(ForStmt->children[i++]);
+        varType = processLVal(ForStmt->children[i++]);
 
         // error h
-        if (isConst) {
+        if (varType == CONSTINT || varType == CONSTINTARRAY) {
             int errorLine = tokens[ForStmt->ndTkIdx].tkLine;
             setErrors(errorLine, 'h');
     }

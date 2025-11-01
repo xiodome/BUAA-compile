@@ -23,18 +23,19 @@ void dealMulExp(Node* MulExp) {
     eliminateTree(MulExp, nodes, nodeSum);
 }
 
-int processMulExp(Node* MulExp) {
+int processMulExp(Node* MulExp) { //返回类型
     int i = 0;
     char TkCode[20];
+    int mulExpType = EMPTY;
 
     if (MulExp->children[0]->type == MulExpNd) {
-        processMulExp(MulExp->children[i++]);
+        mulExpType = processMulExp(MulExp->children[i++]);
         if (strcmp(MulExp->children[i]->content, "*") == 0) strcpy(TkCode, "MULT");
         else if (strcmp(MulExp->children[i]->content, "/") == 0) strcpy(TkCode, "DIV");
         else strcpy(TkCode, "MOD");
         processToken(MulExp->children[i++], TkCode);
-        processUnaryExp(MulExp->children[i++]);
-    } else processUnaryExp(MulExp->children[0]);
+        if (processUnaryExp(MulExp->children[i++]) != mulExpType) mulExpType = EMPTY; //保证类型相同
+    } else mulExpType = processUnaryExp(MulExp->children[0]);
 
-    return 0;
+    return mulExpType;
 }

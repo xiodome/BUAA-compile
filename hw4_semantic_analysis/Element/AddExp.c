@@ -26,14 +26,15 @@ void dealAddExp(Node* AddExp) {
 int processAddExp(Node* AddExp) {
     int i = 0;
     char TkCode[20];
+    int addExpType = EMPTY;
 
     if (AddExp->children[0]->type == AddExpNd) {
-        processAddExp(AddExp->children[i++]);
+        addExpType = processAddExp(AddExp->children[i++]);
         if (strcmp(AddExp->children[i]->content, "+") == 0) strcpy(TkCode, "PLUS");
         else strcpy(TkCode, "MINU");
         processToken(AddExp->children[i++], TkCode);
-        processMulExp(AddExp->children[i++]);
-    } else processMulExp(AddExp->children[0]);
+        if (processMulExp(AddExp->children[i++]) != addExpType) addExpType = EMPTY;
+    } else addExpType = processMulExp(AddExp->children[0]);
 
-    return 0;
+    return addExpType;
 }

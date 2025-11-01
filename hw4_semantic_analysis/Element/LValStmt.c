@@ -26,12 +26,12 @@ void dealLValStmt(Node* LValStmt) {
 
 int processLValStmt(Node* LValStmt) {
     int i = 0;
-    int isConst;
+    int varType;
 
-    isConst = processLVal(LValStmt->children[i++]);
+    varType = processLVal(LValStmt->children[i++]);
 
     // error h
-    if (isConst) {
+    if (varType == CONSTINT || varType == CONSTINTARRAY) {
         int errorLine = tokens[LValStmt->ndTkIdx].tkLine;
         setErrors(errorLine, 'h');
     }

@@ -3,6 +3,8 @@
 
 #include"global.h"
 
+// 测试用 & C:/Users/27138/AppData/Local/Programs/Python/Python39/python.exe d:/Workspace/python/ParserTest/run_tests.py symbol
+
 /*--------------GLOBAL--------------*/
 FILE* TESTFILE = NULL;
 

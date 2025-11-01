@@ -11,7 +11,5 @@ void dealExp(Node* Exp) {
 }
 
 int processExp(Node* Exp) {
-    processAddExp(Exp->children[0]);
-
-    return 0;
+    return processAddExp(Exp->children[0]);
 }

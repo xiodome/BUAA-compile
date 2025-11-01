@@ -42,12 +42,13 @@ void dealUnaryExp(Node* UnaryExp) {
 
 int processUnaryExp(Node* UnaryExp) {
     int i = 0;
+    int unaryExpType = EMPTY;
 
-    if (UnaryExp->children[0]->type == PrimaryExpNd) processPrimaryExp(UnaryExp->children[0]);
+    if (UnaryExp->children[0]->type == PrimaryExpNd) unaryExpType = processPrimaryExp(UnaryExp->children[0]);
     else if (strcmp(UnaryExp->children[0]->TkCode, "IDENFR") == 0) {
         char funcName[128];
         int funcFParamsCount = -1, funcRParamsCount = 0;
-        int* funcRParamsTypeVal = calloc(128, sizeof(int)); //存放实参类型
+        int funcRParamsTypeVal[128]; //存放实参类型
         strcpy(funcName, UnaryExp->children[i]->content);
         processToken(UnaryExp->children[i++], "IDENFR");
 
@@ -55,7 +56,12 @@ int processUnaryExp(Node* UnaryExp) {
         int funcIdx = hasFunc(funcName);
         if (funcIdx != DONTHASFUNC && funcIdx != HASGLOBALVAR) {
             if (funcIdx == PRINTFFUNC || funcIdx == GETINTFUNC) funcFParamsCount = 0;
-            else funcFParamsCount = symbolTable->functionDefs[funcIdx]->funcFParamsCount;
+            else {
+                funcFParamsCount = symbolTable->functionDefs[funcIdx]->funcFParamsCount;
+                unaryExpType = symbolTable->functionDefs[funcIdx]->typeVal;
+                if (unaryExpType == INTFUNC) unaryExpType = INT;
+                else if (unaryExpType == VOIDFUNC) unaryExpType = EMPTY;
+            }
         } else {
             int errorLine = tokens[UnaryExp->ndTkIdx].tkLine;
             setErrors(errorLine, 'c');
@@ -72,15 +78,32 @@ int processUnaryExp(Node* UnaryExp) {
             int errorLine = tokens[UnaryExp->ndTkIdx].tkLine;
             setErrors(errorLine, 'd');
         }
-
-        // error e
-
-        free(funcRParamsTypeVal);
+       
+        if (funcFParamsCount == funcRParamsCount && funcFParamsCount) { //参数相等且不为0
+            FuncSymMap* func = symbolTable->funcSymMap[funcIdx];
+            int funcFParamsTypeVal[128];
+            for (int i = 0; i < funcFParamsCount; i++) {
+                if (func->ntMap[0][i]->typeVal == INTARRAY || func->ntMap[0][i]->typeVal == STATICINTARRAY || func->ntMap[0][i]->typeVal == CONSTINTARRAY) funcFParamsTypeVal[i] = ARRAY;
+                else if (func->ntMap[0][i]->typeVal == INT || func->ntMap[0][i]->typeVal == STATICINT || func->ntMap[0][i]->typeVal == CONSTINT) funcFParamsTypeVal[i] = INT;
+            }
+            bool isErrorE = false;
+            for (int i = 0; i < funcFParamsCount; i++) {
+                if (funcFParamsTypeVal[i] != funcRParamsTypeVal[i]) {
+                    isErrorE = true;
+                    break;
+                }
+            }
+            // error e
+            if (isErrorE) {
+                int errorLine = tokens[UnaryExp->ndTkIdx].tkLine;
+                setErrors(errorLine, 'e');
+            }
+        }
         
     } else {
         processUnaryOp(UnaryExp->children[i++]);
-        processUnaryExp(UnaryExp->children[i++]);
+        unaryExpType = processUnaryExp(UnaryExp->children[i++]);
     }
 
-    return 0;
+    return unaryExpType;
 }

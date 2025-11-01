@@ -14,6 +14,7 @@ int errorCount = 0;
 int errorCapacity = 0; // 当前已分配容量
 
 void setErrors(int ErrorLine, char ErrorCode) {
+    //printf("%d %c\n", ErrorLine, ErrorCode);
     // 如果空间不够，就扩容（例如每次扩大一倍）
     if (errorCount >= errorCapacity) {
         errorCapacity = (errorCapacity == 0) ? 8 : errorCapacity * 2;
