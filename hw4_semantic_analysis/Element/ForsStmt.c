@@ -45,7 +45,9 @@ int processForsStmt(Node* ForsStmt) {
     processToken(ForsStmt->children[i++], "SEMICN");
     if (ForsStmt->children[i]->type == ForStmtNd) processForStmt(ForsStmt->children[i++]);
     processToken(ForsStmt->children[i++], "RPARENT");
+    loopDepth++;
     processStmt(ForsStmt->children[i++]);
+    loopDepth--;
 
     return 0;
 }

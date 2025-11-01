@@ -21,6 +21,13 @@ void dealContinueStmt(Node* ContinueStmt) {
 int processContinueStmt(Node* ContinueStmt){
     int i = 0;
     processToken(ContinueStmt->children[i++], "CONTINUETK");
+
+    // error m
+    if (loopDepth == 0) {
+        int errorLine = tokens[ContinueStmt->ndTkIdx].tkLine;
+        setErrors(errorLine, 'm');
+    }
+
     if (ContinueStmt->ndError == false) processToken(ContinueStmt->children[i++], "SEMICN");
 
     return 0;

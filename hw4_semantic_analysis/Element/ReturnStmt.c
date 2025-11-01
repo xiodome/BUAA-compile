@@ -28,7 +28,7 @@ int processReturnStmt(Node* ReturnStmt) {
     processToken(ReturnStmt->children[i++], "RETURNTK");
     if (i != ReturnStmt->childCount && ReturnStmt->children[i]->type == ExpNd) {
         // error f
-        if (isInVoidFunc == 1) {
+        if (isInVoidFunc == true) {
             int errorLine = tokens[ReturnStmt->ndTkIdx].tkLine;
             setErrors(errorLine, 'f');
         }

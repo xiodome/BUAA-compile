@@ -31,8 +31,6 @@ void dealFuncDef(Node* FuncDef) {
     dealBlock(Block);
 }
 
-int isInVoidFunc = 0;
-
 int processFuncDef(Node* FuncDef) {
     int i = 0;
     int ntTypeVal = EMPTY;
@@ -42,7 +40,7 @@ int processFuncDef(Node* FuncDef) {
     ntTypeVal = processFuncType(FuncDef->children[i++]);
     if (ntTypeVal == VOIDFUNC) {
         strcpy(ntType, "VoidFunc");
-        isInVoidFunc = 1;
+        isInVoidFunc = true;
     }
     processToken(FuncDef->children[i], "IDENFR");
     strcpy(ntName, FuncDef->children[i++]->content);
@@ -63,7 +61,7 @@ int processFuncDef(Node* FuncDef) {
     if (FuncDef->ndError == false) processToken(FuncDef->children[i++], "RPARENT");
     
     processBlock(FuncDef->children[i++], false);
-    isInVoidFunc = 0;
+    isInVoidFunc = false;
 
     // error g
     if (ntTypeVal == INTFUNC) {

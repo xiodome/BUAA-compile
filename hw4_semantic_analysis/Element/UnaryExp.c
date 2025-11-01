@@ -47,6 +47,7 @@ int processUnaryExp(Node* UnaryExp) {
     else if (strcmp(UnaryExp->children[0]->TkCode, "IDENFR") == 0) {
         char funcName[128];
         int funcFParamsCount = -1, funcRParamsCount = 0;
+        int* funcRParamsTypeVal = calloc(128, sizeof(int)); //存放实参类型
         strcpy(funcName, UnaryExp->children[i]->content);
         processToken(UnaryExp->children[i++], "IDENFR");
 
@@ -61,7 +62,9 @@ int processUnaryExp(Node* UnaryExp) {
         }
 
         processToken(UnaryExp->children[i++], "LPARENT");
-        if (i != UnaryExp->childCount && UnaryExp->children[i]->type == FuncRParamsNd) funcRParamsCount = processFuncRParams(UnaryExp->children[i++]);
+        if (i != UnaryExp->childCount && UnaryExp->children[i]->type == FuncRParamsNd) {
+            funcRParamsCount = processFuncRParams(UnaryExp->children[i++], funcRParamsTypeVal);
+        }
         processToken(UnaryExp->children[i++], "RPARENT");
 
         // error d
@@ -71,6 +74,8 @@ int processUnaryExp(Node* UnaryExp) {
         }
 
         // error e
+
+        free(funcRParamsTypeVal);
         
     } else {
         processUnaryOp(UnaryExp->children[i++]);

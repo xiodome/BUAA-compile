@@ -21,6 +21,13 @@ void dealBreakStmt(Node* BreakStmt) {
 int processBreakStmt(Node* BreakStmt) {
     int i = 0;
     processToken(BreakStmt->children[i++], "BREAKTK");
+
+    // error m
+    if (loopDepth == 0) {
+        int errorLine = tokens[BreakStmt->ndTkIdx].tkLine;
+        setErrors(errorLine, 'm');
+    }
+
     if (BreakStmt->ndError == false) processToken(BreakStmt->children[i++], "SEMICN");
 
     return 0;

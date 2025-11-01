@@ -143,7 +143,7 @@ int processUnaryOp(Node* UnaryOp);
 
 //FuncRParams.c
 void dealFuncRParams(Node* FuncRParams);
-int processFuncRParams(Node* FuncRParams);
+int processFuncRParams(Node* FuncRParams, int* FuncRParamsTypeVal);
 
 //MulExp.c
 void dealMulExp(Node* MulExp);

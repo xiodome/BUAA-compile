@@ -7,6 +7,8 @@
 /*--------------GLOBAL--------------*/
 FILE* SYMBOL = NULL;
 SymbolTable* symbolTable = NULL;
+bool isInVoidFunc = false;
+int loopDepth = 0;
 
 void Symbol() {
     initialSymbolTable();
