@@ -1,0 +1,37 @@
+#include<stdlib.h>
+#include<string.h>
+#include<stdio.h>
+
+#include "../global.h"
+
+//Block → '{' { BlockItem } '}'
+void dealBlock(Node* Block) {
+    dealToken(Block, LBRACE, "{");
+    while (tokens[idx].tkCodeVal != RBRACE) { //loop till }
+        Node* BlockItem = initialNode(BlockItemNd, "<BlockItem>", Block, "");
+        dealBlockItem(BlockItem);
+    }
+
+    dealToken(Block, RBRACE, "}");
+}
+
+int processBlock(Node* Block, bool needUpdateDepth) {
+    int i = 0;
+    int lastDepth = symbolTable->funcSymMap[symbolTable->functionDefSize - 1]->nowDepth;
+    processToken(Block->children[i++], "LBRACE");
+    if (needUpdateDepth) {
+        symbolTable->funcSymMap[symbolTable->functionDefSize - 1]->mapSize++;
+        undateMapSize();
+        symbolTable->funcSymMap[symbolTable->functionDefSize - 1]->nowDepth = symbolTable->funcSymMap[symbolTable->functionDefSize - 1]->mapSize - 1;
+    }
+
+    while (Block->children[i]->type == BlockItemNd) {
+        processBlockItem(Block->children[i++]);  
+    }
+    
+    processToken(Block->children[i++], "RBRACE");
+    
+    symbolTable->funcSymMap[symbolTable->functionDefSize - 1]->nowDepth = lastDepth;
+    
+    return 0;
+}

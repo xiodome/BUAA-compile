@@ -1,0 +1,23 @@
+CC = gcc
+CFLAGS = -g -Wall -I. -I..
+SRC = compiler.c 												\
+	  $(wildcard Element/*.c)									\
+	  Lexer/lexer.c Lexer/skip.c 								\
+	  Parser/parser.c Parser/dealTool.c Parser/chooseType.c		\
+	  Symbol/symbol.c Symbol/processTool.c                      \
+	  Error/error.c												\
+
+OBJ = $(SRC:.c=.o)
+TARGET = Compiler.exe
+
+$(TARGET): $(OBJ)
+	$(CC) $(CFLAGS) -o $@ $^
+
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+run:
+	./$(TARGET)
+
+clean:
+	del /S /Q *.o $(TARGET)
