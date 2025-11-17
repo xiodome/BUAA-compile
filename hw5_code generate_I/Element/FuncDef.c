@@ -55,7 +55,7 @@ int processFuncDef(Node* FuncDef) {
     processToken(FuncDef->children[i++], "LPARENT");
     if (FuncDef->children[i]->type == FuncFParamsNd) {
         Notation* functionDef = symbolTable->functionDefs[symbolTable->functionDefSize - 1];
-        functionDef->funcFParamsCount = processFuncFParams(FuncDef->children[i++]);      
+        functionDef->funcFParamsCount = processFuncFParams(FuncDef->children[i++]);    
     } 
     if (FuncDef->ndError == false) processToken(FuncDef->children[i++], "RPARENT");
     

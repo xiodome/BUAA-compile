@@ -1,0 +1,37 @@
+	; declares:
+declare dso_local i32 @getint() #1
+declare dso_local void @putint(i32) #1
+declare dso_local void @putch(i32) #1
+declare dso_local void @putstr(i8*) #1
+
+	; stringConsts:
+@.str.0 = internal global [8 x i8*] c"bingo \0A\00"
+
+	; globalVars:
+@a = dso_local global i32 114514
+@b = dso_local global i32 114514
+@c = internal global i32 114514
+@d = internal global i32 114514
+@e = dso_local constant i32 114514
+
+	; staticVars:
+@func2.x.0 = internal global i32 114514
+@func2.x.1 = internal global i32 114514
+
+
+	; func:func0
+define dso_local i32 @func0(i32 %0) #0
+
+
+	; func:func2
+define dso_local i32 @func2() #0
+
+
+	; func:func
+define dso_local i32 @func(i32* %0) #0
+
+
+	; func:main
+define dso_local  @main() #0
+
+

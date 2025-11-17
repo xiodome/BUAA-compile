@@ -1,13 +1,17 @@
 int a,b;
+static int c,d;
+const int e = 1;
 
-int a(int x){
+int func0(int x){
    return 0;
 }
 
 int func2(){
+   static int x;
    {
-      return 0;
+      static int x;
    }
+      return 0;
 
 }
 

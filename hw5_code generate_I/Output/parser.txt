@@ -8,9 +8,37 @@ IDENFR b
 SEMICN ;
 <VarDecl>
 <Decl>
+STATICTK static
+INTTK int
+<BType>
+IDENFR c
+<VarDef>
+COMMA ,
+IDENFR d
+<VarDef>
+SEMICN ;
+<VarDecl>
+<Decl>
+CONSTTK const
+INTTK int
+<BType>
+IDENFR e
+ASSIGN =
+INTCON 1
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<ConstExp>
+<ConstInitVal>
+<ConstDef>
+SEMICN ;
+<ConstDecl>
+<Decl>
 INTTK int
 <FuncType>
-IDENFR a
+IDENFR func0
 LPARENT (
 INTTK int
 <BType>
@@ -40,7 +68,30 @@ IDENFR func2
 LPARENT (
 RPARENT )
 LBRACE {
+STATICTK static
+INTTK int
+<BType>
+IDENFR x
+<VarDef>
+SEMICN ;
+<VarDecl>
+<Decl>
+<BlockItem>
 LBRACE {
+STATICTK static
+INTTK int
+<BType>
+IDENFR x
+<VarDef>
+SEMICN ;
+<VarDecl>
+<Decl>
+<BlockItem>
+RBRACE }
+<Block>
+<BlockStmt>
+<Stmt>
+<BlockItem>
 RETURNTK return
 INTCON 0
 <Number>
@@ -51,11 +102,6 @@ INTCON 0
 <Exp>
 SEMICN ;
 <ReturnStmt>
-<Stmt>
-<BlockItem>
-RBRACE }
-<Block>
-<BlockStmt>
 <Stmt>
 <BlockItem>
 RBRACE }

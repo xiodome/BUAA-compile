@@ -21,6 +21,9 @@ set(SOURCES
     Parser/chooseType.c
     Symbol/symbol.c
     Symbol/processTool.c
+    LLVM/llvm.c
+    LLVM/llvmTools.c
+    LLVM/toString.c
     Error/error.c
 )
 
@@ -45,6 +48,7 @@ add_custom_target(clean_all
 #	  Lexer/lexer.c Lexer/skip.c 								\
 #	  Parser/parser.c Parser/dealTool.c Parser/chooseType.c		\
 #	  Symbol/symbol.c Symbol/processTool.c                      \
+#     LLVM/llvm.c LLVM/llvmTools.c LLVM/toString.c				\
 #	  Error/error.c												\
 #
 #OBJ = $(SRC:.c=.o)

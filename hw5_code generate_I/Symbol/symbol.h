@@ -31,7 +31,7 @@ struct Notation {
     char type[MAXNOTATIONTYPENAMESIZE]; // 符号类型
     char name[MAXNOTATIONNAMESIZE];     // 符号名字
     //后续会有其他属性
-    int funcFParamsCount;               // 若为函数，要存形参个数
+    int funcFParamsCount;               // 若为函数，要存形参个数(形参类型存在ntMap里面了)
     int valueSize;                      // 一般变量为 1，数组可能不为 1
     int* value;                         // 变量值
 };

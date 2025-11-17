@@ -28,6 +28,11 @@ int main() {
     Symbol();
     printf("Symbol finished!\n");
 
+    if (isError == false) {
+        LLVM();
+        printf("LLVM finished!\n");
+    }
+
     fclose(TESTFILE);
     freeLexer();
     freeParser();

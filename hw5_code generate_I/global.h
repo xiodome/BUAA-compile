@@ -6,13 +6,15 @@
 #include"Error/error.h"
 #include"Symbol/symbol.h"
 #include"Element/element.h"
+#include"LLVM/llvm.h"
 
 extern FILE *TESTFILE;
 
 extern FILE* LEXER;
 extern FILE* PARSER;
-extern FILE* ERROR;
 extern FILE* SYMBOL;
+extern FILE* LLVM_IR;
+extern FILE* ERROR;
 
 //Lexer
 extern token* tokens;
@@ -28,6 +30,9 @@ extern int idx;
 extern bool isInVoidFunc;
 extern int loopDepth;
 extern SymbolTable* symbolTable;
+
+//LLVM
+extern Module* module;
 
 //error
 extern bool isError;

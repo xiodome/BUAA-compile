@@ -39,8 +39,9 @@ Notation* newNotation(int TypeVal, char* Type, char* Name) {
     strcpy(notation->name, Name);
     notation->funcFParamsCount = 0;
     // 代码生成再搞
-    notation->valueSize = -1;
-    notation->value = NULL;
+    notation->valueSize = 1;
+    notation->value = malloc(sizeof(int));
+    notation->value[0] = 114514;
     return notation;
 }
 

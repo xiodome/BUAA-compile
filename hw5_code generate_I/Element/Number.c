@@ -11,6 +11,6 @@ void dealNumber(Node* Number) {
 
 int processNumber(Node* Number) {
     processToken(Number->children[0], "INTCON");
-
-    return 0;
+    int number = atoi(Number->content);
+    return number;
 }

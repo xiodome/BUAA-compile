@@ -96,7 +96,7 @@ void freeFuncSymMap(FuncSymMap* funcSymMap) {
     }
     free(funcSymMap->ntMap);
 
-    free(funcSymMap->mapCapacity);
+    free(funcSymMap->mapColSize);
     free(funcSymMap->mapColCapacity);
 
     free(funcSymMap);

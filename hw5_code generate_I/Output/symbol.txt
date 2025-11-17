@@ -1,0 +1,12 @@
+1 a Int
+1 b Int
+1 c StaticInt
+1 d StaticInt
+1 e ConstInt
+1 func0 IntFunc
+1 func2 IntFunc
+1 func IntFunc
+2 x Int
+3 x StaticInt
+4 x StaticInt
+5 a IntArray
