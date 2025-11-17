@@ -1,12 +1,45 @@
-1 a Int
-1 b Int
-1 c StaticInt
-1 d StaticInt
+1 a ConstInt
+values: 2
+
+1 b ConstInt
+values: 1
+
+1 a1 IntArray
+values: {0}
+
+1 b1 IntArray
+values: {4, 2, 0}
+
+1 c ConstIntArray
+values: {0, 0}
+
+1 d ConstIntArray
+values: {1, 2, 3, 0, 0}
+
 1 e ConstInt
+values: 1
+
 1 func0 IntFunc
 1 func2 IntFunc
 1 func IntFunc
 2 x Int
+values: 0
+
 3 x StaticInt
+values: 0
+
 4 x StaticInt
+values: 0
+
 5 a IntArray
+values: {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+
+6 a Int
+values: 0
+
+6 b StaticInt
+values: 0
+
+6 c ConstIntArray
+values: {1, 0}
+

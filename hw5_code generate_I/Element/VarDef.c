@@ -38,6 +38,10 @@ int processVarDef(Node* VarDef, int NtTypeVal) {
     char ntType[20] = {'I', 'n', 't', '\0'};
     if (ntTypeVal == STATICINT) strcpy(ntType, "StaticInt"); 
     char ntName[128];
+    int size = 1; // 默认为1
+    int** value = malloc(2 * sizeof(int*)); // 存初始值(全局变量要用)
+    value[0] = malloc(2 * sizeof(int)); // 第一维存模式(0局部，1全局)
+    value[0][0] = NORMALEXP;
 
     strcpy(ntName, VarDef->children[i]->content);
     processToken(VarDef->children[i++], "IDENFR"); 
@@ -45,23 +49,47 @@ int processVarDef(Node* VarDef, int NtTypeVal) {
         processToken(VarDef->children[i++], "LBRACK");
         ntTypeVal = (ntTypeVal == INT) ? INTARRAY : STATICINTARRAY;
         strcat(ntType, "Array");
-        processConstExp(VarDef->children[i++]);
+        size = processConstExp(VarDef->children[i++]);
         if (VarDef->ndError == false) processToken(VarDef->children[i++], "RBRACK");
     }
+    value[0][1] = size;
+    value[1] = malloc(size * sizeof(int));
+    for (int i = 0; i < size; i++) value[1][i] = 0; 
 
     // error b
     if (canVarDefined(ntName) == false) {
         int errorLine = tokens[VarDef->ndTkIdx].tkLine;
         setErrors(errorLine, 'b');
     } else {
-        if (symbolTable->functionDefSize == 0) setGlobalVar(ntTypeVal, ntType, ntName);
-        else setLocalVar(ntTypeVal, ntType, ntName);
+        if (symbolTable->functionDefSize == 0) {
+            setGlobalVar(ntTypeVal, ntType, ntName, size);
+            value[0][0] = CONSTEXP;
+        } else {
+            setLocalVar(ntTypeVal, ntType, ntName, size);
+            if (NtTypeVal == STATIC) value[0][0] = CONSTEXP;
+            else value[0][0] = NORMALEXP;
+        }
     }
     
     if (i != VarDef->childCount) {
         processToken(VarDef->children[i++], "ASSIGN");
-        processInitVal(VarDef->children[i++]);
+        processInitVal(VarDef->children[i++], value);
     }
+
+    if (isError == false && value[0][0] == CONSTEXP) {
+        Notation* nt;
+        FuncSymMap* map;
+        if (symbolTable->functionDefSize == 0) nt = symbolTable->globalVars[symbolTable->globalVarSize - 1];
+        else {
+            map = symbolTable->funcSymMap[symbolTable->functionDefSize - 1];
+            nt = map->ntMap[map->nowDepth][map->mapColSize[map->nowDepth] - 1];
+        }
+        for (int i = 0; i < size; i++) nt->value[i] = value[1][i];
+    }
+
+    free(value[0]);
+    free(value[1]);
+    free(value);
        
     return 0;
 }

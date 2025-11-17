@@ -40,11 +40,11 @@ void dealUnaryExp(Node* UnaryExp) {
     }
 }
 
-int processUnaryExp(Node* UnaryExp) {
+int processUnaryExp(Node* UnaryExp, int* Mode) {
     int i = 0;
     int unaryExpType = EMPTY;
 
-    if (UnaryExp->children[0]->type == PrimaryExpNd) unaryExpType = processPrimaryExp(UnaryExp->children[0]);
+    if (UnaryExp->children[0]->type == PrimaryExpNd) unaryExpType = processPrimaryExp(UnaryExp->children[0], Mode);
     else if (strcmp(UnaryExp->children[0]->TkCode, "IDENFR") == 0) {
         char funcName[128];
         int funcFParamsCount = -1, funcRParamsCount = 0;
@@ -101,8 +101,17 @@ int processUnaryExp(Node* UnaryExp) {
         }
         
     } else {
+        int Op = 
+            (strcmp(UnaryExp->children[i]->content, "+") == 0) ? PLUS : 
+            (strcmp(UnaryExp->children[i]->content, "-") == 0) ? MINU : NOT;
         processUnaryOp(UnaryExp->children[i++]);
-        unaryExpType = processUnaryExp(UnaryExp->children[i++]);
+        unaryExpType = processUnaryExp(UnaryExp->children[i++], Mode);
+        
+        if (Mode[0] == CONSTEXP) {
+            if (Op == MINU) Mode[1] = -Mode[1]; // 取负
+            else if(Op == PLUS) ;
+            else printf("there shouldn't have NOT! From UnaryExp\n");
+        }
     }
 
     return unaryExpType;

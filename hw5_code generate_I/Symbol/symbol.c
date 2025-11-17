@@ -34,6 +34,7 @@ void fprintfSymbol() {
     int serial = 1;
     for (int i = 0; i < symbolTable->globalVarSize; i++) {
         fprintf(SYMBOL, "%d %s %s\n", serial, symbolTable->globalVars[i]->name, symbolTable->globalVars[i]->type);
+        fprintfValues(symbolTable->globalVars[i]);
     }
     for (int i = 0; i < symbolTable->functionDefSize - 1; i++) { // main 函数不用
         fprintf(SYMBOL, "%d %s %s\n", serial, symbolTable->functionDefs[i]->name, symbolTable->functionDefs[i]->type);
@@ -43,12 +44,26 @@ void fprintfSymbol() {
         for (int j = 0; j < symbolTable->funcSymMap[i]->mapSize; j++) {
             for (int k = 0; k < symbolTable->funcSymMap[i]->mapColSize[j]; k++) {
                 fprintf(SYMBOL, "%d %s %s\n", serial, symbolTable->funcSymMap[i]->ntMap[j][k]->name, symbolTable->funcSymMap[i]->ntMap[j][k]->type);
+                fprintfValues(symbolTable->funcSymMap[i]->ntMap[j][k]);
             }
             serial++;
         }
     }
 
     fclose(SYMBOL);
+}
+
+void fprintfValues(Notation* nt) {
+    if (nt->typeVal == INTARRAY || nt->typeVal == CONSTINTARRAY || nt->typeVal == STATICINTARRAY) {
+        fprintf(SYMBOL, "values: {");
+        for (int temp = 0; temp < nt->valueSize; temp++){
+            fprintf(SYMBOL, "%d", nt->value[temp]);
+            if (temp != nt->valueSize - 1)
+                fprintf(SYMBOL, ", ");
+        }       
+        fprintf(SYMBOL, "}"); 
+    } else fprintf(SYMBOL, "values: %d", nt->value[0]);
+    fprintf(SYMBOL, "\n\n");
 }
 
 void freeSymbol() {

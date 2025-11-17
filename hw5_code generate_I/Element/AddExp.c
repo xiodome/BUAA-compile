@@ -23,18 +23,33 @@ void dealAddExp(Node* AddExp) {
     eliminateTree(AddExp, nodes, nodeSum);
 }
 
-int processAddExp(Node* AddExp) {
+int processAddExp(Node* AddExp, int* Mode) {
     int i = 0;
     char TkCode[20];
     int addExpType = EMPTY;
+    int Op, value;
 
     if (AddExp->children[0]->type == AddExpNd) {
-        addExpType = processAddExp(AddExp->children[i++]);
-        if (strcmp(AddExp->children[i]->content, "+") == 0) strcpy(TkCode, "PLUS");
-        else strcpy(TkCode, "MINU");
+        addExpType = processAddExp(AddExp->children[i++], Mode);
+        if (Mode[0] == CONSTEXP) value = Mode[1];
+        if (strcmp(AddExp->children[i]->content, "+") == 0) {
+            strcpy(TkCode, "PLUS");
+            Op = PLUS;
+        } else {
+            strcpy(TkCode, "MINU");
+            Op = MINU;
+        }
         processToken(AddExp->children[i++], TkCode);
-        if (processMulExp(AddExp->children[i++]) != addExpType) addExpType = EMPTY;
-    } else addExpType = processMulExp(AddExp->children[0]);
+        if (processMulExp(AddExp->children[i++], Mode) != addExpType) {
+            addExpType = EMPTY;
+
+            if (Mode[0] == CONSTEXP) {
+                if (Op == PLUS) Mode[1] = value + Mode[1];
+                else Mode[1] = value - Mode[1];
+            }
+
+        }
+    } else addExpType = processMulExp(AddExp->children[0], Mode);
 
     return addExpType;
 }

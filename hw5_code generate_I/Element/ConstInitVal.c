@@ -30,15 +30,16 @@ void dealConstInitVal(Node* ConstInitVal) {
     }
 }
 
-int processConstInitVal(Node* ConstInitVal) {
+int processConstInitVal(Node* ConstInitVal, int* Values) {
     int i = 0;
-    if (ConstInitVal->children[0]->type == ConstExpNd) processConstExp(ConstInitVal->children[0]);
+    int ValueIdx = 0;
+    if (ConstInitVal->children[0]->type == ConstExpNd) Values[0] = processConstExp(ConstInitVal->children[0]);
     else {
         processToken(ConstInitVal->children[i++], "LBRACE");
-        if (ConstInitVal->children[i]->type == ConstExpNd) processConstExp(ConstInitVal->children[i++]);
+        if (ConstInitVal->children[i]->type == ConstExpNd) Values[ValueIdx++] = processConstExp(ConstInitVal->children[i++]);
         while (strcmp(ConstInitVal->children[i]->content, ",") == 0) {
             processToken(ConstInitVal->children[i++], "COMMA");
-            processConstExp(ConstInitVal->children[i++]);
+            Values[ValueIdx++] = processConstExp(ConstInitVal->children[i++]);
         }
         processToken(ConstInitVal->children[i++], "RBRACE");
     }

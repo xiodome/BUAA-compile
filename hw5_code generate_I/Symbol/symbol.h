@@ -66,6 +66,7 @@ struct SymbolTable {
 //symbol.c
 void Symbol();
 void fprintfSymbol();
+void fprintfValues(Notation* nt);
 void freeSymbol();
 void freeNotation(Notation* notation);
 void freeFuncSymMap(FuncSymMap* funcSymMap);
@@ -73,13 +74,13 @@ void freeFuncSymMap(FuncSymMap* funcSymMap);
 //processTool.c
 void initialSymbolTable();
 FuncSymMap* newFuncSymMap(char* FuncName);
-Notation* newNotation(int TypeVal, char* Type, char* Name);
+Notation* newNotation(int TypeVal, char* Type, char* Name, int Size);
 void undateMapSize();
-void setGlobalVar(int TypeVal, char* Type, char* Name);
+void setGlobalVar(int TypeVal, char* Type, char* Name, int Size);
 void setFunctionDef(int TypeVal, char* Type, char* Name);
-void setLocalVar(int TypeVal, char* Type, char* Name);
+void setLocalVar(int TypeVal, char* Type, char* Name, int Size);
 bool canVarDefined(char* VarName);
-int canVarUsed(char* VarName);
+int canVarUsed(char* VarName, int* where);
 int hasFunc(char *FuncName);
 int getFormatSignCount(char* str);
 

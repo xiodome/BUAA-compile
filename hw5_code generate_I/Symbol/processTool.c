@@ -32,16 +32,16 @@ FuncSymMap* newFuncSymMap(char* FuncName) {
     return funcSymMap;
 }
 
-Notation* newNotation(int TypeVal, char* Type, char* Name) {
+Notation* newNotation(int TypeVal, char* Type, char* Name, int Size) {
     Notation* notation = malloc(sizeof(Notation));
     notation->typeVal = TypeVal;
     strcpy(notation->type, Type);
     strcpy(notation->name, Name);
     notation->funcFParamsCount = 0;
     // 代码生成再搞
-    notation->valueSize = 1;
-    notation->value = malloc(sizeof(int));
-    notation->value[0] = 114514;
+    notation->valueSize = Size;
+    notation->value = malloc(Size * sizeof(int));
+    for (int i = 0 ; i < Size; i++) notation->value[i] = 0;
     return notation;
 }
 
@@ -63,13 +63,13 @@ void undateMapSize() {
     }
 }
 
-void setGlobalVar(int TypeVal, char* Type, char* Name) {
+void setGlobalVar(int TypeVal, char* Type, char* Name, int Size) {
     if (symbolTable->globalVarSize >= globalVarsCapacity) {
         globalVarsCapacity *= 2;
         symbolTable->globalVars = realloc(symbolTable->globalVars, globalVarsCapacity * sizeof(Notation*));
         if (symbolTable->globalVars == NULL) printf("globalVars Memory allocation failed!\n");
     }
-    Notation* globalVar = newNotation(TypeVal, Type, Name);
+    Notation* globalVar = newNotation(TypeVal, Type, Name, Size);
     symbolTable->globalVars[symbolTable->globalVarSize++] = globalVar;
 }
 
@@ -81,14 +81,14 @@ void setFunctionDef(int TypeVal, char* Type, char* Name) {
         if (symbolTable->functionDefs == NULL) printf("functionDefs Memory allocation failed!\n");
         if (symbolTable->funcSymMap == NULL) printf("funcSymMap Memory allocation failed!\n");
     }
-    Notation* functionDef = newNotation(TypeVal, Type, Name);
+    Notation* functionDef = newNotation(TypeVal, Type, Name, 0); // 函数不需要
     symbolTable->functionDefs[symbolTable->functionDefSize] = functionDef;
     FuncSymMap* funcSymMap = newFuncSymMap(Name);
     symbolTable->funcSymMap[symbolTable->functionDefSize++] = funcSymMap;
 }
 
 // 局部变量声明必定为最新的函数
-void setLocalVar(int TypeVal, char* Type, char* Name) {
+void setLocalVar(int TypeVal, char* Type, char* Name, int Size) {
     FuncSymMap* funcSymMap = symbolTable->funcSymMap[symbolTable->functionDefSize - 1];
     int nowDepth = funcSymMap->nowDepth;
     if (funcSymMap->mapColSize[nowDepth] >= funcSymMap->mapColCapacity[nowDepth]) {
@@ -96,7 +96,7 @@ void setLocalVar(int TypeVal, char* Type, char* Name) {
         funcSymMap->ntMap[nowDepth] = realloc(funcSymMap->ntMap[nowDepth], funcSymMap->mapColCapacity[nowDepth] * sizeof(Notation*));
         if (funcSymMap->ntMap[nowDepth] == NULL) printf("ntMap[%d] Memory allocation failed!\n", nowDepth);
     }
-    Notation* LocalVar = newNotation(TypeVal, Type, Name);
+    Notation* LocalVar = newNotation(TypeVal, Type, Name, Size);
     funcSymMap->ntMap[nowDepth][funcSymMap->mapColSize[nowDepth]++] = LocalVar;
 }
 
@@ -115,17 +115,24 @@ bool canVarDefined(char* VarName) { // 变量是否能定义
     }    
 }
 
-int canVarUsed(char* VarName) { // 变量是否能使用，有则返回符号类型，没有则返回 EMPTY
+int canVarUsed(char* VarName, int* where) { // 变量是否能使用，有则返回符号类型，没有则返回 EMPTY
     if (symbolTable->functionDefSize != 0) {
         FuncSymMap* funcSymMap = symbolTable->funcSymMap[symbolTable->functionDefSize - 1];
         for (int i = funcSymMap->nowDepth; i >= 0; i--) {
             for (int j = funcSymMap->mapColSize[i] - 1; j >= 0; j--) {
-                if (strcmp(VarName, funcSymMap->ntMap[i][j]->name) == 0) return funcSymMap->ntMap[i][j]->typeVal;
+                if (strcmp(VarName, funcSymMap->ntMap[i][j]->name) == 0) {
+                    where[0] = i;
+                    where[1] = j;
+                    return funcSymMap->ntMap[i][j]->typeVal;
+                }
             }
         }
     }  
     for (int i = symbolTable->globalVarSize - 1; i >= 0; i--) {
-        if (strcmp(VarName, symbolTable->globalVars[i]->name) == 0) return symbolTable->globalVars[i]->typeVal;
+        if (strcmp(VarName, symbolTable->globalVars[i]->name) == 0) {
+            where[0] = i;
+            return symbolTable->globalVars[i]->typeVal;
+        }
     }
     return EMPTY;
 }

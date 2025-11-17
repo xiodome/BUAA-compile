@@ -27,8 +27,9 @@ void dealLValStmt(Node* LValStmt) {
 int processLValStmt(Node* LValStmt) {
     int i = 0;
     int varType;
+    int Mode[2] = {NORMALEXP, 0};
 
-    varType = processLVal(LValStmt->children[i++]);
+    varType = processLVal(LValStmt->children[i++], Mode);
 
     // error h
     if (varType == CONSTINT || varType == CONSTINTARRAY) {
@@ -37,7 +38,7 @@ int processLValStmt(Node* LValStmt) {
     }
 
     processToken(LValStmt->children[i++], "ASSIGN");
-    processExp(LValStmt->children[i++]);
+    processExp(LValStmt->children[i++], Mode);
     if (LValStmt->ndError == false) processToken(LValStmt->children[i++], "SEMICN");
 
     return 0;

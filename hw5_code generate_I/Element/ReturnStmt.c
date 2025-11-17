@@ -25,6 +25,7 @@ void dealReturnStmt(Node* ReturnStmt) {
 
 int processReturnStmt(Node* ReturnStmt) {
     int i = 0;
+    int Mode[2] = {NORMALEXP, 0};
     processToken(ReturnStmt->children[i++], "RETURNTK");
     if (i != ReturnStmt->childCount && ReturnStmt->children[i]->type == ExpNd) {
         // error f
@@ -33,7 +34,7 @@ int processReturnStmt(Node* ReturnStmt) {
             setErrors(errorLine, 'f');
         }
 
-        processExp(ReturnStmt->children[i++]);
+        processExp(ReturnStmt->children[i++], Mode);
     }
     if (ReturnStmt->ndError == false) processToken(ReturnStmt->children[i++], "SEMICN");
 

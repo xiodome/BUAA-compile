@@ -11,7 +11,7 @@ void dealConstExp(Node* ConstExp) {
 }
 
 int processConstExp(Node* ConstExp) {
-    processAddExp(ConstExp->children[0]);
-
-    return 0;
+    int value[2] = {CONSTEXP, 0};   // 第一个值是模式， 第二个值用来存返回值
+    processAddExp(ConstExp->children[0], value);
+    return value[1];
 }

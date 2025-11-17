@@ -1,6 +1,9 @@
 #ifndef ELEMENT_H
 #define ELEMENT_H
 
+#define NORMALEXP 0
+#define CONSTEXP 1
+
 //Token.c
 Node* dealToken(Node* father, int TkCode, char* NdContent);
 int processToken(Node* token, char* expectTkCode);
@@ -27,7 +30,7 @@ int processConstDef(Node* ConstDef, int NtTypeVal);
 
 //ConstInitVal.c
 void dealConstInitVal(Node* ConstInitVal);
-int processConstInitVal(Node* ConstInitVal);
+int processConstInitVal(Node* ConstInitVal, int* Values);
 
 //VarDecl.c
 void dealVarDecl(Node* VarDecl);
@@ -39,7 +42,7 @@ int processVarDef(Node* VarDef, int NtTypeVal);
 
 //InitVal.c
 void dealInitVal(Node* InitVal);
-int processInitVal(Node* InitVal);
+int processInitVal(Node* InitVal, int** Values);
 
 //FuncDef.c
 void dealFuncDef(Node* FuncDef);
@@ -115,7 +118,7 @@ int processForStmt(Node* ForStmt);
 
 //Exp.c
 void dealExp(Node* Exp);
-int processExp(Node* Exp);
+int processExp(Node* Exp, int* Mode);
 
 //Cond.c
 void dealCond(Node* Cond);
@@ -123,19 +126,19 @@ int processCond(Node* Cond);
 
 //LVal.c
 void dealLVal(Node* LVal);
-int processLVal(Node* LVal);
+int processLVal(Node* LVal, int* Mode);
 
 //PrimaryExp.c
 void dealPrimaryExp(Node* PrimaryExp);
-int processPrimaryExp(Node* PrimaryExp);
+int processPrimaryExp(Node* PrimaryExp, int* Mode);
 
 //Number.c
 void dealNumber(Node* Number);
-int processNumber(Node* Number);
+int processNumber(Node* Number, int* Mode);
 
 //UnaryExp.c
 void dealUnaryExp(Node* UnaryExp);
-int processUnaryExp(Node* UnaryExp);
+int processUnaryExp(Node* UnaryExp, int* Mode);
 
 //UnaryOp.c
 void dealUnaryOp(Node* UnaryOp);
@@ -147,11 +150,11 @@ int processFuncRParams(Node* FuncRParams, int* FuncRParamsTypeVal);
 
 //MulExp.c
 void dealMulExp(Node* MulExp);
-int processMulExp(Node* MulExp);
+int processMulExp(Node* MulExp, int* Mode);
 
 //AddExp.c
 void dealAddExp(Node* AddExp);
-int processAddExp(Node* AddExp);
+int processAddExp(Node* AddExp, int* Mode);
 
 //RelExp.c
 void dealRelExp(Node* RelExp);

@@ -35,6 +35,8 @@ int processConstDef(Node* ConstDef, int NtTypeVal) {
     int ntTypeVal = NtTypeVal;
     char ntType[20] = {'C', 'o', 'n', 's', 't', 'I', 'n', 't', '\0'};
     char ntName[128];
+    int size = 1;
+    int* Values;
 
     processToken(ConstDef->children[i], "IDENFR");
     strcpy(ntName, ConstDef->children[i++]->content);
@@ -42,20 +44,35 @@ int processConstDef(Node* ConstDef, int NtTypeVal) {
         processToken(ConstDef->children[i++], "LBRACK");
         ntTypeVal = CONSTINTARRAY;
         strcat(ntType, "Array");
-        processConstExp(ConstDef->children[i++]);
+        size = processConstExp(ConstDef->children[i++]);
         if (ConstDef->ndError == false) processToken(ConstDef->children[i++], "RBRACK");
     }
+    Values = malloc(size * sizeof(int));
+    for (int i = 0; i < size; i++) Values[i] = 0;
 
     // error b
     if (canVarDefined(ntName) == false) {
         int errorLine = tokens[ConstDef->ndTkIdx].tkLine;
         setErrors(errorLine, 'b');
     } else {
-        if (symbolTable->functionDefSize == 0) setGlobalVar(ntTypeVal, ntType, ntName);
-        else setLocalVar(ntTypeVal, ntType, ntName);
+        if (symbolTable->functionDefSize == 0) setGlobalVar(ntTypeVal, ntType, ntName, size);
+        else setLocalVar(ntTypeVal, ntType, ntName, size);
     }
 
     processToken(ConstDef->children[i++], "ASSIGN");
-    processConstInitVal(ConstDef->children[i++]);
+    processConstInitVal(ConstDef->children[i++], Values);
+
+    if (isError == false) {
+        Notation* nt;
+        FuncSymMap* map;
+        if (symbolTable->functionDefSize == 0) nt = symbolTable->globalVars[symbolTable->globalVarSize - 1];
+        else {
+            map = symbolTable->funcSymMap[symbolTable->functionDefSize - 1];
+            nt = map->ntMap[map->nowDepth][map->mapColSize[map->nowDepth] - 1];
+        }
+        for (int i = 0; i < size; i++) nt->value[i] = Values[i];
+    }
+
+    free(Values);
     return 0;
 }

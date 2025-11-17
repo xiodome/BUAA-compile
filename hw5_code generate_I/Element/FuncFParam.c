@@ -30,6 +30,7 @@ int processFuncFParam(Node* FuncFParam) {
     int NtTypeVal = EMPTY;
     char NtType[20] = {'I', 'n', 't', '\0'};
     char NtName[128];
+    int Size = 1;
     if (processBType(FuncFParam->children[i++]) == INTTK) NtTypeVal = INT;
     processToken(FuncFParam->children[i], "IDENFR");
     strcpy(NtName, FuncFParam->children[i++]->content);
@@ -37,6 +38,7 @@ int processFuncFParam(Node* FuncFParam) {
         processToken(FuncFParam->children[i++], "LBRACK");
         NtTypeVal = INTARRAY;
         strcat(NtType, "Array");
+        Size = 128; //不确定
         if (FuncFParam->ndError == false) processToken(FuncFParam->children[i++], "RBRACK");
     }
 
@@ -45,7 +47,7 @@ int processFuncFParam(Node* FuncFParam) {
         int errorLine = tokens[FuncFParam->ndTkIdx].tkLine;
         setErrors(errorLine, 'b');
     } else {
-        setLocalVar(NtTypeVal, NtType, NtName);
+        setLocalVar(NtTypeVal, NtType, NtName, Size);
     }
 
     return 0;

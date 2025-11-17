@@ -31,21 +31,21 @@ void dealPrimaryExp(Node* PrimaryExp) {
     }
 }
 
-int processPrimaryExp(Node* PrimaryExp) { //返回类型
+int processPrimaryExp(Node* PrimaryExp, int* Mode) { //返回类型
     int i = 0;
     int primaryExpType = EMPTY;
 
     if (strcmp(PrimaryExp->children[0]->content, "(") == 0) {
         processToken(PrimaryExp->children[i++], "LPARENT");
-        primaryExpType = processExp(PrimaryExp->children[i++]);
+        primaryExpType = processExp(PrimaryExp->children[i++], Mode);
         if (PrimaryExp->ndError == false) processToken(PrimaryExp->children[i++], "RPARENT");
     } else if (PrimaryExp->children[0]->type == LValNd) {    
-        primaryExpType = processLVal(PrimaryExp->children[0]);
+        primaryExpType = processLVal(PrimaryExp->children[0], Mode);
         if (primaryExpType == INTARRAY || primaryExpType == STATICINTARRAY || primaryExpType == CONSTINTARRAY) primaryExpType = ARRAY;
         else if (primaryExpType == INT || primaryExpType == STATICINT || primaryExpType == CONSTINT) primaryExpType = INT;
     } else {
         primaryExpType = INT;
-        processNumber(PrimaryExp->children[0]);
+        processNumber(PrimaryExp->children[0], Mode);
     }
 
     return primaryExpType;

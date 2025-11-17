@@ -41,12 +41,13 @@ void dealPrintfStmt(Node* PrintfStmt) {
 int processPrintfStmt(Node* PrintfStmt) {
     int i = 0;
     int expectFormatSignCount, trueFormatSignCount = 0;
+    int Mode[2] = {NORMALEXP, 0};
     processToken(PrintfStmt->children[i++], "PRINTFTK");
     processToken(PrintfStmt->children[i++], "LPARENT");
     expectFormatSignCount =  processToken(PrintfStmt->children[i++], "STRCON");
     while(i != PrintfStmt->childCount && strcmp(PrintfStmt->children[i]->content, ",") == 0) {
         processToken(PrintfStmt->children[i++], "COMMA");
-        processExp(PrintfStmt->children[i++]);
+        processExp(PrintfStmt->children[i++], Mode);
         trueFormatSignCount++;
     }
     if (PrintfStmt->ndError == false) {

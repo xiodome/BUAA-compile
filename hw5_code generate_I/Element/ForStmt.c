@@ -30,7 +30,8 @@ void dealForStmt(Node* ForStmt) {
 int processForStmt(Node* ForStmt) {
     int i = 0;
     int varType;
-    varType = processLVal(ForStmt->children[i++]);
+    int Mode[2] = {NORMALEXP, 0};
+    varType = processLVal(ForStmt->children[i++], Mode);
     if (i >= ForStmt->childCount) return 0;
     
     // error h
@@ -41,12 +42,12 @@ int processForStmt(Node* ForStmt) {
 
     processToken(ForStmt->children[i++], "ASSIGN");
     if (i >= ForStmt->childCount) return 0;
-    processExp(ForStmt->children[i++]);
+    processExp(ForStmt->children[i++], Mode);
     if (i >= ForStmt->childCount) return 0;
     while(i != ForStmt->childCount && strcmp(ForStmt->children[i]->content, ",") == 0) {
         processToken(ForStmt->children[i++], "COMMA");
         if (i >= ForStmt->childCount) return 0;
-        varType = processLVal(ForStmt->children[i++]);
+        varType = processLVal(ForStmt->children[i++], Mode);
         if (i >= ForStmt->childCount) return 0;
 
         // error h
@@ -57,7 +58,7 @@ int processForStmt(Node* ForStmt) {
 
         processToken(ForStmt->children[i++], "ASSIGN");
         if (i >= ForStmt->childCount) return 0;
-        processExp(ForStmt->children[i++]);
+        processExp(ForStmt->children[i++], Mode);
     }
     
     return 0;

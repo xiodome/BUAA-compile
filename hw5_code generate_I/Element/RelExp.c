@@ -26,6 +26,7 @@ void dealRelExp(Node* RelExp) {
 int processRelExp(Node* RelExp) {
     int i = 0;
     char TkCode[20];
+    int Mode[2] = {NORMALEXP, 0};
 
     if (RelExp->children[0]->type == RelExpNd) {
         processRelExp(RelExp->children[i++]);
@@ -34,8 +35,8 @@ int processRelExp(Node* RelExp) {
         else if (strcmp(RelExp->children[i]->content, "<=") == 0) strcpy(TkCode, "LEQ");
         else strcpy(TkCode, "GEQ");
         processToken(RelExp->children[i++], TkCode);
-        processAddExp(RelExp->children[i++]);
-    } else processAddExp(RelExp->children[0]);
+        processAddExp(RelExp->children[i++], Mode);
+    } else processAddExp(RelExp->children[0], Mode);
 
     return 0;
 }

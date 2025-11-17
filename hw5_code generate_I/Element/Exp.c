@@ -10,6 +10,6 @@ void dealExp(Node* Exp) {
     dealAddExp(AddExp);
 }
 
-int processExp(Node* Exp) {
-    return processAddExp(Exp->children[0]);
+int processExp(Node* Exp, int* Mode) {
+    return processAddExp(Exp->children[0], Mode);
 }

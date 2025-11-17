@@ -9,8 +9,8 @@ void dealNumber(Node* Number) {
     dealToken(Number, INTCON, tokens[idx].tkName);
 }
 
-int processNumber(Node* Number) {
+int processNumber(Node* Number, int* Mode) {
     processToken(Number->children[0], "INTCON");
-    int number = atoi(Number->content);
-    return number;
+    Mode[1] = atoi(Number->children[0]->content); // 返回值
+    return 0;
 }
