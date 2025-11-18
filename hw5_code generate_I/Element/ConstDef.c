@@ -56,7 +56,12 @@ int processConstDef(Node* ConstDef, int NtTypeVal) {
         setErrors(errorLine, 'b');
     } else {
         if (symbolTable->functionDefSize == 0) setGlobalVar(ntTypeVal, ntType, ntName, size);
-        else setLocalVar(ntTypeVal, ntType, ntName, size);
+        else {
+            int now = symbolTable->funcSymMap[symbolTable->functionDefSize - 1]->nowDepth;
+            ConstDef->locate[0] = now;
+            ConstDef->locate[1] = symbolTable->funcSymMap[symbolTable->functionDefSize - 1]->mapColSize[now];
+            setLocalVar(ntTypeVal, ntType, ntName, size);
+        }
     }
 
     processToken(ConstDef->children[i++], "ASSIGN");

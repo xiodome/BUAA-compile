@@ -16,6 +16,12 @@ declare dso_local void @putstr(i8*) #1
 @const3 = dso_local constant i32 3
 @a = dso_local global i32 0
 
+	; staticVars:
+@declareFunc.var.0 = internal global i32 0
+@declareFunc.vars.0 = internal global [10 x i32] [i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0]
+@declareFunc.var2.0 = internal global i32 0
+@shortPath.sum.0 = internal global i32 0
+
 
 	; func:continueFunc
 define dso_local void @continueFunc() #0 {
@@ -209,9 +215,9 @@ BasicBlock:32 end
 define dso_local void @declareFunc() #0 {
 instruction Count: 9
 BasicBlock:0 begin
-——⟶0  VarDef
-   1  VarDef
-   2  VarDef
+——⟶0  StaticVarDef
+   1  StaticVarDef
+   2  StaticVarDef
    3  VarDef
    4  VarDef
    5  VarDef
@@ -228,7 +234,7 @@ BasicBlock:0 end
 define dso_local i32 @shortPath(i32 %0) #0 {
 instruction Count: 3
 BasicBlock:0 begin
-——⟶0  VarDef
+——⟶0  StaticVarDef
    1  LValStmt
    2  ReturnStmt
 out Blocks :

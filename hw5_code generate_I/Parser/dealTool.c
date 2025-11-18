@@ -11,6 +11,10 @@ Node* initialNode(int Type, char* NdContent, Node* Father, char* TkCode) {
     node->childCount = 0;
     node->ndError = false;
     node->ndTkIdx = idx;
+
+    node->locate[0] = -1; // 初始化为没有
+    node->locate[1] = -1;
+    
     strcpy(node->content, NdContent);
     setFather(node, Father);
     strcpy(node->TkCode, TkCode);

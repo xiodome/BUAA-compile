@@ -46,7 +46,10 @@ int processFuncFParam(Node* FuncFParam) {
     if (canVarDefined(NtName) == false) {
         int errorLine = tokens[FuncFParam->ndTkIdx].tkLine;
         setErrors(errorLine, 'b');
-    } else {
+    } else { // 局部变量记录坐标
+        int now = symbolTable->funcSymMap[symbolTable->functionDefSize - 1]->nowDepth;
+        FuncFParam->locate[0] = now;
+        FuncFParam->locate[1] = symbolTable->funcSymMap[symbolTable->functionDefSize - 1]->mapColSize[now];
         setLocalVar(NtTypeVal, NtType, NtName, Size);
     }
 

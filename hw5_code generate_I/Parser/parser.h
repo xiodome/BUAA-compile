@@ -66,6 +66,7 @@ struct Node{
     int childCount;                     // node的子节点数量
     bool ndError;                       // node是否有错
     int ndTkIdx;                        // node对应的token的idx
+    int locate[2];                      // 若为局部变量Def结点，则有对应的二维坐标
 };
 
 //parser.c

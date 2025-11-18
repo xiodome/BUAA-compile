@@ -64,7 +64,10 @@ int processVarDef(Node* VarDef, int NtTypeVal) {
         if (symbolTable->functionDefSize == 0) {
             setGlobalVar(ntTypeVal, ntType, ntName, size);
             value[0][0] = CONSTEXP;
-        } else {
+        } else { // 记录局部变量的坐标
+            int now = symbolTable->funcSymMap[symbolTable->functionDefSize - 1]->nowDepth;
+            VarDef->locate[0] = now;
+            VarDef->locate[1] = symbolTable->funcSymMap[symbolTable->functionDefSize - 1]->mapColSize[now];
             setLocalVar(ntTypeVal, ntType, ntName, size);
             if (NtTypeVal == STATICINT) value[0][0] = CONSTEXP;
             else value[0][0] = NORMALEXP;
@@ -95,6 +98,10 @@ int processVarDef(Node* VarDef, int NtTypeVal) {
 }
 
 int LLVMVarDef(Node* VarDef) {
-    addFuncInside(VarDef, NO_JR, NO_LABEL, "VarDef");
+    Notation* nt = symbolTable->funcSymMap[funcDefIdx]->ntMap[VarDef->locate[0]][VarDef->locate[1]];
+    if (nt->typeVal == STATICINT || nt->typeVal == STATICINTARRAY) {
+        addStaticVar(funcDefIdx, VarDef->locate[0], VarDef->locate[1]);
+        addFuncInside(VarDef, NO_JR, NO_LABEL, "StaticVarDef");
+    } else addFuncInside(VarDef, NO_JR, NO_LABEL, "VarDef");
     return 0;
 }
