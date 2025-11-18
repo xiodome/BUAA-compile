@@ -1,7 +1,7 @@
-const int a = 4 * 2, b = 1;
+const int a = 4 * 2, b = a * a - a;
 int a1[4 - 2 + 1], b1[3] = {3 + 2 - 4, 2};
 const int c[2] = {}, d[5] = {1,2,3};
-const int e = 1;
+const int e = d[1] * d[2] - b1[0]; // 2 * 3 - 1 = 5
 
 int func0(int x){
    return 0;
@@ -22,10 +22,11 @@ int func(int a[]) {
 }
 
 int main() {
-   int a;
-   static int b;
+   //int a;
+   static int b[2] = {3};
+   static int b1, c1[2];
 
-   const int c[2] = {1};
+   static int c[2] = {a * a % 33};
 
    return 0;
 }

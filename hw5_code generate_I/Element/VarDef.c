@@ -40,7 +40,7 @@ int processVarDef(Node* VarDef, int NtTypeVal) {
     char ntName[128];
     int size = 1; // 默认为1
     int** value = malloc(2 * sizeof(int*)); // 存初始值(全局变量要用)
-    value[0] = malloc(2 * sizeof(int)); // 第一维存模式(0局部，1全局)
+    value[0] = malloc(10 * sizeof(int)); // 第一维存模式(0局部，1全局)
     value[0][0] = NORMALEXP;
 
     strcpy(ntName, VarDef->children[i]->content);
@@ -53,7 +53,7 @@ int processVarDef(Node* VarDef, int NtTypeVal) {
         if (VarDef->ndError == false) processToken(VarDef->children[i++], "RBRACK");
     }
     value[0][1] = size;
-    value[1] = malloc(size * sizeof(int));
+    value[1] = malloc((size + 10) * sizeof(int));
     for (int i = 0; i < size; i++) value[1][i] = 0; 
 
     // error b
@@ -66,7 +66,7 @@ int processVarDef(Node* VarDef, int NtTypeVal) {
             value[0][0] = CONSTEXP;
         } else {
             setLocalVar(ntTypeVal, ntType, ntName, size);
-            if (NtTypeVal == STATIC) value[0][0] = CONSTEXP;
+            if (NtTypeVal == STATICINT) value[0][0] = CONSTEXP;
             else value[0][0] = NORMALEXP;
         }
     }

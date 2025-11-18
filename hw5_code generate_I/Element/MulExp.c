@@ -43,15 +43,12 @@ int processMulExp(Node* MulExp, int* Mode) { //返回类型
             Op = MOD;
         }
         processToken(MulExp->children[i++], TkCode);
-        if (processUnaryExp(MulExp->children[i++], Mode) != mulExpType) {
-            mulExpType = EMPTY; //保证类型相同
+        if (processUnaryExp(MulExp->children[i++], Mode) != mulExpType) mulExpType = EMPTY; //保证类型相同
 
-            if (Mode[0] == CONSTEXP) {  // 要求值
-                if (Op == MULT) Mode[1] = value * Mode[1];
-                else if (Op == DIV) Mode[1] = value / Mode[1];
-                else Mode[1] = value % Mode[1];
-            }
-
+        if (Mode[0] == CONSTEXP) {  // 要求值
+            if (Op == MULT) Mode[1] = value * Mode[1];
+            else if (Op == DIV) Mode[1] = value / Mode[1];
+            else Mode[1] = value % Mode[1];
         }
     } else mulExpType = processUnaryExp(MulExp->children[0], Mode);
 

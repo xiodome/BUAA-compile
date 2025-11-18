@@ -42,12 +42,10 @@ int processAddExp(Node* AddExp, int* Mode) {
         processToken(AddExp->children[i++], TkCode);
         if (processMulExp(AddExp->children[i++], Mode) != addExpType) {
             addExpType = EMPTY;
-
-            if (Mode[0] == CONSTEXP) {
-                if (Op == PLUS) Mode[1] = value + Mode[1];
-                else Mode[1] = value - Mode[1];
-            }
-
+        }
+        if (Mode[0] == CONSTEXP) {
+            if (Op == PLUS) Mode[1] = value + Mode[1];
+            else Mode[1] = value - Mode[1];
         }
     } else addExpType = processMulExp(AddExp->children[0], Mode);
 

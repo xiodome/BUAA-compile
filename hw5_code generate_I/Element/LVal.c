@@ -31,7 +31,7 @@ int processLVal(Node* LVal, int* Mode) { // 返回调用的类型
     char varName[128];
 
     int arrayIdx[2] = {CONSTEXP, 0}; //用于计算数组下标
-    int where[2];
+    int where[2] = {0, 0};
 
     strcpy(varName, LVal->children[i]->content);
     varTypeVal = canVarUsed(varName, where);
@@ -57,7 +57,7 @@ int processLVal(Node* LVal, int* Mode) { // 返回调用的类型
 
     if (Mode[0] == CONSTEXP) { // 需要求值
         Notation* nt;
-        if (symbolTable->functionDefSize == 0) nt = symbolTable->globalVars[where[0]];  // 还在全局变量
+        if (where[1] == -1) nt = symbolTable->globalVars[where[0]];  // 在全局变量
         else nt = symbolTable->funcSymMap[symbolTable->functionDefSize - 1]->ntMap[where[0]][where[1]];
         if (arrayIdx[1] < nt->valueSize) Mode[1] = nt->value[arrayIdx[1]]; // 若不是数组元素，则就是第一个
         else printf("index out of range, From LVar!\n");

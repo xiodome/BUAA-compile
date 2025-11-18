@@ -1,14 +1,14 @@
 1 a ConstInt
-values: 2
+values: 8
 
 1 b ConstInt
-values: 1
+values: 56
 
 1 a1 IntArray
-values: {0}
+values: {0, 0, 0}
 
 1 b1 IntArray
-values: {4, 2, 0}
+values: {1, 2, 0}
 
 1 c ConstIntArray
 values: {0, 0}
@@ -17,7 +17,7 @@ values: {0, 0}
 values: {1, 2, 3, 0, 0}
 
 1 e ConstInt
-values: 1
+values: 5
 
 1 func0 IntFunc
 1 func2 IntFunc
@@ -32,14 +32,17 @@ values: 0
 values: 0
 
 5 a IntArray
-values: {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+values: {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
 
-6 a Int
+6 b StaticIntArray
+values: {3, 0}
+
+6 b1 StaticInt
 values: 0
 
-6 b StaticInt
-values: 0
+6 c1 StaticIntArray
+values: {0, 0}
 
-6 c ConstIntArray
-values: {1, 0}
+6 c StaticIntArray
+values: {31, 0}
 

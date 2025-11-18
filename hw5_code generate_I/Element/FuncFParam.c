@@ -38,7 +38,7 @@ int processFuncFParam(Node* FuncFParam) {
         processToken(FuncFParam->children[i++], "LBRACK");
         NtTypeVal = INTARRAY;
         strcat(NtType, "Array");
-        Size = 128; //不确定
+        Size = 32; //不确定
         if (FuncFParam->ndError == false) processToken(FuncFParam->children[i++], "RBRACK");
     }
 

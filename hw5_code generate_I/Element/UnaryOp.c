@@ -10,9 +10,16 @@ void dealUnaryOp(Node* UnaryOp) {
 }
 
 int processUnaryOp(Node* UnaryOp) {
-    if (strcmp(UnaryOp->children[0]->content, "+") == 0) processToken(UnaryOp->children[0], "PLUS");
-    else if (strcmp(UnaryOp->children[0]->content, "-") == 0) processToken(UnaryOp->children[0], "MINU");
-    else processToken(UnaryOp->children[0], "NOT");
-
-    return 0;
+    int Op;
+    if (strcmp(UnaryOp->children[0]->content, "+") == 0) {
+        processToken(UnaryOp->children[0], "PLUS");
+        Op = PLUS;
+    } else if (strcmp(UnaryOp->children[0]->content, "-") == 0) {
+        processToken(UnaryOp->children[0], "MINU");
+        Op = MINU;
+    } else {
+        processToken(UnaryOp->children[0], "NOT");
+        Op = NOT;
+    }
+    return Op;
 }

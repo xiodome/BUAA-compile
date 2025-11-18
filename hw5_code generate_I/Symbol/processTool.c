@@ -131,6 +131,7 @@ int canVarUsed(char* VarName, int* where) { // 变量是否能使用，有则返
     for (int i = symbolTable->globalVarSize - 1; i >= 0; i--) {
         if (strcmp(VarName, symbolTable->globalVars[i]->name) == 0) {
             where[0] = i;
+            where[1] = -1;
             return symbolTable->globalVars[i]->typeVal;
         }
     }
