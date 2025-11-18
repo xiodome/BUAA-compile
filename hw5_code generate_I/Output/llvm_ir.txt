@@ -17,10 +17,10 @@ declare dso_local void @putstr(i8*) #1
 @a = dso_local global i32 0
 
 	; staticVars:
+@shortPath.sum.0 = internal global i32 0
 @declareFunc.var.0 = internal global i32 0
 @declareFunc.vars.0 = internal global [10 x i32] [i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0]
 @declareFunc.var2.0 = internal global i32 0
-@shortPath.sum.0 = internal global i32 0
 
 
 	; func:continueFunc

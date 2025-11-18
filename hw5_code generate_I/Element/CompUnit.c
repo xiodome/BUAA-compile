@@ -35,13 +35,16 @@ int processCompUnit(Node* CompUnit) {
     return 0;
 }
 
-int LLVMCompUnit(Node* CompUnit) {
-    int i = 0;
-    for (; CompUnit->children[i]->type == DeclNd; i++);
-    for (; CompUnit->children[i]->type == FuncDefNd; i++) {
+int LLVMCompUnit(Node* CompUnit) {  // 倒序处理，方便删除无用函数
+    funcDefIdx = symbolTable->functionDefSize - 1; //反向处理，从main开始
+    int i = CompUnit->childCount - 1;
+    LLVMMainFuncDef(CompUnit->children[i--]);
+    funcDefIdx--;
+    
+    for (; i >= 0 && CompUnit->children[i]->type == FuncDefNd; i--) {
         LLVMFuncDef(CompUnit->children[i]);
-        funcDefIdx++;
+        funcDefIdx--;
     }
-    LLVMMainFuncDef(CompUnit->children[i]);
+    
     return 0;
 }

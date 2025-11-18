@@ -31,13 +31,14 @@ int main() {
     if (isError == false) {
         LLVM();
         printf("LLVM finished!\n");
-    }
+    } else printf("testfile wrong!\n");
+    
 
     fclose(TESTFILE);
     freeLexer();    
     freeParser();    
     freeSymbol();    
-    freeLLVM();    
+    if (isError == false) freeLLVM();    
     freeError();
     
     return 0;   
