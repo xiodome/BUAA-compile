@@ -34,3 +34,14 @@ int processCompUnit(Node* CompUnit) {
     
     return 0;
 }
+
+int LLVMCompUnit(Node* CompUnit) {
+    int i = 0;
+    for (; CompUnit->children[i]->type == DeclNd; i++);
+    for (; CompUnit->children[i]->type == FuncDefNd; i++) {
+        LLVMFuncDef(CompUnit->children[i]);
+        funcDefIdx++;
+    }
+    LLVMMainFuncDef(CompUnit->children[i]);
+    return 0;
+}

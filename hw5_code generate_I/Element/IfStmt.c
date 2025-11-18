@@ -47,3 +47,31 @@ int processIfStmt(Node* IfStmt) {
 
     return 0;
 }
+
+int LLVMIfStmt(Node* IfStmt) {
+    int i = 0;
+    int label1, label2;
+    FuncInside* IF_JR1 = NULL;
+    FuncInside* IF_JR2 = NULL;
+
+    for (; IfStmt->children[i]->type != CondNd; i++);
+    addFuncInside(IfStmt->children[i], NO_JR, NO_LABEL, "IF_Cond");
+    
+    IF_JR1 = addFuncInside(NULL, COND_JR, NO_LABEL, "IF_JR_COND");
+    for (; IfStmt->children[i]->type != StmtNd; i++);
+    LLVMStmt(IfStmt->children[i]);
+    label1 = module->functions[funcDefIdx]->insidesSize;
+
+    if (i + 1 != IfStmt->childCount) { // 有else
+        label1++;
+        IF_JR2 = addFuncInside(NULL, NOCOND_JR, NO_LABEL, "IF_JR_NOCOND");
+        for (; IfStmt->children[i]->type != StmtNd; i++);
+        LLVMStmt(IfStmt->children[i]);
+        label2 = module->functions[funcDefIdx]->insidesSize;
+    }    
+
+    addFuncInsideLabel(IF_JR1, label1);
+    if (IF_JR2) addFuncInsideLabel(IF_JR2, label2);
+
+    return 0;
+}

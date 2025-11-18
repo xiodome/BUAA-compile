@@ -50,3 +50,8 @@ int processMainFuncDef(Node* MainFuncDef) {
 
     return 0;
 }
+
+int LLVMMainFuncDef(Node* MainFuncDef) {
+    LLVMBlock(MainFuncDef->children[MainFuncDef->childCount - 1]);
+    return 0;
+}

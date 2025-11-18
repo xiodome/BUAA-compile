@@ -4,36 +4,549 @@ declare dso_local void @putint(i32) #1
 declare dso_local void @putch(i32) #1
 declare dso_local void @putstr(i8*) #1
 
-	; stringConsts:
-@.str.0 = internal global [8 x i8*] c"bingo \0A\00"
-
 	; globalVars:
-@a = dso_local constant i32 8
-@b = dso_local constant i32 56
-@a1 = dso_local global [3 x i32] [i32 0, i32 0, i32 0]
-@b1 = dso_local global [3 x i32] [i32 1, i32 2, i32 0]
-@c = dso_local constant [2 x i32] [i32 0, i32 0]
-@d = dso_local constant [5 x i32] [i32 1, i32 2, i32 3, i32 0, i32 0]
-@e = dso_local constant i32 5
-
-	; staticVars:
-@func2.x.0 = internal global i32 0
-@func2.x.1 = internal global i32 0
-
-
-	; func:func0
-define dso_local i32 @func0(i32 %0) #0
+@globalVar = dso_local global i32 0
+@var6 = dso_local global i32 0
+@globalVar1 = dso_local global i32 0
+@globalVar2 = dso_local global i32 0
+@vec = dso_local global [10 x i32] [i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0]
+@vec1 = dso_local global [10 x i32] [i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0]
+@const0 = dso_local constant i32 0
+@const12 = dso_local constant [2 x i32] [i32 1, i32 2]
+@const3 = dso_local constant i32 3
+@a = dso_local global i32 0
 
 
-	; func:func2
-define dso_local i32 @func2() #0
+	; func:continueFunc
+define dso_local void @continueFunc() #0 {
+instruction Count: 50
+BasicBlock:0 begin
+——⟶0  VarDef
+   1  ForStmt_1
+out Blocks :Block1 
+BasicBlock:0 end
+
+BasicBlock:1 begin
+——⟶2  FOR_Cond
+   3  FOR_JR_COND 8
+out Blocks :Block2 Block5 
+BasicBlock:1 end
+
+BasicBlock:2 begin
+——⟶4  CONTINUE_JR_NOCOND 6
+out Blocks :Block4 
+BasicBlock:2 end
+
+BasicBlock:3 begin
+——⟶5  LValStmt
+out Blocks :Block4 
+BasicBlock:3 end
+
+BasicBlock:4 begin
+——⟶6  ForStmt_2
+   7  FOR_JR_NOCOND 2
+out Blocks :Block1 
+BasicBlock:4 end
+
+BasicBlock:5 begin
+——⟶8  PrintfStmt
+out Blocks :Block6 
+BasicBlock:5 end
+
+BasicBlock:6 begin
+——⟶9  FOR_Cond
+   10  FOR_JR_COND 15
+out Blocks :Block7 Block10 
+BasicBlock:6 end
+
+BasicBlock:7 begin
+——⟶11  CONTINUE_JR_NOCOND 13
+out Blocks :Block9 
+BasicBlock:7 end
+
+BasicBlock:8 begin
+——⟶12  LValStmt
+out Blocks :Block9 
+BasicBlock:8 end
+
+BasicBlock:9 begin
+——⟶13  ForStmt_2
+   14  FOR_JR_NOCOND 9
+out Blocks :Block6 
+BasicBlock:9 end
+
+BasicBlock:10 begin
+——⟶15  PrintfStmt
+   16  ForStmt_1
+out Blocks :Block11 
+BasicBlock:10 end
+
+BasicBlock:11 begin
+——⟶17  CONTINUE_JR_NOCOND 19
+out Blocks :Block13 
+BasicBlock:11 end
+
+BasicBlock:12 begin
+——⟶18  LValStmt
+out Blocks :Block13 
+BasicBlock:12 end
+
+BasicBlock:13 begin
+——⟶19  ForStmt_2
+   20  FOR_JR_NOCOND 17
+out Blocks :Block11 
+BasicBlock:13 end
+
+BasicBlock:14 begin
+——⟶21  PrintfStmt
+   22  ForStmt_1
+out Blocks :Block15 
+BasicBlock:14 end
+
+BasicBlock:15 begin
+——⟶23  FOR_Cond
+   24  FOR_JR_COND 28
+out Blocks :Block16 Block18 
+BasicBlock:15 end
+
+BasicBlock:16 begin
+——⟶25  CONTINUE_JR_NOCOND 23
+out Blocks :Block15 
+BasicBlock:16 end
+
+BasicBlock:17 begin
+——⟶26  LValStmt
+   27  FOR_JR_NOCOND 23
+out Blocks :Block15 
+BasicBlock:17 end
+
+BasicBlock:18 begin
+——⟶28  PrintfStmt
+out Blocks :Block19 
+BasicBlock:18 end
+
+BasicBlock:19 begin
+——⟶29  CONTINUE_JR_NOCOND 31
+out Blocks :Block21 
+BasicBlock:19 end
+
+BasicBlock:20 begin
+——⟶30  LValStmt
+out Blocks :Block21 
+BasicBlock:20 end
+
+BasicBlock:21 begin
+——⟶31  ForStmt_2
+   32  FOR_JR_NOCOND 29
+out Blocks :Block19 
+BasicBlock:21 end
+
+BasicBlock:22 begin
+——⟶33  PrintfStmt
+out Blocks :Block23 
+BasicBlock:22 end
+
+BasicBlock:23 begin
+——⟶34  FOR_Cond
+   35  FOR_JR_COND 39
+out Blocks :Block24 Block26 
+BasicBlock:23 end
+
+BasicBlock:24 begin
+——⟶36  CONTINUE_JR_NOCOND 34
+out Blocks :Block23 
+BasicBlock:24 end
+
+BasicBlock:25 begin
+——⟶37  LValStmt
+   38  FOR_JR_NOCOND 34
+out Blocks :Block23 
+BasicBlock:25 end
+
+BasicBlock:26 begin
+——⟶39  PrintfStmt
+   40  ForStmt_1
+out Blocks :Block27 
+BasicBlock:26 end
+
+BasicBlock:27 begin
+——⟶41  CONTINUE_JR_NOCOND 41
+out Blocks :Block27 
+BasicBlock:27 end
+
+BasicBlock:28 begin
+——⟶42  LValStmt
+   43  FOR_JR_NOCOND 41
+out Blocks :Block27 
+BasicBlock:28 end
+
+BasicBlock:29 begin
+——⟶44  PrintfStmt
+out Blocks :Block30 
+BasicBlock:29 end
+
+BasicBlock:30 begin
+——⟶45  CONTINUE_JR_NOCOND 45
+out Blocks :Block30 
+BasicBlock:30 end
+
+BasicBlock:31 begin
+——⟶46  LValStmt
+   47  FOR_JR_NOCOND 45
+out Blocks :Block30 
+BasicBlock:31 end
+
+BasicBlock:32 begin
+——⟶48  PrintfStmt
+   49  ReturnStmt
+out Blocks :
+BasicBlock:32 end
+
+}
 
 
-	; func:func
-define dso_local i32 @func(i32* %0) #0
+	; func:declareFunc
+define dso_local void @declareFunc() #0 {
+instruction Count: 9
+BasicBlock:0 begin
+——⟶0  VarDef
+   1  VarDef
+   2  VarDef
+   3  VarDef
+   4  VarDef
+   5  VarDef
+   6  LValStmt
+   7  LValStmt
+   8  ReturnStmt
+out Blocks :
+BasicBlock:0 end
+
+}
+
+
+	; func:shortPath
+define dso_local i32 @shortPath(i32 %0) #0 {
+instruction Count: 3
+BasicBlock:0 begin
+——⟶0  VarDef
+   1  LValStmt
+   2  ReturnStmt
+out Blocks :
+BasicBlock:0 end
+
+}
+
+
+	; func:caculateFunc
+define dso_local i32 @caculateFunc(i32 %0, i32 %1, i32* %2) #0 {
+instruction Count: 29
+BasicBlock:0 begin
+——⟶0  EmptyStmt
+   1  IF_Cond
+   2  IF_JR_COND 4
+out Blocks :Block1 Block2 
+BasicBlock:0 end
+
+BasicBlock:1 begin
+——⟶3  ReturnStmt
+out Blocks :Block2 
+BasicBlock:1 end
+
+BasicBlock:2 begin
+——⟶4  IF_Cond
+   5  IF_JR_COND 7
+out Blocks :Block3 Block4 
+BasicBlock:2 end
+
+BasicBlock:3 begin
+——⟶6  ReturnStmt
+out Blocks :Block4 
+BasicBlock:3 end
+
+BasicBlock:4 begin
+——⟶7  IF_Cond
+   8  IF_JR_COND 10
+out Blocks :Block5 Block6 
+BasicBlock:4 end
+
+BasicBlock:5 begin
+——⟶9  ReturnStmt
+out Blocks :Block6 
+BasicBlock:5 end
+
+BasicBlock:6 begin
+——⟶10  VarDef
+   11  ForStmt_1
+out Blocks :Block7 
+BasicBlock:6 end
+
+BasicBlock:7 begin
+——⟶12  FOR_Cond
+   13  FOR_JR_COND 28
+out Blocks :Block8 Block17 
+BasicBlock:7 end
+
+BasicBlock:8 begin
+——⟶14  IF_Cond
+   15  IF_JR_COND 17
+out Blocks :Block9 Block10 
+BasicBlock:8 end
+
+BasicBlock:9 begin
+——⟶16  BREAK_JR_NOCOND 28
+out Blocks :Block17 
+BasicBlock:9 end
+
+BasicBlock:10 begin
+——⟶17  IF_Cond
+   18  IF_JR_COND 20
+out Blocks :Block11 Block12 
+BasicBlock:10 end
+
+BasicBlock:11 begin
+——⟶19  CONTINUE_JR_NOCOND 26
+out Blocks :Block16 
+BasicBlock:11 end
+
+BasicBlock:12 begin
+——⟶20  IF_Cond
+   21  IF_JR_COND 23
+out Blocks :Block13 Block14 
+BasicBlock:12 end
+
+BasicBlock:13 begin
+——⟶22  BREAK_JR_NOCOND 28
+out Blocks :Block17 
+BasicBlock:13 end
+
+BasicBlock:14 begin
+——⟶23  IF_Cond
+   24  IF_JR_COND 26
+out Blocks :Block15 Block16 
+BasicBlock:14 end
+
+BasicBlock:15 begin
+——⟶25  BREAK_JR_NOCOND 28
+out Blocks :Block17 
+BasicBlock:15 end
+
+BasicBlock:16 begin
+——⟶26  ForStmt_2
+   27  FOR_JR_NOCOND 12
+out Blocks :Block7 
+BasicBlock:16 end
+
+BasicBlock:17 begin
+——⟶28  ReturnStmt
+out Blocks :
+BasicBlock:17 end
+
+}
+
+
+	; func:sum
+define dso_local i32 @sum(i32* %0, i32 %1) #0 {
+instruction Count: 49
+BasicBlock:0 begin
+——⟶0  VarDef
+   1  VarDef
+   2  VarDef
+   3  ForStmt_1
+out Blocks :Block1 
+BasicBlock:0 end
+
+BasicBlock:1 begin
+——⟶4  FOR_Cond
+   5  FOR_JR_COND 9
+out Blocks :Block2 Block3 
+BasicBlock:1 end
+
+BasicBlock:2 begin
+——⟶6  LValStmt
+   7  ForStmt_2
+   8  FOR_JR_NOCOND 4
+out Blocks :Block1 
+BasicBlock:2 end
+
+BasicBlock:3 begin
+——⟶9  IF_Cond
+   10  IF_JR_COND 47
+out Blocks :Block4 Block22 
+BasicBlock:3 end
+
+BasicBlock:4 begin
+——⟶11  FOR_Cond
+   12  FOR_JR_COND 16
+out Blocks :Block5 Block6 
+BasicBlock:4 end
+
+BasicBlock:5 begin
+——⟶13  EmptyStmt
+   14  ForStmt_2
+   15  FOR_JR_NOCOND 11
+out Blocks :Block4 
+BasicBlock:5 end
+
+BasicBlock:6 begin
+——⟶16  EmptyStmt
+   17  ForStmt_2
+   18  FOR_JR_NOCOND 16
+out Blocks :Block6 
+BasicBlock:6 end
+
+BasicBlock:7 begin
+——⟶19  EmptyStmt
+   20  FOR_JR_NOCOND 19
+out Blocks :Block7 
+BasicBlock:7 end
+
+BasicBlock:8 begin
+——⟶21  ForStmt_1
+out Blocks :Block9 
+BasicBlock:8 end
+
+BasicBlock:9 begin
+——⟶22  EmptyStmt
+   23  ForStmt_2
+   24  FOR_JR_NOCOND 22
+out Blocks :Block9 
+BasicBlock:9 end
+
+BasicBlock:10 begin
+——⟶25  FOR_Cond
+   26  FOR_JR_COND 29
+out Blocks :Block11 Block12 
+BasicBlock:10 end
+
+BasicBlock:11 begin
+——⟶27  EmptyStmt
+   28  FOR_JR_NOCOND 25
+out Blocks :Block10 
+BasicBlock:11 end
+
+BasicBlock:12 begin
+——⟶29  ForStmt_1
+out Blocks :Block13 
+BasicBlock:12 end
+
+BasicBlock:13 begin
+——⟶30  FOR_Cond
+   31  FOR_JR_COND 34
+out Blocks :Block14 Block15 
+BasicBlock:13 end
+
+BasicBlock:14 begin
+——⟶32  EmptyStmt
+   33  FOR_JR_NOCOND 30
+out Blocks :Block13 
+BasicBlock:14 end
+
+BasicBlock:15 begin
+——⟶34  ForStmt_1
+out Blocks :Block16 
+BasicBlock:15 end
+
+BasicBlock:16 begin
+——⟶35  EmptyStmt
+   36  FOR_JR_NOCOND 35
+out Blocks :Block16 
+BasicBlock:16 end
+
+BasicBlock:17 begin
+——⟶37  ForStmt_1
+out Blocks :Block18 
+BasicBlock:17 end
+
+BasicBlock:18 begin
+——⟶38  EmptyStmt
+   39  FOR_JR_NOCOND 38
+out Blocks :Block18 
+BasicBlock:18 end
+
+BasicBlock:19 begin
+——⟶40  IF_Cond
+   41  IF_JR_COND 43
+out Blocks :Block20 Block21 
+BasicBlock:19 end
+
+BasicBlock:20 begin
+——⟶42  IF_JR_NOCOND 43
+out Blocks :Block21 
+BasicBlock:20 end
+
+BasicBlock:21 begin
+——⟶43  LValStmt
+   44  LValStmt
+   45  LValStmt
+   46  LValStmt
+out Blocks :Block22 
+BasicBlock:21 end
+
+BasicBlock:22 begin
+——⟶47  EmptyStmt
+   48  ReturnStmt
+out Blocks :
+BasicBlock:22 end
+
+}
 
 
 	; func:main
-define dso_local  @main() #0
+define dso_local  @main() #0 {
+instruction Count: 33
+BasicBlock:0 begin
+——⟶0  PrintfStmt
+   1  ConstDef
+   2  ConstDef
+   3  ConstDef
+   4  VarDef
+   5  VarDef
+   6  VarDef
+   7  IF_Cond
+   8  IF_JR_COND 10
+out Blocks :Block1 Block2 
+BasicBlock:0 end
+
+BasicBlock:1 begin
+——⟶9  LValStmt
+out Blocks :Block2 
+BasicBlock:1 end
+
+BasicBlock:2 begin
+——⟶10  PrintfStmt
+   11  IF_Cond
+   12  IF_JR_COND 14
+out Blocks :Block3 Block4 
+BasicBlock:2 end
+
+BasicBlock:3 begin
+——⟶13  VarDef
+out Blocks :Block4 
+BasicBlock:3 end
+
+BasicBlock:4 begin
+——⟶14  VarDef
+   15  VarDef
+   16  VarDef
+   17  LValStmt
+   18  LValStmt
+   19  VarDef
+   20  LValStmt
+   21  PrintfStmt
+   22  PrintfStmt
+   23  VarDef
+   24  LValStmt
+   25  PrintfStmt
+   26  EmptyStmt
+   27  PrintfStmt
+   28  PrintfStmt
+   29  PrintfStmt
+   30  PrintfStmt
+   31  PrintfStmt
+   32  ReturnStmt
+out Blocks :
+BasicBlock:4 end
+
+}
 
 

@@ -33,6 +33,7 @@ extern SymbolTable* symbolTable;
 
 //LLVM
 extern Module* module;
+extern int funcDefIdx;
 
 //error
 extern bool isError;

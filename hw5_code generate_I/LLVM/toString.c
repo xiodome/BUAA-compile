@@ -47,7 +47,7 @@ char* declareToString(int declareIdx) {
 }
 
 
-#define MAXSTRINGCONSTSTRINGSIZE 192
+#define MAXSTRINGCONSTSTRINGSIZE 256
 
 char* stringConstToString(int stringConstIdx) {
     StringConst* stringConst = module->stringConsts[stringConstIdx];
@@ -101,7 +101,7 @@ char* strTrans(char* string) {
 }
 
 
-#define MAXGLOBALVARSTRINGSIZE 96
+#define MAXGLOBALVARSTRINGSIZE 256
 
 char* globalVarToString(int globalVarIdx) {
     GlobalVar* globalVar = module->globalVars[globalVarIdx];
@@ -143,7 +143,7 @@ char* globalVarToString(int globalVarIdx) {
 }
 
 
-#define MAXSTATICVARSTRINGSIZE 96
+#define MAXSTATICVARSTRINGSIZE 256
 
 char* staticVarToString(int staticVarIdx) {
     StaticVar* staticVar = module->staticVars[staticVarIdx];

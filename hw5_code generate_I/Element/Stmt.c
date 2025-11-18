@@ -51,3 +51,17 @@ int processStmt(Node* Stmt) {
 
     return 0;
 }
+
+int LLVMStmt(Node* Stmt) {
+    if      (Stmt->children[0]->type == LValStmtNd)     LLVMLValStmt(Stmt->children[0]);
+    else if (Stmt->children[0]->type == EmptyStmtNd)    LLVMEmptyStmt(Stmt->children[0]);
+    else if (Stmt->children[0]->type == BlockStmtNd)    LLVMBlockStmt(Stmt->children[0]);
+    else if (Stmt->children[0]->type == IfStmtNd)       LLVMIfStmt(Stmt->children[0]);
+    else if (Stmt->children[0]->type == ForsStmtNd)     LLVMForsStmt(Stmt->children[0]);
+    else if (Stmt->children[0]->type == BreakStmtNd)    LLVMBreakStmt(Stmt->children[0]);
+    else if (Stmt->children[0]->type == ContinueStmtNd) LLVMContinueStmt(Stmt->children[0]);
+    else if (Stmt->children[0]->type == ReturnStmtNd)   LLVMReturnStmt(Stmt->children[0]);
+    else                                                LLVMPrintfStmt(Stmt->children[0]);
+
+    return 0;
+}

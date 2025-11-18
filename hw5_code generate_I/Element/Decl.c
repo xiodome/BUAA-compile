@@ -23,3 +23,9 @@ int processDecl(Node* Decl) {
     
     return 0;
 }
+
+int LLVMDecl(Node* Decl) {
+    if (Decl->children[0]->type == ConstDeclNd) LLVMConstDecl(Decl->children[0]);
+    else LLVMVarDecl(Decl->children[0]);   
+    return 0;
+}

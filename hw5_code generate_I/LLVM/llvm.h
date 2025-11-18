@@ -71,11 +71,28 @@ struct Instruction {
 };
 
 
+#define NO_JR 0     //不是跳转
+#define COND_JR 1   //条件跳转
+#define NOCOND_JR 2 //无条件跳转
+#define NO_LABEL -1
+#define MAXINSIDECONTENTSIZE 32
+typedef struct FuncInside FuncInside;
+struct FuncInside {
+    int index; //第几条
+    Node* node;
+    int isJR;
+    int label; //跳转到的index
+    char content[MAXINSIDECONTENTSIZE]; //存输出字符
+    int isEntry;    // 是否为入口语句
+};
+
 
 typedef struct BasicBlock BasicBlock; // 基本块
 struct BasicBlock {
-
-
+    int startIdx;               // 基本块的入口下标
+    int endIdx;                 // 基本块的结束下标
+    int nextBlock[2];           // 出度最多为 2， 指向流向的基本块下标
+    // startIdx <= Idx <= endIdx
     Instruction** instructions; // 基本块内指令
     int instructionsSize;
     int instructionsCapacity;
@@ -91,6 +108,10 @@ struct Function {
     int* functionArams;
 
     int functionAramIdx;        // 参数索引，当前最新的参数的下标
+
+    FuncInside** insides;
+    int insidesSize;
+    int insidesCapacity;
 
     BasicBlock** basicBlocks;   // 函数基本块
     int basicBlocksSize; 
@@ -122,9 +143,11 @@ struct Module {
 // llvm.c
 void LLVM();
 void fprintfLLVM();
+void fprintfInsides(int funcIdx);
 void freeLLVM();
 void freeFunctions();
 void freeBasicBlock(Function* function);
+void freeFunctionInsides(Function* function);
 
 
 // llvmTools.c
@@ -135,6 +158,12 @@ void addStringConst(int StringSize, char* String);
 void initialGlobalVars();
 void addStaticVar(int FuncDefIdx, int ntMapI, int ntMapJ);
 void initialFunctions();
+BasicBlock* addBasicBlock(int FuncIdx, int startIdx, int endIdx);
+FuncInside* addFuncInside(Node* node, int isJR, int label, char* content);
+void addFuncInsideLabel(FuncInside* inside, int label);
+void getBasicBlockEntry();
+void getBasicBlocks();
+void getBasicBlocksNextBlocks();
 
 
 //toSting.c

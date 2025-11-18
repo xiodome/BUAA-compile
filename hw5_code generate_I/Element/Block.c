@@ -35,3 +35,8 @@ int processBlock(Node* Block, bool needUpdateDepth) {
     
     return 0;
 }
+
+int LLVMBlock(Node* Block) {
+    for (int i = 1; Block->children[i]->type == BlockItemNd; i++) LLVMBlockItem(Block->children[i]);
+    return 0;
+}

@@ -51,3 +51,10 @@ int processVarDecl(Node* VarDecl) {
 
     return 0;
 }
+
+int LLVMVarDecl(Node* VarDecl) {
+    int i = 0;
+    for (; VarDecl->children[i]->type != VarDefNd; i++);
+    for (; i < VarDecl->childCount && VarDecl->children[i]->type == VarDefNd; i+=2) LLVMVarDef(VarDecl->children[i]);
+    return 0;
+}

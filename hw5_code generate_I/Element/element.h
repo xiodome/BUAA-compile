@@ -11,14 +11,17 @@ int processToken(Node* token, char* expectTkCode);
 //CompUnit.c
 void dealCompUnit(Node* CompUnit);
 int processCompUnit(Node* CompUnit);
+int LLVMCompUnit(Node* CompUnit);
 
 //Decl.c
 void dealDecl(Node* Decl);
 int processDecl(Node* Decl);
+int LLVMDecl(Node* Decl);
 
 //ConstDecl.c
 void dealConstDecl(Node* ConstDecl);
 int processConstDecl(Node* ConstDecl);
+int LLVMConstDecl(Node* ConstDecl);
 
 //Btype.c
 void dealBType(Node* Btype);
@@ -27,6 +30,7 @@ int processBType(Node* BType);
 //ConstDef.c
 void dealConstDef(Node* ConstDef);
 int processConstDef(Node* ConstDef, int NtTypeVal);
+int LLVMConstDef(Node* ConstDef);
 
 //ConstInitVal.c
 void dealConstInitVal(Node* ConstInitVal);
@@ -35,10 +39,12 @@ int processConstInitVal(Node* ConstInitVal, int* Values);
 //VarDecl.c
 void dealVarDecl(Node* VarDecl);
 int processVarDecl(Node* VarDecl);
+int LLVMVarDecl(Node* VarDecl);
 
 //VarDef.c
 void dealVarDef(Node* VarDef);
 int processVarDef(Node* VarDef, int NtTypeVal);
+int LLVMVarDef(Node* VarDef);
 
 //InitVal.c
 void dealInitVal(Node* InitVal);
@@ -47,10 +53,12 @@ int processInitVal(Node* InitVal, int** Values);
 //FuncDef.c
 void dealFuncDef(Node* FuncDef);
 int processFuncDef(Node* FuncDef);
+int LLVMFuncDef(Node* FuncDef);
 
 //MainFuncDef.c
 void dealMainFuncDef(Node* MainFuncDef);
 int processMainFuncDef(Node* MainFuncDef);
+int LLVMMainFuncDef(Node* MainFuncDef);
 
 //FuncType.c
 void dealFuncType(Node* FuncType);
@@ -67,50 +75,63 @@ int processFuncFParam(Node* FuncFRaram);
 //Block.c
 void dealBlock(Node* Block);
 int processBlock(Node* Block, bool needUpdateDepth);
+int LLVMBlock(Node* Block);
 
 //BlockItem.c
 void dealBlockItem(Node* BlockItem);
 int processBlockItem(Node* BlockItem);
+int LLVMBlockItem(Node* BlockItem);
 
 //Stmt.c
 void dealStmt(Node* Stmt);
 int processStmt(Node* Stmt);
+int LLVMStmt(Node* Stmt);
 
 //LValStmt.c
 void dealLValStmt(Node* LValStmt);
 int processLValStmt(Node* LValStmt);
+int LLVMLValStmt(Node* LValStmt);
 
 //EmptyStmt.c
 void dealEmptyStmt(Node* EmptyStmt);
 int processEmptyStmt(Node* EmptyStmt);
+int LLVMEmptyStmt(Node* EmptyStmt);
 
 //BlockStmt.c
 void dealBlockStmt(Node* BlockStmt);
 int processBlockStmt(Node* BlockStmt);
+int LLVMBlockStmt(Node* BlockStmt);
 
 //IfStmt.c
 void dealIfStmt(Node* IfStmt);
 int processIfStmt(Node* IfStmt);
+int LLVMIfStmt(Node* IfStmt);
 
 //ForsStmt.c
 void dealForsStmt(Node* ForsStmt);
 int processForsStmt(Node* ForsStmt);
+int LLVMForsStmt(Node* ForsStmt);
+int getForFormat(Node* ForsStmt);
 
 //BreakStmt.c
 void dealBreakStmt(Node* BreakStmt);
 int processBreakStmt(Node* BreakStmt);
+int LLVMBreakStmt(Node* BreakStmt);
 
 //ContinueStmt.c
 void dealContinueStmt(Node* ContinueStmt);
 int processContinueStmt(Node* ContinueStmt);
+int LLVMContinueStmt(Node* ContinueStmt);
 
 //ReturnStmt.c
 void dealReturnStmt(Node* ReturnStmt);
 int processReturnStmt(Node* ReturnStmt);
+int LLVMReturnStmt(Node* ReturnStmt);
 
 //PrintfStmt.c
 void dealPrintfStmt(Node* PrintfStmt);
 int processPrintfStmt(Node* PrintfStmt);
+int LLVMPrintfStmt(Node* PrintfStmt);
 
 //ForStmt.c
 void dealForStmt(Node* ForStmt);

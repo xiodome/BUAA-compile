@@ -34,9 +34,11 @@ int main() {
     }
 
     fclose(TESTFILE);
-    freeLexer();
-    freeParser();
-    freeSymbol();
+    freeLexer();    
+    freeParser();    
+    freeSymbol();    
+    freeLLVM();    
     freeError();
+    
     return 0;   
 }

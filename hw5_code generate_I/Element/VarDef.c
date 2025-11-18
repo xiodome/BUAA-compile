@@ -93,3 +93,8 @@ int processVarDef(Node* VarDef, int NtTypeVal) {
        
     return 0;
 }
+
+int LLVMVarDef(Node* VarDef) {
+    addFuncInside(VarDef, NO_JR, NO_LABEL, "VarDef");
+    return 0;
+}

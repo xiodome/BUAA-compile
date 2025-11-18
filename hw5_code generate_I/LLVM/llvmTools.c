@@ -51,7 +51,7 @@ Declare* newDeclare(int DeclareType, char* DeclareName, int DeclareAramsSize, in
         declare->declareAramsType = malloc(DeclareAramsSize * sizeof(int));
         for (int i = 0; i < DeclareAramsSize; i++) 
             declare->declareAramsType[i] = DeclareAramsType[i];
-    }    
+    } else declare->declareAramsType = NULL;
     return declare;
 }
 
@@ -66,7 +66,7 @@ void addStringConst(int StringSize, char* String) {
         stringConst->string = malloc(stringConst->stringSize * sizeof(char));
         memset(stringConst->string, 0, stringConst->stringSize);
         strcpy(stringConst->string, String);
-    }
+    } else stringConst->string = NULL;
 
     if (module->stringConstsSize >= stringConstsCapacity) {
         stringConstsCapacity *= 2;
@@ -97,7 +97,7 @@ void initialGlobalVars() {
             module->globalVars[i]->values = malloc(module->globalVars[i]->valuesSize * sizeof(int));
             for (int j = 0; j < module->globalVars[i]->valuesSize; j++) 
                 module->globalVars[i]->values[j] = symbolTable->globalVars[i]->value[j];
-        }       
+        } else module->globalVars[i]->values = NULL;
     }
 }
 
@@ -117,7 +117,7 @@ void addStaticVar(int FuncDefIdx, int ntMapI, int ntMapJ) {
         staticVar->values = malloc(staticVar->valuesSize * sizeof(int));
         for (int i = 0; i < staticVar->valuesSize; i++)
             staticVar->values[i] = nt->value[i];
-    }
+    } else staticVar->values = NULL;
 
     if (module->staticVarsSize >= staticVarsCapacity) {
         staticVarsCapacity *= 2;
@@ -148,19 +148,128 @@ void initialFunctions() {
                 module->functions[i]->functionArams[j] = 
                     (symbolTable->funcSymMap[i]->ntMap[0][j]->typeVal == INT) ?      LLVM__I32 :
                     (symbolTable->funcSymMap[i]->ntMap[0][j]->typeVal == INTARRAY) ? LLVM__I32_PTR : -1;
-        }
+        } else module->functions[i]->functionArams = NULL;
         module->functions[i]->functionAramIdx = 0; 
+
+        module->functions[i]->insidesCapacity = 128;
+        module->functions[i]->insidesSize = 0;
+        module->functions[i]->insides = malloc(128 * sizeof(FuncInside*));
+
         module->functions[i]->basicBlocksSize = 0;
-        module->functions[i]->basicBlocksCapacity = 8;
+        module->functions[i]->basicBlocksCapacity = 16;
         module->functions[i]->basicBlocks = malloc(module->functions[i]->basicBlocksCapacity * sizeof(BasicBlock*));              
     }
 }
 
-BasicBlock* newBasicBlock() {
+BasicBlock* addBasicBlock(int FuncIdx, int startIdx, int endIdx) {
     BasicBlock* basicBlock = malloc(sizeof(BasicBlock));
+    basicBlock->startIdx = startIdx;
+    basicBlock->endIdx = endIdx;
     basicBlock->instructionsSize = 0;
     basicBlock->instructionsCapacity = 32;
     basicBlock->instructions = malloc(basicBlock->instructionsCapacity * sizeof(Instruction*));
+    basicBlock->nextBlock[0] = -1;
+    basicBlock->nextBlock[1] = -1;
+
+    if (module->functions[FuncIdx]->basicBlocksSize >= module->functions[FuncIdx]->basicBlocksCapacity) {
+        module->functions[FuncIdx]->basicBlocksCapacity *= 2;
+        module->functions[FuncIdx]->basicBlocks = realloc(module->functions[FuncIdx]->basicBlocks, module->functions[FuncIdx]->basicBlocksCapacity * sizeof(BasicBlock*));
+        if (module->functions[FuncIdx]->basicBlocks == NULL) printf("basicBlocks Memory allocation failed!\n");
+    }
+
+    module->functions[FuncIdx]->basicBlocks[module->functions[FuncIdx]->basicBlocksSize] = basicBlock;
+    module->functions[FuncIdx]->basicBlocksSize++;
 
     return basicBlock;
+}
+
+FuncInside* addFuncInside(Node* node, int isJR, int label, char* content) {
+    FuncInside* inside = malloc(sizeof(FuncInside));
+    inside->index = module->functions[funcDefIdx]->insidesSize; // 从零开始
+    inside->node = malloc(sizeof(Node));
+    inside->node = node;
+    inside->isJR = isJR;
+    inside->label = label;
+    inside->isEntry = 0;
+
+    strcpy(inside->content, content);
+    
+    if (module->functions[funcDefIdx]->insidesSize >= module->functions[funcDefIdx]->insidesCapacity) {
+        module->functions[funcDefIdx]->insidesCapacity *= 2;
+        module->functions[funcDefIdx]->insides = realloc(module->functions[funcDefIdx]->insides, module->functions[funcDefIdx]->insidesCapacity * sizeof(FuncInside*));
+        if (module->functions[funcDefIdx]->insides == NULL) printf("funcInside Memory allocation failed!\n");
+    }
+
+    module->functions[funcDefIdx]->insides[module->functions[funcDefIdx]->insidesSize] = inside;
+    module->functions[funcDefIdx]->insidesSize++;
+
+    return inside;
+}
+
+void addFuncInsideLabel(FuncInside* inside, int label) {
+    if (inside->isJR != NO_JR) {
+        inside->label = label;
+        char temp[16];
+        memset(temp, 0, 16);
+        itoa(inside->label, temp, 10);
+        strcat(inside->content, " ");
+        strcat(inside->content, temp);
+    } else printf("NO_JR! SHOULD NOT HAVE LABEL! content:%s\n", inside->content);
+}
+
+void getBasicBlockEntry() {
+    for (int i = 0; i < module->functionsSize; i++) {
+        FuncInside** insides = module->functions[i]->insides;
+        for (int j = 0; j < module->functions[i]->insidesSize; j++) {
+            if (j == 0) insides[j]->isEntry = 1;  // 第一条语句
+            if (insides[j]->isJR != NO_JR) {
+                insides[insides[j]->label]->isEntry = 1;  // 跳转到的第一条语句
+                if (j != module->functions[i]->insidesSize - 1) insides[j + 1]->isEntry = 1; // 跳转语句之后的第一条语句
+            }
+        }
+    }
+}
+
+void getBasicBlocks() {
+    int EntryIdx;
+    for (int i = 0; i < module->functionsSize; i++) {
+        FuncInside** insides = module->functions[i]->insides;
+        EntryIdx = 0;
+        if (module->functions[i]->insidesSize == 1) addBasicBlock(i, 0, 0); // 只有一条指令的情况
+        for (int j = 1; j < module->functions[i]->insidesSize; j++) {   // 跳过最开始
+            if (insides[j]->isEntry) {
+                addBasicBlock(i, EntryIdx, j - 1);
+                EntryIdx = j;
+            } 
+            if (j == module->functions[i]->insidesSize - 1) addBasicBlock(i, EntryIdx, j);
+        }
+    }   
+}
+
+void getBasicBlocksNextBlocks() {
+    for (int i = 0; i < module->functionsSize; i++) {
+        FuncInside** insides = module->functions[i]->insides;
+        for (int j = 0; j < module->functions[i]->basicBlocksSize; j++) {
+            BasicBlock* basicBlock = module->functions[i]->basicBlocks[j];
+            if (insides[basicBlock->endIdx]->isJR == NO_JR && j != module->functions[i]->basicBlocksSize - 1)
+                basicBlock->nextBlock[0] = j + 1;   // 没有跳转，出度就是下一个基本块
+            else if (insides[basicBlock->endIdx]->isJR == NOCOND_JR) { // 无条件跳转
+                for (int k = 0; k < module->functions[i]->basicBlocksSize; k++) {
+                    if (module->functions[i]->basicBlocks[k]->startIdx == insides[basicBlock->endIdx]->label) {
+                        basicBlock->nextBlock[0] = k;
+                        break;
+                    }
+                }
+            } else { // 有条件跳转
+                int count = 0;
+                if (j != module->functions[i]->basicBlocksSize - 1) basicBlock->nextBlock[count++] = j + 1; // 条件不成立
+                for (int k = 0; k < module->functions[i]->basicBlocksSize; k++) {
+                    if (module->functions[i]->basicBlocks[k]->startIdx == insides[basicBlock->endIdx]->label) {
+                        if (k != basicBlock->nextBlock[0]) basicBlock->nextBlock[count] = k;
+                        break;
+                    }
+                }
+            }
+        }
+    }    
 }

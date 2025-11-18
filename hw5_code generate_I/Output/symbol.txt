@@ -1,48 +1,125 @@
-1 a ConstInt
-values: 8
-
-1 b ConstInt
-values: 56
-
-1 a1 IntArray
-values: {0, 0, 0}
-
-1 b1 IntArray
-values: {1, 2, 0}
-
-1 c ConstIntArray
-values: {0, 0}
-
-1 d ConstIntArray
-values: {1, 2, 3, 0, 0}
-
-1 e ConstInt
-values: 5
-
-1 func0 IntFunc
-1 func2 IntFunc
-1 func IntFunc
-2 x Int
+1 globalVar Int
 values: 0
 
-3 x StaticInt
+1 var6 Int
 values: 0
 
-4 x StaticInt
+1 globalVar1 Int
 values: 0
 
-5 a IntArray
+1 globalVar2 Int
+values: 0
+
+1 vec IntArray
+values: {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+
+1 vec1 IntArray
+values: {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+
+1 const0 ConstInt
+values: 0
+
+1 const12 ConstIntArray
+values: {1, 2}
+
+1 const3 ConstInt
+values: 3
+
+1 a Int
+values: 0
+
+1 continueFunc VoidFunc
+1 declareFunc VoidFunc
+1 shortPath IntFunc
+1 caculateFunc IntFunc
+1 sum IntFunc
+2 i Int
+values: 0
+
+11 var StaticInt
+values: 0
+
+11 vars StaticIntArray
+values: {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+
+11 var2 StaticInt
+values: 0
+
+11 var3 Int
+values: 0
+
+11 var4 Int
+values: 0
+
+11 var5 Int
+values: 0
+
+12 a Int
+values: 0
+
+12 sum StaticInt
+values: 0
+
+13 a Int
+values: 0
+
+13 b Int
+values: 0
+
+13 c IntArray
 values: {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
 
-6 b StaticIntArray
-values: {3, 0}
-
-6 b1 StaticInt
+13 i Int
 values: 0
 
-6 c1 StaticIntArray
+18 a IntArray
+values: {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+
+18 n Int
+values: 0
+
+18 sum1 Int
+values: 0
+
+18 i Int
+values: 0
+
+18 j Int
+values: 0
+
+32 c0 ConstInt
+values: 0
+
+32 c2 ConstIntArray
+values: {1, 2}
+
+32 c3 ConstInt
+values: 3
+
+32 c11 Int
+values: 0
+
+32 a Int
+values: 0
+
+32 b Int
+values: 0
+
+32 c IntArray
 values: {0, 0}
 
-6 c StaticIntArray
-values: {31, 0}
+32 sum1 Int
+values: 0
+
+32 ans Int
+values: 0
+
+33 c0 Int
+values: 0
+
+33 globalVar Int
+values: 0
+
+35 a Int
+values: 0
 

@@ -41,11 +41,11 @@ int processInitVal(Node* InitVal, int** Values) {
         processToken(InitVal->children[i++], "LBRACE");
         if (InitVal->children[i]->type == ExpNd) {
             processExp(InitVal->children[i++], Mode);
-            if (Mode[0] == CONSTEXP) Values[1][valueIdx++] = Mode[1];
+            if (Mode[0] == CONSTEXP && valueIdx < Values[0][1]) Values[1][valueIdx++] = Mode[1];
             while (strcmp(InitVal->children[i]->content, ",") == 0) {
                 processToken(InitVal->children[i++], "COMMA");
                 processExp(InitVal->children[i++], Mode);
-                if (Mode[0] == CONSTEXP) Values[1][valueIdx++] = Mode[1];
+                if (Mode[0] == CONSTEXP && valueIdx < Values[0][1]) Values[1][valueIdx++] = Mode[1];
             }
         }
         processToken(InitVal->children[i++], "RBRACE");

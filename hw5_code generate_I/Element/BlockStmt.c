@@ -15,3 +15,8 @@ int processBlockStmt(Node* BlockStmt) {
 
     return 0;
 }
+
+int LLVMBlockStmt(Node* BlockStmt) {
+    LLVMBlock(BlockStmt->children[0]);
+    return 0;
+}

@@ -23,3 +23,9 @@ int processBlockItem(Node* BlockItem) {
     else processStmt(BlockItem->children[0]);
     return 0;
 }
+
+int LLVMBlockItem(Node* BlockItem) {
+    if (BlockItem->children[0]->type == DeclNd) LLVMDecl(BlockItem->children[0]);
+    else LLVMStmt(BlockItem->children[0]);
+    return 0;
+}

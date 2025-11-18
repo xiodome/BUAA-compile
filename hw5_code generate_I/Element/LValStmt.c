@@ -43,3 +43,8 @@ int processLValStmt(Node* LValStmt) {
 
     return 0;
 }
+
+int LLVMLValStmt(Node* LValStmt) {
+    addFuncInside(LValStmt, NO_JR, NO_LABEL, "LValStmt");
+    return 0;
+}

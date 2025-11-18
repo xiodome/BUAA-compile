@@ -74,3 +74,9 @@ int processFuncDef(Node* FuncDef) {
 
     return 0;
 }
+
+
+int LLVMFuncDef(Node* FuncDef) {
+    LLVMBlock(FuncDef->children[FuncDef->childCount - 1]);
+    return 0;
+}

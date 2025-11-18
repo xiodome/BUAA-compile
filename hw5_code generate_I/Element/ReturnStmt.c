@@ -40,3 +40,8 @@ int processReturnStmt(Node* ReturnStmt) {
 
     return 0;
 }
+
+int LLVMReturnStmt(Node* ReturnStmt) {
+    addFuncInside(ReturnStmt, NO_JR, NO_LABEL, "ReturnStmt");
+    return 0;
+}

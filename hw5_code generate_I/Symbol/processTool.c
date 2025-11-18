@@ -38,7 +38,6 @@ Notation* newNotation(int TypeVal, char* Type, char* Name, int Size) {
     strcpy(notation->type, Type);
     strcpy(notation->name, Name);
     notation->funcFParamsCount = 0;
-    // 代码生成再搞
     notation->valueSize = Size;
     notation->value = malloc(Size * sizeof(int));
     for (int i = 0 ; i < Size; i++) notation->value[i] = 0;

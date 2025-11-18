@@ -45,3 +45,10 @@ int processConstDecl(Node* ConstDecl) {
 
     return 0;
 }
+
+int LLVMConstDecl(Node* ConstDecl) {
+    int i = 0;
+    for (; ConstDecl->children[i]->type != ConstDefNd; i++);
+    for (; i < ConstDecl->childCount && ConstDecl->children[i]->type == ConstDefNd; i+=2) LLVMConstDef(ConstDecl->children[i]);
+    return 0;
+}

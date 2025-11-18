@@ -76,3 +76,8 @@ int processConstDef(Node* ConstDef, int NtTypeVal) {
     free(Values);
     return 0;
 }
+
+int LLVMConstDef(Node* ConstDef) {
+    addFuncInside(ConstDef, NO_JR, NO_LABEL, "ConstDef");
+    return 0;
+}
