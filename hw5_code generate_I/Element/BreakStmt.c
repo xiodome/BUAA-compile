@@ -34,6 +34,6 @@ int processBreakStmt(Node* BreakStmt) {
 }
 
 int LLVMBreakStmt(Node* BreakStmt) {
-    addFuncInside(NULL, NOCOND_JR, NO_LABEL, "BREAK_JR_NOCOND");
+    addFuncInside(NULL, NOCOND_JR, NO_LABEL, "BREAK_JR_NOCOND", LLVM__BREAK_JR_NOCOND);
     return 0;
 }

@@ -34,6 +34,7 @@ struct Notation {
     int funcFParamsCount;               // 若为函数，要存形参个数(形参类型存在ntMap里面了)
     int valueSize;                      // 一般变量为 1，数组可能不为 1
     int* value;                         // 变量值
+    int isAllZero;                      // 是否为全零
 };
 
 #define MAXFUNCNAME 128

@@ -105,7 +105,6 @@ int processUnaryExp(Node* UnaryExp, int* Mode) {
         unaryExpType = processUnaryExp(UnaryExp->children[i++], Mode);
         
         if (Mode[0] == CONSTEXP) {
-            printf("UnaryOp:%d, Mode[1]:%d\n", Op, Mode[1]);
             if (Op == MINU) Mode[1] = -Mode[1]; // 取负
             else if(Op == PLUS) ;
             else printf("there shouldn't have NOT! From UnaryExp\n");

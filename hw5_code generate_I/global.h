@@ -34,6 +34,16 @@ extern SymbolTable* symbolTable;
 //LLVM
 extern Module* module;
 extern int funcDefIdx;
+extern int funcBasicBlockIdx;
+extern int funcDepth;
+
+struct INS_TV {
+    int type_Type[16];
+    int type_Size[16];
+    int value_Source[16];
+    int value_Index[16];
+};
+extern struct INS_TV TV;
 
 //error
 extern bool isError;

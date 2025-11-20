@@ -1,125 +1,42 @@
-1 globalVar Int
+1 c ConstInt
+values: 10
+
+1 x Int
 values: 0
 
-1 var6 Int
-values: 0
-
-1 globalVar1 Int
-values: 0
-
-1 globalVar2 Int
-values: 0
-
-1 vec IntArray
-values: {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
-
-1 vec1 IntArray
-values: {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
-
-1 const0 ConstInt
-values: 0
-
-1 const12 ConstIntArray
-values: {1, 2}
-
-1 const3 ConstInt
-values: 3
-
-1 a Int
-values: 0
-
-1 continueFunc VoidFunc
-1 declareFunc VoidFunc
-1 shortPath IntFunc
-1 caculateFunc IntFunc
-1 sum IntFunc
+1 f1 VoidFunc
+1 f2 IntFunc
+1 f3 VoidFunc
+1 f4 IntFunc
+1 f5 IntFunc
+1 f6 IntFunc
 2 i Int
 values: 0
 
-11 var StaticInt
+7 a Int
 values: 0
 
-11 vars StaticIntArray
-values: {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
-
-11 var2 StaticInt
+8 a Int
 values: 0
 
-11 var3 Int
+9 a Int
 values: 0
 
-11 var4 Int
+9 b Int
 values: 0
 
-11 var5 Int
-values: 0
-
-12 a Int
-values: 0
-
-12 sum StaticInt
+9 c Int
 values: 0
 
 13 a Int
 values: 0
 
-13 b Int
+15 i Int
 values: 0
 
-13 c IntArray
-values: {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
-
-13 i Int
+15 j Int
 values: 0
 
-18 a IntArray
-values: {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
-
-18 n Int
-values: 0
-
-18 sum1 Int
-values: 0
-
-18 i Int
-values: 0
-
-18 j Int
-values: 0
-
-32 c0 ConstInt
-values: 0
-
-32 c2 ConstIntArray
-values: {1, 2}
-
-32 c3 ConstInt
-values: 3
-
-32 c11 Int
-values: 0
-
-32 a Int
-values: 0
-
-32 b Int
-values: 0
-
-32 c IntArray
-values: {0, 0}
-
-32 sum1 Int
-values: 0
-
-32 ans Int
-values: 0
-
-33 c0 Int
-values: 0
-
-33 globalVar Int
-values: 0
-
-35 a Int
+15 k Int
 values: 0
 

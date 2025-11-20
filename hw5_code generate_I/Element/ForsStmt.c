@@ -69,13 +69,13 @@ int LLVMForsStmt(Node* ForsStmt) {
     int start, end;
 
     if (format & 4) { // 有 ForStmt_1
-        addFuncInside(ForsStmt->children[2], NO_JR, NO_LABEL, "ForStmt_1");
+        addFuncInside(ForsStmt->children[2], NO_JR, NO_LABEL, "ForStmt_1", LLVM__FOR_STMT_1);
     }
     if (format & 2) { // 有 Cond
         label2 = module->functions[funcDefIdx]->insidesSize;
         labelContinue = label2;
-        addFuncInside(ForsStmt->children[3 + format / 4], NO_JR, NO_LABEL, "FOR_Cond");    
-        FOR_JR1 = addFuncInside(NULL, COND_JR, NO_LABEL, "FOR_JR_COND");
+        addFuncInside(ForsStmt->children[3 + format / 4], NO_JR, NO_LABEL, "FOR_Cond", LLVM__FOR_COND);    
+        FOR_JR1 = addFuncInside(NULL, COND_JR, NO_LABEL, "FOR_JR_COND", LLVM__FOR_JR_COND);
     } else label2 = module->functions[funcDefIdx]->insidesSize;
 
     start = module->functions[funcDefIdx]->insidesSize;
@@ -85,10 +85,10 @@ int LLVMForsStmt(Node* ForsStmt) {
 
     if (format & 1) { // 有 ForStmt_2
         labelContinue = module->functions[funcDefIdx]->insidesSize;
-        addFuncInside(ForsStmt->children[4 + format / 3], NO_JR, NO_LABEL, "ForStmt_2");
+        addFuncInside(ForsStmt->children[4 + format / 3], NO_JR, NO_LABEL, "ForStmt_2", LLVM__FOR_STMT_2);
     }
 
-    FOR_JR2 = addFuncInside(NULL, NOCOND_JR, NO_LABEL, "FOR_JR_NOCOND");
+    FOR_JR2 = addFuncInside(NULL, NOCOND_JR, NO_LABEL, "FOR_JR_NOCOND", LLVM__FOR_JR_NOCOND);
     label1 = module->functions[funcDefIdx]->insidesSize;
     
     if (FOR_JR1) addFuncInsideLabel(FOR_JR1, label1);

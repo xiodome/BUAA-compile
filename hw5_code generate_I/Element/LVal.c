@@ -65,3 +65,49 @@ int processLVal(Node* LVal, int* Mode) { // 返回调用的类型
 
     return varTypeVal;
 }
+
+int LLVMLVal(Node* LVal, int* Mode) {
+    int mode[2];
+    int flag = 0;
+    int size;
+    for (int i = module->varStack->head; i>=0; i--) {
+        VarsStackElement* e = module->varStack->stack[i];
+        if (e->type == -1) continue;
+        Notation* nt = symbolTable->funcSymMap[funcDefIdx]->ntMap[e->ntMapI][e->ntMapJ];
+        size = nt->valueSize;
+        if (strcmp(LVal->children[0]->content, nt->name) == 0) {
+            mode[0] = (e->type == 1) ? SOURCE_STATIC : SOURCE_LOCAL; 
+            mode[1] = e->varNum;
+            flag = 1;
+            break;
+        }
+    }
+    if (flag == 0) {
+        for (int i = module->globalVarsSize - 1; i>=0; i--) {
+            if (strcmp(LVal->children[0]->content, module->globalVars[i]->varName) == 0) {
+                mode[0] = SOURCE_GLOBAL; mode[1] = i;
+                break;
+            }
+        }
+    }
+    Mode[0] = mode[0]; Mode[1] = mode[1];
+
+    if (LVal->childCount > 1) {
+        LLVMExp(LVal->children[2], Mode);
+        // %e = getelementptr [size x i32], [size x i32]* %x, i32 0, i32 i
+        int aram_e = module->functions[funcDefIdx]->functionAramIdx++;
+        TV.type_Type[0] = TV.type_Type[1] = LLVM__I32_ARRAY;
+        TV.type_Size[0] = TV.type_Size[1] = size;  
+        TV.type_Type[2] = TV.type_Type[3] = LLVM__I32; 
+        TV.type_Size[2] = TV.type_Size[3] = 1;
+        TV.value_Source[0] = SOURCE_LOCAL; TV.value_Index[0] = aram_e; 
+        TV.value_Source[1] = mode[0]; TV.value_Index[1] = mode[1];
+        TV.value_Source[2] = SOURCE_CONSTNUM; TV.value_Index[2] = 0;
+        TV.value_Source[3] = Mode[0]; TV.value_Index[3] = Mode[1];
+        Instruction* instruction = newInstrution(LLVM__GETELEMENTPTR, INS_FIRST_FORM, 4, 4, INS_NO_COND, LLVM__inbounds, NULL);
+        addInstructionToBasicBlock(module->functions[funcDefIdx]->basicBlocks[funcBasicBlockIdx], instruction);
+
+        Mode[0] = SOURCE_LOCAL; Mode[1] = aram_e;
+    }
+    return 0;
+}

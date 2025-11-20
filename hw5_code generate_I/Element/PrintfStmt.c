@@ -68,6 +68,6 @@ int processPrintfStmt(Node* PrintfStmt) {
 }
 
 int LLVMPrintfStmt(Node* PrintfStmt) {
-    addFuncInside(PrintfStmt, NO_JR, NO_LABEL, "PrintfStmt");
+    addFuncInside(PrintfStmt, NO_JR, NO_LABEL, "PrintfStmt", LLVM__PRINTFSTMT);
     return 0;
 }

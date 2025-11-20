@@ -34,6 +34,6 @@ int processContinueStmt(Node* ContinueStmt){
 }
 
 int LLVMContinueStmt(Node* ContinueStmt) {
-    addFuncInside(NULL, NOCOND_JR, NO_LABEL, "CONTINUE_JR_NOCOND");
+    addFuncInside(NULL, NOCOND_JR, NO_LABEL, "CONTINUE_JR_NOCOND", LLVM__CONTINUE_JR_NOCOND);
     return 0;
 }

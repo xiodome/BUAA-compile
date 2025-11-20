@@ -55,16 +55,16 @@ int LLVMIfStmt(Node* IfStmt) {
     FuncInside* IF_JR2 = NULL;
 
     for (; IfStmt->children[i]->type != CondNd; i++);
-    addFuncInside(IfStmt->children[i], NO_JR, NO_LABEL, "IF_Cond");
+    addFuncInside(IfStmt->children[i], NO_JR, NO_LABEL, "IF_Cond", LLVM__IF_COND);
     
-    IF_JR1 = addFuncInside(NULL, COND_JR, NO_LABEL, "IF_JR_COND");
+    IF_JR1 = addFuncInside(NULL, COND_JR, NO_LABEL, "IF_JR_COND", LLVM__IF_JR_COND);
     for (; IfStmt->children[i]->type != StmtNd; i++);
-    LLVMStmt(IfStmt->children[i]);
+    LLVMStmt(IfStmt->children[i++]);
     label1 = module->functions[funcDefIdx]->insidesSize;
 
-    if (i + 1 != IfStmt->childCount) { // 有else
+    if (i != IfStmt->childCount) { // 有else
         label1++;
-        IF_JR2 = addFuncInside(NULL, NOCOND_JR, NO_LABEL, "IF_JR_NOCOND");
+        IF_JR2 = addFuncInside(NULL, NOCOND_JR, NO_LABEL, "IF_JR_NOCOND", LLVM__IF_JR_NOCOND);
         for (; IfStmt->children[i]->type != StmtNd; i++);
         LLVMStmt(IfStmt->children[i]);
         label2 = module->functions[funcDefIdx]->insidesSize;

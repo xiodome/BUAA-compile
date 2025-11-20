@@ -75,7 +75,12 @@ int processConstDef(Node* ConstDef, int NtTypeVal) {
             map = symbolTable->funcSymMap[symbolTable->functionDefSize - 1];
             nt = map->ntMap[map->nowDepth][map->mapColSize[map->nowDepth] - 1];
         }
-        for (int i = 0; i < size; i++) nt->value[i] = Values[i];
+        int isAllzero = 1;
+        for (int i = 0; i < size; i++) {
+            if (Values[i]) isAllzero = 0; 
+            nt->value[i] = Values[i];
+        }
+        nt->isAllZero = isAllzero;
     }
 
     free(Values);
@@ -83,6 +88,6 @@ int processConstDef(Node* ConstDef, int NtTypeVal) {
 }
 
 int LLVMConstDef(Node* ConstDef) {
-    addFuncInside(ConstDef, NO_JR, NO_LABEL, "ConstDef");
+    addFuncInside(ConstDef, NO_JR, NO_LABEL, "ConstDef", LLVM__CONSTDEF);
     return 0;
 }

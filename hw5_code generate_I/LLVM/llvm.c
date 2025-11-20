@@ -16,6 +16,10 @@ void LLVM() {
     getBasicBlockEntry();
     getBasicBlocks();
     getBasicBlocksNextBlocks();
+    printf("LLVM Part.1 finished!\n");
+
+    LLVMGenerate();
+    printf("LLVM Part.2 finished!\n");
 
     fprintfLLVM();
 }
@@ -23,38 +27,43 @@ void LLVM() {
 /*
  *D:\\Workspace\\github\\BUAA-compile\\hw5_code generate_I\\Output\\
  */
+char* temp;
 void fprintfLLVM() {
     LLVM_IR = fopen("D:\\Workspace\\github\\BUAA-compile\\hw5_code generate_I\\Output\\llvm_ir.txt", "w");
     
     if (module->declaresSize)
         fprintf(LLVM_IR, "\t; declares:\n");
     for (int i = 0; i < module->declaresSize; i++) 
-        fprintf(LLVM_IR, "%s\n", declareToString(i));
+        {fprintf(LLVM_IR, "%s\n", temp = declareToString(i)); free(temp);}
     
     if (module->stringConstsSize)
         fprintf(LLVM_IR, "\n\t; stringConsts:\n");
     for (int i = 0; i < module->stringConstsSize; i++)
-        fprintf(LLVM_IR, "%s\n", stringConstToString(i));
+        {fprintf(LLVM_IR, "%s\n", temp = stringConstToString(i)); free(temp);}
     
     if (module->globalVarsSize)
         fprintf(LLVM_IR, "\n\t; globalVars:\n");
     for (int i = 0; i < module->globalVarsSize; i++)
-        fprintf(LLVM_IR, "%s\n", globalVarToString(i));
+        {fprintf(LLVM_IR, "%s\n", temp = globalVarToString(i)); free(temp);}
     
     if (module->staticVarsSize)
         fprintf(LLVM_IR, "\n\t; staticVars:\n");
     for (int i = 0; i < module->staticVarsSize; i++)
-        fprintf(LLVM_IR, "%s\n", staticVarToString(i));
+        {fprintf(LLVM_IR, "%s\n", temp = staticVarToString(i)); free(temp);}
 
     fprintf(LLVM_IR, "\n\n");
     for (int i = 0; i < module->functionsSize; i++) {
         fprintf(LLVM_IR, "\t; func:%s\n", module->functions[i]->functionName); 
-        fprintf(LLVM_IR, "%s", functionToString(i));
+        {fprintf(LLVM_IR, "%s", temp = functionToString(i)); free(temp);}
 
         fprintf(LLVM_IR, " {\n"); 
         fprintfInsides(i);
+        fprintfLevelQueue(i);
         fprintf(LLVM_IR, "}\n"); 
 
+        fprintf(LLVM_IR, "----------Instructions----------\n");
+        fprintfInstructions(i);
+        fprintf(LLVM_IR, "***************END***************\n");
         fprintf(LLVM_IR, "\n\n"); 
     }
     
@@ -89,6 +98,33 @@ void fprintfInsides(int funcIdx) {
     }
 }
 */
+
+void fprintfLevelQueue(int funcIdx) {
+    int size = module->functions[funcIdx]->functionLevelQueueEnd;
+    for (int i = 0; i < size; i++) {
+        if (module->functions[funcIdx]->functionLevelQueue[1][i] == STACK_LEVEL_IN) fprintf(LLVM_IR, "IN: ");
+        else fprintf(LLVM_IR, "OUT: ");
+        int idx = module->functions[funcIdx]->functionLevelQueue[0][i];
+        if (idx >= 0) fprintf(LLVM_IR, "%d  %s\n", idx, module->functions[funcIdx]->insides[idx]->content);
+        else fprintf(LLVM_IR, "%d\n", idx);
+    }
+}
+
+void fprintfInstructions(int funcIdx) {
+    //printf("funcName:%s\n",module->functions[funcIdx]->functionName);
+    for (int i = 0; i < module->functions[funcIdx]->basicBlocksSize; i++) {
+        fprintf(LLVM_IR, "BasicBlock:%d begin\n", i);
+        if (module->functions[funcIdx]->basicBlocks[i]->labelNum != BASIC_BLOCK_NO_LABEL)
+            fprintf(LLVM_IR, "%d:\n", module->functions[funcIdx]->basicBlocks[i]->labelNum);
+        for (int j = 0; j < module->functions[funcIdx]->basicBlocks[i]->instructionsSize; j++) {
+            Instruction* instruction = module->functions[funcIdx]->basicBlocks[i]->instructions[j];
+            //printf("    %s\n", instructionToString(instruction));
+            fprintf(LLVM_IR, "    %s\n", temp = instructionToString(instruction));
+            free(temp);
+        }
+        fprintf(LLVM_IR, "BasicBlock:%d end\n\n", i);
+    }
+}
 
 void freeLLVM() {
     
@@ -131,6 +167,9 @@ void freeFunctions() {
         free(module->functions[i]->functionArams);
         freeFunctionInsides(module->functions[i]);        
         freeBasicBlock(module->functions[i]);
+        free(module->functions[i]->functionLevelQueue[0]);
+        free(module->functions[i]->functionLevelQueue[1]);
+        free(module->functions[i]->functionLevelQueue);
         free(module->functions[i]);
     }
     free(module->functions);

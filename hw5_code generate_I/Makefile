@@ -1,12 +1,12 @@
 CC = gcc
 CFLAGS = -g -Wall -I. -I..
-SRC = compiler.c 												\
-	  $(wildcard Element/*.c)									\
-	  Lexer/lexer.c Lexer/skip.c 								\
-	  Parser/parser.c Parser/dealTool.c Parser/chooseType.c		\
-	  Symbol/symbol.c Symbol/processTool.c                      \
-	  LLVM/llvm.c LLVM/llvmTools.c LLVM/toString.c				\
-	  Error/error.c												\
+SRC = compiler.c 																	\
+	  $(wildcard Element/*.c)														\
+	  Lexer/lexer.c Lexer/skip.c 													\
+	  Parser/parser.c Parser/dealTool.c Parser/chooseType.c							\
+	  Symbol/symbol.c Symbol/processTool.c                      					\
+	  LLVM/llvm.c LLVM/llvmTools.c LLVM/toString.c LLVM/llvmGenerate.c				\
+	  Error/error.c																	\
 
 OBJ = $(SRC:.c=.o)
 TARGET = Compiler.exe

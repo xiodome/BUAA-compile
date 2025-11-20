@@ -22,6 +22,8 @@ void initialModule() {
     module->staticVars = malloc(staticVarsCapacity * sizeof(StaticVar*));
 
     initialFunctions();
+
+    initialVarsStack();
 }
 
 void initialDeclares() {
@@ -55,16 +57,23 @@ Declare* newDeclare(int DeclareType, char* DeclareName, int DeclareAramsSize, in
     return declare;
 }
 
-void addStringConst(int StringSize, char* String) {
+void addStringConst(char* String) {
     StringConst* stringConst = malloc(sizeof(StringConst));
     stringConst->stringModifier = LLVM__private__unnamed_addr__constant;
     stringConst->stringNameCount = stringNameCount++;
-    stringConst->stringType = LLVM__I8_PTR;
-    stringConst->stringSize = StringSize;
-    stringConst->string = NULL;
+    stringConst->stringType = LLVM__I8_ARRAY;
+
+    stringConst->stringSize = strlen(String) + 1; // 末尾加 \0
+    for (int i = 0; i < strlen(String) - 1; i++) {  // \n 算一个
+        if (String[i] == '\\' && String[i + 1] == 'n') {
+            stringConst->stringSize--;
+            i++;
+        }
+    }   
+
     if (stringConst->stringSize) {
-        stringConst->string = malloc(stringConst->stringSize * sizeof(char));
-        memset(stringConst->string, 0, stringConst->stringSize);
+        stringConst->string = malloc((stringConst->stringSize + 8) * sizeof(char));
+        memset(stringConst->string, 0, stringConst->stringSize + 8);
         strcpy(stringConst->string, String);
     } else stringConst->string = NULL;
 
@@ -91,33 +100,38 @@ void initialGlobalVars() {
         strcpy(module->globalVars[i]->varName, symbolTable->globalVars[i]->name);
         module->globalVars[i]->varType = 
             (symbolTable->globalVars[i]->typeVal == CONSTINT       || symbolTable->globalVars[i]->typeVal ==  STATICINT      || symbolTable->globalVars[i]->typeVal == INT)      ? LLVM__I32 :
-            (symbolTable->globalVars[i]->typeVal == CONSTINTARRAY  || symbolTable->globalVars[i]->typeVal ==  STATICINTARRAY || symbolTable->globalVars[i]->typeVal == INTARRAY) ? LLVM__I32_PTR : -1;
+            (symbolTable->globalVars[i]->typeVal == CONSTINTARRAY  || symbolTable->globalVars[i]->typeVal ==  STATICINTARRAY || symbolTable->globalVars[i]->typeVal == INTARRAY) ? LLVM__I32_ARRAY : -1;
         module->globalVars[i]->valuesSize = symbolTable->globalVars[i]->valueSize;
         if (module->globalVars[i]->valuesSize) {
             module->globalVars[i]->values = malloc(module->globalVars[i]->valuesSize * sizeof(int));
             for (int j = 0; j < module->globalVars[i]->valuesSize; j++) 
                 module->globalVars[i]->values[j] = symbolTable->globalVars[i]->value[j];
         } else module->globalVars[i]->values = NULL;
+        module->globalVars[i]->isAllzero = symbolTable->globalVars[i]->isAllZero;
     }
 }
 
 void addStaticVar(int FuncDefIdx, int ntMapI, int ntMapJ) {
     StaticVar* staticVar = malloc(sizeof(StaticVar));
     staticVar->varModifier = LLVM__internal__global;
-    strcpy(staticVar->funcName, symbolTable->functionDefs[FuncDefIdx]->name);
+
+    //strcpy(staticVar->funcName, symbolTable->functionDefs[FuncDefIdx]->name);
+    //staticVar->depth = ntMapI;
     Notation* nt = symbolTable->funcSymMap[FuncDefIdx]->ntMap[ntMapI][ntMapJ];
-    strcpy(staticVar->varName, nt->name);
-    staticVar->depth = ntMapI;
+    char temp[300];
+    sprintf(temp, "%s.%s.%d", symbolTable->functionDefs[FuncDefIdx]->name, nt->name, ntMapI);
+    strcpy(staticVar->varName, temp);
+
     staticVar->varType = 
         (nt->typeVal ==  STATICINT)      ? LLVM__I32 :
-        (nt->typeVal ==  STATICINTARRAY) ? LLVM__I32_PTR : -1;
+        (nt->typeVal ==  STATICINTARRAY) ? LLVM__I32_ARRAY : -1;
     staticVar->valuesSize = nt->valueSize;
-    staticVar->values = NULL;
     if (staticVar->valuesSize) {
         staticVar->values = malloc(staticVar->valuesSize * sizeof(int));
         for (int i = 0; i < staticVar->valuesSize; i++)
             staticVar->values[i] = nt->value[i];
     } else staticVar->values = NULL;
+    staticVar->isAllzero = nt->isAllZero;
 
     if (module->staticVarsSize >= staticVarsCapacity) {
         staticVarsCapacity *= 2;
@@ -157,7 +171,13 @@ void initialFunctions() {
 
         module->functions[i]->basicBlocksSize = 0;
         module->functions[i]->basicBlocksCapacity = 16;
-        module->functions[i]->basicBlocks = malloc(module->functions[i]->basicBlocksCapacity * sizeof(BasicBlock*));              
+        module->functions[i]->basicBlocks = malloc(module->functions[i]->basicBlocksCapacity * sizeof(BasicBlock*));   
+        
+        module->functions[i]->functionLevelQueue = malloc(2 * sizeof(int *));
+        module->functions[i]->functionLevelQueue[0] = malloc(MAXFUNCTIONLEVELSIZE * 2 * sizeof(int));
+        module->functions[i]->functionLevelQueue[1] = malloc(MAXFUNCTIONLEVELSIZE * 2 * sizeof(int));
+        module->functions[i]->functionLevelQueueBegin = 0;
+        module->functions[i]->functionLevelQueueEnd = 0;
     }
 }
 
@@ -165,11 +185,15 @@ BasicBlock* addBasicBlock(int FuncIdx, int startIdx, int endIdx) {
     BasicBlock* basicBlock = malloc(sizeof(BasicBlock));
     basicBlock->startIdx = startIdx;
     basicBlock->endIdx = endIdx;
+
     basicBlock->instructionsSize = 0;
-    basicBlock->instructionsCapacity = 32;
+    basicBlock->instructionsCapacity = 64;
     basicBlock->instructions = malloc(basicBlock->instructionsCapacity * sizeof(Instruction*));
+
     basicBlock->nextBlock[0] = -1;
     basicBlock->nextBlock[1] = -1;
+
+    basicBlock->labelNum = BASIC_BLOCK_NO_LABEL;    // 默认不需要标签
 
     if (module->functions[FuncIdx]->basicBlocksSize >= module->functions[FuncIdx]->basicBlocksCapacity) {
         module->functions[FuncIdx]->basicBlocksCapacity *= 2;
@@ -183,7 +207,7 @@ BasicBlock* addBasicBlock(int FuncIdx, int startIdx, int endIdx) {
     return basicBlock;
 }
 
-FuncInside* addFuncInside(Node* node, int isJR, int label, char* content) {
+FuncInside* addFuncInside(Node* node, int isJR, int label, char* content, int typeVal) {
     FuncInside* inside = malloc(sizeof(FuncInside));
     inside->index = module->functions[funcDefIdx]->insidesSize; // 从零开始
     inside->node = malloc(sizeof(Node));
@@ -191,6 +215,7 @@ FuncInside* addFuncInside(Node* node, int isJR, int label, char* content) {
     inside->isJR = isJR;
     inside->label = label;
     inside->isEntry = 0;
+    inside->typeVal = typeVal;
 
     strcpy(inside->content, content);
     
@@ -223,6 +248,7 @@ void getBasicBlockEntry() {
         for (int j = 0; j < module->functions[i]->insidesSize; j++) {
             if (j == 0) insides[j]->isEntry = 1;  // 第一条语句
             if (insides[j]->isJR != NO_JR) {
+                if (insides[j]->label >= module->functions[i]->insidesSize) continue;
                 insides[insides[j]->label]->isEntry = 1;  // 跳转到的第一条语句
                 if (j != module->functions[i]->insidesSize - 1) insides[j + 1]->isEntry = 1; // 跳转语句之后的第一条语句
             }
@@ -272,4 +298,85 @@ void getBasicBlocksNextBlocks() {
             }
         }
     }    
+}
+
+
+void initialVarsStack() {
+    module->varStack = malloc(sizeof(VarsStack));
+    module->varStack->head = -1;    // 初始栈顶为-1
+    module->varStack->levelIndexHead = -1;
+    module->varStack->levelIndexStack = malloc(MAXFUNCTIONLEVELSIZE * sizeof(int));
+    module->varStack->stack = malloc(MAXVARSSTACKSIZE * sizeof(VarsStackElement*));
+}
+
+VarsStackElement* newVarsStackElement(int ntMapI, int ntMapJ, int varNum, int type) {
+    VarsStackElement* new = malloc(sizeof(VarsStackElement));
+    new->ntMapI = ntMapI;
+    new->ntMapJ = ntMapJ;
+    new->varNum = varNum;
+    new->type = type;
+    return new;
+}
+
+void pushStack(int ntMapI, int ntMapJ, int type, int varNum) { // 入栈
+    //printf("    IN STACK!\n");
+    if (ntMapI == -1 && ntMapJ == -1) { // 此时作为层级标志
+        module->varStack->head++;
+        module->varStack->stack[module->varStack->head] = newVarsStackElement(-1, -1, -1, -1);
+        module->varStack->levelIndexHead++;
+        module->varStack->levelIndexStack[module->varStack->levelIndexHead] = module->varStack->head;
+
+        funcDepth++;    //层级数自增
+    } else {    // 此时是真的局部变量
+        module->varStack->head++;
+        module->varStack->stack[module->varStack->head] = newVarsStackElement(ntMapI, ntMapJ, varNum, type);
+    }
+}
+
+void popStack() { // 出栈(一个层级一起出)
+    //printf("    OUT STACK!\n");
+    for (; module->varStack->head >= module->varStack->levelIndexStack[module->varStack->levelIndexHead]; module->varStack->head--) {
+        free(module->varStack->stack[module->varStack->head]);
+    }
+    module->varStack->levelIndexStack[module->varStack->levelIndexHead] = 0;
+    module->varStack->levelIndexHead--;
+
+    // 层级数减少
+    funcDepth--;
+}
+
+
+void addInstructionToBasicBlock(BasicBlock* basicBlock, Instruction* instruction) {
+    if (basicBlock->instructionsSize >= basicBlock->instructionsCapacity) {
+        basicBlock->instructionsCapacity *= 2;
+        basicBlock->instructions = realloc(basicBlock->instructions, basicBlock->instructionsCapacity * sizeof(Instruction*));
+        if (basicBlock->instructions == NULL) printf("Instructions Memory allocation failed!\n");
+    }
+
+    basicBlock->instructions[basicBlock->instructionsSize++] = instruction;
+}
+
+Instruction* newInstrution(int opCode, int form, int typesSize, int valuesSize, int cond, int modifier, char* extra) {
+    Instruction* instruction = malloc(sizeof(Instruction));
+    instruction->opCode = opCode;
+    instruction->form = form;
+    instruction->typesSize = typesSize;
+    for (int i = 0; i < typesSize; i++) {
+        instruction->type_Type[i] = TV.type_Type[i];
+        instruction->type_Size[i] = TV.type_Size[i];
+        //printf("type_0:%d type_1:%d\n",instruction->type_Type[i], instruction->type_Size[i]);
+    }
+
+    instruction->valuesSize = valuesSize;
+    for (int i = 0; i < instruction->valuesSize; i++) {
+        instruction->value_Source[i] = TV.value_Source[i];
+        instruction->value_Index[i] = TV.value_Index[i];
+        //printf("values_0:%d values_1:%d\n",instruction->value_Source[i], instruction->value_Index[i]);
+    }
+
+    instruction->cond = cond; 
+    instruction->modifier = modifier;
+    if (extra) strcpy(instruction->extra, extra);
+
+    return instruction;
 }

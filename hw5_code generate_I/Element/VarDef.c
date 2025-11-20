@@ -87,7 +87,12 @@ int processVarDef(Node* VarDef, int NtTypeVal) {
             map = symbolTable->funcSymMap[symbolTable->functionDefSize - 1];
             nt = map->ntMap[map->nowDepth][map->mapColSize[map->nowDepth] - 1];
         }
-        for (int i = 0; i < size; i++) nt->value[i] = value[1][i];
+        int isAllzero = 1;
+        for (int i = 0; i < size; i++) {
+            if (value[1][i]) isAllzero = 0; 
+            nt->value[i] = value[1][i];
+        }
+        nt->isAllZero = isAllzero;
     }
 
     free(value[0]);
@@ -100,8 +105,7 @@ int processVarDef(Node* VarDef, int NtTypeVal) {
 int LLVMVarDef(Node* VarDef) {
     Notation* nt = symbolTable->funcSymMap[funcDefIdx]->ntMap[VarDef->locate[0]][VarDef->locate[1]];
     if (nt->typeVal == STATICINT || nt->typeVal == STATICINTARRAY) {
-        addStaticVar(funcDefIdx, VarDef->locate[0], VarDef->locate[1]);
-        addFuncInside(VarDef, NO_JR, NO_LABEL, "StaticVarDef");
-    } else addFuncInside(VarDef, NO_JR, NO_LABEL, "VarDef");
+        addFuncInside(VarDef, NO_JR, NO_LABEL, "StaticVarDef", LLVM__STATICVARDEF);
+    } else addFuncInside(VarDef, NO_JR, NO_LABEL, "VarDef", LLVM__VARDEF);
     return 0;
 }

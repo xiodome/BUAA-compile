@@ -9,7 +9,8 @@ static char LLVM_TYPE_map[8][8] = {
     "i32*", // 1:LLVM__I32_PTR
     "i8",   // 2:LLVM__I8
     "i8*",  // 3:LLVM__I8_PTR
-    "void"  // 4:LLVM_VOID
+    "void", // 4:LLVM_VOID
+    "i64"   // 5:LLVM_I64
 };
 
 static char LLVM_MODIFIER_map[8][32] = {
@@ -17,7 +18,43 @@ static char LLVM_MODIFIER_map[8][32] = {
     "dso_local constant",           // 1:LLVM__dso_local__constant
     "dso_local global",             // 2:LLVM__dso_local__global
     "internal global",              // 3:LLVM__internal__global
-    "private unnamed_addr constant" // 4:LLVM__private__unnamed_addr__constant
+    "private unnamed_addr constant",// 4:LLVM__private__unnamed_addr__constant
+    "inbounds"                      // 5:LLVM__inbounds
+};
+
+static char LLVM_INSTRUCTION_map[24][16] = {
+    "add",
+    "sub",
+    "mul",
+    "div",
+    "rem",
+    "icmp",
+    "not",
+    "or",
+    "and",
+    "call",
+    "load",
+    "store",
+    "alloca",
+    "getelementptr",
+    "br",
+    "ret",
+    "label",
+    "exp",
+    "eqexp"
+};
+
+static char LLVM_COND_map[12][4] = {
+    "eq",
+    "ne",
+    "ugt",
+    "uge",
+    "ult",
+    "ule",
+    "sgt",
+    "sge",
+    "slt",
+    "sle"
 };
 
 #define MAXTEMPSTRSIZE 16
@@ -69,7 +106,7 @@ char* stringConstToString(int stringConstIdx) {
     strcat(string, tempStr);
     
     strcat(string, " x ");
-    strcat(string, LLVM_TYPE_map[stringConst->stringType]);
+    strcat(string, LLVM_TYPE_map[LLVM__I8]);
     strcat(string, "] c\"");
 
     strcat(string, strTrans(stringConst->string));
@@ -83,11 +120,11 @@ char* stringConstToString(int stringConstIdx) {
 // 处理为输出的字符串(\n变\0A，末尾加\00)
 char* strTrans(char* string) {
     int length = strlen(string);
-    char* outString = malloc((length / 2 * 3 + 8) * sizeof(char)); // 全为\n的情况
+    char* outString = malloc((length / 2 * 3 + 10) * sizeof(char)); // 全为\n的情况
     memset(outString, 0, length / 2 * 3 + 8);
     int outIdx = 0;
-    for (int i = 0; i < length - 1; i++) {
-        if (string[i] == '\\' && string[i + 1] == 'n') {
+    for (int i = 0; i < length; i++) {
+        if (i < length - 1 && string[i] == '\\' && string[i + 1] == 'n') {
             outString[outIdx++] = '\\';
             outString[outIdx++] = '0';
             outString[outIdx++] = 'A';
@@ -120,21 +157,25 @@ char* globalVarToString(int globalVarIdx) {
         strcat(string, " ");
         itoa(globalVar->values[0], tempStr, 10);
         strcat(string, tempStr);
-    } else if (globalVar->varType == LLVM__I32_PTR) {
+    } else if (globalVar->varType == LLVM__I32_ARRAY) {
         strcat(string, " [");
         itoa(globalVar->valuesSize, tempStr, 10);
         strcat(string, tempStr);
         strcat(string, " x ");
         strcat(string, LLVM_TYPE_map[LLVM__I32]);
-        strcat(string, "] [");
-        for (int i = 0; i < globalVar->valuesSize; i++) {
+        strcat(string, "]");
+        if (globalVar->isAllzero) strcat(string, " zeroinitializer");
+        else {
+            strcat(string, " [");
+            for (int i = 0; i < globalVar->valuesSize; i++) {
             strcat(string, LLVM_TYPE_map[LLVM__I32]);
             strcat(string, " ");
             itoa(globalVar->values[i], tempStr, 10);
             strcat(string, tempStr);
             if (i != globalVar->valuesSize - 1) strcat(string, ", ");
+            }
+            strcat(string, "]");
         }
-        strcat(string, "]");
     } else {
         printf("wrong globalVar LLVM_TYPE! globalVarIdx:%d\n", globalVarIdx);
     }
@@ -152,12 +193,7 @@ char* staticVarToString(int staticVarIdx) {
     char* tempStr = malloc(MAXTEMPSTRSIZE * sizeof(char));
     memset(tempStr, 0, MAXTEMPSTRSIZE);
     strcpy(string, "@");
-    strcat(string, staticVar->funcName);
-    strcat(string, ".");
     strcat(string, staticVar->varName);
-    strcat(string, ".");
-    itoa(staticVar->depth, tempStr, 10);
-    strcat(string, tempStr);
     strcat(string, " = ");
     strcat(string, LLVM_MODIFIER_map[staticVar->varModifier]);
 
@@ -167,21 +203,25 @@ char* staticVarToString(int staticVarIdx) {
         strcat(string, " ");
         itoa(staticVar->values[0], tempStr, 10);
         strcat(string, tempStr);
-    } else if (staticVar->varType == LLVM__I32_PTR) {
+    } else if (staticVar->varType == LLVM__I32_ARRAY) {
         strcat(string, " [");
         itoa(staticVar->valuesSize, tempStr, 10);
         strcat(string, tempStr);
         strcat(string, " x ");
         strcat(string, LLVM_TYPE_map[LLVM__I32]);
-        strcat(string, "] [");
-        for (int i = 0; i < staticVar->valuesSize; i++) {
-            strcat(string, LLVM_TYPE_map[LLVM__I32]);
-            strcat(string, " ");
-            itoa(staticVar->values[i], tempStr, 10);
-            strcat(string, tempStr);
-            if (i != staticVar->valuesSize - 1) strcat(string, ", ");
-        }
         strcat(string, "]");
+        if (staticVar->isAllzero) strcat(string, " zeroinitializer");
+        else {
+            strcat(string, " [");
+            for (int i = 0; i < staticVar->valuesSize; i++) {
+                strcat(string, LLVM_TYPE_map[LLVM__I32]);
+                strcat(string, " ");
+                itoa(staticVar->values[i], tempStr, 10);
+                strcat(string, tempStr);
+                if (i != staticVar->valuesSize - 1) strcat(string, ", ");
+            }
+            strcat(string, "]");
+        }
     } else {
         printf("wrong globalVar LLVM_TYPE! globalVarIdx:%d\n", staticVarIdx);
     }
@@ -208,13 +248,137 @@ char* functionToString(int functionIdx) {
     for (int i = 0; i < function->functionAramsSize; i++) {
         strcat(string, LLVM_TYPE_map[function->functionArams[i]]);
         strcat(string, " %");
-        itoa(function->functionAramIdx++, tempStr, 10);
+        itoa(i, tempStr, 10);
         strcat(string, tempStr);
         if (i != function->functionAramsSize - 1) strcat(string, ", ");
     }
     strcat(string, ")");
     strcat(string, " #0");
     free(tempStr);
+    return string;
+}
+
+
+#define MAXINSTRUCTIONSTRINGSIZE 192
+
+char* instructionToString(Instruction* instruction) {
+    char* string = malloc(MAXINSTRUCTIONSTRINGSIZE * sizeof(char));
+    int opCode = instruction->opCode;
+    if (opCode != LLVM__ICMP && opCode >= LLVM__ADD && opCode <= LLVM__AND) {
+        //icmp 特判
+        sprintf(string, "%s = %s %s %s", 
+            valueToString(instruction, 0),
+            LLVM_INSTRUCTION_map[opCode],
+            typeToString(instruction, 0),
+            valueToString(instruction, 1));
+        if (opCode != LLVM__NOT) {
+            strcat(string, ", ");
+            strcat(string, valueToString(instruction, 2)); }
+    } else if (opCode == LLVM__ICMP) sprintf(string, "%s = icmp %s %s %s, %s",
+            valueToString(instruction, 0),
+            LLVM_COND_map[instruction->cond],
+            typeToString(instruction, 0),
+            valueToString(instruction, 1),
+            valueToString(instruction, 2));
+    else if (opCode == LLVM__CALL) {// 9：函数调用 %result = call [ret attrs] <type> <function>(<argument list>)
+        char* aramsString = malloc(128 * sizeof(char));
+        strcpy(aramsString, "");
+        int aramsCount = -1;
+        if (instruction->typesSize - 1 != instruction->valuesSize - 2) printf("ins call arams can't match!\n");
+        else if (instruction->typesSize - 1 == 0) strcpy(aramsString, "");
+        else {
+            aramsCount = instruction->valuesSize - 2;
+            char* temp = malloc(64 * sizeof(char));
+            for (int i = 0; i < aramsCount; i++) {
+                sprintf(temp, "%s %s", 
+                    typeToString(instruction, 1 + i),
+                    valueToString(instruction, 2 + i));
+                
+                strcat(aramsString, temp);
+                if (i != aramsCount - 1) strcat(aramsString, ", ");
+            }
+            free(temp);
+        }
+        sprintf(string, "%s = call %s %s(%s)",
+                valueToString(instruction, 0),
+                typeToString(instruction, 0),
+                valueToString(instruction, 1),
+                aramsString);
+    } else if (opCode == LLVM__LOAD) sprintf(string, "%s = load %s, %s* %s",
+            valueToString(instruction, 0),
+            typeToString(instruction, 0),
+            typeToString(instruction, 1),
+            valueToString(instruction, 0));
+
+    else if (opCode == LLVM__STORE) sprintf(string, "store %s %s, %s* %s",
+            typeToString(instruction, 0),
+            valueToString(instruction, 0),
+            typeToString(instruction, 1),
+            valueToString(instruction, 1)); 
+
+    else if (opCode == LLVM__ALLOCA) sprintf(string, "%s = alloca %s",
+            valueToString(instruction, 0),
+            typeToString(instruction, 0));
+
+    else if (opCode == LLVM__GETELEMENTPTR) sprintf(string, "%s = getelementptr %s, %s* %s, %s %s, %s %s",
+            valueToString(instruction, 0),
+            typeToString(instruction, 0),
+            typeToString(instruction, 1),
+            valueToString(instruction, 1),
+            typeToString(instruction, 2),
+            valueToString(instruction, 2),
+            typeToString(instruction, 3),
+            valueToString(instruction, 3));
+
+    else if (opCode == LLVM__BR) {
+        if (instruction->form == INS_FIRST_FORM) sprintf(string, "br i1 %s, label %s, label %s",
+                valueToString(instruction, 0),
+                valueToString(instruction, 1),
+                valueToString(instruction, 2));
+        else sprintf(string, "br label %s",
+        valueToString(instruction, 0)); }
+
+    else if (opCode == LLVM__RET) {
+        if (instruction->form == INS_FIRST_FORM) sprintf(string, "ret %s %s",
+                typeToString(instruction, 0),
+                valueToString(instruction, 0));
+        else sprintf(string, "ret void"); }
+
+    else if (opCode == LLVM__LABEL) sprintf(string, "%d:", 
+            instruction->value_Index[0]);
+
+    else if (opCode == LLVM__EXP || opCode == LLVM__EQEXP) sprintf(string, "%s = %s",
+            valueToString(instruction, 0),
+            LLVM_INSTRUCTION_map[opCode]);
+    return string;
+}
+
+#define MAXVALUESTRINGSIZE 160
+char* valueToString(Instruction* ins, int idx) {
+    int value_0 = ins->value_Source[idx];
+    int value_1 = ins->value_Index[idx];
+    char* string = malloc(MAXVALUESTRINGSIZE * sizeof(char));
+    if (value_0 == SOURCE_LOCAL) sprintf(string, "%%%d", value_1);
+    else if (value_0 == SOURCE_CONSTNUM) sprintf(string, "%d", value_1);
+    else if (value_0 == SOURCE_DECLARE) sprintf(string, "@%s", module->declares[value_1]->declareName);
+    else if (value_0 == SOURCE_GLOBAL) sprintf(string, "@%s", module->globalVars[value_1]->varName);
+    else if (value_0 == SOURCE_STATIC) sprintf(string, "@%s", module->staticVars[value_1]->varName);
+    else if (value_0 == SOURCE_STRINGCONST) sprintf(string, "@.str.%d", module->stringConsts[value_1]->stringNameCount);
+    else if (value_0 == SOURCE_FUNCTION) sprintf(string, "@%s", module->functions[value_1]->functionName);
+    else printf("wrong value type:%d! can trans to string, ins:%d, idx:%d!\n", value_0, ins->opCode, idx);
+    return string;
+}
+
+#define MAXTYPESSTRINGSIZE 128
+char* typeToString(Instruction* ins, int idx) {
+    int type_0 = ins->type_Type[idx];
+    int type_1 = ins->type_Size[idx];
+    char* string = malloc(MAXTYPESSTRINGSIZE * sizeof(char));
+    if (type_0 == LLVM__I32_ARRAY) sprintf(string, "[%d x %s]",
+            type_1, LLVM_TYPE_map[LLVM__I32]);
+    else if (type_0 == LLVM__I8_ARRAY) sprintf(string, "[%d x %s]",
+            type_1, LLVM_TYPE_map[LLVM__I8]);
+    else sprintf(string, "%s", LLVM_TYPE_map[type_0]);
     return string;
 }
 

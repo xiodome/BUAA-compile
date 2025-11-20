@@ -39,3 +39,13 @@ int processEqExp(Node* EqExp) {
 
     return 0;
 }
+
+int LLVMEqExp(Node* EqExp, int* Mode) {
+    Mode[0] = SOURCE_LOCAL;
+    Mode[1] = module->functions[funcDefIdx]->functionAramIdx++;
+
+    TV.value_Source[0] = Mode[0]; TV.value_Index[0] = Mode[1];
+    Instruction* ins = newInstrution(LLVM__EQEXP, INS_FIRST_FORM, 0, 1, INS_NO_COND, INS_NO_MODIFIER, NULL);
+    addInstructionToBasicBlock(module->functions[funcDefIdx]->basicBlocks[funcBasicBlockIdx], ins);
+    return 0;
+}

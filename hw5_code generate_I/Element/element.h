@@ -140,6 +140,7 @@ int processForStmt(Node* ForStmt);
 //Exp.c
 void dealExp(Node* Exp);
 int processExp(Node* Exp, int* Mode);
+int LLVMExp(Node* Exp, int* Mode);
 
 //Cond.c
 void dealCond(Node* Cond);
@@ -148,6 +149,7 @@ int processCond(Node* Cond);
 //LVal.c
 void dealLVal(Node* LVal);
 int processLVal(Node* LVal, int* Mode);
+int LLVMLVal(Node* LVal, int* Mode);
 
 //PrimaryExp.c
 void dealPrimaryExp(Node* PrimaryExp);
@@ -184,14 +186,17 @@ int processRelExp(Node* RelExpNd);
 //EqExp.c
 void dealEqExp(Node* EqExp);
 int processEqExp(Node* EqExp);
+int LLVMEqExp(Node* EqExp, int* Mode);
 
 //LAndExp.c
 void dealLAndExp(Node* LAndExp);
 int processLAndExp(Node* LAndExp);
+int LLVMLAndExp(Node* LAndExp, int* Mode, int* LabelNums);
 
 //LOrExp.c
 void dealLOrExp(Node* LOrExp);
 int processLOrExp(Node* LOrExp);
+int LLVMLOrExp(Node* LOrExp, int* Mode, int* LabelNums);
 
 //ConstExp.c
 void dealConstExp(Node* ConstExp);

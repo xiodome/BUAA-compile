@@ -37,6 +37,15 @@ int processBlock(Node* Block, bool needUpdateDepth) {
 }
 
 int LLVMBlock(Node* Block) {
+    int now = module->functions[funcDefIdx]->insidesSize - 1;
+    module->functions[funcDefIdx]->functionLevelQueue[0][module->functions[funcDefIdx]->functionLevelQueueEnd] = now;
+    module->functions[funcDefIdx]->functionLevelQueue[1][module->functions[funcDefIdx]->functionLevelQueueEnd++] = STACK_LEVEL_IN;
+    
     for (int i = 1; Block->children[i]->type == BlockItemNd; i++) LLVMBlockItem(Block->children[i]);
+        
+    now = module->functions[funcDefIdx]->insidesSize - 1;
+    module->functions[funcDefIdx]->functionLevelQueue[0][module->functions[funcDefIdx]->functionLevelQueueEnd] = now;
+    module->functions[funcDefIdx]->functionLevelQueue[1][module->functions[funcDefIdx]->functionLevelQueueEnd++] = STACK_LEVEL_OUT;
+        
     return 0;
 }

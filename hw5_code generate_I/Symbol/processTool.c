@@ -41,6 +41,7 @@ Notation* newNotation(int TypeVal, char* Type, char* Name, int Size) {
     notation->valueSize = Size;
     notation->value = malloc(Size * sizeof(int));
     for (int i = 0 ; i < Size; i++) notation->value[i] = 0;
+    notation->isAllZero = 0;    // 默认不是全零，在填值时再确定
     return notation;
 }
 

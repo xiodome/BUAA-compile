@@ -34,3 +34,35 @@ int processLOrExp(Node* LOrExp) {
 
     return 0;
 }
+
+int LLVMLOrExp(Node* LOrExp, int* Mode, int* LabelNums) {
+    /*if (LabelNums[0] == -1 && LabelNums[1] == -1) {
+        if (LOrExp->children[0]->type == LOrExpNd) {
+            LLVMLOrExp(LOrExp->children[0], Mode, LabelNums);
+            LLVMLAndExp(LOrExp->children[2], Mode, LabelNums);}
+        else LLVMLAndExp(LOrExp->children[0], Mode, LabelNums);
+        return 0;}*/
+
+    Instruction* instruction;
+    if (LOrExp->children[0]->type == LOrExpNd) {
+        int new_iffalse_label = module->functions[funcDefIdx]->functionAramIdx++;
+
+        if (LabelNums[0] == -1 && LabelNums[1] == -1) {
+            LabelNums[0] = 114514; LabelNums[1] = 114514;}
+
+        int newLabelNums[2] = {LabelNums[0], new_iffalse_label};
+        LLVMLOrExp(LOrExp->children[0], Mode, newLabelNums);
+        
+        // <label>:
+        TV.value_Source[0] = SOURCE_LOCAL; TV.value_Index[0] = new_iffalse_label;
+        instruction = newInstrution(LLVM__LABEL, INS_FIRST_FORM, 0, 1, INS_NO_COND, INS_NO_MODIFIER, NULL);
+        addInstructionToBasicBlock(module->functions[funcDefIdx]->basicBlocks[funcBasicBlockIdx], instruction);
+
+        LLVMLAndExp(LOrExp->children[2], Mode, LabelNums);
+    } else {
+        if (LabelNums[0] == -1 && LabelNums[1] == -1) {
+            LabelNums[0] = 114514; LabelNums[1] = 114514;}
+        LLVMLAndExp(LOrExp->children[0], Mode, LabelNums);
+    }
+    return 0;
+}

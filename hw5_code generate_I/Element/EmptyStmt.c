@@ -33,6 +33,6 @@ int processEmptyStmt(Node* EmptyStmt) {
 }
 
 int LLVMEmptyStmt(Node* EmptyStmt) {
-    addFuncInside(EmptyStmt, NO_JR, NO_LABEL, "EmptyStmt");
+    addFuncInside(EmptyStmt, NO_JR, NO_LABEL, "EmptyStmt", LLVM__EMPTYSTMT);
     return 0;
 }
