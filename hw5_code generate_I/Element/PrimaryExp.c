@@ -50,3 +50,11 @@ int processPrimaryExp(Node* PrimaryExp, int* Mode) { //返回类型
 
     return primaryExpType;
 }
+
+int LLVMPrimaryExp(Node* PrimaryExp, int* Mode) {
+    if (strcmp(PrimaryExp->children[0]->content, "(") == 0) LLVMExp(PrimaryExp->children[1], Mode);
+    else if (PrimaryExp->children[0]->type == LValNd) LLVMLVal(PrimaryExp->children[0], Mode);
+    else LLVMNumber(PrimaryExp->children[0], Mode);
+
+    return 0;
+}

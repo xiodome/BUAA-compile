@@ -57,13 +57,14 @@ void fprintfLLVM() {
         {fprintf(LLVM_IR, "%s", temp = functionToString(i)); free(temp);}
 
         fprintf(LLVM_IR, " {\n"); 
-        fprintfInsides(i);
-        fprintfLevelQueue(i);
+        //fprintfInsides(i);
+        //fprintfLevelQueue(i);
+        fprintfInstructions(i);
         fprintf(LLVM_IR, "}\n"); 
 
-        fprintf(LLVM_IR, "----------Instructions----------\n");
-        fprintfInstructions(i);
-        fprintf(LLVM_IR, "***************END***************\n");
+        //fprintf(LLVM_IR, "----------Instructions----------\n");
+        //fprintfInstructions(i);
+        //fprintf(LLVM_IR, "***************END***************\n");
         fprintf(LLVM_IR, "\n\n"); 
     }
     
@@ -113,16 +114,20 @@ void fprintfLevelQueue(int funcIdx) {
 void fprintfInstructions(int funcIdx) {
     //printf("funcName:%s\n",module->functions[funcIdx]->functionName);
     for (int i = 0; i < module->functions[funcIdx]->basicBlocksSize; i++) {
-        fprintf(LLVM_IR, "BasicBlock:%d begin\n", i);
+        //fprintf(LLVM_IR, "BasicBlock:%d begin\n", i);
         if (module->functions[funcIdx]->basicBlocks[i]->labelNum != BASIC_BLOCK_NO_LABEL)
             fprintf(LLVM_IR, "%d:\n", module->functions[funcIdx]->basicBlocks[i]->labelNum);
         for (int j = 0; j < module->functions[funcIdx]->basicBlocks[i]->instructionsSize; j++) {
             Instruction* instruction = module->functions[funcIdx]->basicBlocks[i]->instructions[j];
             //printf("    %s\n", instructionToString(instruction));
-            fprintf(LLVM_IR, "    %s\n", temp = instructionToString(instruction));
+            temp = instructionToString(instruction);
+            if (strlen(temp) > 7) fprintf(LLVM_IR, "  ");   // 除了标签其他要缩进
+            fprintf(LLVM_IR, "%s\n", temp);
             free(temp);
         }
-        fprintf(LLVM_IR, "BasicBlock:%d end\n\n", i);
+        if (module->functions[funcIdx]->basicBlocks[i]->isEndLabel != BASIC_BLOCK_NO_LABEL)
+            fprintf(LLVM_IR, "%d:\n", module->functions[funcIdx]->basicBlocks[i]->isEndLabel);
+        //fprintf(LLVM_IR, "BasicBlock:%d end\n\n", i);
     }
 }
 

@@ -16,11 +16,15 @@ void LLVMGenerate() {   // 生成最终代码的主函数
     for (; funcDefIdx >= 0; funcDefIdx--) {
         Function* func = module->functions[funcDefIdx];
 
+        if (func->isCalled == 0) continue;  // 没有被调用过，不用生成代码
+
         funcBasicBlockIdx = 0; //归零
         for (; funcBasicBlockIdx < func->basicBlocksSize; funcBasicBlockIdx++) {   // 按基本块的单位来处理
             for (int k = func->basicBlocks[funcBasicBlockIdx]->startIdx; k <= func->basicBlocks[funcBasicBlockIdx]->endIdx; k++) {  
                 //printf("        now is %d, func:%s\n",k,module->functions[funcDefIdx]->functionName);
+                
                 dealInside(k);  // 一个函数至少一个基本块、一个基本块至少一条Inside
+                
             }
         }
 
@@ -179,9 +183,14 @@ void dealCondInside(FuncInside* COND_inside, FuncInside* JR_COND_inside) { // �
     
     int iftrue_labelNum, iffalse_labelNum;
     if (next_destBlockIdx != -1) iffalse_labelNum = getBasicBlockLabelNum(next_destBlockIdx);
-    else {printf("iffalse_labelNum no way is -1!\n"); iffalse_labelNum = -1;}
+    else {printf("为什么末尾是空的if?为什么不写return?\n"); iffalse_labelNum = -1;}
     if (jump_destBlockIdx != -1) iftrue_labelNum = getBasicBlockLabelNum(jump_destBlockIdx);
-    else iftrue_labelNum = iffalse_labelNum;
+    else if (JR_COND_inside->typeVal == LLVM__IF_JR_COND) iftrue_labelNum = iffalse_labelNum;
+    else {  // for在函数末尾的情况
+        printf("为什么末尾是空的for?为什么不写return?\n");
+        iftrue_labelNum = module->functions[funcDefIdx]->functionAramIdx++;
+        module->functions[funcDefIdx]->basicBlocks[funcBasicBlockIdx]->isEndLabel = iftrue_labelNum;
+    }
 
     if (JR_COND_inside->typeVal == LLVM__IF_JR_COND) {
         int temp = iftrue_labelNum;
@@ -286,7 +295,7 @@ void dealStmtInside(FuncInside* inside) { // 语句
             } else { // ret <type> <value>
                 LLVMExp(inside->node->children[1], mode);
                 TV.type_Type[0] = LLVM__I32; TV.type_Size[0] = 1; 
-                TV.value_Source[1] = mode[0]; TV.value_Index[1] = mode[1];
+                TV.value_Source[0] = mode[0]; TV.value_Index[0] = mode[1];
                 instruction = newInstrution(LLVM__RET, INS_FIRST_FORM, 1, 1, INS_NO_COND, INS_NO_MODIFIER, NULL);
             }
             addInstructionToBasicBlock(module->functions[funcDefIdx]->basicBlocks[funcBasicBlockIdx], instruction);

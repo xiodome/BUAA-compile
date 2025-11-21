@@ -42,8 +42,10 @@ int LLVMBlock(Node* Block, FuncInside** FParamsInside) {
     module->functions[funcDefIdx]->functionLevelQueue[1][module->functions[funcDefIdx]->functionLevelQueueEnd++] = STACK_LEVEL_IN;
     
     // 先搞形参
-    for (int i = 0; i < symbolTable->functionDefs[funcDefIdx]->funcFParamsCount; i++) {
-        addOKFuncInside(FParamsInside[i]);
+    if (FParamsInside != NULL) {
+        for (int i = 0; i < symbolTable->functionDefs[funcDefIdx]->funcFParamsCount; i++) {
+            addOKFuncInside(FParamsInside[i]);
+        }
     }
     for (int i = 1; Block->children[i]->type == BlockItemNd; i++) LLVMBlockItem(Block->children[i]);
         

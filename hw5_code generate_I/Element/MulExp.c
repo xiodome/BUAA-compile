@@ -54,3 +54,30 @@ int processMulExp(Node* MulExp, int* Mode) { //返回类型
 
     return mulExpType;
 }
+
+int LLVMMulExp(Node* MulExp, int* Mode) {
+    Instruction* instruction;
+
+    if (MulExp->children[0]->type == MulExpNd) {
+        LLVMMulExp(MulExp->children[0], Mode);
+        int l_source = Mode[0], l_index = Mode[1];
+
+        LLVMUnaryExp(MulExp->children[2], Mode);
+        int r_source = Mode[0], r_index = Mode[1];
+        
+        // %result = <mul|div|rem> <type> %l, %r
+        int aram_result = module->functions[funcDefIdx]->functionAramIdx++;
+        TV.type_Type[0] = LLVM__I32; TV.type_Size[0] = 1;
+        TV.value_Source[0] = SOURCE_LOCAL; TV.value_Index[0] = aram_result;
+        TV.value_Source[1] = l_source; TV.value_Index[1] = l_index;
+        TV.value_Source[2] = r_source; TV.value_Index[2] = r_index;
+        int OpCode = (strcmp(MulExp->children[1]->content, "*") == 0) ? LLVM__MUL :
+                     (strcmp(MulExp->children[1]->content, "/") == 0) ? LLVM__DIV : LLVM__REM;
+        instruction = newInstrution(OpCode, INS_FIRST_FORM, 1, 3, INS_NO_COND, INS_NO_MODIFIER, NULL);
+        addInstructionToBasicBlock(module->functions[funcDefIdx]->basicBlocks[funcBasicBlockIdx], instruction);
+
+        Mode[0] = SOURCE_LOCAL; Mode[1] = aram_result;
+    } else LLVMUnaryExp(MulExp->children[0], Mode);
+
+    return 0;
+}

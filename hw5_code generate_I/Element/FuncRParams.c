@@ -30,3 +30,13 @@ int processFuncRParams(Node* FuncRParams, int* FuncRParamsTypeVal) {
 
     return funcRParamsCount;
 }
+
+int LLVMFuncRParams(Node* FuncRParams, int* Modes_0, int* Modes_1) {
+    int mode[2];
+    for (int i = 0; i < FuncRParams->childCount; i+=2) {
+        LLVMExp(FuncRParams->children[i], mode);
+        Modes_0[i / 2] = mode[0];
+        Modes_1[i / 2] = mode[1];
+    }
+    return 0;
+}

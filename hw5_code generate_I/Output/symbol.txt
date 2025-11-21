@@ -1,13 +1,49 @@
-1 func1 IntFunc
-2 x Int
+1 c ConstInt
+values: 10
+
+1 x Int
 values: 0
 
-2 y Int
+1 f1 VoidFunc
+1 f2 IntFunc
+1 f3 VoidFunc
+1 f4 IntFunc
+1 f5 IntFunc
+1 f6 IntFunc
+1 asklafl IntFunc
+2 i Int
 values: 0
 
-3 x Int
+8 a Int
 values: 0
 
-3 y Int
+9 a Int
+values: 0
+
+10 a Int
+values: 0
+
+10 b Int
+values: 0
+
+10 c Int
+values: 0
+
+14 a Int
+values: 0
+
+16 a Int
+values: 0
+
+16 b Int
+values: 0
+
+17 i Int
+values: 0
+
+17 j Int
+values: 0
+
+17 k Int
 values: 0
 

@@ -156,14 +156,17 @@ int LLVMLVal(Node* LVal, int* Mode);
 //PrimaryExp.c
 void dealPrimaryExp(Node* PrimaryExp);
 int processPrimaryExp(Node* PrimaryExp, int* Mode);
+int LLVMPrimaryExp(Node* PrimaryExp, int* Mode);
 
 //Number.c
 void dealNumber(Node* Number);
 int processNumber(Node* Number, int* Mode);
+int LLVMNumber(Node* Number, int* Mode);
 
 //UnaryExp.c
 void dealUnaryExp(Node* UnaryExp);
 int processUnaryExp(Node* UnaryExp, int* Mode);
+int LLVMUnaryExp(Node* UnaryExp, int* Mode);
 
 //UnaryOp.c
 void dealUnaryOp(Node* UnaryOp);
@@ -172,18 +175,22 @@ int processUnaryOp(Node* UnaryOp);
 //FuncRParams.c
 void dealFuncRParams(Node* FuncRParams);
 int processFuncRParams(Node* FuncRParams, int* FuncRParamsTypeVal);
+int LLVMFuncRParams(Node* FuncRParams, int* Modes_0, int* Modes_1);
 
 //MulExp.c
 void dealMulExp(Node* MulExp);
 int processMulExp(Node* MulExp, int* Mode);
+int LLVMMulExp(Node* MulExp, int* Mode);
 
 //AddExp.c
 void dealAddExp(Node* AddExp);
 int processAddExp(Node* AddExp, int* Mode);
+int LLVMAddExp(Node* AddExp, int* Mode);
 
 //RelExp.c
 void dealRelExp(Node* RelExp);
 int processRelExp(Node* RelExpNd);
+int LLVMRelExp(Node* RelExp, int* Mode);
 
 //EqExp.c
 void dealEqExp(Node* EqExp);

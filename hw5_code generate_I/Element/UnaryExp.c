@@ -113,3 +113,95 @@ int processUnaryExp(Node* UnaryExp, int* Mode) {
 
     return unaryExpType;
 }
+
+int LLVMUnaryExp(Node* UnaryExp, int* Mode) {
+    Instruction* instruction;
+
+    if (UnaryExp->children[0]->type == PrimaryExpNd) LLVMPrimaryExp(UnaryExp->children[0], Mode);
+    else if (strcmp(UnaryExp->children[0]->TkCode, "IDENFR") == 0) {    // 函数调用
+        int func[2], falg = 0; // 即函数来源
+        char funcName[128];
+        strcpy(funcName, UnaryExp->children[0]->content);
+        int funcCallIdx = 0, funcCallAramsSize, funcCallType;
+        
+        for(; funcCallIdx < module->functionsSize; funcCallIdx++)   // 在自定义函数
+            if (strcmp(module->functions[funcCallIdx]->functionName, funcName) == 0) {
+                module->functions[funcCallIdx]->isCalled = 1;   // 函数被调用过;
+                falg = 1; 
+                func[0] = SOURCE_FUNCTION; 
+                break; 
+        }
+        if (falg == 0) {
+            for (funcCallIdx = 0; funcCallIdx < 4; funcCallIdx++)  // 在声明函数
+                if (strcmp(module->declares[funcCallIdx]->declareName, funcName) == 0) {func[0] = SOURCE_DECLARE; break;}
+        }
+
+        func[1] = funcCallIdx;
+        funcCallAramsSize = (func[0] == SOURCE_FUNCTION) ? module->functions[funcCallIdx]->functionAramsSize : module->declares[funcCallIdx]->declareAramsSize;
+        funcCallType = (func[0] == SOURCE_FUNCTION) ? module->functions[funcCallIdx]->returnType : module->declares[funcCallIdx]->declareType;
+
+        int* Modes_0, * Modes_1;  // 只记录value
+        if (funcCallAramsSize != 0) {
+            Modes_0 = malloc(funcCallAramsSize * sizeof(int));
+            Modes_1 = malloc(funcCallAramsSize * sizeof(int)); 
+            LLVMFuncRParams(UnaryExp->children[2], Modes_0, Modes_1);
+        }
+        
+        // %result = call [ret attrs] <type> <function>(<argument list>)
+        int aram_r = module->functions[funcDefIdx]->functionAramIdx++;
+        if (funcCallType == LLVM__VOID) {TV.type_Type[0] = LLVM__VOID; TV.type_Size[0] = 0;}
+        else {TV.type_Type[0] = LLVM__I32; TV.type_Size[0] = 1;}
+        TV.value_Source[0] = SOURCE_LOCAL; TV.value_Index[0] = aram_r;
+        TV.value_Source[1] = func[0]; TV.value_Index[1] = func[1]; 
+        
+        for (int i = 0; i < funcCallAramsSize; i++) {
+            TV.type_Type[1 + i] = (func[0] == SOURCE_FUNCTION) ? module->functions[funcCallIdx]->functionArams[i] : module->declares[i]->declareAramsType[i]; 
+            TV.type_Size[1 + i] = 1;
+            TV.value_Source[2 + i] = Modes_0[i]; TV.value_Index[2 + i] = Modes_1[i]; }
+            
+        instruction = newInstrution(LLVM__CALL, INS_FIRST_FORM, 1 + funcCallAramsSize, 2 + funcCallAramsSize, INS_NO_COND, INS_NO_MODIFIER, NULL);
+        addInstructionToBasicBlock(module->functions[funcDefIdx]->basicBlocks[funcBasicBlockIdx], instruction);
+        Mode[0] = SOURCE_LOCAL; Mode[1] = aram_r;
+            
+        if (funcCallAramsSize != 0) {free(Modes_0); free(Modes_1); }
+    } else {
+        int Op = processUnaryOp(UnaryExp->children[0]);
+        if (Op == PLUS) LLVMUnaryExp(UnaryExp->children[1], Mode); // 无影响
+        else if (Op == MINU) {
+            LLVMUnaryExp(UnaryExp->children[1], Mode);
+            // %result = <sub> <type> 0, %r
+            int aram_result = module->functions[funcDefIdx]->functionAramIdx++;
+            TV.type_Type[0] = LLVM__I32; TV.type_Size[0] = 1;
+            TV.value_Source[0] = SOURCE_LOCAL; TV.value_Index[0] = aram_result;
+            TV.value_Source[1] = SOURCE_CONSTNUM; TV.value_Index[1] = 0;
+            TV.value_Source[2] = Mode[0]; TV.value_Index[2] = Mode[1];
+            instruction = newInstrution(LLVM__SUB, INS_FIRST_FORM, 1, 3, INS_NO_COND, INS_NO_MODIFIER, NULL);
+            addInstructionToBasicBlock(module->functions[funcDefIdx]->basicBlocks[funcBasicBlockIdx], instruction);
+
+            Mode[0] = SOURCE_LOCAL; Mode[1] = aram_result;
+        } else { // Op = !
+            LLVMUnaryExp(UnaryExp->children[1], Mode);
+            // %r = icmp eq i32 %l, 0
+            int aram_r = module->functions[funcDefIdx]->functionAramIdx++;
+            TV.type_Type[0] = LLVM__I32; TV.type_Size[0] = 1;
+            TV.value_Source[0] = SOURCE_LOCAL; TV.value_Index[0] = aram_r;
+            TV.value_Source[1] = Mode[0]; TV.value_Index[1] = Mode[1];
+            TV.value_Source[2] = SOURCE_CONSTNUM; TV.value_Index[2] = 0;
+            instruction = newInstrution(LLVM__ICMP, INS_FIRST_FORM, 1, 3, LLVM__EQ, INS_NO_MODIFIER, NULL);
+            addInstructionToBasicBlock(module->functions[funcDefIdx]->basicBlocks[funcBasicBlockIdx], instruction);
+
+            // %result = zext i1 %r to i32
+            int aram_result = module->functions[funcDefIdx]->functionAramIdx++;
+            TV.type_Type[0] = LLVM__I1; TV.type_Size[0] = 1;
+            TV.type_Type[1] = LLVM__I32; TV.type_Size[1] = 1;
+            TV.value_Source[0] = SOURCE_LOCAL; TV.value_Index[0] = aram_result;
+            TV.value_Source[1] = SOURCE_LOCAL; TV.value_Index[1] = aram_r;
+            instruction = newInstrution(LLVM__ZEXT, INS_FIRST_FORM, 2, 2, INS_NO_COND, INS_NO_MODIFIER, NULL);
+            addInstructionToBasicBlock(module->functions[funcDefIdx]->basicBlocks[funcBasicBlockIdx], instruction);
+
+            Mode[0] = SOURCE_LOCAL; Mode[1] = aram_result;
+        }
+    }
+
+    return 0;
+}

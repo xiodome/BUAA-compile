@@ -4,13 +4,16 @@
 
 #include"../global.h"
 
-static char LLVM_TYPE_map[8][8] = {
+static char LLVM_TYPE_map[16][8] = {
     "i32" , // 0:LLVM__I32
     "i32*", // 1:LLVM__I32_PTR
     "i8",   // 2:LLVM__I8
     "i8*",  // 3:LLVM__I8_PTR
-    "void", // 4:LLVM_VOID
-    "i64"   // 5:LLVM_I64
+    "void", // 4:LLVM__VOID
+    "i64",  // 5:LLVM__I64
+    "i32[]",// 6:LLVM__I32_ARRAY
+    "i8[]", // 7:LLVM__I8_ARRAY
+    "i1"    // 8:LLVM__I1
 };
 
 static char LLVM_MODIFIER_map[8][32] = {
@@ -40,6 +43,7 @@ static char LLVM_INSTRUCTION_map[24][16] = {
     "br",
     "ret",
     "label",
+    "zext",
     "exp",
     "eqexp"
 };
@@ -266,14 +270,13 @@ char* instructionToString(Instruction* instruction) {
     int opCode = instruction->opCode;
     if (opCode != LLVM__ICMP && opCode >= LLVM__ADD && opCode <= LLVM__AND) {
         //icmp 特判
-        sprintf(string, "%s = %s %s %s", 
+        sprintf(string, "%s = %s %s %s, %s", 
             valueToString(instruction, 0),
             LLVM_INSTRUCTION_map[opCode],
             typeToString(instruction, 0),
-            valueToString(instruction, 1));
-        if (opCode != LLVM__NOT) {
-            strcat(string, ", ");
-            strcat(string, valueToString(instruction, 2)); }
+            valueToString(instruction, 1),
+            valueToString(instruction, 2));
+        if (opCode == LLVM__NOT) { printf("there is no NOT instruction!\n"); }
     } else if (opCode == LLVM__ICMP) sprintf(string, "%s = icmp %s %s %s, %s",
             valueToString(instruction, 0),
             LLVM_COND_map[instruction->cond],
@@ -308,7 +311,7 @@ char* instructionToString(Instruction* instruction) {
             valueToString(instruction, 0),
             typeToString(instruction, 0),
             typeToString(instruction, 1),
-            valueToString(instruction, 0));
+            valueToString(instruction, 1));
 
     else if (opCode == LLVM__STORE) sprintf(string, "store %s %s, %s* %s",
             typeToString(instruction, 0),
@@ -347,6 +350,12 @@ char* instructionToString(Instruction* instruction) {
     else if (opCode == LLVM__LABEL) sprintf(string, "%d:", 
             instruction->value_Index[0]);
 
+    else if (opCode == LLVM__ZEXT) sprintf(string, "%s = zext %s %s to %s", //%result = zext <type1> <value> to <type2>
+            valueToString(instruction, 0),
+            typeToString(instruction, 0),
+            valueToString(instruction, 1),
+            typeToString(instruction, 1));
+
     else if (opCode == LLVM__EXP || opCode == LLVM__EQEXP) sprintf(string, "%s = %s",
             valueToString(instruction, 0),
             LLVM_INSTRUCTION_map[opCode]);
@@ -365,7 +374,7 @@ char* valueToString(Instruction* ins, int idx) {
     else if (value_0 == SOURCE_STATIC) sprintf(string, "@%s", module->staticVars[value_1]->varName);
     else if (value_0 == SOURCE_STRINGCONST) sprintf(string, "@.str.%d", module->stringConsts[value_1]->stringNameCount);
     else if (value_0 == SOURCE_FUNCTION) sprintf(string, "@%s", module->functions[value_1]->functionName);
-    else printf("wrong value type:%d! can trans to string, ins:%d, idx:%d!\n", value_0, ins->opCode, idx);
+    else printf("wrong value type:%d! can't trans to string, ins:%d, idx:%d!\n", value_0, ins->opCode, idx);
     return string;
 }
 

@@ -178,6 +178,8 @@ void initialFunctions() {
         module->functions[i]->functionLevelQueue[1] = malloc(MAXFUNCTIONLEVELSIZE * 2 * sizeof(int));
         module->functions[i]->functionLevelQueueBegin = 0;
         module->functions[i]->functionLevelQueueEnd = 0;
+
+        module->functions[i]->isCalled = 0;    // 默认没有被调用
     }
 }
 
@@ -194,6 +196,7 @@ BasicBlock* addBasicBlock(int FuncIdx, int startIdx, int endIdx) {
     basicBlock->nextBlock[1] = -1;
 
     basicBlock->labelNum = BASIC_BLOCK_NO_LABEL;    // 默认不需要标签
+    basicBlock->isEndLabel = BASIC_BLOCK_NO_LABEL;  // 默认不用
 
     if (module->functions[FuncIdx]->basicBlocksSize >= module->functions[FuncIdx]->basicBlocksCapacity) {
         module->functions[FuncIdx]->basicBlocksCapacity *= 2;

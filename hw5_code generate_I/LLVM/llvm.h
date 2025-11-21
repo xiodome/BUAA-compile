@@ -11,7 +11,7 @@ enum LLVM_TYPE {
     LLVM__I64,       // 5:i64
     LLVM__I32_ARRAY, // 6:i32数组(用于和i32区分)
     LLVM__I8_ARRAY,  // 7:i8数组
-    LLVM__BOOL       // 8:布尔型(用于cond)
+    LLVM__I1         // 8:布尔型(用于cond)
 };
 
 enum LLVM_MODIFIER {    // 修饰符
@@ -67,7 +67,8 @@ enum LLVM_OPCODE {  // 指令集
     LLVM__GETELEMENTPTR,    // 13：获取数组元素所在位置  %result = getelementptr [inbounds] <type>, <type>* <ptr>{, <type> <index>}*
     LLVM__BR,               // 14：(无)条件跳转          br i1 <cond>, label <iftrue>, label <iffalse> | br label <dest> 
     LLVM__RET,              // 15：退出函数(并返回值)    ret <type> <value> | ret void
-    LLVM__LABEL             // 16：用作标签
+    LLVM__LABEL,            // 16：用作标签
+    LLVM__ZEXT              // 17: 拓展类型              %result = zext <type1> <value> to <type2>
 
     // 用作中途过渡，之后还要改
     ,LLVM__EXP,     // 17 %result = exp
@@ -193,6 +194,7 @@ struct BasicBlock {
     int instructionsSize;
     int instructionsCapacity;
     int labelNum;               // 若该基本块需要标签，加入标签 默认BASIC_BLOCK_NO_LABEL
+    int isEndLabel;             // 末尾是否需要标签(给极特殊情况用)
 };
 
 
@@ -224,7 +226,7 @@ struct Function {
     int returnType;             // 返回类型
     char functionName[MAXFUNCNAME];
     int functionAramsSize;      // 参数个数
-    int* functionArams;
+    int* functionArams;         // 存参数类型
 
     int functionAramIdx;        // 参数索引，当前最新的参数的下标
 
@@ -240,6 +242,8 @@ struct Function {
     int** functionLevelQueue;    // 记录所有进入和离开作用域的inside下标的队列(先进先出)
     int functionLevelQueueBegin; // 队头坐标
     int functionLevelQueueEnd;   // 队尾坐标
+
+    int isCalled;                // 是否被调用过
 };
 #define STACK_LEVEL_IN 1
 #define STACK_LEVEL_OUT 2
