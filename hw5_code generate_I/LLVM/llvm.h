@@ -44,7 +44,9 @@ enum LLVM_INSIDE_TYPE {     // INSIDE 的类型
     LLVM__EMPTYSTMT,            // 13：空语句(一般包含函数调用)
     LLVM__LVALSTMT,             // 14：左值表达式语句
     LLVM__PRINTFSTMT,           // 15：输出语句
-    LLVM__RETURNSTMT            // 16：返回语句
+    LLVM__RETURNSTMT,           // 16：返回语句
+
+    LLVM__FUNCFPARAM           // 17：函数形参
 };
 
 
@@ -288,6 +290,7 @@ void addStaticVar(int FuncDefIdx, int ntMapI, int ntMapJ);
 void initialFunctions();
 BasicBlock* addBasicBlock(int FuncIdx, int startIdx, int endIdx);
 FuncInside* addFuncInside(Node* node, int isJR, int label, char* content, int typeVal);
+void addOKFuncInside(FuncInside* inside);
 void addFuncInsideLabel(FuncInside* inside, int label);
 void getBasicBlockEntry();
 void getBasicBlocks();
@@ -305,6 +308,7 @@ void LLVMGenerate();
 void dealInside(int insideIdx);
 void InsideToInstruction(int insideIdx);
 void dealDefineInside(FuncInside* inside);
+void dealFUNCFPARAM(int insideIdx);
 void dealCondInside(FuncInside* COND_inside, FuncInside* JR_COND_inside);
 void dealNoCondJumpInside(FuncInside* inside);
 void dealStmtInside(FuncInside* inside);

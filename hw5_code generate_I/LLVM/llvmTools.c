@@ -163,7 +163,7 @@ void initialFunctions() {
                     (symbolTable->funcSymMap[i]->ntMap[0][j]->typeVal == INT) ?      LLVM__I32 :
                     (symbolTable->funcSymMap[i]->ntMap[0][j]->typeVal == INTARRAY) ? LLVM__I32_PTR : -1;
         } else module->functions[i]->functionArams = NULL;
-        module->functions[i]->functionAramIdx = 0; 
+        module->functions[i]->functionAramIdx = symbolTable->functionDefs[i]->funcFParamsCount + 1; 
 
         module->functions[i]->insidesCapacity = 128;
         module->functions[i]->insidesSize = 0;
@@ -229,6 +229,18 @@ FuncInside* addFuncInside(Node* node, int isJR, int label, char* content, int ty
     module->functions[funcDefIdx]->insidesSize++;
 
     return inside;
+}
+
+
+void addOKFuncInside(FuncInside* inside) {
+    if (module->functions[funcDefIdx]->insidesSize >= module->functions[funcDefIdx]->insidesCapacity) {
+        module->functions[funcDefIdx]->insidesCapacity *= 2;
+        module->functions[funcDefIdx]->insides = realloc(module->functions[funcDefIdx]->insides, module->functions[funcDefIdx]->insidesCapacity * sizeof(FuncInside*));
+        if (module->functions[funcDefIdx]->insides == NULL) printf("funcInside Memory allocation failed!\n");
+    }
+
+    module->functions[funcDefIdx]->insides[module->functions[funcDefIdx]->insidesSize] = inside;
+    module->functions[funcDefIdx]->insidesSize++;
 }
 
 void addFuncInsideLabel(FuncInside* inside, int label) {

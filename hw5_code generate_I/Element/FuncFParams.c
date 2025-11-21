@@ -30,3 +30,10 @@ int processFuncFParams(Node* FuncFParams) {
 
     return funcFParamsCount;
 }
+
+int LLVMFuncFParams(Node* FuncFParams, FuncInside** FParamsInside) {     
+    for (int i = 0; i < FuncFParams->childCount; i+=2) {
+        LLVMFuncFParam(FuncFParams->children[i], FParamsInside[i / 2], i / 2);
+    }
+    return 0;
+}

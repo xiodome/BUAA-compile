@@ -42,7 +42,7 @@ void dealInside(int insideIdx) {
         // 先跳过第一条 IN -1, 同时将函数形参入栈
         pushStack(-1, -1, -1, -1);
         module->functions[funcDefIdx]->functionLevelQueueBegin++;
-        for (int i = 0; i < symbolTable->functionDefs[funcDefIdx]->funcFParamsCount; i++) pushStack(0, i, 0, module->functions[funcDefIdx]->functionAramIdx++);
+        //for (int i = 0; i < symbolTable->functionDefs[funcDefIdx]->funcFParamsCount; i++) pushStack(0, i, 0, module->functions[funcDefIdx]->functionAramIdx++);
 
         while (queue[0][module->functions[funcDefIdx]->functionLevelQueueBegin] == -1) {
             if (queue[1][module->functions[funcDefIdx]->functionLevelQueueBegin] == STACK_LEVEL_IN) pushStack(-1, -1, -1, -1);
@@ -50,7 +50,8 @@ void dealInside(int insideIdx) {
             module->functions[funcDefIdx]->functionLevelQueueBegin++;
         }
     }
-    //printf("idx:%d\n", insideIdx);
+
+    //printf("%d  %s\n", module->functions[funcDefIdx]->insides[insideIdx]->index, module->functions[funcDefIdx]->insides[insideIdx]->content);
     InsideToInstruction(insideIdx);
 
     while (queue[0][module->functions[funcDefIdx]->functionLevelQueueBegin] == insideIdx) { // 处理层级变换
@@ -69,6 +70,7 @@ void InsideToInstruction(int insideIdx) {
     int typeVal = inside->typeVal;
     if (typeVal == LLVM__FOR_JR_COND || typeVal == LLVM__IF_JR_COND) return; // 在dealCondInside一并处理了
     if (typeVal >= LLVM__CONSTDEF && typeVal <= LLVM__VARDEF) dealDefineInside(inside);
+    else if (typeVal == LLVM__FUNCFPARAM) dealFUNCFPARAM(insideIdx);
     else if (typeVal >= LLVM__FOR_COND && typeVal <= LLVM__IF_COND) {
         FuncInside* COND_inside = inside;
         FuncInside* JR_COND_inside = module->functions[funcDefIdx]->insides[insideIdx + 1];
@@ -142,6 +144,31 @@ void dealDefineInside(FuncInside* inside) { // 定义
         }
     }
 }
+
+
+void dealFUNCFPARAM(int insideIdx) {    // 处理函数形参
+    int aram_x = module->functions[funcDefIdx]->functionAramIdx++;
+    Notation* nt = symbolTable->funcSymMap[funcDefIdx]->ntMap[0][insideIdx];
+    Instruction* instruction;
+    pushStack(0, insideIdx, 0, aram_x); // 先压入栈
+
+    // %x = alloca (i32 | i32*)
+    TV.type_Type[0] =  (nt->typeVal == INT) ? LLVM__I32 : LLVM__I32_PTR;
+    TV.type_Size[0] = 1;
+    TV.value_Source[0] = SOURCE_LOCAL; TV.value_Index[0] = aram_x;
+    instruction = newInstrution(LLVM__ALLOCA, INS_FIRST_FORM, 1, 1, INS_NO_COND, INS_NO_MODIFIER, NULL);
+    addInstructionToBasicBlock(module->functions[funcDefIdx]->basicBlocks[funcBasicBlockIdx], instruction);
+
+    // store type %r, type* %x;
+    TV.type_Type[0] = TV.type_Type[1] = (nt->typeVal == INT) ? LLVM__I32 : LLVM__I32_PTR;
+    TV.type_Size[0] = TV.type_Size[1] = 1;
+    TV.value_Source[0] = SOURCE_LOCAL; TV.value_Index[0] = insideIdx;
+    TV.value_Source[1] = SOURCE_LOCAL; TV.value_Index[1] = aram_x;
+    instruction = newInstrution(LLVM__STORE, INS_FIRST_FORM, 2, 2, INS_NO_COND, INS_NO_MODIFIER, NULL);
+    addInstructionToBasicBlock(module->functions[funcDefIdx]->basicBlocks[funcBasicBlockIdx], instruction);
+}
+
+
 
 void dealCondInside(FuncInside* COND_inside, FuncInside* JR_COND_inside) { // 条件
     int mode[2];

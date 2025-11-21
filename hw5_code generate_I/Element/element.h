@@ -67,15 +67,17 @@ int processFuncType(Node* FuncType);
 //FuncFParams.c
 void dealFuncFParams(Node* FuncFParams);
 int processFuncFParams(Node* FuncFRarams);
+int LLVMFuncFParams(Node* FuncFParams, FuncInside** FParamsInside);
 
 //FuncFParam.c
 void dealFuncFParam(Node* FuncFParam);
 int processFuncFParam(Node* FuncFRaram);
+int LLVMFuncFParam(Node* FuncFParam, FuncInside* FParamInside, int aramIdx);
 
 //Block.c
 void dealBlock(Node* Block);
 int processBlock(Node* Block, bool needUpdateDepth);
-int LLVMBlock(Node* Block);
+int LLVMBlock(Node* Block, FuncInside** FParamsInside);
 
 //BlockItem.c
 void dealBlockItem(Node* BlockItem);

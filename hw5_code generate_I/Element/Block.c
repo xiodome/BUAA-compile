@@ -36,11 +36,15 @@ int processBlock(Node* Block, bool needUpdateDepth) {
     return 0;
 }
 
-int LLVMBlock(Node* Block) {
+int LLVMBlock(Node* Block, FuncInside** FParamsInside) {
     int now = module->functions[funcDefIdx]->insidesSize - 1;
     module->functions[funcDefIdx]->functionLevelQueue[0][module->functions[funcDefIdx]->functionLevelQueueEnd] = now;
     module->functions[funcDefIdx]->functionLevelQueue[1][module->functions[funcDefIdx]->functionLevelQueueEnd++] = STACK_LEVEL_IN;
     
+    // 先搞形参
+    for (int i = 0; i < symbolTable->functionDefs[funcDefIdx]->funcFParamsCount; i++) {
+        addOKFuncInside(FParamsInside[i]);
+    }
     for (int i = 1; Block->children[i]->type == BlockItemNd; i++) LLVMBlockItem(Block->children[i]);
         
     now = module->functions[funcDefIdx]->insidesSize - 1;

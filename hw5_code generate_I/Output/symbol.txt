@@ -1,42 +1,13 @@
-1 c ConstInt
-values: 10
-
-1 x Int
+1 func1 IntFunc
+2 x Int
 values: 0
 
-1 f1 VoidFunc
-1 f2 IntFunc
-1 f3 VoidFunc
-1 f4 IntFunc
-1 f5 IntFunc
-1 f6 IntFunc
-2 i Int
+2 y Int
 values: 0
 
-7 a Int
+3 x Int
 values: 0
 
-8 a Int
-values: 0
-
-9 a Int
-values: 0
-
-9 b Int
-values: 0
-
-9 c Int
-values: 0
-
-13 a Int
-values: 0
-
-15 i Int
-values: 0
-
-15 j Int
-values: 0
-
-15 k Int
+3 y Int
 values: 0
 

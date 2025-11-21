@@ -77,6 +77,10 @@ int processFuncDef(Node* FuncDef) {
 
 
 int LLVMFuncDef(Node* FuncDef) {
-    LLVMBlock(FuncDef->children[FuncDef->childCount - 1]);
+    FuncInside** FParamsInside = malloc(symbolTable->functionDefs[funcDefIdx]->funcFParamsCount * sizeof(FuncInside*));
+    for (int i = 0; i < symbolTable->functionDefs[funcDefIdx]->funcFParamsCount; i++) FParamsInside[i] = malloc(sizeof(FuncInside));
+    if (FuncDef->children[FuncDef->childCount - 3]->type == FuncFParamsNd) LLVMFuncFParams(FuncDef->children[FuncDef->childCount - 3], FParamsInside);
+
+    LLVMBlock(FuncDef->children[FuncDef->childCount - 1], FParamsInside);
     return 0;
 }

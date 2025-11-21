@@ -55,3 +55,18 @@ int processFuncFParam(Node* FuncFParam) {
 
     return 0;
 }
+
+
+int LLVMFuncFParam(Node* FuncFParam, FuncInside* FParamInside, int aramIdx) {
+    FParamInside->index = aramIdx;   // 不能用++
+    FParamInside->node = malloc(sizeof(Node));
+    FParamInside->node = FuncFParam;
+    FParamInside->isJR = NO_JR;
+    FParamInside->label = NO_LABEL;
+    FParamInside->isEntry = 0;
+    FParamInside->typeVal = LLVM__FUNCFPARAM;
+    strcpy(FParamInside->content, "FuncFParam");
+    
+    //addFuncInside(FuncFParam, NO_JR, NO_LABEL, "FuncFParam", LLVM__FUNCFPARAM);
+    return 0;
+}
