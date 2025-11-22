@@ -45,10 +45,7 @@ int LLVMLOrExp(Node* LOrExp, int* Mode, int* LabelNums) {
 
     Instruction* instruction;
     if (LOrExp->children[0]->type == LOrExpNd) {
-        int new_iffalse_label = module->functions[funcDefIdx]->functionAramIdx++;
-
-        if (LabelNums[0] == -1 && LabelNums[1] == -1) {
-            LabelNums[0] = 114514; LabelNums[1] = 114514;}
+        int new_iffalse_label = module->functions[funcDefIdx]->functionLabelIdx++;
 
         int newLabelNums[2] = {LabelNums[0], new_iffalse_label};
         LLVMLOrExp(LOrExp->children[0], Mode, newLabelNums);
@@ -60,8 +57,6 @@ int LLVMLOrExp(Node* LOrExp, int* Mode, int* LabelNums) {
 
         LLVMLAndExp(LOrExp->children[2], Mode, LabelNums);
     } else {
-        if (LabelNums[0] == -1 && LabelNums[1] == -1) {
-            LabelNums[0] = 114514; LabelNums[1] = 114514;}
         LLVMLAndExp(LOrExp->children[0], Mode, LabelNums);
     }
     return 0;

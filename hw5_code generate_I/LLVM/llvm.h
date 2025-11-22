@@ -46,7 +46,8 @@ enum LLVM_INSIDE_TYPE {     // INSIDE 的类型
     LLVM__PRINTFSTMT,           // 15：输出语句
     LLVM__RETURNSTMT,           // 16：返回语句
 
-    LLVM__FUNCFPARAM           // 17：函数形参
+    LLVM__FUNCFPARAM,          // 17：函数形参
+    LLVM__LABEL_INSIDE         // 18：生成标签
 };
 
 
@@ -170,13 +171,15 @@ struct Instruction {
 #define COND_JR 1   //条件跳转
 #define NOCOND_JR 2 //无条件跳转
 #define NO_LABEL -1
-#define MAXINSIDECONTENTSIZE 32
+#define MAXINSIDECONTENTSIZE 64
 typedef struct FuncInside FuncInside;
 struct FuncInside {
     int index; //第几条
     Node* node;
     int isJR;
+    // 默认第一条为真标签，第二条为假标签
     int label; //跳转到的index
+    int label2; // 用于条件跳转
     int isEntry;    // 是否为入口语句
     char content[MAXINSIDECONTENTSIZE]; //存输出字符
     int typeVal;
@@ -194,7 +197,6 @@ struct BasicBlock {
     int instructionsSize;
     int instructionsCapacity;
     int labelNum;               // 若该基本块需要标签，加入标签 默认BASIC_BLOCK_NO_LABEL
-    int isEndLabel;             // 末尾是否需要标签(给极特殊情况用)
 };
 
 
@@ -206,11 +208,14 @@ struct VarsStackElement {
     int ntMapI;
     int ntMapJ;
     int type;       // 静态变量(1) 局部变量(0)
+
+    int Type_type;
+    int Type_size;
 };
 
 
-#define MAXVARSSTACKSIZE 1024
-#define MAXFUNCTIONLEVELSIZE 256
+#define MAXVARSSTACKSIZE 2048
+#define MAXFUNCTIONLEVELSIZE 1024
 typedef struct VarsStack VarsStack; // 变量栈 (处理函数局部变量)(全部函数用一个)
 struct VarsStack {
     VarsStackElement** stack;
@@ -229,6 +234,7 @@ struct Function {
     int* functionArams;         // 存参数类型
 
     int functionAramIdx;        // 参数索引，当前最新的参数的下标
+    int functionLabelIdx;       // 标签索引，和参数索引分开
 
     FuncInside** insides;
     int insidesSize;
@@ -300,8 +306,8 @@ void getBasicBlockEntry();
 void getBasicBlocks();
 void getBasicBlocksNextBlocks();
 void initialVarsStack();
-VarsStackElement* newVarsStackElement(int ntMapI, int ntMapJ, int varNum, int type);
-void pushStack(int ntMapI, int ntMapJ, int type, int varNum);
+VarsStackElement* newVarsStackElement(int ntMapI, int ntMapJ, int varNum, int type, int Type_type, int Type_size);
+void pushStack(int ntMapI, int ntMapJ, int type, int varNum, int Type_type, int Type_size);
 void popStack();
 void addInstructionToBasicBlock(BasicBlock* basicBlock, Instruction* instruction);
 Instruction* newInstrution(int opCode, int form, int typesSize, int valuesSize, int cond, int modifier, char* extra);
@@ -322,6 +328,7 @@ int getLValStmtCount(Node* ForStmt);
 int getPrintfStmtExpCount(Node* PrintfStmt);
 int getBasicBlockLabelNum(int blockIdx);
 char* splitStr(char **pstr);
+int findTTandTSbyVSandVI(int* T, int* V);
 
 
 

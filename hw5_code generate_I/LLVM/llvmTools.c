@@ -72,8 +72,8 @@ void addStringConst(char* String) {
     }   
 
     if (stringConst->stringSize) {
-        stringConst->string = malloc((stringConst->stringSize + 8) * sizeof(char));
-        memset(stringConst->string, 0, stringConst->stringSize + 8);
+        stringConst->string = malloc((stringConst->stringSize + 64) * sizeof(char));
+        memset(stringConst->string, 0, stringConst->stringSize + 64);
         strcpy(stringConst->string, String);
     } else stringConst->string = NULL;
 
@@ -164,6 +164,7 @@ void initialFunctions() {
                     (symbolTable->funcSymMap[i]->ntMap[0][j]->typeVal == INTARRAY) ? LLVM__I32_PTR : -1;
         } else module->functions[i]->functionArams = NULL;
         module->functions[i]->functionAramIdx = symbolTable->functionDefs[i]->funcFParamsCount + 1; 
+        module->functions[i]->functionLabelIdx = 1; // 标签从1开始
 
         module->functions[i]->insidesCapacity = 128;
         module->functions[i]->insidesSize = 0;
@@ -196,7 +197,6 @@ BasicBlock* addBasicBlock(int FuncIdx, int startIdx, int endIdx) {
     basicBlock->nextBlock[1] = -1;
 
     basicBlock->labelNum = BASIC_BLOCK_NO_LABEL;    // 默认不需要标签
-    basicBlock->isEndLabel = BASIC_BLOCK_NO_LABEL;  // 默认不用
 
     if (module->functions[FuncIdx]->basicBlocksSize >= module->functions[FuncIdx]->basicBlocksCapacity) {
         module->functions[FuncIdx]->basicBlocksCapacity *= 2;
@@ -217,6 +217,7 @@ FuncInside* addFuncInside(Node* node, int isJR, int label, char* content, int ty
     inside->node = node;
     inside->isJR = isJR;
     inside->label = label;
+    inside->label2 = NO_LABEL;
     inside->isEntry = 0;
     inside->typeVal = typeVal;
 
@@ -248,24 +249,43 @@ void addOKFuncInside(FuncInside* inside) {
 
 void addFuncInsideLabel(FuncInside* inside, int label) {
     if (inside->isJR != NO_JR) {
-        inside->label = label;
-        char temp[16];
-        memset(temp, 0, 16);
-        itoa(inside->label, temp, 10);
-        strcat(inside->content, " ");
-        strcat(inside->content, temp);
+        if (inside->label == NO_LABEL) {
+            inside->label = label;
+            char temp[64];
+            memset(temp, 0, 64);
+            sprintf(temp, "%d", inside->label);
+            strcat(inside->content, " ");
+            strcat(inside->content, temp);
+        } else {
+            inside->label2 = label;
+            char temp[64];
+            memset(temp, 0, 64);
+            sprintf(temp, "%d", inside->label2);
+            strcat(inside->content, " ");
+            strcat(inside->content, temp);
+        }
     } else printf("NO_JR! SHOULD NOT HAVE LABEL! content:%s\n", inside->content);
 }
+
+
 
 void getBasicBlockEntry() {
     for (int i = 0; i < module->functionsSize; i++) {
         FuncInside** insides = module->functions[i]->insides;
         for (int j = 0; j < module->functions[i]->insidesSize; j++) {
             if (j == 0) insides[j]->isEntry = 1;  // 第一条语句
-            if (insides[j]->isJR != NO_JR) {
+
+            if (insides[j]->isJR != NO_JR && insides[j]->typeVal != LLVM__RETURNSTMT) {
                 if (insides[j]->label >= module->functions[i]->insidesSize) continue;
+
                 insides[insides[j]->label]->isEntry = 1;  // 跳转到的第一条语句
+                if (insides[j]->label2 != NO_LABEL) insides[insides[j]->label2]->isEntry = 1;
+
                 if (j != module->functions[i]->insidesSize - 1) insides[j + 1]->isEntry = 1; // 跳转语句之后的第一条语句
+            } 
+
+            if (insides[j]->typeVal == LLVM__RETURNSTMT) {
+                if (j != module->functions[i]->insidesSize - 1) insides[j + 1]->isEntry = 1; // 返回语句之后的第一条语句
             }
         }
     }
@@ -276,9 +296,15 @@ void getBasicBlocks() {
     for (int i = 0; i < module->functionsSize; i++) {
         FuncInside** insides = module->functions[i]->insides;
         EntryIdx = 0;
-        if (module->functions[i]->insidesSize == 1) addBasicBlock(i, 0, 0); // 只有一条指令的情况
+        if (module->functions[i]->insidesSize == 1) {
+            if (insides[0]->isJR == NO_JR && insides[0]->typeVal != LLVM__RETURNSTMT) 
+                printf("basic block must end with JR or RETURN! funcIdx:%d, InsideIdx:%d\n", i, 0);
+            addBasicBlock(i, 0, 0); // 只有一条指令的情况
+        }
+
         for (int j = 1; j < module->functions[i]->insidesSize; j++) {   // 跳过最开始
             if (insides[j]->isEntry) {
+                if (insides[j - 1]->isJR == NO_JR) printf("basic block must end with JR or RETURN! funcIdx:%d, InsideIdx:%d\n", i, j - 1);
                 addBasicBlock(i, EntryIdx, j - 1);
                 EntryIdx = j;
             } 
@@ -290,26 +316,27 @@ void getBasicBlocks() {
 void getBasicBlocksNextBlocks() {
     for (int i = 0; i < module->functionsSize; i++) {
         FuncInside** insides = module->functions[i]->insides;
-        for (int j = 0; j < module->functions[i]->basicBlocksSize; j++) {
+        for (int j = 0; j < module->functions[i]->basicBlocksSize - 1; j++) {   // 最后一个基本块没有下一个基本块            
             BasicBlock* basicBlock = module->functions[i]->basicBlocks[j];
-            if (insides[basicBlock->endIdx]->isJR == NO_JR && j != module->functions[i]->basicBlocksSize - 1)
-                basicBlock->nextBlock[0] = j + 1;   // 没有跳转，出度就是下一个基本块
-            else if (insides[basicBlock->endIdx]->isJR == NOCOND_JR) { // 无条件跳转
+
+            if (insides[basicBlock->endIdx]->isJR == NOCOND_JR) {
                 for (int k = 0; k < module->functions[i]->basicBlocksSize; k++) {
                     if (module->functions[i]->basicBlocks[k]->startIdx == insides[basicBlock->endIdx]->label) {
                         basicBlock->nextBlock[0] = k;
-                        break;
+                    }
+                    if (insides[basicBlock->endIdx]->label2 != NO_LABEL && module->functions[i]->basicBlocks[k]->startIdx == insides[basicBlock->endIdx]->label2) {   
+                        basicBlock->nextBlock[1] = k;
                     }
                 }
-            } else { // 有条件跳转
-                int count = 0;
-                if (j != module->functions[i]->basicBlocksSize - 1) basicBlock->nextBlock[count++] = j + 1; // 条件不成立
+            } 
+
+            if (insides[basicBlock->endIdx]->isJR == COND_JR) {
                 for (int k = 0; k < module->functions[i]->basicBlocksSize; k++) {
-                    if (module->functions[i]->basicBlocks[k]->startIdx == insides[basicBlock->endIdx]->label) {
-                        if (k != basicBlock->nextBlock[0]) basicBlock->nextBlock[count] = k;
-                        break;
-                    }
-                }
+                    if (module->functions[i]->basicBlocks[k]->startIdx == insides[basicBlock->endIdx]->label) 
+                        basicBlock->nextBlock[0] = k;    
+                    if (module->functions[i]->basicBlocks[k]->startIdx == insides[basicBlock->endIdx]->label2)
+                        basicBlock->nextBlock[1] = k;
+                }    
             }
         }
     }    
@@ -324,27 +351,29 @@ void initialVarsStack() {
     module->varStack->stack = malloc(MAXVARSSTACKSIZE * sizeof(VarsStackElement*));
 }
 
-VarsStackElement* newVarsStackElement(int ntMapI, int ntMapJ, int varNum, int type) {
+VarsStackElement* newVarsStackElement(int ntMapI, int ntMapJ, int varNum, int type, int Type_type, int Type_size) {
     VarsStackElement* new = malloc(sizeof(VarsStackElement));
     new->ntMapI = ntMapI;
     new->ntMapJ = ntMapJ;
     new->varNum = varNum;
     new->type = type;
+    new->Type_type = Type_type;
+    new->Type_size = Type_size;
     return new;
 }
 
-void pushStack(int ntMapI, int ntMapJ, int type, int varNum) { // 入栈
+void pushStack(int ntMapI, int ntMapJ, int type, int varNum, int Type_type, int Type_size) { // 入栈
     //printf("    IN STACK!\n");
     if (ntMapI == -1 && ntMapJ == -1) { // 此时作为层级标志
         module->varStack->head++;
-        module->varStack->stack[module->varStack->head] = newVarsStackElement(-1, -1, -1, -1);
+        module->varStack->stack[module->varStack->head] = newVarsStackElement(-1, -1, -1, -1, -1, -1);
         module->varStack->levelIndexHead++;
         module->varStack->levelIndexStack[module->varStack->levelIndexHead] = module->varStack->head;
 
         funcDepth++;    //层级数自增
     } else {    // 此时是真的局部变量
         module->varStack->head++;
-        module->varStack->stack[module->varStack->head] = newVarsStackElement(ntMapI, ntMapJ, varNum, type);
+        module->varStack->stack[module->varStack->head] = newVarsStackElement(ntMapI, ntMapJ, varNum, type, Type_type, Type_size);
     }
 }
 

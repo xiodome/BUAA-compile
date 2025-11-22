@@ -50,28 +50,65 @@ int processIfStmt(Node* IfStmt) {
 
 int LLVMIfStmt(Node* IfStmt) {
     int i = 0;
-    int label1, label2;
+    int label1, label2, label3;
     FuncInside* IF_JR1 = NULL;
     FuncInside* IF_JR2 = NULL;
-
+    FuncInside* IF_JR3 = NULL;
+    
     for (; IfStmt->children[i]->type != CondNd; i++);
     addFuncInside(IfStmt->children[i], NO_JR, NO_LABEL, "IF_Cond", LLVM__IF_COND);
-    
     IF_JR1 = addFuncInside(NULL, COND_JR, NO_LABEL, "IF_JR_COND", LLVM__IF_JR_COND);
-    for (; IfStmt->children[i]->type != StmtNd; i++);
-    LLVMStmt(IfStmt->children[i++]);
     label1 = module->functions[funcDefIdx]->insidesSize;
 
-    if (i != IfStmt->childCount) { // 有else
-        label1++;
-        IF_JR2 = addFuncInside(NULL, NOCOND_JR, NO_LABEL, "IF_JR_NOCOND", LLVM__IF_JR_NOCOND);
+    for (; IfStmt->children[i]->type != StmtNd; i++);
+    LLVMStmt(IfStmt->children[i++]);
+    IF_JR2 = addFuncInside(NULL, NOCOND_JR, NO_LABEL, "IF_JR_NOCOND", LLVM__IF_JR_NOCOND);
+    label2 = module->functions[funcDefIdx]->insidesSize;
+
+    if (i != IfStmt->childCount) { // 有else   
         for (; IfStmt->children[i]->type != StmtNd; i++);
-        LLVMStmt(IfStmt->children[i]);
-        label2 = module->functions[funcDefIdx]->insidesSize;
-    }    
+        LLVMStmt(IfStmt->children[i]);  
+        IF_JR3 = addFuncInside(NULL, NOCOND_JR, NO_LABEL, "IF_JR_NOCOND", LLVM__IF_JR_NOCOND);
+        label3 = module->functions[funcDefIdx]->insidesSize;
+    }
 
     addFuncInsideLabel(IF_JR1, label1);
-    if (IF_JR2) addFuncInsideLabel(IF_JR2, label2);
+    addFuncInsideLabel(IF_JR1, label2);
+    if (IF_JR3) {
+        addFuncInsideLabel(IF_JR3, label3);
+        addFuncInsideLabel(IF_JR2, label3);
+    } else addFuncInsideLabel(IF_JR2, label2);
 
+    {   // 给标签不是下一个基本块的NO_COND加标签
+        addFuncInsideLabel(IF_JR2, label2);
+    }
+    
     return 0;
 }
+
+
+    /*
+    if (module->functions[funcDefIdx]->insides[module->functions[funcDefIdx]->insidesSize - 1]->typeVal != LLVM__RETURNSTMT
+            && module->functions[funcDefIdx]->insides[module->functions[funcDefIdx]->insidesSize - 1]->typeVal != LLVM__BREAK_JR_NOCOND
+            && module->functions[funcDefIdx]->insides[module->functions[funcDefIdx]->insidesSize - 1]->typeVal != LLVM__CONTINUE_JR_NOCOND
+            && module->functions[funcDefIdx]->insides[module->functions[funcDefIdx]->insidesSize - 1]->typeVal != LLVM__LABEL_INSIDE)  
+        IF_JR2 = addFuncInside(NULL, NOCOND_JR, NO_LABEL, "IF_JR_NOCOND", LLVM__IF_JR_NOCOND);
+
+    label1 = module->functions[funcDefIdx]->insidesSize;
+
+    if (i != IfStmt->childCount) { // 有else   
+        for (; IfStmt->children[i]->type != StmtNd; i++);
+        int start = module->functions[funcDefIdx]->insidesSize;
+        LLVMStmt(IfStmt->children[i]);  
+        int end = module->functions[funcDefIdx]->insidesSize; 
+        if (module->functions[funcDefIdx]->insides[module->functions[funcDefIdx]->insidesSize - 1]->typeVal != LLVM__RETURNSTMT
+            && module->functions[funcDefIdx]->insides[module->functions[funcDefIdx]->insidesSize - 1]->typeVal != LLVM__BREAK_JR_NOCOND
+            && module->functions[funcDefIdx]->insides[module->functions[funcDefIdx]->insidesSize - 1]->typeVal != LLVM__CONTINUE_JR_NOCOND
+            && module->functions[funcDefIdx]->insides[module->functions[funcDefIdx]->insidesSize - 1]->typeVal != LLVM__LABEL_INSIDE
+            && start != end) 
+            {IF_JR3 = addFuncInside(NULL, NOCOND_JR, NO_LABEL, "IF_JR_NOCOND", LLVM__IF_JR_NOCOND);
+            label1++;}
+    }    
+    label2 = module->functions[funcDefIdx]->insidesSize;
+    
+*/

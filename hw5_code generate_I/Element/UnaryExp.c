@@ -120,7 +120,7 @@ int LLVMUnaryExp(Node* UnaryExp, int* Mode) {
     if (UnaryExp->children[0]->type == PrimaryExpNd) LLVMPrimaryExp(UnaryExp->children[0], Mode);
     else if (strcmp(UnaryExp->children[0]->TkCode, "IDENFR") == 0) {    // 函数调用
         int func[2], falg = 0; // 即函数来源
-        char funcName[128];
+        char funcName[200];
         strcpy(funcName, UnaryExp->children[0]->content);
         int funcCallIdx = 0, funcCallAramsSize, funcCallType;
         
@@ -148,7 +148,7 @@ int LLVMUnaryExp(Node* UnaryExp, int* Mode) {
         }
         
         // %result = call [ret attrs] <type> <function>(<argument list>)
-        int aram_r = module->functions[funcDefIdx]->functionAramIdx++;
+        int aram_r = (funcCallType == LLVM__VOID) ? -1 : module->functions[funcDefIdx]->functionAramIdx++;  // VOID
         if (funcCallType == LLVM__VOID) {TV.type_Type[0] = LLVM__VOID; TV.type_Size[0] = 0;}
         else {TV.type_Type[0] = LLVM__I32; TV.type_Size[0] = 1;}
         TV.value_Source[0] = SOURCE_LOCAL; TV.value_Index[0] = aram_r;
@@ -162,6 +162,8 @@ int LLVMUnaryExp(Node* UnaryExp, int* Mode) {
         instruction = newInstrution(LLVM__CALL, INS_FIRST_FORM, 1 + funcCallAramsSize, 2 + funcCallAramsSize, INS_NO_COND, INS_NO_MODIFIER, NULL);
         addInstructionToBasicBlock(module->functions[funcDefIdx]->basicBlocks[funcBasicBlockIdx], instruction);
         Mode[0] = SOURCE_LOCAL; Mode[1] = aram_r;
+
+        if (aram_r != -1) pushStack(-2, -2, 0, aram_r, LLVM__I32, 1);
             
         if (funcCallAramsSize != 0) {free(Modes_0); free(Modes_1); }
     } else {

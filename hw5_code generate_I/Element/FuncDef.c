@@ -82,5 +82,10 @@ int LLVMFuncDef(Node* FuncDef) {
     if (FuncDef->children[FuncDef->childCount - 3]->type == FuncFParamsNd) LLVMFuncFParams(FuncDef->children[FuncDef->childCount - 3], FParamsInside);
 
     LLVMBlock(FuncDef->children[FuncDef->childCount - 1], FParamsInside);
+
+    // 空函数或结尾不是return的加一条
+    if (module->functions[funcDefIdx]->insidesSize == 0 || module->functions[funcDefIdx]->insides[module->functions[funcDefIdx]->insidesSize - 1]->typeVal != LLVM__RETURNSTMT) 
+        addFuncInside(NULL, NO_JR, NO_LABEL, "RETURNSTMT", LLVM__RETURNSTMT);
+
     return 0;
 }

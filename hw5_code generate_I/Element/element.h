@@ -151,7 +151,7 @@ int processCond(Node* Cond);
 //LVal.c
 void dealLVal(Node* LVal);
 int processLVal(Node* LVal, int* Mode);
-int LLVMLVal(Node* LVal, int* Mode);
+int LLVMLVal(Node* LVal, int* Mode, int needLoad);
 
 //PrimaryExp.c
 void dealPrimaryExp(Node* PrimaryExp);

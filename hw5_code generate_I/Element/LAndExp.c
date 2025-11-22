@@ -39,7 +39,7 @@ int LLVMLAndExp(Node* LAndExp, int* Mode, int* LabelNums) {
     int type;
     Instruction* instruction;
     if (LAndExp->children[0]->type == LAndExpNd) {
-        int new_iftrue_label = module->functions[funcDefIdx]->functionAramIdx++;
+        int new_iftrue_label = module->functions[funcDefIdx]->functionLabelIdx++;
         int newLabelNums[2] = {new_iftrue_label, LabelNums[1]};
         LLVMLAndExp(LAndExp->children[0], Mode, newLabelNums);
         

@@ -1,49 +1,108 @@
-1 c ConstInt
-values: 10
-
-1 x Int
+1 i Int
 values: 0
 
-1 f1 VoidFunc
-1 f2 IntFunc
-1 f3 VoidFunc
-1 f4 IntFunc
-1 f5 IntFunc
-1 f6 IntFunc
-1 asklafl IntFunc
+1 ii Int
+values: 0
+
+1 global_var Int
+values: 0
+
+1 func IntFunc
+1 func1 VoidFunc
+1 func2 IntFunc
+1 func3 VoidFunc
+1 func4 IntFunc
+1 func5 VoidFunc
+2 x StaticInt
+values: 1
+
+2 x1 StaticInt
+values: 1
+
+2 x2 StaticInt
+values: 2
+
 2 i Int
 values: 0
 
-8 a Int
+2 j Int
 values: 0
 
-9 a Int
+2 k Int
 values: 0
 
-10 a Int
+5 a Int
 values: 0
 
-10 b Int
+6 a IntArray
+values: {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+
+7 a Int
 values: 0
 
-10 c Int
+7 b Int
 values: 0
 
-14 a Int
+8 a IntArray
+values: {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+
+8 b Int
 values: 0
 
-16 a Int
+9 i1 ConstInt
+values: 1
+
+9 c1 ConstInt
+values: 114
+
+9 ii1 ConstInt
+values: 1
+
+9 ii2 ConstInt
+values: 2
+
+9 cc1 ConstInt
+values: 114
+
+9 cc2 ConstInt
+values: 514
+
+9 ia1 ConstIntArray
+values: {1, 2, 3, 4, 5}
+
+9 ca1 ConstIntArray
+values: {6, 7, 8, 9, 0}
+
+9 hello ConstIntArray
+values: {10, 11, 12, 0, 0, 0}
+
+9 i2 Int
 values: 0
 
-16 b Int
+9 c2 Int
 values: 0
 
-17 i Int
+9 ii3 Int
 values: 0
 
-17 j Int
+9 ii4 Int
 values: 0
 
-17 k Int
+9 cc3 Int
 values: 0
+
+9 cc4 Int
+values: 0
+
+9 ia2 IntArray
+values: {0, 0, 0, 0, 0}
+
+9 ia3 IntArray
+values: {0, 0, 0, 0, 0}
+
+9 ca2 IntArray
+values: {0, 0, 0, 0, 0}
+
+9 hello2 IntArray
+values: {0, 0, 0, 0, 0, 0}
 

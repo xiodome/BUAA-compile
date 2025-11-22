@@ -42,6 +42,9 @@ int processReturnStmt(Node* ReturnStmt) {
 }
 
 int LLVMReturnStmt(Node* ReturnStmt) {
-    addFuncInside(ReturnStmt, NO_JR, NO_LABEL, "ReturnStmt", LLVM__RETURNSTMT);
+    addFuncInside(ReturnStmt, NOCOND_JR, NO_LABEL, "ReturnStmt", LLVM__RETURNSTMT); // 无条件跳转
+    // 给return加个标签
+    addFuncInsideLabel(module->functions[funcDefIdx]->insides[module->functions[funcDefIdx]->insidesSize - 1], 
+        module->functions[funcDefIdx]->insidesSize);
     return 0;
 }

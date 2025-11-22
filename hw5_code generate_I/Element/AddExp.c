@@ -73,6 +73,8 @@ int LLVMAddExp(Node* AddExp, int* Mode) {
         instruction = newInstrution(OpCode, INS_FIRST_FORM, 1, 3, INS_NO_COND, INS_NO_MODIFIER, NULL);
         addInstructionToBasicBlock(module->functions[funcDefIdx]->basicBlocks[funcBasicBlockIdx], instruction);
 
+        pushStack(-2, -2, 0, aram_result, LLVM__I32, 1);
+
         Mode[0] = SOURCE_LOCAL; Mode[1] = aram_result;
     } else LLVMMulExp(AddExp->children[0], Mode);
 

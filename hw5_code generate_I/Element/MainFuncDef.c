@@ -27,7 +27,7 @@ void dealMainFuncDef(Node* MainFuncDef) {
 
 int processMainFuncDef(Node* MainFuncDef) {
     int i = 0;
-    int NtTypeVal = INT;
+    int NtTypeVal = INTFUNC;
     char NtType[20] = {'I', 'n', 't', 'F', 'u', 'n', 'c', '\0'};
     char NtName[128];
     processToken(MainFuncDef->children[i++], "INTTK");

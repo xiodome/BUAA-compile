@@ -31,29 +31,34 @@ char* temp;
 void fprintfLLVM() {
     LLVM_IR = fopen("D:\\Workspace\\github\\BUAA-compile\\hw5_code generate_I\\Output\\llvm_ir.txt", "w");
     
+    //fprintf(LLVM_IR, "source_filename = \"main.c\"\n");  
+    //fprintf(LLVM_IR, "target datalayout = \"e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-f80:128-n8:16:32:64-S128\"\n"); 
+    //fprintf(LLVM_IR, "target triple = \"x86_64-pc-linux-gnu\"\n\n");
+
     if (module->declaresSize)
-        fprintf(LLVM_IR, "\t; declares:\n");
+        fprintf(LLVM_IR, "; declares:\n");
     for (int i = 0; i < module->declaresSize; i++) 
         {fprintf(LLVM_IR, "%s\n", temp = declareToString(i)); free(temp);}
     
     if (module->stringConstsSize)
-        fprintf(LLVM_IR, "\n\t; stringConsts:\n");
+        fprintf(LLVM_IR, "\n; stringConsts:\n");
     for (int i = 0; i < module->stringConstsSize; i++)
         {fprintf(LLVM_IR, "%s\n", temp = stringConstToString(i)); free(temp);}
     
     if (module->globalVarsSize)
-        fprintf(LLVM_IR, "\n\t; globalVars:\n");
+        fprintf(LLVM_IR, "\n; globalVars:\n");
     for (int i = 0; i < module->globalVarsSize; i++)
         {fprintf(LLVM_IR, "%s\n", temp = globalVarToString(i)); free(temp);}
     
     if (module->staticVarsSize)
-        fprintf(LLVM_IR, "\n\t; staticVars:\n");
+        fprintf(LLVM_IR, "\n; staticVars:\n");
     for (int i = 0; i < module->staticVarsSize; i++)
         {fprintf(LLVM_IR, "%s\n", temp = staticVarToString(i)); free(temp);}
 
     fprintf(LLVM_IR, "\n\n");
     for (int i = 0; i < module->functionsSize; i++) {
-        fprintf(LLVM_IR, "\t; func:%s\n", module->functions[i]->functionName); 
+        if (module->functions[i]->isCalled == 0) continue;
+        fprintf(LLVM_IR, "; func:%s\n", module->functions[i]->functionName); 
         {fprintf(LLVM_IR, "%s", temp = functionToString(i)); free(temp);}
 
         fprintf(LLVM_IR, " {\n"); 
@@ -74,7 +79,7 @@ void fprintfLLVM() {
 
 void fprintfInsides(int funcIdx) {
     FuncInside** insides = module->functions[funcIdx]->insides;
-    fprintf(LLVM_IR, "instruction Count: %d\n", module->functions[funcIdx]->insidesSize);
+    fprintf(LLVM_IR, "inside Count: %d\n", module->functions[funcIdx]->insidesSize);
     for (int i = 0; i < module->functions[funcIdx]->basicBlocksSize; i++) {
         fprintf(LLVM_IR, "BasicBlock:%d begin\n", i);
         for (int j = module->functions[funcIdx]->basicBlocks[i]->startIdx; j <= module->functions[funcIdx]->basicBlocks[i]->endIdx; j++) {
@@ -88,17 +93,18 @@ void fprintfInsides(int funcIdx) {
         fprintf(LLVM_IR, "\nBasicBlock:%d end\n\n", i);
     }
 }
-
 /*
+
 void fprintfInsides(int funcIdx) {
     FuncInside** insides = module->functions[funcIdx]->insides;
     for (int i = 0; i < module->functions[funcIdx]->insidesSize; i++) {
-        if (insides[i]->isEntry) fprintf(LLVM_IR, "——⟶");
+        if (insides[i]->isEntry) fprintf(LLVM_IR, "\n——⟶");
         else fprintf(LLVM_IR, "   ");
         fprintf(LLVM_IR, "%d  %s\n", insides[i]->index, insides[i]->content);
     }
 }
-*/
+ */   
+
 
 void fprintfLevelQueue(int funcIdx) {
     int size = module->functions[funcIdx]->functionLevelQueueEnd;
@@ -116,17 +122,15 @@ void fprintfInstructions(int funcIdx) {
     for (int i = 0; i < module->functions[funcIdx]->basicBlocksSize; i++) {
         //fprintf(LLVM_IR, "BasicBlock:%d begin\n", i);
         if (module->functions[funcIdx]->basicBlocks[i]->labelNum != BASIC_BLOCK_NO_LABEL)
-            fprintf(LLVM_IR, "%d:\n", module->functions[funcIdx]->basicBlocks[i]->labelNum);
+            fprintf(LLVM_IR, "label%d:\n", module->functions[funcIdx]->basicBlocks[i]->labelNum);
         for (int j = 0; j < module->functions[funcIdx]->basicBlocks[i]->instructionsSize; j++) {
             Instruction* instruction = module->functions[funcIdx]->basicBlocks[i]->instructions[j];
             //printf("    %s\n", instructionToString(instruction));
             temp = instructionToString(instruction);
-            if (strlen(temp) > 7) fprintf(LLVM_IR, "  ");   // 除了标签其他要缩进
+            if (!(temp[0] == 'l' && temp[1] == 'a' && temp[2] == 'b')) fprintf(LLVM_IR, "  ");   // 除了标签其他要缩进
             fprintf(LLVM_IR, "%s\n", temp);
             free(temp);
         }
-        if (module->functions[funcIdx]->basicBlocks[i]->isEndLabel != BASIC_BLOCK_NO_LABEL)
-            fprintf(LLVM_IR, "%d:\n", module->functions[funcIdx]->basicBlocks[i]->isEndLabel);
         //fprintf(LLVM_IR, "BasicBlock:%d end\n\n", i);
     }
 }
