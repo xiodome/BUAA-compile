@@ -125,7 +125,7 @@ int LLVMLVal(Node* LVal, int* Mode, int needLoad) {
 
     
     // %result = load <type>, <type>* <ptr>
-    if (needLoad && type != LLVM__I32_ARRAY) {
+    if (needLoad && type == LLVM__I32) {
         int aram_r = module->functions[funcDefIdx]->functionAramIdx++;
         TV.type_Type[0] = TV.type_Type[1] = type;
         TV.type_Size[0] = TV.type_Size[1] = size;

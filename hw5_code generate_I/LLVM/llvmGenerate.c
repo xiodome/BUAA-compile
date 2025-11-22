@@ -221,6 +221,7 @@ void dealNoCondJumpInside(FuncInside* inside) { // 无条件跳转
 
 void dealStmtInside(FuncInside* inside) { // 语句
     int mode[2];
+    int value_source[128], value_index[128];
     Instruction* instruction;
     switch (inside->typeVal) {
         case LLVM__EMPTYSTMT:
@@ -239,55 +240,61 @@ void dealStmtInside(FuncInside* inside) { // 语句
             int ExpIdx = 0;
             char* str = inside->node->children[2]->content;
             str++; str[strlen(str) - 1] = '\0'; // 去掉前后双引号 
+            int valueSize = 0;
 
-            while (*str) { 
-                while(strlen(str) >=2 && str[0] == '%' && str[1] == 'd') {  // 处理 %d
-                    // %x(不需要) = call void @putint(i32 %x)
+            while (*str) {  // 先处理字符串(完成字符串内Exp的处理)
+                if (strlen(str) >= 2 && str[0] == '%' && str[1] == 'd') {
                     LLVMExp(inside->node->children[4 + 2 * ExpIdx++], mode);
-                    TV.type_Type[0] = LLVM__VOID; TV.type_Size[0] = 0; 
-                    TV.type_Type[1] = LLVM__I32; TV.type_Size[1] = 1; 
-                    TV.value_Source[0] = SOURCE_LOCAL; TV.value_Index[0] = -1;
-                    TV.value_Source[1] = SOURCE_DECLARE; TV.value_Index[1] = 1;
-                    TV.value_Source[2] = mode[0]; TV.value_Index[2] = mode[1];
-                    instruction = newInstrution(LLVM__CALL, INS_FIRST_FORM, 2, 3, INS_NO_COND, INS_NO_MODIFIER, NULL);
-                    addInstructionToBasicBlock(module->functions[funcDefIdx]->basicBlocks[funcBasicBlockIdx], instruction);
+                    value_source[valueSize] = mode[0]; value_index[valueSize++] = mode[1];
                     str += 2;
+                    continue;
                 }
-
-                if (*str == 0) break;
                 char* stringConst = splitStr(&str);
                 if (stringConst == NULL) break;
-
                 int strIdx = 0, flag = 0;
                 for (; strIdx < module->stringConstsSize; strIdx++)     // 该字符串是否存在
                     if (strcmp(stringConst, module->stringConsts[strIdx]->string) == 0) {
                         flag = 1; break; } 
                 if (flag == 0) addStringConst(stringConst);
-
-                // %t = getelementptr inbounds ([8 x i8], [8 x i8]* @.str, i64 0, i64 0)
-                int aram_t = module->functions[funcDefIdx]->functionAramIdx++;
-                TV.type_Type[0] = TV.type_Type[1] = LLVM__I8_ARRAY; 
-                TV.type_Size[0] = TV.type_Size[1] = module->stringConsts[strIdx]->stringSize;
-                TV.type_Type[2] = TV.type_Type[3] = LLVM__I64; 
-                TV.type_Size[2] = TV.type_Size[3] = 1;
-                TV.value_Source[0] = SOURCE_LOCAL; TV.value_Index[0] = aram_t;
-                TV.value_Source[1] = SOURCE_STRINGCONST; TV.value_Index[1] = strIdx;
-                TV.value_Source[2] = TV.value_Source[3] = SOURCE_CONSTNUM; 
-                TV.value_Index[2] = TV.value_Index[3] = 0; 
-                instruction = newInstrution(LLVM__GETELEMENTPTR, INS_FIRST_FORM, 4, 4, INS_NO_COND, LLVM__inbounds, NULL);
-                addInstructionToBasicBlock(module->functions[funcDefIdx]->basicBlocks[funcBasicBlockIdx], instruction);
-
-                // %x(不需要) = call void @putstr(i8* %t)
-                TV.type_Type[0] = LLVM__VOID; TV.type_Size[0] = 0; 
-                TV.type_Type[1] = LLVM__I8_PTR; TV.type_Size[1] = 1;
-                TV.value_Source[0] = SOURCE_LOCAL; TV.value_Index[0] = -1;
-                TV.value_Source[1] = SOURCE_DECLARE; TV.value_Index[1] = 3;
-                TV.value_Source[2] = SOURCE_LOCAL; TV.value_Index[2] = aram_t;
-                instruction = newInstrution(LLVM__CALL, INS_FIRST_FORM, 2, 3, INS_NO_COND, INS_NO_MODIFIER, NULL);
-                addInstructionToBasicBlock(module->functions[funcDefIdx]->basicBlocks[funcBasicBlockIdx], instruction); 
-
+                value_source[valueSize] = SOURCE_STRINGCONST; value_index[valueSize++] = strIdx;
                 free(stringConst);  
             }
+
+            for (int i = 0; i < valueSize; i++) {   // 后输出字符串信息
+                if (value_source[i] == SOURCE_STRINGCONST) {
+                    // %t = getelementptr inbounds ([8 x i8], [8 x i8]* @.str, i64 0, i64 0)
+                    int aram_t = module->functions[funcDefIdx]->functionAramIdx++;
+                    TV.type_Type[0] = TV.type_Type[1] = LLVM__I8_ARRAY; 
+                    TV.type_Size[0] = TV.type_Size[1] = module->stringConsts[value_index[i]]->stringSize;
+                    TV.type_Type[2] = TV.type_Type[3] = LLVM__I64; 
+                    TV.type_Size[2] = TV.type_Size[3] = 1;
+                    TV.value_Source[0] = SOURCE_LOCAL; TV.value_Index[0] = aram_t;
+                    TV.value_Source[1] = SOURCE_STRINGCONST; TV.value_Index[1] = value_index[i];
+                    TV.value_Source[2] = TV.value_Source[3] = SOURCE_CONSTNUM; 
+                    TV.value_Index[2] = TV.value_Index[3] = 0; 
+                    instruction = newInstrution(LLVM__GETELEMENTPTR, INS_FIRST_FORM, 4, 4, INS_NO_COND, LLVM__inbounds, NULL);
+                    addInstructionToBasicBlock(module->functions[funcDefIdx]->basicBlocks[funcBasicBlockIdx], instruction);
+
+                    // %x(不需要) = call void @putstr(i8* %t)
+                    TV.type_Type[0] = LLVM__VOID; TV.type_Size[0] = 0; 
+                    TV.type_Type[1] = LLVM__I8_PTR; TV.type_Size[1] = 1;
+                    TV.value_Source[0] = SOURCE_LOCAL; TV.value_Index[0] = -1;
+                    TV.value_Source[1] = SOURCE_DECLARE; TV.value_Index[1] = 3;
+                    TV.value_Source[2] = SOURCE_LOCAL; TV.value_Index[2] = aram_t;
+                    instruction = newInstrution(LLVM__CALL, INS_FIRST_FORM, 2, 3, INS_NO_COND, INS_NO_MODIFIER, NULL);
+                    addInstructionToBasicBlock(module->functions[funcDefIdx]->basicBlocks[funcBasicBlockIdx], instruction); 
+                } else {
+                    // %x(不需要) = call void @putint(i32 %x)
+                    TV.type_Type[0] = LLVM__VOID; TV.type_Size[0] = 0; 
+                    TV.type_Type[1] = LLVM__I32; TV.type_Size[1] = 1; 
+                    TV.value_Source[0] = SOURCE_LOCAL; TV.value_Index[0] = -1;
+                    TV.value_Source[1] = SOURCE_DECLARE; TV.value_Index[1] = 1;
+                    TV.value_Source[2] = value_source[i]; TV.value_Index[2] = value_index[i];
+                    instruction = newInstrution(LLVM__CALL, INS_FIRST_FORM, 2, 3, INS_NO_COND, INS_NO_MODIFIER, NULL);
+                    addInstructionToBasicBlock(module->functions[funcDefIdx]->basicBlocks[funcBasicBlockIdx], instruction);
+                }                
+            }
+                
             if (ExpCount != ExpIdx) printf("printf format sign does not match!\n");
             break;
         case LLVM__RETURNSTMT:
@@ -397,3 +404,4 @@ int findTTandTSbyVSandVI(int* T, int* V) {
     } else printf("worng VS & VI\n");
     return 0;
 }
+
