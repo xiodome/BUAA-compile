@@ -38,10 +38,10 @@ extern int funcBasicBlockIdx;
 extern int funcDepth;
 
 struct INS_TV {
-    int type_Type[16];
-    int type_Size[16];
-    int value_Source[16];
-    int value_Index[16];
+    int type_Type[128];
+    int type_Size[128];
+    int value_Source[128];
+    int value_Index[128];
 };
 extern struct INS_TV TV;
 

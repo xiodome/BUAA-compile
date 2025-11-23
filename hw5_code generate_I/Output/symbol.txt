@@ -1,20 +1,13 @@
-1 a ConstIntArray
-values: {0, 0, 0, 0, 0}
+1 G IntArray
+values: {1, 2, 3}
 
-1 b IntArray
-values: {0, 0, 0, 0, 0}
-
-1 func IntFunc
-1 func1 IntFunc
-2 a IntArray
+1 check IntFunc
+2 x IntArray
 values: {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
 
-3 b IntArray
-values: {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+2 G IntArray
+values: {0, 0, 0}
 
-4 a StaticIntArray
-values: {114, 514, 0, 0, 0}
-
-4 b IntArray
-values: {0, 0, 0, 0, 0}
+3 c Int
+values: 0
 

@@ -262,7 +262,7 @@ char* functionToString(int functionIdx) {
 }
 
 
-#define MAXINSTRUCTIONSTRINGSIZE 512
+#define MAXINSTRUCTIONSTRINGSIZE 1024
 
 char* instructionToString(Instruction* instruction) {
     char* string = malloc(MAXINSTRUCTIONSTRINGSIZE * sizeof(char));

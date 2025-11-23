@@ -29,7 +29,7 @@ void LLVM() {
  */
 char* temp;
 void fprintfLLVM() {
-    LLVM_IR = fopen("D:\\Workspace\\github\\BUAA-compile\\hw5_code generate_I\\Output\\llvm_ir.txt", "w");
+    LLVM_IR = fopen("llvm_ir.txt", "w");
     
     //fprintf(LLVM_IR, "source_filename = \"main.c\"\n");  
     //fprintf(LLVM_IR, "target datalayout = \"e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-f80:128-n8:16:32:64-S128\"\n"); 

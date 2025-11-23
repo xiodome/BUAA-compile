@@ -1,42 +1,14 @@
+int G[3] = {1,2,3};
 
-const int a[5] = {};
-int b[5];
-
-int func(int a[]) {
-    printf("%d\n", a[0]);
-    return a[1];
+int check(int x[]) {
+    int G[3] = {4,5,6};
+    return G[1]+x[1];
 }
-
-int func1(int b[]){
-    printf("%d\n", b[0]);
-    func(b);
-
-    return b[1];
-}
-
 
 int main() {
-    func(a);
 
-    func1(a);
-
-    func(b);
-
-    func1(b);
-
-
-    static int a[5] = {114,514};
-    int b[5] = {514, 114};
-
-    func(a);
-
-    func1(a);
-
-    func(b);
-
-    func1(b);
-
-
+    int c=check(G);
+    printf("%d\n", c);
 
     return 0;
 }

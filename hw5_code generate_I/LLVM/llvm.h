@@ -154,11 +154,11 @@ typedef struct Instruction Instruction; // 指令
 struct Instruction {
     int opCode;             // 指令类型
     int form;               // 对应该指令的哪种形式
-    int type_Type[16];      // 对应<type>
-    int type_Size[16];
+    int type_Type[128];      // 对应<type>
+    int type_Size[128];
     int typesSize;          // <type> 数量
-    int value_Source[16];   // 对应<value>
-    int value_Index[16];
+    int value_Source[128];   // 对应<value>
+    int value_Index[128];
     int valuesSize;         // <value> 数量
     int cond;               // 对应icmp中的<cond>
     int modifier;           // 指令修饰符

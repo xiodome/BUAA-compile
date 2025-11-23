@@ -34,7 +34,7 @@ void setErrors(int ErrorLine, char ErrorCode) {
  *D:\\Workspace\\github\\BUAA-compile\\hw5_code generate_I\\Output\\
  */
 void fprintfErrors() {
-    ERROR = fopen("D:\\Workspace\\github\\BUAA-compile\\hw5_code generate_I\\Output\\error.txt", "w");
+    ERROR = fopen("error.txt", "w");
     if (ERROR == NULL) {
         printf("can't open error.txt!\n");
     }
