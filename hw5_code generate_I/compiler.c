@@ -13,7 +13,7 @@ int main() {
      * fopen中的路径如上，提交时要改成相对路径
      * 平时输入： D:\\Workspace\\github\\BUAA-compile\\hw5_code generate_I\\Output\\
      */
-    TESTFILE = fopen("testfile.txt", "r");
+    TESTFILE = fopen("D:\\Workspace\\github\\BUAA-compile\\hw5_code generate_I\\Output\\testfile.txt", "r");
     if (TESTFILE == NULL) {
         printf("can't open testfile.txt!\n");
         return 1;

@@ -278,20 +278,21 @@ char* instructionToString(Instruction* instruction) {
             typeToString(instruction, 0),
             valueToString(instruction, 1),
             valueToString(instruction, 2));
-        if (opCode == LLVM__NOT) { printf("there is no NOT instruction!\n"); }
+
     } else if (opCode == LLVM__ICMP) sprintf(string, "%s = icmp %s %s %s, %s",
             valueToString(instruction, 0),
             LLVM_COND_map[instruction->cond],
             typeToString(instruction, 0),
             valueToString(instruction, 1),
             valueToString(instruction, 2));
+
     else if (opCode == LLVM__CALL) {// 9：函数调用 %result = call [ret attrs] <type> <function>(<argument list>)
         char* aramsString = malloc(256 * sizeof(char));
         strcpy(aramsString, "");
         int aramsCount = -1;
         if (instruction->typesSize - 1 != instruction->valuesSize - 2) printf("ins call arams can't match!\n");
         else if (instruction->typesSize - 1 == 0) strcpy(aramsString, "");
-        else {
+        else {  // <argument list>
             aramsCount = instruction->valuesSize - 2;
             char* temp = malloc(64 * sizeof(char));
             for (int i = 0; i < aramsCount; i++) {
@@ -302,8 +303,8 @@ char* instructionToString(Instruction* instruction) {
                 strcat(aramsString, temp);
                 if (i != aramsCount - 1) strcat(aramsString, ", ");
             }
-            free(temp);
-        }
+            free(temp); }
+
         if (instruction->type_Type[0] == LLVM__VOID)  // VOID函数调用不需要输出
             sprintf(string, "call %s %s(%s)", 
                 typeToString(instruction, 0),
@@ -314,6 +315,7 @@ char* instructionToString(Instruction* instruction) {
                 typeToString(instruction, 0),
                 valueToString(instruction, 1),
                 aramsString);
+
     } else if (opCode == LLVM__LOAD) sprintf(string, "%s = load %s, %s* %s",
             valueToString(instruction, 0),
             typeToString(instruction, 0),
@@ -350,8 +352,7 @@ char* instructionToString(Instruction* instruction) {
             valueToString(instruction, 2),
             typeToString(instruction, 3),
             valueToString(instruction, 3));
-    }
-    
+    } 
 
     else if (opCode == LLVM__BR) {
         if (instruction->form == INS_FIRST_FORM) sprintf(string, "br i1 %s, label %%label%d, label %%label%d",
@@ -376,9 +377,6 @@ char* instructionToString(Instruction* instruction) {
             valueToString(instruction, 1),
             typeToString(instruction, 1));
 
-    else if (opCode == LLVM__EXP || opCode == LLVM__EQEXP) sprintf(string, "%s = %s",
-            valueToString(instruction, 0),
-            LLVM_INSTRUCTION_map[opCode]);
     return string;
 }
 

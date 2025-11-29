@@ -46,8 +46,7 @@ enum LLVM_INSIDE_TYPE {     // INSIDE 的类型
     LLVM__PRINTFSTMT,           // 15：输出语句
     LLVM__RETURNSTMT,           // 16：返回语句
 
-    LLVM__FUNCFPARAM,          // 17：函数形参
-    LLVM__LABEL_INSIDE         // 18：生成标签
+    LLVM__FUNCFPARAM           // 17：函数形参
 };
 
 
@@ -58,22 +57,17 @@ enum LLVM_OPCODE {  // 指令集
     LLVM__DIV,              // 3：除                     %result = <s/u>div <type> <value1>, <value2> (有无符号)
     LLVM__REM,              // 4：取余                   %result = <s/u>rem <type> <value1>, <value2> (有无符号)
     LLVM__ICMP,             // 5：比较                   %result = icmp <cond> <type> <value1>, <value2>
-    LLVM__NOT,              // 6：非                     %result = not <type> <value1>
-    LLVM__OR,               // 7：或                     %result = or <type> <value1>, <value2>
-    LLVM__AND,              // 8：与                     %result = and <type> <value1>, <value2>
-    LLVM__CALL,             // 9：函数调用               %result = call [ret attrs] <type> <function>(<argument list>)
-    LLVM__LOAD,             // 10：读内存                %result = load <type>, <type>* <ptr>
-    LLVM__STORE,            // 11：写内存                store <type> <value>, <type>* <ptr>
-    LLVM__ALLOCA,           // 12：分配内存              %result = alloca <type>
-    LLVM__GETELEMENTPTR,    // 13：获取数组元素所在位置  %result = getelementptr [inbounds] <type>, <type>* <ptr>{, <type> <index>}*
-    LLVM__BR,               // 14：(无)条件跳转          br i1 <cond>, label <iftrue>, label <iffalse> | br label <dest> 
-    LLVM__RET,              // 15：退出函数(并返回值)    ret <type> <value> | ret void
-    LLVM__LABEL,            // 16：用作标签
-    LLVM__ZEXT              // 17: 拓展类型              %result = zext <type1> <value> to <type2>
-
-    // 用作中途过渡，之后还要改
-    ,LLVM__EXP,     // 17 %result = exp
-    LLVM__EQEXP     // 18 %result = eqexp
+    LLVM__OR,               // 6：或                     %result = or <type> <value1>, <value2>
+    LLVM__AND,              // 7：与                     %result = and <type> <value1>, <value2>
+    LLVM__CALL,             // 8：函数调用               %result = call [ret attrs] <type> <function>(<argument list>)
+    LLVM__LOAD,             // 9：读内存                 %result = load <type>, <type>* <ptr>
+    LLVM__STORE,            // 10：写内存                store <type> <value>, <type>* <ptr>
+    LLVM__ALLOCA,           // 11：分配内存              %result = alloca <type>
+    LLVM__GETELEMENTPTR,    // 12：获取数组元素所在位置  %result = getelementptr [inbounds] <type>, <type>* <ptr>{, <type> <index>}*
+    LLVM__BR,               // 13：(无)条件跳转          br i1 <cond>, label <iftrue>, label <iffalse> | br label <dest> 
+    LLVM__RET,              // 14：退出函数(并返回值)    ret <type> <value> | ret void
+    LLVM__LABEL,            // 15：用作标签              laber%value:
+    LLVM__ZEXT              // 16: 拓展类型              %result = zext <type1> <value> to <type2>
 };
 
 enum LLVM_COND { // icmp 指令 <cond> 参数
@@ -302,6 +296,8 @@ BasicBlock* addBasicBlock(int FuncIdx, int startIdx, int endIdx);
 FuncInside* addFuncInside(Node* node, int isJR, int label, char* content, int typeVal);
 void addOKFuncInside(FuncInside* inside);
 void addFuncInsideLabel(FuncInside* inside, int label);
+
+void LLVMBasicBlock();
 void getBasicBlockEntry();
 void getBasicBlocks();
 void getBasicBlocksNextBlocks();

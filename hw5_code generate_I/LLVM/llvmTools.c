@@ -268,6 +268,12 @@ void addFuncInsideLabel(FuncInside* inside, int label) {
 }
 
 
+void LLVMBasicBlock() {
+    getBasicBlockEntry();
+    getBasicBlocks();
+    getBasicBlocksNextBlocks();
+}
+
 
 void getBasicBlockEntry() {
     for (int i = 0; i < module->functionsSize; i++) {

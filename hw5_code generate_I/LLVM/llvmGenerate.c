@@ -83,11 +83,7 @@ void InsideToInstruction(int insideIdx) {
     else if (typeVal >= LLVM__BREAK_JR_NOCOND && typeVal <= LLVM__IF_JR_NOCOND) dealNoCondJumpInside(inside);
     
     else if (typeVal >= LLVM__FOR_STMT_1 && typeVal <= LLVM__RETURNSTMT) dealStmtInside(inside);
-    else if (typeVal == LLVM__LABEL_INSIDE) {  // 直接原地生成一条标签
-        TV.value_Source[0] = SOURCE_LOCAL; TV.value_Index[0] = module->functions[funcDefIdx]->functionLabelIdx++;
-        Instruction* instruction = newInstrution(LLVM__LABEL, INS_FIRST_FORM, 0, 1, INS_NO_COND, INS_NO_MODIFIER, NULL);
-        addInstructionToBasicBlock(module->functions[funcDefIdx]->basicBlocks[funcBasicBlockIdx], instruction);
-    } else printf("unknow FuncInside type:%d!\n", typeVal);
+    else printf("unknow FuncInside type:%d!\n", typeVal);
     
 }
 
