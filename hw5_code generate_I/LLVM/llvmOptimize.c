@@ -11,6 +11,9 @@
 #include "../global.h"
 #include "llvmOptimize.h"
 
+// 常量定义
+#define VAR_BUFFER_SIZE 100  // 局部变量缓冲区大小
+
 // 全局优化统计
 static OptStats globalStats = {0};
 
@@ -60,22 +63,42 @@ void LLVMOptimize(int optLevel) {
 
 /**
  * 尝试常量折叠
- * @return 折叠后的常量值，如果无法折叠返回 -1 并设置 success = 0
+ * @param opCode 操作码
+ * @param val1 第一个操作数
+ * @param val2 第二个操作数
+ * @param success 输出参数：折叠是否成功（用于除零检测）
+ * @return 折叠后的常量值
  */
-int tryConstantFold(int opCode, int val1, int val2) {
+int tryConstantFoldWithCheck(int opCode, int val1, int val2, int* success) {
+    *success = 1;
     switch (opCode) {
         case LLVM__ADD: return val1 + val2;
         case LLVM__SUB: return val1 - val2;
         case LLVM__MUL: return val1 * val2;
         case LLVM__DIV: 
-            if (val2 == 0) return 0; // 除零保护
+            if (val2 == 0) {
+                *success = 0;  // 除零，不进行折叠
+                return 0;
+            }
             return val1 / val2;
         case LLVM__REM: 
-            if (val2 == 0) return 0;
+            if (val2 == 0) {
+                *success = 0;  // 除零，不进行折叠
+                return 0;
+            }
             return val1 % val2;
         default: 
+            *success = 0;
             return 0;
     }
+}
+
+/**
+ * 尝试常量折叠（简化版本，用于已知安全的操作）
+ */
+int tryConstantFold(int opCode, int val1, int val2) {
+    int success;
+    return tryConstantFoldWithCheck(opCode, val1, val2, &success);
 }
 
 /**
@@ -99,7 +122,11 @@ void constantFoldingPass(Function* func) {
                 
                 int val1 = ins->value_Index[1];
                 int val2 = ins->value_Index[2];
-                int result = tryConstantFold(ins->opCode, val1, val2);
+                int success;
+                int result = tryConstantFoldWithCheck(ins->opCode, val1, val2, &success);
+                
+                // 如果折叠失败（如除零），跳过此指令
+                if (!success) continue;
                 
                 // 将指令转换为常量赋值 (add 0, result)
                 ins->opCode = LLVM__ADD;
@@ -219,7 +246,7 @@ int isInstructionPure(int opCode) {
  */
 void deadCodeEliminationPass(Function* func) {
     // 简化版本：标记每个局部变量是否被使用
-    int* usedVars = calloc(func->functionAramIdx + 100, sizeof(int));
+    int* usedVars = calloc(func->functionAramIdx + VAR_BUFFER_SIZE, sizeof(int));
     
     // 第一遍：标记所有被使用的变量
     for (int b = 0; b < func->basicBlocksSize; b++) {
@@ -266,6 +293,8 @@ void deadCodeEliminationPass(Function* func) {
             if (keep) {
                 block->instructions[writeIdx++] = ins;
             } else {
+                // Note: Instruction struct uses fixed-size arrays only, no dynamic fields
+                // to free. A single free() is sufficient for cleanup.
                 free(ins);
             }
         }
@@ -392,7 +421,7 @@ void localCSEPass(Function* func) {
  */
 void copyPropagationPass(Function* func) {
     // 简化版本：仅处理单个基本块内的复制传播
-    int maxVars = func->functionAramIdx + 100;
+    int maxVars = func->functionAramIdx + VAR_BUFFER_SIZE;
     int* copySource = malloc(maxVars * sizeof(int));
     int* copyIndex = malloc(maxVars * sizeof(int));
     
@@ -444,7 +473,7 @@ void copyPropagationPass(Function* func) {
  * 将已知为常量的变量替换为常量值
  */
 void constantPropagationPass(Function* func) {
-    int maxVars = func->functionAramIdx + 100;
+    int maxVars = func->functionAramIdx + VAR_BUFFER_SIZE;
     int* isConstant = calloc(maxVars, sizeof(int));
     int* constValue = calloc(maxVars, sizeof(int));
     
