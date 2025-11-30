@@ -5,7 +5,7 @@ SRC = compiler.c 																	\
 	  Lexer/lexer.c Lexer/skip.c 													\
 	  Parser/parser.c Parser/dealTool.c Parser/chooseType.c							\
 	  Symbol/symbol.c Symbol/processTool.c                      					\
-	  LLVM/llvm.c LLVM/llvmTools.c LLVM/toString.c LLVM/llvmGenerate.c				\
+	  LLVM/llvm.c LLVM/llvmTools.c LLVM/toString.c LLVM/llvmGenerate.c LLVM/llvmOptimize.c	\
 	  Error/error.c																	\
 
 OBJ = $(SRC:.c=.o)

@@ -19,6 +19,10 @@ void LLVM() {
     LLVMGenerate();
     printf("LLVM Part.2 finished!\n");
 
+    // 调用中端优化 (可选)
+    // LLVMOptimize(OPT_LEVEL_2);  // 使用级别2优化
+    // printf("LLVM Optimization finished!\n");
+
     fprintfLLVM();
 }
 

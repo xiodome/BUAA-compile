@@ -6,6 +6,7 @@
 #include"Error/error.h"
 #include"Symbol/symbol.h"
 #include"LLVM/llvm.h"
+#include"LLVM/llvmOptimize.h"
 #include"Element/element.h"
 
 extern FILE *TESTFILE;
