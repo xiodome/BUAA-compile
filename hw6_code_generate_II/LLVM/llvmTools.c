@@ -196,7 +196,7 @@ BasicBlock* addBasicBlock(int FuncIdx, int startIdx, int endIdx) {
     basicBlock->nextBlock[0] = -1;
     basicBlock->nextBlock[1] = -1;
 
-    basicBlock->labelNum = BASIC_BLOCK_NO_LABEL;    // 默认不需要标签
+    basicBlock->labelInstruction = newInstrution(LLVM__LABEL, INS_FIRST_FORM, 0, 1, INS_NO_COND, INS_IS_NOT_LABEL, NULL);
 
     if (module->functions[FuncIdx]->basicBlocksSize >= module->functions[FuncIdx]->basicBlocksCapacity) {
         module->functions[FuncIdx]->basicBlocksCapacity *= 2;

@@ -144,6 +144,8 @@ struct StaticVar {
 #define INS_SECOND_FORM 2   // 第二形式
 #define INS_NO_COND -1      // 没有条件
 #define INS_NO_MODIFIER -1  // 无修饰符
+#define INS_IS_NOT_LABEL -2 // 不是标签(用于基本块的第一条指令)
+#define INS_IS_LABEL -3     // 是标签
 typedef struct Instruction Instruction; // 指令
 struct Instruction {
     int opCode;             // 指令类型
@@ -190,7 +192,7 @@ struct BasicBlock {
     Instruction** instructions; // 基本块内指令
     int instructionsSize;
     int instructionsCapacity;
-    int labelNum;               // 若该基本块需要标签，加入标签 默认BASIC_BLOCK_NO_LABEL
+    Instruction* labelInstruction; // 基本块标签指令
 };
 
 

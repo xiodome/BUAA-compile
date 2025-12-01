@@ -1,36 +1,25 @@
-2 x Int
+1 N ConstInt
+values: 10
+
+1 a IntArray
+values: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}
+
+1 fib IntFunc
+2 i Int
 values: 0
 
-2 a Int
+5 i Int
 values: 0
 
-2 a1 Int
+5 j Int
 values: 0
 
-2 a2 Int
-values: 0
+5 a1 ConstInt
+values: 1
 
-2 a3 Int
-values: 0
+5 a2 ConstInt
+values: 2
 
-2 a4 Int
-values: 0
-
-2 a5 Int
-values: 0
-
-2 a6 Int
-values: 0
-
-2 a7 Int
-values: 0
-
-2 a8 Int
-values: 0
-
-2 a9 Int
-values: 0
-
-2 a10 Int
+5 k Int
 values: 0
 

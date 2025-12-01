@@ -380,9 +380,14 @@ char* splitStr(char **pstr) {
 }
 
 int getBasicBlockLabelNum(int blockIdx) {
-    if (module->functions[funcDefIdx]->basicBlocks[blockIdx]->labelNum == BASIC_BLOCK_NO_LABEL)
-        module->functions[funcDefIdx]->basicBlocks[blockIdx]->labelNum = module->functions[funcDefIdx]->functionLabelIdx++;
-    return module->functions[funcDefIdx]->basicBlocks[blockIdx]->labelNum;
+    if (module->functions[funcDefIdx]->basicBlocks[blockIdx]->labelInstruction->modifier == INS_IS_NOT_LABEL) {
+        // 给基本块标签指令加信息
+        Instruction* instruction = module->functions[funcDefIdx]->basicBlocks[blockIdx]->labelInstruction;
+        instruction->modifier = INS_IS_LABEL;
+        instruction->value_Source[0] = SOURCE_LOCAL; 
+        instruction->value_Index[0] = module->functions[funcDefIdx]->functionLabelIdx++;   
+    }
+    return module->functions[funcDefIdx]->basicBlocks[blockIdx]->labelInstruction->value_Index[0];
 }
 
 int findTTandTSbyVSandVI(int* T, int* V) {
