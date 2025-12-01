@@ -171,7 +171,7 @@ int LLVMUnaryExp(Node* UnaryExp, int* Mode) {
         if (Op == PLUS) LLVMUnaryExp(UnaryExp->children[1], Mode); // 无影响
         else if (Op == MINU) {
             LLVMUnaryExp(UnaryExp->children[1], Mode);
-
+            
             if (Mode[0] == SOURCE_CONSTNUM) { // 常数折叠
                 Mode[1] = -Mode[1];
                 return 0;
@@ -189,7 +189,7 @@ int LLVMUnaryExp(Node* UnaryExp, int* Mode) {
             Mode[0] = SOURCE_LOCAL; Mode[1] = aram_result;
         } else { // Op = !
             LLVMUnaryExp(UnaryExp->children[1], Mode);
-
+            
             if (Mode[0] == SOURCE_CONSTNUM) { // 常数折叠
                 Mode[1] = (Mode[1] == 0) ? 1 : 0; // 非0为1，0为0
                 return 0;

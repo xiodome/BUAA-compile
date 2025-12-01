@@ -79,7 +79,7 @@ int LLVMMulExp(Node* MulExp, int* Mode) {
             return 0;
         }
 
-
+        
         if (OpCode == LLVM__MUL) {
             if (r_source == SOURCE_CONSTNUM) {  // 保证常数出现在左边
             int temp = l_source; l_source = r_source; r_source = temp;
@@ -161,6 +161,7 @@ int LLVMMulExp(Node* MulExp, int* Mode) {
                 }
             }
         }
+            
         //------------------------------------
         
         // %result = <mul|div|rem> <type> %l, %r

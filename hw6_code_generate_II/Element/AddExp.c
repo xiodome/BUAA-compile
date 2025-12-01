@@ -70,20 +70,20 @@ int LLVMAddExp(Node* AddExp, int* Mode) {
             if (OpCode == LLVM__ADD) { Mode[0] = SOURCE_CONSTNUM; Mode[1] = l_index + r_index; } 
             else { Mode[0] = SOURCE_CONSTNUM; Mode[1] = l_index - r_index; }
             return 0;
-        }
-
-        if (r_source == SOURCE_CONSTNUM) {  // 保证常数出现在左边
-            int temp = l_source; l_source = r_source; r_source = temp;
-            temp = l_index; l_index = r_index; r_index = temp; }
-
+        }  
+        
         if (OpCode == LLVM__ADD) {
+            if (r_source == SOURCE_CONSTNUM) {  // 保证常数出现在左边
+                int temp = l_source; l_source = r_source; r_source = temp;
+                temp = l_index; l_index = r_index; r_index = temp; }
+
             if (l_source == SOURCE_CONSTNUM) { // 加优化
                 if (l_index == 0) { // 加0
                     Mode[0] = r_source; Mode[1] = r_index; return 0;
                 }
             }
         } else { // OpCode == LLVM__SUB
-            if (l_source == SOURCE_CONSTNUM) { // 减优化
+            if (r_source == SOURCE_CONSTNUM) { // 减优化
                 if (r_index == 0) { // 减0
                     Mode[0] = l_source; Mode[1] = l_index; return 0;
                 }
