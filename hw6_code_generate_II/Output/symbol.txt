@@ -1,0 +1,36 @@
+2 x Int
+values: 0
+
+2 a Int
+values: 0
+
+2 a1 Int
+values: 0
+
+2 a2 Int
+values: 0
+
+2 a3 Int
+values: 0
+
+2 a4 Int
+values: 0
+
+2 a5 Int
+values: 0
+
+2 a6 Int
+values: 0
+
+2 a7 Int
+values: 0
+
+2 a8 Int
+values: 0
+
+2 a9 Int
+values: 0
+
+2 a10 Int
+values: 0
+

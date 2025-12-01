@@ -1,0 +1,45 @@
+#include<stdio.h>
+#include<stdlib.h>
+
+#include"global.h"
+
+// 测试用 & C:/Users/27138/AppData/Local/Programs/Python/Python39/python.exe d:/Workspace/python/ParserTest/run_tests.py symbol
+
+/*--------------GLOBAL--------------*/
+FILE* TESTFILE = NULL;
+
+int main() {
+    /* 当前工作目录是：E:\gcc15.2.0\mingw64\bin
+     * fopen中的路径如上，提交时要改成相对路径
+     * 平时输入： D:\\Workspace\\github\\BUAA-compile\\hw6_code_generate_II\\Output\\
+     */
+    TESTFILE = fopen("D:\\Workspace\\github\\BUAA-compile\\hw6_code_generate_II\\Output\\testfile.txt", "r");
+    if (TESTFILE == NULL) {
+        printf("can't open testfile.txt!\n");
+        return 1;
+    }
+    
+    Lexer();
+    printf("Lexer finished!\n");
+
+    Parser();
+    printf("Parser finished!\n");
+
+    Symbol();
+    printf("Symbol finished!\n");
+
+    if (isError == false) {
+        LLVM();
+        printf("LLVM finished!\n");
+    } else printf("testfile wrong!\n");
+    
+
+    fclose(TESTFILE);
+    freeLexer();    
+    freeParser();    
+    freeSymbol();    
+    if (isError == false) freeLLVM();    
+    freeError();
+    
+    return 0;   
+}
