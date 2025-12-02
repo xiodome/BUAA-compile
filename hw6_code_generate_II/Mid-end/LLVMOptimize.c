@@ -76,7 +76,7 @@ MidEndBasicBlock** getDivisedBasicBlocks(int funcIdx, int* divisedBasicBlocksSiz
                 if (i == 0 && lastIdx == 0) {   // 第一个基本块 
                     midEndBasicBlock->instructionsCapacity -= 1;    // 没有标签
                     midEndBasicBlock->instructions = malloc(midEndBasicBlock->instructionsCapacity * sizeof(Instruction*));
-                    midEndBasicBlock->labelNum = -1;
+                    midEndBasicBlock->labelNum = 0;
                 } else {
                     midEndBasicBlock->instructions = malloc(midEndBasicBlock->instructionsCapacity * sizeof(Instruction*));
                     if (lastIdx == 0) {
@@ -109,30 +109,30 @@ MidEndBasicBlock** getDivisedBasicBlocks(int funcIdx, int* divisedBasicBlocksSiz
 }
 
 
-void getDivisedBasicBlocksNeighbors(MidEndBasicBlock** divisedBasicBlocks, int divisedBasicBlocksSize) {
+void getDivisedBasicBlocksNeighbors(MidEndBasicBlock** basicBlocks, int basicBlocksSize) {
     // 获取每个基本块后继节点
-    for (int i = 0; i < divisedBasicBlocksSize; i++) {
-        divisedBasicBlocks[i]->lastBlockIdxs = malloc(divisedBasicBlocksSize * sizeof(int)); // 顺便分配一下前驱节点空间
+    for (int i = 0; i < basicBlocksSize; i++) {
+        basicBlocks[i]->lastBlockIdxs = malloc(basicBlocksSize * sizeof(int)); // 顺便分配一下前驱节点空间
 
-        Instruction* lastInstruction = divisedBasicBlocks[i]->instructions[divisedBasicBlocks[i]->instructionsSize - 1];
+        Instruction* lastInstruction = basicBlocks[i]->instructions[basicBlocks[i]->instructionsSize - 1];
         if (lastInstruction->opCode == LLVM__BR) {
             if (lastInstruction->form == INS_SECOND_FORM) { // 无条件跳转
                 int targetLabel = lastInstruction->value_Index[0];
-                for (int j = 0; j < divisedBasicBlocksSize; j++) {
-                    if (divisedBasicBlocks[j]->labelNum == targetLabel) {
-                        divisedBasicBlocks[i]->nextBlockIdxs[0] = j;
+                for (int j = 0; j < basicBlocksSize; j++) {
+                    if (basicBlocks[j]->labelNum == targetLabel) {
+                        basicBlocks[i]->nextBlockIdxs[0] = j;
                         break;
                     }
                 }
             } else if (lastInstruction->form == INS_FIRST_FORM) { // 条件跳转
                 int trueLabel = lastInstruction->value_Index[1];
                 int falseLabel = lastInstruction->value_Index[2];
-                for (int j = 0; j < divisedBasicBlocksSize; j++) {
-                    if (divisedBasicBlocks[j]->labelNum == trueLabel) {
-                        divisedBasicBlocks[i]->nextBlockIdxs[0] = j;
+                for (int j = 0; j < basicBlocksSize; j++) {
+                    if (basicBlocks[j]->labelNum == trueLabel) {
+                        basicBlocks[i]->nextBlockIdxs[0] = j;
                     }
-                    if (divisedBasicBlocks[j]->labelNum == falseLabel) {
-                        divisedBasicBlocks[i]->nextBlockIdxs[1] = j;
+                    if (basicBlocks[j]->labelNum == falseLabel) {
+                        basicBlocks[i]->nextBlockIdxs[1] = j;
                     }
                 }
             }
@@ -141,27 +141,83 @@ void getDivisedBasicBlocksNeighbors(MidEndBasicBlock** divisedBasicBlocks, int d
     }
 
     // 获取每个基本块前驱节点
-    for (int i = 0; i < divisedBasicBlocksSize; i++) {
-        if (divisedBasicBlocks[i]->nextBlockIdxs[0] != -1) {
-            int nextIdx = divisedBasicBlocks[i]->nextBlockIdxs[0];
-            divisedBasicBlocks[nextIdx]->lastBlockIdxs[divisedBasicBlocks[nextIdx]->lastBlockSize++] = i;
+    for (int i = 0; i < basicBlocksSize; i++) {
+        if (basicBlocks[i]->nextBlockIdxs[0] != -1) {
+            int nextIdx = basicBlocks[i]->nextBlockIdxs[0];
+            basicBlocks[nextIdx]->lastBlockIdxs[basicBlocks[nextIdx]->lastBlockSize++] = i;
         }
-        if (divisedBasicBlocks[i]->nextBlockIdxs[1] != -1) {
-            int nextIdx = divisedBasicBlocks[i]->nextBlockIdxs[1];
-            divisedBasicBlocks[nextIdx]->lastBlockIdxs[divisedBasicBlocks[nextIdx]->lastBlockSize++] = i;
+        if (basicBlocks[i]->nextBlockIdxs[1] != -1) {
+            int nextIdx = basicBlocks[i]->nextBlockIdxs[1];
+            basicBlocks[nextIdx]->lastBlockIdxs[basicBlocks[nextIdx]->lastBlockSize++] = i;
         }
     }
 }
 
 
 MidEndBasicBlock** getMergedBasicBlocks(MidEndBasicBlock** divisedBasicBlocks, int divisedBasicBlocksSize, int* mergedBasicBlocksSize, int* mergedBasicBlocksCapacity) {
-    // 暂时不实现，直接返回分割后的基本块
-    (*mergedBasicBlocksSize) = divisedBasicBlocksSize;
+    (*mergedBasicBlocksSize) = 0;
     (*mergedBasicBlocksCapacity) = divisedBasicBlocksSize;
-    MidEndBasicBlock** mergedBasicBlocks = malloc((*mergedBasicBlocksSize) * sizeof(MidEndBasicBlock*));
-    for (int i = 0; i < divisedBasicBlocksSize; i++) {
-        mergedBasicBlocks[i] = divisedBasicBlocks[i];
+    MidEndBasicBlock** mergedBasicBlocks = malloc((*mergedBasicBlocksCapacity) * sizeof(MidEndBasicBlock*));
+
+    // 标记哪些块被合并了
+    int* merged = calloc(divisedBasicBlocksSize, sizeof(int));  // 0 = 未合并
+
+    // 多次遍历直到没有可合并的块（处理连续合并）
+    int changed = 1;
+    while (changed) {
+        changed = 0;
+        for (int i = 0; i < divisedBasicBlocksSize; i++) {
+            if (merged[i] || divisedBasicBlocks[i] == NULL) continue;
+            
+            if (divisedBasicBlocks[i]->lastBlockSize != 1) continue; // 不止一个前驱，不会合并
+
+            int lastBlockIdx = divisedBasicBlocks[i]->lastBlockIdxs[0];
+            if (merged[lastBlockIdx] || divisedBasicBlocks[lastBlockIdx] == NULL) continue;
+
+            if (divisedBasicBlocks[lastBlockIdx]->nextBlockIdxs[0] == i     // 唯一后继可以合并
+                && divisedBasicBlocks[lastBlockIdx]->nextBlockIdxs[1] == -1) {
+                    // 将前驱加到后继
+                    free(divisedBasicBlocks[i]->lastBlockIdxs);
+                    divisedBasicBlocks[i]->lastBlockSize = divisedBasicBlocks[lastBlockIdx]->lastBlockSize;
+                    divisedBasicBlocks[i]->lastBlockIdxs = malloc(divisedBasicBlocks[i]->lastBlockSize * sizeof(int));
+                    for (int j = 0; j < divisedBasicBlocks[i]->lastBlockSize; j++) {
+                        divisedBasicBlocks[i]->lastBlockIdxs[j] = divisedBasicBlocks[lastBlockIdx]->lastBlockIdxs[j];
+                        int lastIdx = divisedBasicBlocks[lastBlockIdx]->lastBlockIdxs[j];
+                        if (divisedBasicBlocks[lastIdx]->nextBlockIdxs[0] == lastBlockIdx) 
+                            divisedBasicBlocks[lastIdx]->nextBlockIdxs[0] = i;
+                        if (divisedBasicBlocks[lastIdx]->nextBlockIdxs[1] == lastBlockIdx) 
+                            divisedBasicBlocks[lastIdx]->nextBlockIdxs[1] = i;
+                    }
+
+                    // 去除跳转和标签指令
+                    divisedBasicBlocks[lastBlockIdx]->instructionsSize--;
+                    for (int j = 1; j < divisedBasicBlocks[i]->instructionsSize; j++)
+                        addInstructionToMidEndBasicBlock(divisedBasicBlocks[lastBlockIdx], divisedBasicBlocks[i]->instructions[j]);
+
+                    // 交换指令
+                    // 确保先释放后继指令内存，再交换指令
+                    free(divisedBasicBlocks[i]->instructions);
+                    divisedBasicBlocks[i]->instructions = divisedBasicBlocks[lastBlockIdx]->instructions;
+                    divisedBasicBlocks[i]->instructionsSize = divisedBasicBlocks[lastBlockIdx]->instructionsSize;
+                    divisedBasicBlocks[i]->instructionsCapacity = divisedBasicBlocks[lastBlockIdx]->instructionsCapacity;
+                    divisedBasicBlocks[i]->labelNum = divisedBasicBlocks[lastBlockIdx]->labelNum;
+
+                    merged[lastBlockIdx] = 1;
+                    changed = 1;
+                    divisedBasicBlocks[lastBlockIdx] = NULL;
+                }
+        }
     }
+
+    for (int i = 0; i < divisedBasicBlocksSize; i++) {
+        if (divisedBasicBlocks[i] == NULL || merged[i]) continue;
+        MidEndBasicBlock* mergedBasicBlock = divisedBasicBlocks[i];
+        free(divisedBasicBlocks[i]->lastBlockIdxs); // 后面重构
+        divisedBasicBlocks[i]->lastBlockSize = 0;
+        mergedBasicBlocks[(*mergedBasicBlocksSize)++] = mergedBasicBlock;
+    }
+
+    getDivisedBasicBlocksNeighbors(mergedBasicBlocks, (*mergedBasicBlocksSize));
 
     return mergedBasicBlocks;
 }

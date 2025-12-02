@@ -40,6 +40,7 @@ void fprintfLLVMOptimization() {
                 fprintf(MID_END, "%s\n", temp1);
                 free(temp1);
             }
+            /*
             fprintf(MID_END, "labelNum:%d\n", midEndModule->midEndFunctions[j]->mergedBasicBlocks[k]->labelNum);
             for(int x = 0; x < 2; x++) {
                 if (midEndModule->midEndFunctions[j]->mergedBasicBlocks[k]->nextBlockIdxs[x] != -1) {
@@ -49,7 +50,7 @@ void fprintfLLVMOptimization() {
             for (int x = 0; x < midEndModule->midEndFunctions[j]->mergedBasicBlocks[k]->lastBlockSize; x++) {
                 fprintf(MID_END, "  Last Block %d: labelNum:%d\n", x, midEndModule->midEndFunctions[j]->mergedBasicBlocks[midEndModule->midEndFunctions[j]->mergedBasicBlocks[k]->lastBlockIdxs[x]]->labelNum);
             }
-            fprintf(MID_END, "\n");
+            fprintf(MID_END, "\n");*/
         }
 
         fprintf(MID_END, " }\n"); 

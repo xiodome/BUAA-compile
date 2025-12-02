@@ -1,29 +1,105 @@
-1 N ConstInt
-values: 10
-
-1 i Int
+1 g_default Int
 values: 0
 
-1 a IntArray
-values: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}
+1 g_var Int
+values: 20
 
-1 func VoidFunc
-1 fib IntFunc
-4 i Int
-values: 0
+1 G_CON1 ConstInt
+values: 203
 
-7 i Int
-values: 0
-
-7 j Int
-values: 0
-
-7 a1 ConstInt
+1 G_CON2 ConstInt
 values: 1
 
-7 a2 ConstInt
+1 G_CON3 ConstInt
 values: 2
 
-7 k Int
+1 G_CON4 ConstInt
+values: 3
+
+1 G_CON_ARR ConstIntArray
+values: {4, 3, 2, 1}
+
+1 g_arr IntArray
+values: {2, 3, 0, 0, 0, 0, 0, 0, 0, 0}
+
+1 factorial IntFunc
+1 swap0 VoidFunc
+1 copyEven IntFunc
+1 map IntFunc
+1 meow VoidFunc
+1 getArr VoidFunc
+2 n Int
+values: 0
+
+5 a IntArray
+values: {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+
+5 b IntArray
+values: {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+
+5 t Int
+values: 0
+
+6 dst IntArray
+values: {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+
+6 src IntArray
+values: {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+
+6 len Int
+values: 0
+
+6 ret Int
+values: 0
+
+6 i Int
+values: 0
+
+9 num Int
+values: 0
+
+9 map_cnt StaticInt
+values: 0
+
+11 dst IntArray
+values: {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+
+11 n Int
+values: 0
+
+11 i Int
+values: 0
+
+13 sa StaticInt
+values: 0
+
+13 sb StaticInt
+values: 0
+
+13 sc StaticInt
+values: 1
+
+13 var1 Int
+values: 0
+
+13 var2 Int
+values: 0
+
+13 var3 Int
+values: 0
+
+13 arr1 IntArray
+values: {0, 0, 0, 0, 0}
+
+13 arr2 IntArray
+values: {0}
+
+13 cnt Int
+values: 0
+
+13 i Int
+values: 0
+
+13 j Int
 values: 0
 
