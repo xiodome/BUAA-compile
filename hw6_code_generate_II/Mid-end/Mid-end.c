@@ -12,7 +12,7 @@ char* temp1;
 
 void LLVMOptimization(int optimizationLevel) {
     if (optimizationLevel >= OPTIMIZATION_LEVEL_NONE) { // 最低级
-        initialMidEndModule();
+        initialMidEndModule();  // 完成基本块的拆分和合并(翻译为MIPS时必须进行)
         printf("Mid-end LEVEL_NONE optimization finished!\n");
     }
     
@@ -25,6 +25,7 @@ void fprintfLLVMOptimization() {
     MID_END = fopen("D:\\Workspace\\github\\BUAA-compile\\hw6_code_generate_II\\Output\\mid_end.txt", "w");
     
     fprintfLLVMNotInstructions(MID_END);
+    fprintf(MID_END, "\n");
 
     for (int i = 0, j = 0; i < module->functionsSize; i++) {
         if (module->functions[i]->isCalled == 0) continue;

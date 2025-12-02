@@ -53,6 +53,9 @@ extern struct INS_TV TV;
 extern MidEndMoudle* midEndModule;
 
 
+//MIPS
+extern MIPSMoudle* mipsMoudle;
+
 //error
 extern bool isError;
 extern Error* errors;

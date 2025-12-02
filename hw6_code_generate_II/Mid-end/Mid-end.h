@@ -54,8 +54,8 @@ void initialMidEndModule();
 void initialMidEndFunctions();
 MidEndBasicBlock** initialMergedBasicBlocks(int funcIdx, int* mergedBasicBlocksSize, int* mergedBasicBlocksCapacity);
 MidEndBasicBlock** getDivisedBasicBlocks(int funcIdx, int* divisedBasicBlocksSize, int* divisedBasicBlocksCapacity);
-void getDivisedBasicBlocksNeighbors(MidEndBasicBlock** divisedBasicBlocks, int divisedBasicBlocksSize);
 MidEndBasicBlock** getMergedBasicBlocks(MidEndBasicBlock** divisedBasicBlocks, int divisedBasicBlocksSize, int* mergedBasicBlocksSize, int* mergedBasicBlocksCapacity);
+void getBasicBlocksNeighbors(MidEndBasicBlock** basicBlocks, int basicBlocksSize);
 void addInstructionToMidEndBasicBlock(MidEndBasicBlock* midEndBasicBlock, Instruction* instruction);
 
 #endif

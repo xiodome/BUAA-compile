@@ -48,11 +48,10 @@ void initialMidEndFunctions() {
 MidEndBasicBlock** initialMergedBasicBlocks(int funcIdx, int* mergedBasicBlocksSize, int* mergedBasicBlocksCapacity) {
     int divisedBasicBlocksSize, divisedBasicBlocksCapacity;
     MidEndBasicBlock** divisedBasicBlocks = getDivisedBasicBlocks(funcIdx, &divisedBasicBlocksSize, &divisedBasicBlocksCapacity);
-    
-    getDivisedBasicBlocksNeighbors(divisedBasicBlocks, divisedBasicBlocksSize);
+    getBasicBlocksNeighbors(divisedBasicBlocks, divisedBasicBlocksSize);
     
     MidEndBasicBlock** mergedBasicBlocks = getMergedBasicBlocks(divisedBasicBlocks, divisedBasicBlocksSize, mergedBasicBlocksSize, mergedBasicBlocksCapacity);
-    
+    getBasicBlocksNeighbors(mergedBasicBlocks, (*mergedBasicBlocksSize));
     return mergedBasicBlocks;
 }
 
@@ -106,51 +105,6 @@ MidEndBasicBlock** getDivisedBasicBlocks(int funcIdx, int* divisedBasicBlocksSiz
     }
 
     return divisedBasicBlocks;
-}
-
-
-void getDivisedBasicBlocksNeighbors(MidEndBasicBlock** basicBlocks, int basicBlocksSize) {
-    // 获取每个基本块后继节点
-    for (int i = 0; i < basicBlocksSize; i++) {
-        basicBlocks[i]->lastBlockIdxs = malloc(basicBlocksSize * sizeof(int)); // 顺便分配一下前驱节点空间
-
-        Instruction* lastInstruction = basicBlocks[i]->instructions[basicBlocks[i]->instructionsSize - 1];
-        if (lastInstruction->opCode == LLVM__BR) {
-            if (lastInstruction->form == INS_SECOND_FORM) { // 无条件跳转
-                int targetLabel = lastInstruction->value_Index[0];
-                for (int j = 0; j < basicBlocksSize; j++) {
-                    if (basicBlocks[j]->labelNum == targetLabel) {
-                        basicBlocks[i]->nextBlockIdxs[0] = j;
-                        break;
-                    }
-                }
-            } else if (lastInstruction->form == INS_FIRST_FORM) { // 条件跳转
-                int trueLabel = lastInstruction->value_Index[1];
-                int falseLabel = lastInstruction->value_Index[2];
-                for (int j = 0; j < basicBlocksSize; j++) {
-                    if (basicBlocks[j]->labelNum == trueLabel) {
-                        basicBlocks[i]->nextBlockIdxs[0] = j;
-                    }
-                    if (basicBlocks[j]->labelNum == falseLabel) {
-                        basicBlocks[i]->nextBlockIdxs[1] = j;
-                    }
-                }
-            }
-        } else if (lastInstruction->opCode != LLVM__RET) printf("Error: Last instruction is neither BR nor RET!\n");
-        
-    }
-
-    // 获取每个基本块前驱节点
-    for (int i = 0; i < basicBlocksSize; i++) {
-        if (basicBlocks[i]->nextBlockIdxs[0] != -1) {
-            int nextIdx = basicBlocks[i]->nextBlockIdxs[0];
-            basicBlocks[nextIdx]->lastBlockIdxs[basicBlocks[nextIdx]->lastBlockSize++] = i;
-        }
-        if (basicBlocks[i]->nextBlockIdxs[1] != -1) {
-            int nextIdx = basicBlocks[i]->nextBlockIdxs[1];
-            basicBlocks[nextIdx]->lastBlockIdxs[basicBlocks[nextIdx]->lastBlockSize++] = i;
-        }
-    }
 }
 
 
@@ -217,11 +171,53 @@ MidEndBasicBlock** getMergedBasicBlocks(MidEndBasicBlock** divisedBasicBlocks, i
         mergedBasicBlocks[(*mergedBasicBlocksSize)++] = mergedBasicBlock;
     }
 
-    getDivisedBasicBlocksNeighbors(mergedBasicBlocks, (*mergedBasicBlocksSize));
-
     return mergedBasicBlocks;
 }
 
+
+void getBasicBlocksNeighbors(MidEndBasicBlock** basicBlocks, int basicBlocksSize) {
+    // 获取每个基本块后继节点
+    for (int i = 0; i < basicBlocksSize; i++) {
+        basicBlocks[i]->lastBlockIdxs = malloc(basicBlocksSize * sizeof(int)); // 顺便分配一下前驱节点空间
+
+        Instruction* lastInstruction = basicBlocks[i]->instructions[basicBlocks[i]->instructionsSize - 1];
+        if (lastInstruction->opCode == LLVM__BR) {
+            if (lastInstruction->form == INS_SECOND_FORM) { // 无条件跳转
+                int targetLabel = lastInstruction->value_Index[0];
+                for (int j = 0; j < basicBlocksSize; j++) {
+                    if (basicBlocks[j]->labelNum == targetLabel) {
+                        basicBlocks[i]->nextBlockIdxs[0] = j;
+                        break;
+                    }
+                }
+            } else if (lastInstruction->form == INS_FIRST_FORM) { // 条件跳转
+                int trueLabel = lastInstruction->value_Index[1];
+                int falseLabel = lastInstruction->value_Index[2];
+                for (int j = 0; j < basicBlocksSize; j++) {
+                    if (basicBlocks[j]->labelNum == trueLabel) {
+                        basicBlocks[i]->nextBlockIdxs[0] = j;
+                    }
+                    if (basicBlocks[j]->labelNum == falseLabel) {
+                        basicBlocks[i]->nextBlockIdxs[1] = j;
+                    }
+                }
+            }
+        } else if (lastInstruction->opCode != LLVM__RET) printf("Error: Last instruction is neither BR nor RET!\n");
+        
+    }
+
+    // 获取每个基本块前驱节点
+    for (int i = 0; i < basicBlocksSize; i++) {
+        if (basicBlocks[i]->nextBlockIdxs[0] != -1) {
+            int nextIdx = basicBlocks[i]->nextBlockIdxs[0];
+            basicBlocks[nextIdx]->lastBlockIdxs[basicBlocks[nextIdx]->lastBlockSize++] = i;
+        }
+        if (basicBlocks[i]->nextBlockIdxs[1] != -1) {
+            int nextIdx = basicBlocks[i]->nextBlockIdxs[1];
+            basicBlocks[nextIdx]->lastBlockIdxs[basicBlocks[nextIdx]->lastBlockSize++] = i;
+        }
+    }
+}
 
 
 void addInstructionToMidEndBasicBlock(MidEndBasicBlock* midEndBasicBlock, Instruction* instruction) {

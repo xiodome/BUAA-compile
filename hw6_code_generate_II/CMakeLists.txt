@@ -27,6 +27,8 @@ set(SOURCES
     LLVM/llvmGenerate.c
     Mid-end/Mid-end.c
     Mid-end/LLVMOptimize.c
+    MIPS/mips.c 
+    MIPS/mipstool.c
     Error/error.c
 )
 
