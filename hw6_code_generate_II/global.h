@@ -6,6 +6,7 @@
 #include"Error/error.h"
 #include"Symbol/symbol.h"
 #include"LLVM/llvm.h"
+#include"Mid-end/Mid-end.h"
 #include"MIPS/mips.h"
 #include"Element/element.h"
 
@@ -15,6 +16,7 @@ extern FILE* LEXER;
 extern FILE* PARSER;
 extern FILE* SYMBOL;
 extern FILE* LLVM_IR;
+extern FILE* MID_END;
 extern FILE* MIPS;
 extern FILE* ERROR;
 
@@ -46,6 +48,10 @@ struct INS_TV {
     int value_Index[128];
 };
 extern struct INS_TV TV;
+
+//MID-END
+extern MidEndMoudle* midEndModule;
+
 
 //error
 extern bool isError;

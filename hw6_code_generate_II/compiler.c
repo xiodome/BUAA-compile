@@ -13,7 +13,7 @@ int main() {
      * fopen中的路径如上，提交时要改成相对路径
      * 平时输入： D:\\Workspace\\github\\BUAA-compile\\hw6_code_generate_II\\Output\\
      */
-    TESTFILE = fopen("testfile.txt", "r");
+    TESTFILE = fopen("D:\\Workspace\\github\\BUAA-compile\\hw6_code_generate_II\\Output\\testfile.txt", "r");
     if (TESTFILE == NULL) {
         printf("can't open testfile.txt!\n");
         return 1;
@@ -31,6 +31,10 @@ int main() {
     if (isError == false) {
         LLVM();
         printf("LLVM finished!\n");
+
+        int optimizationLevel = OPTIMIZATION_LEVEL_NONE;
+        LLVMOptimization(optimizationLevel);
+        printf("Mid-end finished! LEVEL:%d\n", optimizationLevel);
     } else printf("testfile wrong!\n");
     
 
@@ -38,7 +42,10 @@ int main() {
     freeLexer();    
     freeParser();    
     freeSymbol();    
-    if (isError == false) freeLLVM();    
+    if (isError == false) {
+        freeLLVM();    
+        freeMidEnd();
+    }
     freeError();
     
     return 0;   

@@ -17,6 +17,13 @@ SEMICN ;
 <Decl>
 INTTK int
 <BType>
+IDENFR i
+<VarDef>
+SEMICN ;
+<VarDecl>
+<Decl>
+INTTK int
+<BType>
 IDENFR a
 LBRACK [
 INTCON 10
@@ -114,6 +121,73 @@ RBRACE }
 SEMICN ;
 <VarDecl>
 <Decl>
+VOIDTK void
+<FuncType>
+IDENFR func
+LPARENT (
+RPARENT )
+LBRACE {
+FORTK for
+LPARENT (
+SEMICN ;
+IDENFR i
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+LSS <
+INTCON 10
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+<EqExp>
+<LAndExp>
+<LOrExp>
+<Cond>
+SEMICN ;
+IDENFR i
+<LVal>
+ASSIGN =
+IDENFR i
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+PLUS +
+INTCON 1
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+<ForStmt>
+RPARENT )
+LBRACE {
+PRINTFTK printf
+LPARENT (
+STRCON "1\n"
+RPARENT )
+SEMICN ;
+<PrintfStmt>
+<Stmt>
+<BlockItem>
+RBRACE }
+<Block>
+<BlockStmt>
+<Stmt>
+<ForsStmt>
+<Stmt>
+<BlockItem>
+RBRACE }
+<Block>
+<FuncDef>
 INTTK int
 <FuncType>
 IDENFR fib
@@ -137,6 +211,25 @@ IDENFR i
 <EqExp>
 EQL ==
 INTCON 1
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+<EqExp>
+<LAndExp>
+<LOrExp>
+OR ||
+IDENFR i
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+LSS <
+INTCON 2
 <Number>
 <PrimaryExp>
 <UnaryExp>
@@ -170,6 +263,26 @@ RBRACE }
 <BlockItem>
 IFTK if
 LPARENT (
+IDENFR i
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+<EqExp>
+EQL ==
+INTCON 2
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+<EqExp>
+<LAndExp>
+<LOrExp>
+OR ||
 IDENFR i
 <LVal>
 <PrimaryExp>
@@ -268,6 +381,17 @@ MAINTK main
 LPARENT (
 RPARENT )
 LBRACE {
+IDENFR func
+LPARENT (
+RPARENT )
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+SEMICN ;
+<EmptyStmt>
+<Stmt>
+<BlockItem>
 INTTK int
 <BType>
 IDENFR i

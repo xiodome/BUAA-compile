@@ -1,0 +1,77 @@
+#include<stdlib.h>
+#include<string.h>
+#include<stdio.h>
+
+#include"../global.h"
+
+/*--------------GLOBAL--------------*/
+FILE* MID_END = NULL;
+MidEndMoudle* midEndModule = NULL;
+
+char* temp1;
+
+void LLVMOptimization(int optimizationLevel) {
+    if (optimizationLevel >= OPTIMIZATION_LEVEL_NONE) { // 最低级
+        initialMidEndModule();
+        printf("Mid-end LEVEL_NONE optimization finished!\n");
+    }
+    
+    fprintfLLVMOptimization();
+    fclose(MID_END);
+}
+
+
+void fprintfLLVMOptimization() {
+    MID_END = fopen("D:\\Workspace\\github\\BUAA-compile\\hw6_code_generate_II\\Output\\mid_end.txt", "w");
+    
+    fprintfLLVMNotInstructions(MID_END);
+
+    for (int i = 0, j = 0; i < module->functionsSize; i++) {
+        if (module->functions[i]->isCalled == 0) continue;
+        fprintf(MID_END, "; func:%s\n", module->functions[i]->functionName); 
+        {fprintf(MID_END, "%s", temp1 = functionToString(i)); free(temp1);}
+        fprintf(MID_END, " {\n"); 
+
+        for (int k = 0; k < midEndModule->midEndFunctions[j]->mergedBasicBlocksSize; k++) {
+            for (int l = 0; l < midEndModule->midEndFunctions[j]->mergedBasicBlocks[k]->instructionsSize; l++) {
+                Instruction* instruction = midEndModule->midEndFunctions[j]->mergedBasicBlocks[k]->instructions[l];
+                temp1 = instructionToString(instruction);
+                if (!(temp1[0] == 'l' && temp1[1] == 'a' && temp1[2] == 'b')) fprintf(MID_END, "  ");   // 除了标签其他要缩进
+                fprintf(MID_END, "%s\n", temp1);
+                free(temp1);
+            }
+            fprintf(MID_END, "labelNum:%d\n", midEndModule->midEndFunctions[j]->mergedBasicBlocks[k]->labelNum);
+            for(int x = 0; x < 2; x++) {
+                if (midEndModule->midEndFunctions[j]->mergedBasicBlocks[k]->nextBlockIdxs[x] != -1) {
+                    fprintf(MID_END, "Next Block labelNum:%d\n", midEndModule->midEndFunctions[j]->mergedBasicBlocks[midEndModule->midEndFunctions[j]->mergedBasicBlocks[k]->nextBlockIdxs[x]]->labelNum);
+                }
+            }
+            for (int x = 0; x < midEndModule->midEndFunctions[j]->mergedBasicBlocks[k]->lastBlockSize; x++) {
+                fprintf(MID_END, "  Last Block %d: labelNum:%d\n", x, midEndModule->midEndFunctions[j]->mergedBasicBlocks[midEndModule->midEndFunctions[j]->mergedBasicBlocks[k]->lastBlockIdxs[x]]->labelNum);
+            }
+            fprintf(MID_END, "\n");
+        }
+
+        fprintf(MID_END, " }\n"); 
+        
+        fprintf(MID_END, "\n\n");
+        j++;
+    }
+}
+
+
+void freeMidEnd() {
+    for (int i = 0; i < midEndModule->midEndFunctionsSize; i++) {
+        free(midEndModule->midEndFunctions[i]->functionArams);
+        for (int j = 0; j < midEndModule->midEndFunctions[i]->mergedBasicBlocksSize; j++) {
+            free(midEndModule->midEndFunctions[i]->mergedBasicBlocks[j]->instructions);
+            free(midEndModule->midEndFunctions[i]->mergedBasicBlocks[j]->lastBlockIdxs);
+            free(midEndModule->midEndFunctions[i]->mergedBasicBlocks[j]);
+        }
+        free(midEndModule->midEndFunctions[i]->mergedBasicBlocks);
+        free(midEndModule->midEndFunctions[i]);
+    }
+    free(midEndModule->midEndFunctions);
+    free(midEndModule);
+    midEndModule = NULL;
+}

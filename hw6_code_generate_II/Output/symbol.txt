@@ -1,25 +1,29 @@
 1 N ConstInt
 values: 10
 
+1 i Int
+values: 0
+
 1 a IntArray
 values: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}
 
+1 func VoidFunc
 1 fib IntFunc
-2 i Int
+4 i Int
 values: 0
 
-5 i Int
+7 i Int
 values: 0
 
-5 j Int
+7 j Int
 values: 0
 
-5 a1 ConstInt
+7 a1 ConstInt
 values: 1
 
-5 a2 ConstInt
+7 a2 ConstInt
 values: 2
 
-5 k Int
+7 k Int
 values: 0
 

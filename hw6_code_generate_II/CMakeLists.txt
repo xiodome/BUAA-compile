@@ -25,6 +25,8 @@ set(SOURCES
     LLVM/llvmTools.c
     LLVM/toString.c
     LLVM/llvmGenerate.c
+    Mid-end/Mid-end.c
+    Mid-end/LLVMOptimize.c
     Error/error.c
 )
 

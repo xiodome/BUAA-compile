@@ -27,31 +27,13 @@ void LLVM() {
  */
 char* temp;
 void fprintfLLVM() {
-    LLVM_IR = fopen("llvm_ir.txt", "w");
+    LLVM_IR = fopen("D:\\Workspace\\github\\BUAA-compile\\hw6_code_generate_II\\Output\\llvm_ir.txt", "w");
     
     //fprintf(LLVM_IR, "source_filename = \"main.c\"\n");  
     //fprintf(LLVM_IR, "target datalayout = \"e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-f80:128-n8:16:32:64-S128\"\n"); 
     //fprintf(LLVM_IR, "target triple = \"x86_64-pc-linux-gnu\"\n\n");
 
-    if (module->declaresSize)
-        fprintf(LLVM_IR, "; declares:\n");
-    for (int i = 0; i < module->declaresSize; i++) 
-        {fprintf(LLVM_IR, "%s\n", temp = declareToString(i)); free(temp);}
     
-    if (module->stringConstsSize)
-        fprintf(LLVM_IR, "\n; stringConsts:\n");
-    for (int i = 0; i < module->stringConstsSize; i++)
-        {fprintf(LLVM_IR, "%s\n", temp = stringConstToString(i)); free(temp);}
-    
-    if (module->globalVarsSize)
-        fprintf(LLVM_IR, "\n; globalVars:\n");
-    for (int i = 0; i < module->globalVarsSize; i++)
-        {fprintf(LLVM_IR, "%s\n", temp = globalVarToString(i)); free(temp);}
-    
-    if (module->staticVarsSize)
-        fprintf(LLVM_IR, "\n; staticVars:\n");
-    for (int i = 0; i < module->staticVarsSize; i++)
-        {fprintf(LLVM_IR, "%s\n", temp = staticVarToString(i)); free(temp);}
 
     fprintf(LLVM_IR, "\n\n");
     for (int i = 0; i < module->functionsSize; i++) {
@@ -72,6 +54,29 @@ void fprintfLLVM() {
     }
     
     fclose(LLVM_IR);
+}
+
+
+void fprintfLLVMNotInstructions(FILE* OUTPUT) {
+    if (module->declaresSize)
+        fprintf(OUTPUT, "; declares:\n");
+    for (int i = 0; i < module->declaresSize; i++) 
+        {fprintf(OUTPUT, "%s\n", temp = declareToString(i)); free(temp);}
+    
+    if (module->stringConstsSize)
+        fprintf(OUTPUT, "\n; stringConsts:\n");
+    for (int i = 0; i < module->stringConstsSize; i++)
+        {fprintf(OUTPUT, "%s\n", temp = stringConstToString(i)); free(temp);}
+    
+    if (module->globalVarsSize)
+        fprintf(OUTPUT, "\n; globalVars:\n");
+    for (int i = 0; i < module->globalVarsSize; i++)
+        {fprintf(OUTPUT, "%s\n", temp = globalVarToString(i)); free(temp);}
+    
+    if (module->staticVarsSize)
+        fprintf(OUTPUT, "\n; staticVars:\n");
+    for (int i = 0; i < module->staticVarsSize; i++)
+        {fprintf(OUTPUT, "%s\n", temp = staticVarToString(i)); free(temp);}
 }
 
 

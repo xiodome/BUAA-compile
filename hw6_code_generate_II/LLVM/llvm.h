@@ -277,6 +277,7 @@ struct Module {
 // llvm.c
 void LLVM();
 void fprintfLLVM();
+void fprintfLLVMNotInstructions(FILE* OUTPUT);
 void fprintfInsides(int funcIdx);
 void fprintfLevelQueue(int funcDefIdx);
 void fprintfInstructions(int funcIdx);
