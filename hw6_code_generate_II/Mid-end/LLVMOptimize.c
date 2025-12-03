@@ -89,6 +89,9 @@ MidEndBasicBlock** getDivisedBasicBlocks(int funcIdx, int* divisedBasicBlocksSiz
                 midEndBasicBlock->lastBlockIdxs = NULL;
                 midEndBasicBlock->nextBlockIdxs[0] = midEndBasicBlock->nextBlockIdxs[1] = -1;
 
+                if (basicBlock->isInLoop) midEndBasicBlock->isInLoop = 1;
+                else midEndBasicBlock->isInLoop = 0;
+
                 for (int k = lastIdx; k <= j; k++)
                     addInstructionToMidEndBasicBlock(midEndBasicBlock, basicBlock->instructions[k]);  
                     
@@ -155,6 +158,11 @@ MidEndBasicBlock** getMergedBasicBlocks(MidEndBasicBlock** divisedBasicBlocks, i
                     divisedBasicBlocks[i]->instructionsSize = divisedBasicBlocks[lastBlockIdx]->instructionsSize;
                     divisedBasicBlocks[i]->instructionsCapacity = divisedBasicBlocks[lastBlockIdx]->instructionsCapacity;
                     divisedBasicBlocks[i]->labelNum = divisedBasicBlocks[lastBlockIdx]->labelNum;
+                    
+                    // 合并前后是否在循环的状态不会改变、不可能出现一个在循环内一个在循环外的情况
+                    if (divisedBasicBlocks[i]->isInLoop + divisedBasicBlocks[lastBlockIdx]->isInLoop == 1)
+                        {printf("-----------------how you can merge?\n");
+                        printf("%s\n", instructionToString(divisedBasicBlocks[i]->instructions[1]));}
 
                     merged[lastBlockIdx] = 1;
                     changed = 1;

@@ -48,6 +48,7 @@ int main() {
     if (isError == false) {
         freeLLVM();    
         freeMidEnd();
+        freeMIPS();
     }
     freeError();
     

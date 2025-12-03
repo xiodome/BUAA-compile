@@ -124,11 +124,15 @@ void fprintfInstructions(int funcIdx) {
     //printf("funcName:%s\n",module->functions[funcIdx]->functionName);
     for (int i = 0; i < module->functions[funcIdx]->basicBlocksSize; i++) {
         //fprintf(LLVM_IR, "BasicBlock:%d begin\n", i);
+        //if (module->functions[funcIdx]->basicBlocks[i]->isInLoop) 
+            //fprintf(LLVM_IR, "############################LOOP BLOCK############################\n");
+
         if (module->functions[funcIdx]->basicBlocks[i]->labelInstruction->modifier != INS_IS_NOT_LABEL) {
             temp = instructionToString(module->functions[funcIdx]->basicBlocks[i]->labelInstruction);
             fprintf(LLVM_IR, "%s\n", temp);
             free(temp);
         }
+
         for (int j = 0; j < module->functions[funcIdx]->basicBlocks[i]->instructionsSize; j++) {
             Instruction* instruction = module->functions[funcIdx]->basicBlocks[i]->instructions[j];
             //printf("    %s\n", instructionToString(instruction));

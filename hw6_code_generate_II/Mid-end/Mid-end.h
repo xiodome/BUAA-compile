@@ -18,6 +18,8 @@ struct MidEndBasicBlock {   // 中端优化使用到的基本块结构体
     int nextBlockIdxs[2];
     int* lastBlockIdxs;
     int lastBlockSize;
+
+    int isInLoop;   // 是否在循环中
 };
 
 

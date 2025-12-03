@@ -19,10 +19,19 @@ void LLVMGenerate() {   // 生成最终代码的主函数
         if (func->isCalled == 0) continue;  // 没有被调用过，不用生成代码
 
         funcBasicBlockIdx = 0; //归零
+
+        int isInLoop = 0;   // 该基本块是否在循环内
+
         for (; funcBasicBlockIdx < func->basicBlocksSize; funcBasicBlockIdx++) {   // 按基本块的单位来处理
             for (int k = func->basicBlocks[funcBasicBlockIdx]->startIdx; k <= func->basicBlocks[funcBasicBlockIdx]->endIdx; k++) {  
                 //printf("        now is %d, func:%s\n",k,module->functions[funcDefIdx]->functionName);
                 
+                // 中端优化
+                if (func->insides[k]->loopType == LOOP_HEAD) isInLoop++;
+                if (isInLoop > 0 && func->insides[k]->typeVal != LLVM__BREAK_JR_NOCOND) // 对于break所在块是不在循环内的
+                    func->basicBlocks[funcBasicBlockIdx]->isInLoop = 1;
+                if (func->insides[k]->loopType == LOOP_TAIL) isInLoop--;
+
                 dealInside(k);  // 一个函数至少一个基本块、一个基本块至少一条Inside
                 
             }

@@ -21,6 +21,7 @@ void LLVMOptimization(int optimizationLevel) {
 }
 
 
+// D:\\Workspace\\github\\BUAA-compile\\hw6_code_generate_II\\Output\\mid_end.txt
 void fprintfLLVMOptimization() {
     MID_END = fopen("D:\\Workspace\\github\\BUAA-compile\\hw6_code_generate_II\\Output\\mid_end.txt", "w");
     
@@ -34,6 +35,8 @@ void fprintfLLVMOptimization() {
         fprintf(MID_END, " {\n"); 
 
         for (int k = 0; k < midEndModule->midEndFunctions[j]->mergedBasicBlocksSize; k++) {
+            //if (midEndModule->midEndFunctions[j]->mergedBasicBlocks[k]->isInLoop) 
+                //fprintf(MID_END, "############################LOOP BLOCK############################\n");
             for (int l = 0; l < midEndModule->midEndFunctions[j]->mergedBasicBlocks[k]->instructionsSize; l++) {
                 Instruction* instruction = midEndModule->midEndFunctions[j]->mergedBasicBlocks[k]->instructions[l];
                 temp1 = instructionToString(instruction);

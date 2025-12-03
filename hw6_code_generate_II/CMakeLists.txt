@@ -30,6 +30,7 @@ set(SOURCES
     MIPS/mips.c 
     MIPS/mipsTools.c
     MIPS/toString.c
+    MIPS/mipsGenerate.c
     Error/error.c
 )
 

@@ -7,7 +7,7 @@ SRC = compiler.c 																	\
 	  Symbol/symbol.c Symbol/processTool.c                      					\
 	  LLVM/llvm.c LLVM/llvmTools.c LLVM/toString.c LLVM/llvmGenerate.c				\
 	  Mid-end/Mid-end.c Mid-end/LLVMOptimize.c										\
-	  MIPS/mips.c MIPS/mipsTools.c MIPS/toString.c									\
+	  MIPS/mips.c MIPS/mipsTools.c MIPS/toString.c MIPS/mipsGenerate.c				\
 	  Error/error.c																	\
 
 OBJ = $(SRC:.c=.o)

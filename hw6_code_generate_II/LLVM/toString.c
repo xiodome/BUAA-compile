@@ -32,9 +32,6 @@ static char LLVM_INSTRUCTION_map[24][16] = {
     "div",
     "rem",
     "icmp",
-    "not",
-    "or",
-    "and",
     "call",
     "load",
     "store",
@@ -44,8 +41,6 @@ static char LLVM_INSTRUCTION_map[24][16] = {
     "ret",
     "label",
     "zext",
-    "exp",
-    "eqexp"
 };
 
 static char LLVM_COND_map[12][4] = {
@@ -267,10 +262,9 @@ char* functionToString(int functionIdx) {
 char* instructionToString(Instruction* instruction) {
     char* string = malloc(MAXINSTRUCTIONSTRINGSIZE * sizeof(char));
     int opCode = instruction->opCode;
-    if (opCode != LLVM__ICMP && opCode >= LLVM__ADD && opCode <= LLVM__AND) {
+    if (opCode >= LLVM__ADD && opCode <= LLVM__REM) {
         char sign[2] = {'\0', '\0'};
         if (opCode == LLVM__DIV || opCode == LLVM__REM) strcpy(sign, "s");
-        //icmp 特判
         sprintf(string, "%s = %s%s %s %s, %s", 
             valueToString(instruction, 0),
             sign,

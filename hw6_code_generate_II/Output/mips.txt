@@ -34,3 +34,6 @@
 	.str.5: .asciiz "meow~ meow~\n"
 	.str.6: .asciiz "error: n = "
 	.str.7: .asciiz " < 0\n"
+
+
+.text

@@ -4,6 +4,7 @@
 
 #include"../global.h"
 
+/*-------------------------------------------Data段和RoData段-------------------------------------------*/
 char* MIPSVarToString(MIPSVar* var) {
     int tempSize = strlen(var->varName) + (12 * var->varSize) + 16;
     char* temp = malloc(tempSize * sizeof(char));
@@ -31,3 +32,17 @@ char* MIPSStrConstToString(MIPSStrConst* str) {
 
     return temp;
 }
+
+
+/*-------------------------------------------Text段-------------------------------------------*/
+static char MIPS_register_map[32][6] = { // 寄存器
+    "$zero",
+    "$at",
+    "$v0", "$v1",
+    "$a0", "$a1", "$a2", "$a3",
+    "$t0", "$t1", "$t2", "$t3", "$t4", "$t5", "$t6", "$t7",
+    "$s0", "$s1", "$s2", "$s3", "$s4", "$s5", "$s6", "$s7",
+    "$t8", "$t9",
+    "$k0", "$k1",
+    "$gp", "$sp", "$fp", "$ra"
+};

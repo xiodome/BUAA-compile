@@ -274,35 +274,6 @@ SEMICN ;
 <ReturnStmt>
 <Stmt>
 <BlockItem>
-INTTK int
-<BType>
-IDENFR a
-<VarDef>
-SEMICN ;
-<VarDecl>
-<Decl>
-<BlockItem>
-IDENFR a
-<LVal>
-ASSIGN =
-IDENFR a
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-PLUS +
-INTCON 1
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-SEMICN ;
-<LValStmt>
-<Stmt>
-<BlockItem>
 RBRACE }
 <Block>
 <BlockStmt>

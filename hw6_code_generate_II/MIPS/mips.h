@@ -1,7 +1,94 @@
 #ifndef MIPS_H
 #define MIPS_H
 
+enum MIPS_OPCODE {  // MIPS 指令集
+    // 加减乘除取余
+    MIPS__ADD,              // 符号加           add   rd, rs, rt
+    MIPS__ADDU,             // 无符号加         addu  rd, rs, rt
+    MIPS__ADDI,             // 符号加立即数     addi  rd, rs, imm
+    MIPS__ADDIU,            // 无符号加立即数   addiu rd, rs, imm
+    MIPS__SUB,              // 符号减           sub   rd, rs, rt
+    MIPS__SUBU,             // 无符号减         subu  rd, rs, rt
+    MIPS__MULT,             // 符号乘           mult  rs, rt
+    MIPS__DIV,              // 符号除           div   rs, rt
+    MIPS__MFHI,             // 读HI寄存器       mfhi  rd
+    MIPS__MFLO,             // 读LO寄存器       mflo  rd
+    // 分支
+    MIPS__BEQ,              // 相等时转移       beq   rs, rt, offset
+    MIPS__BNE,              // 不等于时转移     bne   rs, rt, offset
+    MIPS__BGEZ,             // 大于等于0时转移  bgez  rs, offset
+    MIPS__BGTZ,             // 大于0时转移      bgtz  rs, offset
+    MIPS__BLEZ,             // 小于等于0时转移  blez  rs, offset
+    MIPS__BLTZ,             // 小于0时转移      bltz  rs, offset
+    // 内存
+    MIPS__LW,               // 加载字           lw    rt, offset(base)
+    MIPS__SW,               // 存储字           sw    rt, offset(base)
+    // 跳转
+    MIPS__J,                // 跳转             j     target
+    MIPS__JAL,              // 跳转并链接       jal   target
+    MIPS__JR,               // 跳转至寄存器     jr    rs
+    // 其他
+    MIPS__LA,       //(伪指令) 加载地址         la    rs, label
+    MIPS__LI,       //(伪指令) 加载32位立即数   li    rs, imm
+    MIPS__MOVE,     //(伪指令) 寄存器间拷贝     move  rs, rt
+    MIPS__SYSCALL,          // 系统调用         syscall
+    // 位运算
+    MIPS__SLL,              // 逻辑右移         sll   rd, rt, s
+    MIPS__SRL,              // 逻辑右移         srl   rd, rt, s
 
+};
+
+enum MIPS_REGISTER {    // MIPS寄存器
+    $zero,
+    $at,
+    $v0, $v1,
+    $a0, $a1, $a2, $a3,
+    $t0, $t1, $t2, $t3, $t4, $t5, $t6, $t7,
+    $s0, $s1, $s2, $s3, $s4, $s5, $s6, $s7,
+    $t8, $t9,
+    $k0, $k1,
+    $gp, $sp, $fp, $ra
+};
+
+
+
+typedef struct MIPSInstruction MIPSInstruction;
+struct MIPSInstruction {   
+    int opCode;
+    int rs;
+    int rt;     // 可能存结果
+    int rd;     // 可能存结果
+    int imm;    // 立即数
+    int offset; // 偏移
+    int s;      // sll srl指令
+};
+
+typedef struct MIPSBasicBlock MIPSBasicBlock;
+struct MIPSBasicBlock {   
+    MidEndBasicBlock* midEndBlock;  // 对应中端的哪一个基本块
+
+    MIPSInstruction** instructions;
+    int instructionsSize;
+    int instructionsCapacity;
+};
+
+typedef struct MIPSFunc MIPSFunc;
+struct MIPSFunc {   
+    char funcName[128];
+    int funcAramsSize;
+
+    MIPSBasicBlock** basicBlocks;
+    int basicBlocksSize;    // 实际上可以知道上限，故不需要容量
+};
+
+typedef struct MIPSText MIPSText;
+struct MIPSText {    
+    MIPSFunc** mipsFuncs;
+    int mipsFuncsSize;
+};
+
+
+/*---------------------------------------------Data段和RoData段---------------------------------------------*/
 // 用来处理data段
 #define MAXMIPSVARNAMESIZE 128
 typedef struct MIPSVar MIPSVar;
@@ -50,11 +137,6 @@ struct MIPSRoData {
 };
 
 
-typedef struct MIPSText MIPSText;
-struct MIPSText {   
-    
-};
-
 typedef struct MIPSMoudle MIPSMoudle;
 struct MIPSMoudle {
     // Data 和 RoData 段不需要容量，因为各个变量数量上限均为已知的
@@ -74,13 +156,18 @@ void freeMIPS();
 void initialMipsMoudle();
 void initialData();
 void initialRoData();
-void initialText();
 MIPSVar* newMIPSVar(char* varName, int varSize, int* value, int isAllZero);
 char* LLVMStringConstToMIPSStrConst(char* LLVMString, int LLVMStringSize);
+void initialText();
+void initialMipsBasicBlock(int funcIdx);
 
 
 //toString.c
 char* MIPSVarToString(MIPSVar* var);
 char* MIPSStrConstToString(MIPSStrConst* str);
+
+
+//MIPSGenerate.c
+void MIPSGenerate();
 
 #endif

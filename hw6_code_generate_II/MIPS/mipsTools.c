@@ -11,6 +11,7 @@ void initialMipsMoudle() {
     initialText();      // 初始化Text段
 }
 
+/*---------------------------------------------Data和RoData段---------------------------------------------*/
 void initialData() {
     mipsMoudle->Data = malloc(sizeof(MIPSData));
 
@@ -79,11 +80,6 @@ void initialRoData() {
 }
 
 
-void initialText() {
-    mipsMoudle->Text = malloc(sizeof(MIPSText));
-}
-
-
 MIPSVar* newMIPSVar(char* varName, int varSize, int* value, int isAllZero) {
     MIPSVar* var = malloc(sizeof(MIPSVar));
     strcpy(var->varName, varName);
@@ -95,7 +91,7 @@ MIPSVar* newMIPSVar(char* varName, int varSize, int* value, int isAllZero) {
 }
 
 char* LLVMStringConstToMIPSStrConst(char* LLVMString, int LLVMStringSize) {
-    char* mipsStr = malloc(LLVMStringSize * sizeof(char));
+    char* mipsStr = malloc((2 * LLVMStringSize) * sizeof(char));
     int mipsStrIdx = 0;
     // 处理 \00 和 \0A
     for (int i = 0; i < strlen(LLVMString); i++) {
@@ -110,4 +106,42 @@ char* LLVMStringConstToMIPSStrConst(char* LLVMString, int LLVMStringSize) {
     }
     mipsStr[mipsStrIdx] = '\0';  // 不要忘记置0
     return mipsStr;
+}
+
+
+/*---------------------------------------------Text段---------------------------------------------*/
+void initialText() {
+    mipsMoudle->Text = malloc(sizeof(MIPSText));
+
+    mipsMoudle->Text->mipsFuncsSize = midEndModule->midEndFunctionsSize;
+    mipsMoudle->Text->mipsFuncs = malloc(mipsMoudle->Text->mipsFuncsSize * sizeof(MIPSFunc*));
+
+    for (int i = 0; i < mipsMoudle->Text->mipsFuncsSize; i++) {
+        MIPSFunc* func = malloc(sizeof(MIPSFunc));
+        strcpy(func->funcName, midEndModule->midEndFunctions[i]->functionName);
+        func->funcAramsSize = midEndModule->midEndFunctions[i]->functionAramsSize;
+        func->basicBlocksSize = 0;
+        func->basicBlocks = malloc((midEndModule->midEndFunctions[i]->mergedBasicBlocksSize + 4) * sizeof(MIPSBasicBlock*));    // 实际上+2好像就够
+        mipsMoudle->Text->mipsFuncs[i] = func;
+
+        initialMipsBasicBlock(i);
+    }
+}
+
+void initialMipsBasicBlock(int funcIdx) {
+    MIPSFunc* mipsFunc = mipsMoudle->Text->mipsFuncs[funcIdx];
+    MidEndFunction* midEndFunc = midEndModule->midEndFunctions[funcIdx];
+
+    for (int i = 0; i < midEndFunc->mergedBasicBlocksSize; i++) {
+        if (i != 0 && midEndFunc->mergedBasicBlocks[i]->lastBlockSize == 0) 
+            continue; // 不是第一个基本块且没有前驱的直接不翻译了
+        MIPSBasicBlock* mipsBlock = malloc(sizeof(MIPSBasicBlock));
+        mipsBlock->midEndBlock = midEndFunc->mergedBasicBlocks[i];
+        mipsBlock->instructionsSize = 0;
+        mipsBlock->instructionsCapacity = midEndFunc->mergedBasicBlocks[i]->instructionsSize + 64;  // 不好说够不够用
+        mipsBlock->instructions = malloc(mipsBlock->instructionsCapacity * sizeof(MIPSInstruction*));
+
+        mipsFunc->basicBlocks[mipsFunc->basicBlocksSize++] = mipsBlock;
+    }
+    //printf("func:%s blockSize:%d\n",mipsMoudle->Text->mipsFuncs[funcIdx]->funcName, mipsFunc->basicBlocksSize);
 }

@@ -23,9 +23,7 @@ void fprintfMIPS() {
     char* temp;
 
     // Data 段
-    if (mipsMoudle->Data->globalVarsSize || mipsMoudle->Data->globalArrayVarsSize 
-        || mipsMoudle->Data->staticVarsSize || mipsMoudle->Data->staticArrayVarsSize)
-        fprintf(MIPS, ".data\n");
+    fprintf(MIPS, ".data\n");
     if (mipsMoudle->Data->globalVarsSize) fprintf(MIPS, "\n\t#全局变量\n");
     for (int i = 0; i < mipsMoudle->Data->globalVarsSize; i++)
         {fprintf(MIPS, "\t%s\n", temp = MIPSVarToString(mipsMoudle->Data->globalVars[i])); free(temp); }
@@ -55,6 +53,7 @@ void fprintfMIPS() {
         {fprintf(MIPS, "\t%s\n", temp = MIPSStrConstToString(mipsMoudle->RoData->strConsts[i])); free(temp); }
 
     // Text 段
+    fprintf(MIPS, "\n\n.text\n");
 }
 
 
@@ -82,10 +81,22 @@ void freeMIPS() {
         {free(mipsMoudle->RoData->globalConstArrayVars[i]->value); free(mipsMoudle->RoData->globalConstArrayVars[i]); }
     free(mipsMoudle->RoData->globalConstArrayVars);
     free(mipsMoudle->RoData);
-
+    /*
     // Text段
-
-    free(mipsMoudle->Text);
+    for(int i = 0; i < mipsMoudle->Text->mipsFuncsSize; i++) {
+        MIPSFunc* func = mipsMoudle->Text->mipsFuncs[i];
+        for (int j = 0; j < func->basicBlocksSize; j++) {
+            for (int k = 0; k < func->basicBlocks[j]->instructionsSize; k++) {
+                free(func->basicBlocks[j]->instructions[k]);
+            }
+            func->basicBlocks[j]->midEndBlock = NULL;
+            free(func->basicBlocks[j]->instructions);
+            free(func->basicBlocks[j]);
+        }
+        free(func->basicBlocks);
+        free(func);
+    }
+    free(mipsMoudle->Text);*/
 
     free(mipsMoudle);
 }
