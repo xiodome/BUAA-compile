@@ -29,6 +29,7 @@ declare dso_local void @putstr(i8*) #1
 @main.sb.0 = internal global i32 0
 @main.sc.0 = internal global i32 1
 @map.map_cnt.0 = internal global i32 0
+
 ; func:factorial
 define dso_local i32 @factorial(i32 %0) #0 {
   %2 = alloca i32
@@ -45,22 +46,26 @@ label1:
   call void @putstr(i8* %7)
   ret i32 0
 label3:
+  %8 = alloca i32
+  %9 = load i32, i32* %8
+  %10 = add i32 1, %9
+  store i32 %10, i32* %8
   br label %label2
 label2:
-  %8 = load i32, i32* %2
-  %9 = icmp eq i32 %8, 0
-  br i1 %9, label %label4, label %label5
+  %11 = load i32, i32* %2
+  %12 = icmp eq i32 %11, 0
+  br i1 %12, label %label4, label %label5
 label4:
   ret i32 1
 label6:
   br label %label5
 label5:
-  %10 = load i32, i32* %2
-  %11 = load i32, i32* %2
-  %12 = sub i32 %11, 1
-  %13 = call i32 @factorial(i32 %12)
-  %14 = mul i32 %10, %13
-  ret i32 %14
+  %13 = load i32, i32* %2
+  %14 = load i32, i32* %2
+  %15 = sub i32 %14, 1
+  %16 = call i32 @factorial(i32 %15)
+  %17 = mul i32 %13, %16
+  ret i32 %17
  }
 
 

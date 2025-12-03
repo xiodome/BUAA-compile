@@ -1,0 +1,36 @@
+.data
+
+	#全局变量
+	g_default: .word 0
+	g_var: .word 20
+
+	#全局数组
+	g_arr: .word 2, 3, 0, 0, 0, 0, 0, 0, 0, 0
+
+	#静态变量
+	main.sa.0: .word 0
+	main.sb.0: .word 0
+	main.sc.0: .word 1
+	map.map_cnt.0: .word 0
+
+
+.rodata
+
+	#全局常量
+	G_CON1: .word 203
+	G_CON2: .word 1
+	G_CON3: .word 2
+	G_CON4: .word 3
+
+	#常量数组
+	G_CON_ARR: .word 4, 3, 2, 1
+
+	#字符串常量
+	.str.0: .asciiz "23371015\n"
+	.str.1: .asciiz "\n"
+	.str.2: .asciiz "   "
+	.str.3: .asciiz "x\n"
+	.str.4: .asciiz "test finished!\n"
+	.str.5: .asciiz "meow~ meow~\n"
+	.str.6: .asciiz "error: n = "
+	.str.7: .asciiz " < 0\n"

@@ -35,6 +35,9 @@ int main() {
         int optimizationLevel = OPTIMIZATION_LEVEL_NONE;
         LLVMOptimization(optimizationLevel);
         printf("Mid-end finished! LEVEL:%d\n", optimizationLevel);
+
+        Mips();
+        printf("MIPS finished!\n");
     } else printf("testfile wrong!\n");
     
 

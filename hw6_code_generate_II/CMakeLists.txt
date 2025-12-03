@@ -28,7 +28,8 @@ set(SOURCES
     Mid-end/Mid-end.c
     Mid-end/LLVMOptimize.c
     MIPS/mips.c 
-    MIPS/mipstool.c
+    MIPS/mipsTools.c
+    MIPS/toString.c
     Error/error.c
 )
 

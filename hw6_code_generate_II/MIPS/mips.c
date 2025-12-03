@@ -11,6 +11,7 @@ MIPSMoudle* mipsMoudle = NULL;
 void Mips() {
     initialMipsMoudle();
 
+    fprintfMIPS();
     fclose(MIPS);
 }
 
@@ -19,9 +20,72 @@ void Mips() {
  */
 void fprintfMIPS() {
     MIPS = fopen("D:\\Workspace\\github\\BUAA-compile\\hw6_code_generate_II\\Output\\mips.txt", "w");
+    char* temp;
+
+    // Data 段
+    if (mipsMoudle->Data->globalVarsSize || mipsMoudle->Data->globalArrayVarsSize 
+        || mipsMoudle->Data->staticVarsSize || mipsMoudle->Data->staticArrayVarsSize)
+        fprintf(MIPS, ".data\n");
+    if (mipsMoudle->Data->globalVarsSize) fprintf(MIPS, "\n\t#全局变量\n");
+    for (int i = 0; i < mipsMoudle->Data->globalVarsSize; i++)
+        {fprintf(MIPS, "\t%s\n", temp = MIPSVarToString(mipsMoudle->Data->globalVars[i])); free(temp); }
+    if (mipsMoudle->Data->globalArrayVarsSize) fprintf(MIPS, "\n\t#全局数组\n");
+    for (int i = 0; i < mipsMoudle->Data->globalArrayVarsSize; i++)
+        {fprintf(MIPS, "\t%s\n", temp = MIPSVarToString(mipsMoudle->Data->globalArrayVars[i])); free(temp); }
+    if (mipsMoudle->Data->staticVarsSize) fprintf(MIPS, "\n\t#静态变量\n");
+    for (int i = 0; i < mipsMoudle->Data->staticVarsSize; i++)
+        {fprintf(MIPS, "\t%s\n", temp = MIPSVarToString(mipsMoudle->Data->staticVars[i])); free(temp); }
+    if (mipsMoudle->Data->staticArrayVarsSize) fprintf(MIPS, "\n\t#静态数组\n");
+    for (int i = 0; i < mipsMoudle->Data->staticArrayVarsSize; i++)
+        {fprintf(MIPS, "\t%s\n", temp = MIPSVarToString(mipsMoudle->Data->staticArrayVars[i])); free(temp); }
+
+
+    // RoData 段
+    if (mipsMoudle->RoData->globalConstVarsSize || mipsMoudle->RoData->globalConstArrayVarsSize 
+        || mipsMoudle->RoData->strConstsSize)
+        fprintf(MIPS, "\n\n.rodata\n");
+    if (mipsMoudle->RoData->globalConstVarsSize) fprintf(MIPS, "\n\t#全局常量\n");
+    for (int i = 0; i < mipsMoudle->RoData->globalConstVarsSize; i++)
+        {fprintf(MIPS, "\t%s\n", temp = MIPSVarToString(mipsMoudle->RoData->globalConstVars[i])); free(temp); }
+    if (mipsMoudle->RoData->globalConstArrayVarsSize) fprintf(MIPS, "\n\t#常量数组\n");
+    for (int i = 0; i < mipsMoudle->RoData->globalConstArrayVarsSize; i++)
+        {fprintf(MIPS, "\t%s\n", temp = MIPSVarToString(mipsMoudle->RoData->globalConstArrayVars[i])); free(temp); }
+    if (mipsMoudle->RoData->strConstsSize) fprintf(MIPS, "\n\t#字符串常量\n");
+    for (int i = 0; i < mipsMoudle->RoData->strConstsSize; i++)
+        {fprintf(MIPS, "\t%s\n", temp = MIPSStrConstToString(mipsMoudle->RoData->strConsts[i])); free(temp); }
+
+    // Text 段
 }
 
 
 void freeMIPS() {
+    // Data 段
+    for(int i = 0; i < mipsMoudle->Data->globalVarsSize; i++)
+        {free(mipsMoudle->Data->globalVars[i]->value); free(mipsMoudle->Data->globalVars[i]); }
+    free(mipsMoudle->Data->globalVars);
+    for (int i = 0; i < mipsMoudle->Data->globalArrayVarsSize; i++)
+        {free(mipsMoudle->Data->globalArrayVars[i]->value); free(mipsMoudle->Data->globalArrayVars[i]); }
+    free(mipsMoudle->Data->globalArrayVars);
+    for(int i = 0; i < mipsMoudle->Data->staticVarsSize; i++)
+        {free(mipsMoudle->Data->staticVars[i]->value); free(mipsMoudle->Data->staticVars[i]); }
+    free(mipsMoudle->Data->staticVars);
+    for (int i = 0; i < mipsMoudle->Data->staticArrayVarsSize; i++)
+        {free(mipsMoudle->Data->staticArrayVars[i]->value); free(mipsMoudle->Data->staticArrayVars[i]); }
+    free(mipsMoudle->Data->staticArrayVars);
+    free(mipsMoudle->Data);
 
+    // RoData段
+    for(int i = 0; i < mipsMoudle->RoData->globalConstVarsSize; i++)
+        {free(mipsMoudle->RoData->globalConstVars[i]->value); free(mipsMoudle->RoData->globalConstVars[i]); }
+    free(mipsMoudle->RoData->globalConstVars);
+    for (int i = 0; i < mipsMoudle->RoData->globalConstArrayVarsSize; i++)
+        {free(mipsMoudle->RoData->globalConstArrayVars[i]->value); free(mipsMoudle->RoData->globalConstArrayVars[i]); }
+    free(mipsMoudle->RoData->globalConstArrayVars);
+    free(mipsMoudle->RoData);
+
+    // Text段
+
+    free(mipsMoudle->Text);
+
+    free(mipsMoudle);
 }

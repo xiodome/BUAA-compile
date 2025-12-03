@@ -18,7 +18,7 @@ enum LLVM_MODIFIER {    // 修饰符
     LLVM__dso_local,                        // 0：库函数声明，函数定义
     LLVM__dso_local__constant,              // 1：全局变量 const int
     LLVM__dso_local__global,                // 2：全局变量 int
-    LLVM__internal__global,                 // 3：全局/局部变量 static int
+    LLVM__internal__global,                 // 3：局部变量 static int
     LLVM__private__unnamed_addr__constant,  // 4：字符串常量
     LLVM__inbounds                          // 5：检查数组下标是否越界
 };
