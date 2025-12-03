@@ -44,7 +44,7 @@ int LLVMLOrExp(Node* LOrExp, int* Mode, int* LabelNums) {
         LLVMLOrExp(LOrExp->children[0], Mode, newLabelNums);
         
         // <label>:
-        TV.value_Source[0] = SOURCE_LOCAL; TV.value_Index[0] = new_iffalse_label;
+        TV.value_Source[0] = SOURCE_LABEL; TV.value_Index[0] = new_iffalse_label;
         instruction = newInstrution(LLVM__LABEL, INS_FIRST_FORM, 0, 1, INS_NO_COND, INS_NO_MODIFIER, NULL);
         addInstructionToBasicBlock(module->functions[funcDefIdx]->basicBlocks[funcBasicBlockIdx], instruction);
 

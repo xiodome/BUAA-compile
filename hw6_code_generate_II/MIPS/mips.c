@@ -10,7 +10,7 @@ MIPSMoudle* mipsMoudle = NULL;
 
 void Mips() {
     initialMipsMoudle();
-
+    printf("initialMipsMoudle finished!\n");
     fprintfMIPS();
     fclose(MIPS);
 }
@@ -54,6 +54,23 @@ void fprintfMIPS() {
 
     // Text 段
     fprintf(MIPS, "\n\n.text\n");
+    for (int i = 0; i < mipsMoudle->Text->mipsFuncsSize; i++) {
+        fprintf(MIPS, "%s:\n", mipsMoudle->Text->mipsFuncs[i]->funcName);
+        fprintfRegVirt(i);
+
+        fprintf(MIPS, "\n");
+    }
+    
+}
+
+
+void fprintfRegVirt(int funcIdx) {
+    MIPSFunc* func = mipsMoudle->Text->mipsFuncs[funcIdx];
+    for (int i = 0; i < func->virtRegsSize - 8; i++) {
+        fprintf(MIPS, "virtReg:%%%d leftCall:%d isInLoop:%d\n", 
+            func->virtRegs[i]->virtRegNum, func->virtRegs[i]->leftCall, func->virtRegs[i]->isInLoop);
+    }
+    fprintf(MIPS, "\n");
 }
 
 
@@ -81,7 +98,7 @@ void freeMIPS() {
         {free(mipsMoudle->RoData->globalConstArrayVars[i]->value); free(mipsMoudle->RoData->globalConstArrayVars[i]); }
     free(mipsMoudle->RoData->globalConstArrayVars);
     free(mipsMoudle->RoData);
-    /*
+    
     // Text段
     for(int i = 0; i < mipsMoudle->Text->mipsFuncsSize; i++) {
         MIPSFunc* func = mipsMoudle->Text->mipsFuncs[i];
@@ -94,9 +111,12 @@ void freeMIPS() {
             free(func->basicBlocks[j]);
         }
         free(func->basicBlocks);
+        for (int i = 0; i < func->virtRegsSize; i++)
+            free(func->virtRegs[i]);
+        free(func->virtRegs);
         free(func);
     }
-    free(mipsMoudle->Text);*/
+    free(mipsMoudle->Text);
 
     free(mipsMoudle);
 }

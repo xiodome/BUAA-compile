@@ -33,6 +33,8 @@ struct MidEndFunction {
     MidEndBasicBlock** mergedBasicBlocks;
     int mergedBasicBlocksSize;
     int mergedBasicBlocksCapacity;
+
+    int llvmFuncIdx;            // 对应未优化前的函数下标
 };
 
 

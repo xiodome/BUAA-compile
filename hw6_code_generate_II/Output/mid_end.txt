@@ -92,13 +92,11 @@ define dso_local i32 @copyEven(i32* %0, i32* %1, i32 %2) #0 {
   store i32 0, i32* %6
   store i32 0, i32* %6
   br label %label1
-############################LOOP BLOCK############################
 label1:
   %7 = load i32, i32* %6
   %8 = load i32, i32* %4
   %9 = icmp slt i32 %7, %8
   br i1 %9, label %label2, label %label3
-############################LOOP BLOCK############################
 label2:
   %10 = load i32, i32* %6
   %11 = getelementptr inbounds i32, i32* %1, i32 %10
@@ -106,7 +104,6 @@ label2:
   %13 = srem i32 %12, 2
   %14 = icmp eq i32 %13, 0
   br i1 %14, label %label4, label %label5
-############################LOOP BLOCK############################
 label4:
   %15 = load i32, i32* %6
   %16 = getelementptr inbounds i32, i32* %0, i32 %15
@@ -118,7 +115,6 @@ label4:
   %21 = add i32 1, %20
   store i32 %21, i32* %5
   br label %label5
-############################LOOP BLOCK############################
 label5:
   %22 = load i32, i32* %6
   %23 = add i32 1, %22
@@ -162,13 +158,11 @@ define dso_local void @getArr(i32* %0, i32 %1) #0 {
   %4 = alloca i32
   store i32 0, i32* %4
   br label %label1
-############################LOOP BLOCK############################
 label1:
   %5 = load i32, i32* %4
   %6 = load i32, i32* %3
   %7 = icmp slt i32 %5, %6
   br i1 %7, label %label2, label %label3
-############################LOOP BLOCK############################
 label2:
   %8 = load i32, i32* %4
   %9 = getelementptr inbounds i32, i32* %0, i32 %8
@@ -319,12 +313,10 @@ label14:
   %71 = alloca i32
   store i32 1, i32* %71
   br label %label17
-############################LOOP BLOCK############################
 label17:
   %72 = load i32, i32* %70
   %73 = icmp slt i32 %72, 2
   br i1 %73, label %label18, label %label19
-############################LOOP BLOCK############################
 label18:
   %74 = load i32, i32* %28
   %75 = add i32 1, %74
@@ -337,38 +329,29 @@ label19:
   store i32 0, i32* %70
   store i32 1, i32* %71
   br label %label21
-############################LOOP BLOCK############################
 label21:
   %78 = load i32, i32* %70
   %79 = icmp sge i32 %78, 5
   br i1 %79, label %label23, label %label24
-############################LOOP BLOCK############################
 label26:
   br label %label27
-############################LOOP BLOCK############################
 label24:
   %80 = load i32, i32* %70
   %81 = icmp eq i32 %80, 2
   br i1 %81, label %label28, label %label29
-############################LOOP BLOCK############################
 label28:
   br label %label30
-############################LOOP BLOCK############################
 label31:
   br label %label32
-############################LOOP BLOCK############################
 label29:
   %82 = load i32, i32* %28
   %83 = add i32 2, %82
   store i32 %83, i32* %28
   br label %label32
-############################LOOP BLOCK############################
 label32:
   br label %label27
-############################LOOP BLOCK############################
 label27:
   br label %label30
-############################LOOP BLOCK############################
 label30:
   %84 = load i32, i32* %70
   %85 = add i32 1, %84
@@ -377,12 +360,10 @@ label30:
 label23:
   store i32 0, i32* %70
   br label %label33
-############################LOOP BLOCK############################
 label33:
   %86 = load i32, i32* %70
   %87 = icmp slt i32 %86, 3
   br i1 %87, label %label34, label %label35
-############################LOOP BLOCK############################
 label34:
   %88 = load i32, i32* %70
   %89 = add i32 1, %88
@@ -394,15 +375,12 @@ label34:
 label35:
   store i32 0, i32* %70
   br label %label37
-############################LOOP BLOCK############################
 label37:
   %92 = load i32, i32* %70
   %93 = icmp sge i32 %92, 2
   br i1 %93, label %label39, label %label40
-############################LOOP BLOCK############################
 label42:
   br label %label40
-############################LOOP BLOCK############################
 label40:
   %94 = load i32, i32* %28
   %95 = add i32 1, %94
@@ -413,12 +391,10 @@ label40:
   br label %label37
 label39:
   br label %label44
-############################LOOP BLOCK############################
 label44:
   %98 = load i32, i32* %70
   %99 = icmp sle i32 %98, 1
   br i1 %99, label %label45, label %label46
-############################LOOP BLOCK############################
 label45:
   %100 = load i32, i32* %28
   %101 = add i32 1, %100
@@ -426,15 +402,12 @@ label45:
   br label %label44
 label46:
   br label %label48
-############################LOOP BLOCK############################
 label48:
   %102 = load i32, i32* %70
   %103 = icmp sge i32 %102, 5
   br i1 %103, label %label50, label %label51
-############################LOOP BLOCK############################
 label53:
   br label %label51
-############################LOOP BLOCK############################
 label51:
   %104 = load i32, i32* %28
   %105 = add i32 1, %104
@@ -446,7 +419,6 @@ label51:
 label50:
   store i32 0, i32* %70
   br label %label55
-############################LOOP BLOCK############################
 label55:
   %108 = load i32, i32* %28
   %109 = add i32 1, %108
@@ -454,10 +426,8 @@ label55:
   %110 = load i32, i32* %70
   %111 = icmp sgt i32 %110, 10
   br i1 %111, label %label57, label %label58
-############################LOOP BLOCK############################
 label60:
   br label %label58
-############################LOOP BLOCK############################
 label58:
   %112 = load i32, i32* %70
   %113 = add i32 1, %112

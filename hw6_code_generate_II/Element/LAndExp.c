@@ -44,7 +44,7 @@ int LLVMLAndExp(Node* LAndExp, int* Mode, int* LabelNums) {
         LLVMLAndExp(LAndExp->children[0], Mode, newLabelNums);
         
         // <label>:
-        TV.value_Source[0] = SOURCE_LOCAL; TV.value_Index[0] = new_iftrue_label;
+        TV.value_Source[0] = SOURCE_LABEL; TV.value_Index[0] = new_iftrue_label;
         instruction = newInstrution(LLVM__LABEL, INS_FIRST_FORM, 0, 1, INS_NO_COND, INS_NO_MODIFIER, NULL);
         addInstructionToBasicBlock(module->functions[funcDefIdx]->basicBlocks[funcBasicBlockIdx], instruction);
 
@@ -63,7 +63,7 @@ int LLVMLAndExp(Node* LAndExp, int* Mode, int* LabelNums) {
 
         // br i1 <cond>, label <iftrue>, label <iffalse>
         TV.value_Source[0] = Mode[0]; TV.value_Index[0] = Mode[1];
-        TV.value_Source[1] = TV.value_Source[2] = SOURCE_LOCAL;
+        TV.value_Source[1] = TV.value_Source[2] = SOURCE_LABEL;
         TV.value_Index[1] = LabelNums[0]; TV.value_Index[2] = LabelNums[1];
         instruction = newInstrution(LLVM__BR, INS_FIRST_FORM, 0, 3, INS_NO_COND, INS_NO_MODIFIER, NULL);
         addInstructionToBasicBlock(module->functions[funcDefIdx]->basicBlocks[funcBasicBlockIdx], instruction);
@@ -83,7 +83,7 @@ int LLVMLAndExp(Node* LAndExp, int* Mode, int* LabelNums) {
 
         // br i1 <cond>, label <iftrue>, label <iffalse>
         TV.value_Source[0] = Mode[0]; TV.value_Index[0] = Mode[1];
-        TV.value_Source[1] = TV.value_Source[2] = SOURCE_LOCAL;
+        TV.value_Source[1] = TV.value_Source[2] = SOURCE_LABEL;
         TV.value_Index[1] = LabelNums[0]; TV.value_Index[2] = LabelNums[1];
         instruction = newInstrution(LLVM__BR, INS_FIRST_FORM, 0, 3, INS_NO_COND, INS_NO_MODIFIER, NULL);
         addInstructionToBasicBlock(module->functions[funcDefIdx]->basicBlocks[funcBasicBlockIdx], instruction);    

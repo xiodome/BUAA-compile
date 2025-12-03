@@ -212,7 +212,7 @@ void dealNoCondJumpInside(FuncInside* inside) { // 无条件跳转
     int destBlockIdx = module->functions[funcDefIdx]->basicBlocks[funcBasicBlockIdx]->nextBlock[0];
     int labelNum = getBasicBlockLabelNum(destBlockIdx);
     // br label <label>
-    TV.value_Source[0] = SOURCE_LOCAL; TV.value_Index[0] = labelNum;
+    TV.value_Source[0] = SOURCE_LABEL; TV.value_Index[0] = labelNum;
     Instruction* instruction = newInstrution(LLVM__BR, INS_SECOND_FORM, 0, 1, INS_NO_COND, INS_NO_MODIFIER, NULL);
     addInstructionToBasicBlock(module->functions[funcDefIdx]->basicBlocks[funcBasicBlockIdx], instruction);
 
@@ -393,7 +393,7 @@ int getBasicBlockLabelNum(int blockIdx) {
         // 给基本块标签指令加信息
         Instruction* instruction = module->functions[funcDefIdx]->basicBlocks[blockIdx]->labelInstruction;
         instruction->modifier = INS_IS_LABEL;
-        instruction->value_Source[0] = SOURCE_LOCAL; 
+        instruction->value_Source[0] = SOURCE_LABEL; 
         instruction->value_Index[0] = module->functions[funcDefIdx]->functionLabelIdx++;   
     }
     return module->functions[funcDefIdx]->basicBlocks[blockIdx]->labelInstruction->value_Index[0];

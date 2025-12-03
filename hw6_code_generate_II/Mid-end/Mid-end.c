@@ -31,6 +31,7 @@ void fprintfLLVMOptimization() {
     for (int i = 0, j = 0; i < module->functionsSize; i++) {
         if (module->functions[i]->isCalled == 0) continue;
         fprintf(MID_END, "; func:%s\n", module->functions[i]->functionName); 
+        //fprintf(MID_END, "; virtRegCount:%d\n", module->functions[midEndModule->midEndFunctions[j]->llvmFuncIdx]->functionAramIdx); 
         {fprintf(MID_END, "%s", temp1 = functionToString(i)); free(temp1);}
         fprintf(MID_END, " {\n"); 
 

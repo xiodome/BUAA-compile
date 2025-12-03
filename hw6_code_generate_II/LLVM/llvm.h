@@ -137,6 +137,7 @@ struct StaticVar {
 #define SOURCE_DECLARE 5        // 库函数声明
 #define SOURCE_STRINGCONST 6    // 字符串
 #define SOURCE_FUNCTION 7       // 自定义函数
+#define SOURCE_LABEL 8          // 标签
 
 #define INS_FIRST_FORM 1    // 常规形式
 #define INS_SECOND_FORM 2   // 第二形式

@@ -72,6 +72,17 @@ struct MIPSBasicBlock {
     int instructionsCapacity;
 };
 
+#define ON_STACK -1
+#define NO_USED -2
+typedef struct VirtReg VirtReg;
+struct VirtReg {
+    int virtRegNum;     // 虚拟寄存器编号
+    int physRegNum;     // mips中寄存器编号(-1在栈上)
+    int offset;         // 在栈上时的偏移
+    int leftCall;       // 剩余的使用次数
+    int isInLoop;       // 在循环中不能用完就释放(要放在栈上?)
+};
+
 typedef struct MIPSFunc MIPSFunc;
 struct MIPSFunc {   
     char funcName[128];
@@ -79,6 +90,9 @@ struct MIPSFunc {
 
     MIPSBasicBlock** basicBlocks;
     int basicBlocksSize;    // 实际上可以知道上限，故不需要容量
+
+    VirtReg** virtRegs;     // 函数内虚拟寄存器使用情况
+    int virtRegsSize;       // 实际上是可知的
 };
 
 typedef struct MIPSText MIPSText;
@@ -149,6 +163,7 @@ struct MIPSMoudle {
 //mips.c
 void Mips();
 void fprintfMIPS();
+void fprintfRegVirt(int funcIdx);
 void freeMIPS();
 
 
@@ -160,6 +175,7 @@ MIPSVar* newMIPSVar(char* varName, int varSize, int* value, int isAllZero);
 char* LLVMStringConstToMIPSStrConst(char* LLVMString, int LLVMStringSize);
 void initialText();
 void initialMipsBasicBlock(int funcIdx);
+void initialVirtReg(int funcIdx);
 
 
 //toString.c
