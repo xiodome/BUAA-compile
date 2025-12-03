@@ -31,6 +31,7 @@ set(SOURCES
     MIPS/mipsTools.c
     MIPS/toString.c
     MIPS/mipsGenerate.c
+    MIPS/physRegAlloca.c
     Error/error.c
 )
 

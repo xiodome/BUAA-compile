@@ -73,9 +73,9 @@ struct MIPSBasicBlock {
 };
 
 #define ON_STACK -1
-#define NO_USED -2
+#define VIRTREG_NO_USED -2
 typedef struct VirtReg VirtReg;
-struct VirtReg {
+struct VirtReg {    // 虚拟寄存器
     int virtRegNum;     // 虚拟寄存器编号
     int physRegNum;     // mips中寄存器编号(-1在栈上)
     int offset;         // 在栈上时的偏移
@@ -83,6 +83,15 @@ struct VirtReg {
     int isInLoop;       // 在循环中不能用完就释放(要放在栈上?)
 };
 
+#define PHYSREG_NO_USED -1
+typedef struct PhysReg PhysReg;
+struct PhysReg {    // 物理寄存器
+    int physRegNum;     // 物理寄存器编号
+    int virtRegNum;     // 正在使用该物理寄存器的虚拟寄存器编号(-1无在用)
+};
+
+
+#define MIPS_WORD 4
 typedef struct MIPSFunc MIPSFunc;
 struct MIPSFunc {   
     char funcName[128];
@@ -93,12 +102,16 @@ struct MIPSFunc {
 
     VirtReg** virtRegs;     // 函数内虚拟寄存器使用情况
     int virtRegsSize;       // 实际上是可知的
+
+    int spillOffset;        // 栈帧偏移量
 };
 
 typedef struct MIPSText MIPSText;
 struct MIPSText {    
     MIPSFunc** mipsFuncs;
     int mipsFuncsSize;
+
+    PhysReg* physRegs[32];  // MIPS的32个物理寄存器
 };
 
 
@@ -160,6 +173,18 @@ struct MIPSMoudle {
 };
 
 
+typedef struct PhysRegQueue PhysRegQueue;
+struct PhysRegQueue {   // 寄存器队列(分为空闲和占用) 结构： tail <--> reg1 <--> reg2 ... <--> head (其中头和尾为虚拟节点，不是寄存器)
+    struct Link {
+        int PhysRegNum;
+        struct Link* next;
+        struct Link* last;
+    };
+    int size;
+    struct Link* head;
+    struct Link* tail;
+};
+
 //mips.c
 void Mips();
 void fprintfMIPS();
@@ -185,5 +210,20 @@ char* MIPSStrConstToString(MIPSStrConst* str);
 
 //MIPSGenerate.c
 void MIPSGenerate();
+void mipsBasicBlockGenerate();
+void mipsFuncHeadGenerate();
+void mipsFuncTailGenerate();
+int allocaOffset(int size);
+
+
+//physRegAllcoa.c
+int getPhysReg(int virtRegNum);
+void flushWastedReg(int virtRegNum);
+void initialPhysRegsAndQueue();
+void inititalRegQueue();
+void addRegToHead(PhysRegQueue* queue, struct Link* reg);
+void addRegToTail(PhysRegQueue* queue, struct Link* reg);
+struct Link* delRegFromQueue(PhysRegQueue* queue, int regNum);
+void freePhysRegQueue(PhysRegQueue** queue);
 
 #endif

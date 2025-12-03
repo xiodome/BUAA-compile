@@ -66,7 +66,7 @@ void fprintfMIPS() {
 
 void fprintfRegVirt(int funcIdx) {
     MIPSFunc* func = mipsMoudle->Text->mipsFuncs[funcIdx];
-    for (int i = 0; i < func->virtRegsSize - 8; i++) {
+    for (int i = 0; i < func->virtRegsSize; i++) {
         fprintf(MIPS, "virtReg:%%%d leftCall:%d isInLoop:%d\n", 
             func->virtRegs[i]->virtRegNum, func->virtRegs[i]->leftCall, func->virtRegs[i]->isInLoop);
     }
@@ -102,6 +102,7 @@ void freeMIPS() {
     // Text段
     for(int i = 0; i < mipsMoudle->Text->mipsFuncsSize; i++) {
         MIPSFunc* func = mipsMoudle->Text->mipsFuncs[i];
+        // 函数基本块
         for (int j = 0; j < func->basicBlocksSize; j++) {
             for (int k = 0; k < func->basicBlocks[j]->instructionsSize; k++) {
                 free(func->basicBlocks[j]->instructions[k]);
@@ -111,11 +112,15 @@ void freeMIPS() {
             free(func->basicBlocks[j]);
         }
         free(func->basicBlocks);
-        for (int i = 0; i < func->virtRegsSize; i++)
+        // 函数虚拟寄存器表
+        for (int i = 0; i < func->virtRegsSize + 8; i++)
             free(func->virtRegs[i]);
         free(func->virtRegs);
         free(func);
     }
+    // Text段物理寄存器表
+    for (int i = $zero; i <= $ra; i++)
+        free(mipsMoudle->Text->physRegs[i]);
     free(mipsMoudle->Text);
 
     free(mipsMoudle);

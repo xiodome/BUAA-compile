@@ -55,6 +55,7 @@ extern MidEndMoudle* midEndModule;
 
 //MIPS
 extern MIPSMoudle* mipsMoudle;
+extern int mipsFuncIdx;
 
 //error
 extern bool isError;

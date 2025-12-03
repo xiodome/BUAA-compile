@@ -122,14 +122,20 @@ void initialText() {
         func->funcAramsSize = midEndModule->midEndFunctions[i]->functionAramsSize;
         func->basicBlocksSize = 0;
         func->basicBlocks = malloc((midEndModule->midEndFunctions[i]->mergedBasicBlocksSize + 4) * sizeof(MIPSBasicBlock*));    // 实际上+2好像就够
-        func->virtRegsSize = module->functions[midEndModule->midEndFunctions[i]->llvmFuncIdx]->functionAramIdx + 8;
-        func->virtRegs = malloc(func->virtRegsSize * sizeof(VirtReg*));
+        func->virtRegsSize = module->functions[midEndModule->midEndFunctions[i]->llvmFuncIdx]->functionAramIdx;
+        func->virtRegs = malloc((func->virtRegsSize + 8) * sizeof(VirtReg*));
+        func->spillOffset = 0;  // 默认偏移为0
         
         mipsMoudle->Text->mipsFuncs[i] = func;
 
         initialMipsBasicBlock(i);
         initialVirtReg(i);
     }
+
+    for (int idx = $zero; idx <= $ra; idx++) {
+        mipsMoudle->Text->physRegs[idx] = malloc(sizeof(PhysReg));
+        mipsMoudle->Text->physRegs[idx]->physRegNum = idx;
+        mipsMoudle->Text->physRegs[idx]->virtRegNum = PHYSREG_NO_USED; }
 }
 
 void initialMipsBasicBlock(int funcIdx) {
@@ -152,9 +158,9 @@ void initialMipsBasicBlock(int funcIdx) {
 
 void initialVirtReg(int funcIdx) {
     MIPSFunc* mipsFunc = mipsMoudle->Text->mipsFuncs[funcIdx];
-    for (int i = 0; i < mipsFunc->virtRegsSize; i++) { // 初始化虚拟寄存器群
+    for (int i = 0; i < mipsFunc->virtRegsSize + 8; i++) { // 初始化虚拟寄存器群
         VirtReg* vreg = malloc(sizeof(VirtReg));
-        vreg->isInLoop = 0; vreg->leftCall = 0; vreg->offset = 0; vreg->physRegNum = NO_USED; vreg->virtRegNum= i;
+        vreg->isInLoop = 0; vreg->leftCall = 0; vreg->offset = 0; vreg->physRegNum = VIRTREG_NO_USED; vreg->virtRegNum= i;
         mipsFunc->virtRegs[i] = vreg;
     }
     // 遍历指令,对所有虚拟寄存器进行处理
