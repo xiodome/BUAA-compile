@@ -128,8 +128,8 @@ void initialText() {
         func->frameSize = func->virtRegsSize * 4 + 1 * 4 + 8 * 4;    // 栈帧大小: 虚拟寄存器 + $ra + 8 个冗余
 
         // 函数序言和函数尾声
-        func->funcHead = malloc(2 * sizeof(MIPSInstruction*));
-        func->funcTail = malloc(3 * sizeof(MIPSInstruction*));
+        func->funcHead = malloc(8 * sizeof(MIPSInstruction*));
+        func->funcTail = malloc(8 * sizeof(MIPSInstruction*));
         
         mipsMoudle->Text->mipsFuncs[i] = func;
 

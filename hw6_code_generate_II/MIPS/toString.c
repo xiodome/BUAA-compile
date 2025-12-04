@@ -46,3 +46,10 @@ static char MIPS_register_map[32][6] = { // 寄存器
     "$k0", "$k1",
     "$gp", "$sp", "$fp", "$ra"
 };
+
+char* MIPSInstructionToString(MIPSInstruction* ins) {
+    int opCode = ins->opCode;
+    char* temp = malloc(128 * sizeof(char));
+    sprintf(temp, "%s not %s %d", MIPS_register_map[0], MIPS_register_map[31], opCode);
+    return temp;
+}

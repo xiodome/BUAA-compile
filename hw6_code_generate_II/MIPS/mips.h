@@ -99,7 +99,7 @@ struct VirtReg {    // 虚拟寄存器
     int isInLoop;       // 在循环中不能用完就释放(要放在栈上?)
 };
 
-#define FREEREGSIZE 22
+#define FREEREGSIZE 25
 #define PHYSREG_NO_USED -1
 typedef struct PhysReg PhysReg;
 struct PhysReg {    // 物理寄存器
@@ -120,8 +120,8 @@ struct MIPSFunc {
     VirtReg** virtRegs;     // 函数内虚拟寄存器使用情况
     int virtRegsSize;       // 实际上是可知的
 
-    MIPSInstruction** funcHead; // 函数序言(大小为已知的2)
-    MIPSInstruction** funcTail; // 函数尾声(大小为已知的3)
+    MIPSInstruction** funcHead; // 函数序言(大小为已知的3)
+    MIPSInstruction** funcTail; // 函数尾声(大小为已知的4)
 
     int spillOffset;        // 栈帧偏移量
     int frameSize;          // 栈帧大小 ($ra保存在 fsize-4)
@@ -209,6 +209,7 @@ struct PhysRegQueue {   // 寄存器队列(分为空闲和占用) 结构： tail
 //mips.c
 void Mips();
 void fprintfMIPS();
+void fprintfMipsFunc(int funcIdx);
 void fprintfRegVirt(int funcIdx);
 void freeMIPS();
 
@@ -230,12 +231,14 @@ void addMipsInstructionToMipsBasicBlock(MIPSBasicBlock* block, MIPSInstruction* 
 //toString.c
 char* MIPSVarToString(MIPSVar* var);
 char* MIPSStrConstToString(MIPSStrConst* str);
+char* MIPSInstructionToString(MIPSInstruction* ins);
 
 
 //MIPSGenerate.c
 void MIPSGenerate();
 void mipsFuncHeadGenerate();
 void mipsFuncTailGenerate();
+void mainFuncTailGenerate();
 void LLVMInsToMIPSIns(Instruction* ins);
 void calculateInsToMipsIns(Instruction* ins);
 void icmpInsToMipsIns(Instruction* ins);

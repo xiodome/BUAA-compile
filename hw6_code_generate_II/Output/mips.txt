@@ -38,220 +38,794 @@
 
 .text
 factorial:
-virtReg:%0 leftCall:1 isInLoop:0
-virtReg:%1 leftCall:0 isInLoop:0
-virtReg:%2 leftCall:7 isInLoop:0
-virtReg:%3 leftCall:2 isInLoop:0
-virtReg:%4 leftCall:2 isInLoop:0
-virtReg:%5 leftCall:2 isInLoop:0
-virtReg:%6 leftCall:2 isInLoop:0
-virtReg:%7 leftCall:2 isInLoop:0
-virtReg:%8 leftCall:2 isInLoop:0
-virtReg:%9 leftCall:2 isInLoop:0
-virtReg:%10 leftCall:2 isInLoop:0
-virtReg:%11 leftCall:2 isInLoop:0
-virtReg:%12 leftCall:2 isInLoop:0
-virtReg:%13 leftCall:2 isInLoop:0
-virtReg:%14 leftCall:2 isInLoop:0
+factorial
+	$zero not $ra 3
+	$zero not $ra 24
+$zero not $ra 23
+$zero not $ra 24
+$zero not $ra 23
+$zero not $ra 17
+$zero not $ra 10
+$zero not $ra 25
 
+	$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 31
+	$zero not $ra 32
+	$zero not $ra 34
+	$zero not $ra 32
+	$zero not $ra 2
+	$zero not $ra 34
+	$zero not $ra 31
+	$zero not $ra 32
+	$zero not $ra 34
+	$zero not $ra 32
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 18
+	$zero not $ra 10
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 32
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 23
+	$zero not $ra 2
+	$zero not $ra 3
+	$zero not $ra 24
+	$zero not $ra 24
+	$zero not $ra 3
+	$zero not $ra 24
+	$zero not $ra 26
+	$zero not $ra 3
+	$zero not $ra 23
+	$zero not $ra 23
+	$zero not $ra 3
+	$zero not $ra 2
+	$zero not $ra 6
+	$zero not $ra 9
+	$zero not $ra 0
+	$zero not $ra 25
+
+$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 3
+	$zero not $ra 27
 
 swap0:
-virtReg:%0 leftCall:2 isInLoop:0
-virtReg:%1 leftCall:2 isInLoop:0
-virtReg:%2 leftCall:0 isInLoop:0
-virtReg:%3 leftCall:3 isInLoop:0
-virtReg:%4 leftCall:2 isInLoop:0
-virtReg:%5 leftCall:2 isInLoop:0
-virtReg:%6 leftCall:2 isInLoop:0
-virtReg:%7 leftCall:2 isInLoop:0
-virtReg:%8 leftCall:2 isInLoop:0
-virtReg:%9 leftCall:2 isInLoop:0
-virtReg:%10 leftCall:2 isInLoop:0
+swap0
+	$zero not $ra 3
+	$zero not $ra 24
+$zero not $ra 23
+$zero not $ra 2
+$zero not $ra 23
+$zero not $ra 24
+$zero not $ra 2
+$zero not $ra 23
+$zero not $ra 2
+$zero not $ra 23
+$zero not $ra 24
+$zero not $ra 2
+$zero not $ra 23
+$zero not $ra 24
+$zero not $ra 25
 
+$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 3
+	$zero not $ra 27
 
 copyEven:
-virtReg:%0 leftCall:1 isInLoop:1
-virtReg:%1 leftCall:2 isInLoop:1
-virtReg:%2 leftCall:1 isInLoop:0
-virtReg:%3 leftCall:0 isInLoop:0
-virtReg:%4 leftCall:3 isInLoop:1
-virtReg:%5 leftCall:5 isInLoop:1
-virtReg:%6 leftCall:9 isInLoop:1
-virtReg:%7 leftCall:2 isInLoop:1
-virtReg:%8 leftCall:2 isInLoop:1
-virtReg:%9 leftCall:2 isInLoop:1
-virtReg:%10 leftCall:2 isInLoop:1
-virtReg:%11 leftCall:2 isInLoop:1
-virtReg:%12 leftCall:2 isInLoop:1
-virtReg:%13 leftCall:2 isInLoop:1
-virtReg:%14 leftCall:2 isInLoop:1
-virtReg:%15 leftCall:2 isInLoop:1
-virtReg:%16 leftCall:2 isInLoop:1
-virtReg:%17 leftCall:2 isInLoop:1
-virtReg:%18 leftCall:2 isInLoop:1
-virtReg:%19 leftCall:2 isInLoop:1
-virtReg:%20 leftCall:2 isInLoop:1
-virtReg:%21 leftCall:2 isInLoop:1
-virtReg:%22 leftCall:2 isInLoop:1
-virtReg:%23 leftCall:2 isInLoop:1
-virtReg:%24 leftCall:2 isInLoop:0
+copyEven
+	$zero not $ra 3
+	$zero not $ra 24
+$zero not $ra 23
+$zero not $ra 24
+$zero not $ra 32
+$zero not $ra 24
+$zero not $ra 32
+$zero not $ra 24
+$zero not $ra 32
+$zero not $ra 24
+$zero not $ra 25
 
+	$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 23
+	$zero not $ra 16
+	$zero not $ra 10
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 23
+	$zero not $ra 28
+	$zero not $ra 0
+	$zero not $ra 23
+	$zero not $ra 32
+	$zero not $ra 7
+	$zero not $ra 8
+	$zero not $ra 18
+	$zero not $ra 10
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 23
+	$zero not $ra 28
+	$zero not $ra 0
+	$zero not $ra 23
+	$zero not $ra 28
+	$zero not $ra 0
+	$zero not $ra 23
+	$zero not $ra 24
+	$zero not $ra 23
+	$zero not $ra 2
+	$zero not $ra 24
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 2
+	$zero not $ra 24
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 0
+	$zero not $ra 25
+
+$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 3
+	$zero not $ra 27
 
 map:
-virtReg:%0 leftCall:1 isInLoop:0
-virtReg:%1 leftCall:0 isInLoop:0
-virtReg:%2 leftCall:3 isInLoop:0
-virtReg:%3 leftCall:2 isInLoop:0
-virtReg:%4 leftCall:2 isInLoop:0
-virtReg:%5 leftCall:2 isInLoop:0
-virtReg:%6 leftCall:2 isInLoop:0
-virtReg:%7 leftCall:2 isInLoop:0
-virtReg:%8 leftCall:2 isInLoop:0
-virtReg:%9 leftCall:2 isInLoop:0
-virtReg:%10 leftCall:2 isInLoop:0
+map
+	$zero not $ra 3
+	$zero not $ra 24
+$zero not $ra 23
+$zero not $ra 24
+$zero not $ra 31
+$zero not $ra 23
+$zero not $ra 2
+$zero not $ra 24
+$zero not $ra 23
+$zero not $ra 2
+$zero not $ra 31
+$zero not $ra 23
+$zero not $ra 0
+$zero not $ra 32
+$zero not $ra 6
+$zero not $ra 9
+$zero not $ra 32
+$zero not $ra 7
+$zero not $ra 8
+$zero not $ra 0
+$zero not $ra 25
 
+$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 3
+	$zero not $ra 27
 
 meow:
-virtReg:%0 leftCall:0 isInLoop:0
-virtReg:%1 leftCall:2 isInLoop:0
+meow
+	$zero not $ra 3
+	$zero not $ra 24
+$zero not $ra 31
+$zero not $ra 32
+$zero not $ra 34
+$zero not $ra 25
 
+$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 3
+	$zero not $ra 27
 
 getArr:
-virtReg:%0 leftCall:1 isInLoop:1
-virtReg:%1 leftCall:1 isInLoop:0
-virtReg:%2 leftCall:0 isInLoop:0
-virtReg:%3 leftCall:3 isInLoop:1
-virtReg:%4 leftCall:6 isInLoop:1
-virtReg:%5 leftCall:2 isInLoop:1
-virtReg:%6 leftCall:2 isInLoop:1
-virtReg:%7 leftCall:2 isInLoop:1
-virtReg:%8 leftCall:2 isInLoop:1
-virtReg:%9 leftCall:2 isInLoop:1
-virtReg:%10 leftCall:2 isInLoop:1
-virtReg:%11 leftCall:2 isInLoop:1
-virtReg:%12 leftCall:2 isInLoop:1
+getArr
+	$zero not $ra 3
+	$zero not $ra 24
+$zero not $ra 23
+$zero not $ra 24
+$zero not $ra 32
+$zero not $ra 24
+$zero not $ra 25
 
+	$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 23
+	$zero not $ra 16
+	$zero not $ra 10
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 23
+	$zero not $ra 28
+	$zero not $ra 0
+	$zero not $ra 32
+	$zero not $ra 34
+	$zero not $ra 2
+	$zero not $ra 24
+	$zero not $ra 23
+	$zero not $ra 2
+	$zero not $ra 24
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 25
+
+$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 3
+	$zero not $ra 27
 
 main:
-virtReg:%0 leftCall:0 isInLoop:0
-virtReg:%1 leftCall:2 isInLoop:0
-virtReg:%2 leftCall:6 isInLoop:0
-virtReg:%3 leftCall:5 isInLoop:0
-virtReg:%4 leftCall:5 isInLoop:0
-virtReg:%5 leftCall:5 isInLoop:0
-virtReg:%6 leftCall:3 isInLoop:0
-virtReg:%7 leftCall:2 isInLoop:0
-virtReg:%8 leftCall:2 isInLoop:0
-virtReg:%9 leftCall:2 isInLoop:0
-virtReg:%10 leftCall:2 isInLoop:0
-virtReg:%11 leftCall:2 isInLoop:0
-virtReg:%12 leftCall:2 isInLoop:0
-virtReg:%13 leftCall:2 isInLoop:0
-virtReg:%14 leftCall:2 isInLoop:0
-virtReg:%15 leftCall:2 isInLoop:0
-virtReg:%16 leftCall:2 isInLoop:0
-virtReg:%17 leftCall:2 isInLoop:0
-virtReg:%18 leftCall:2 isInLoop:0
-virtReg:%19 leftCall:2 isInLoop:0
-virtReg:%20 leftCall:2 isInLoop:0
-virtReg:%21 leftCall:2 isInLoop:0
-virtReg:%22 leftCall:2 isInLoop:0
-virtReg:%23 leftCall:2 isInLoop:0
-virtReg:%24 leftCall:2 isInLoop:0
-virtReg:%25 leftCall:2 isInLoop:0
-virtReg:%26 leftCall:2 isInLoop:0
-virtReg:%27 leftCall:2 isInLoop:0
-virtReg:%28 leftCall:32 isInLoop:1
-virtReg:%29 leftCall:2 isInLoop:0
-virtReg:%30 leftCall:2 isInLoop:0
-virtReg:%31 leftCall:2 isInLoop:0
-virtReg:%32 leftCall:2 isInLoop:0
-virtReg:%33 leftCall:2 isInLoop:0
-virtReg:%34 leftCall:2 isInLoop:0
-virtReg:%35 leftCall:2 isInLoop:0
-virtReg:%36 leftCall:2 isInLoop:0
-virtReg:%37 leftCall:2 isInLoop:0
-virtReg:%38 leftCall:2 isInLoop:0
-virtReg:%39 leftCall:2 isInLoop:0
-virtReg:%40 leftCall:2 isInLoop:0
-virtReg:%41 leftCall:2 isInLoop:0
-virtReg:%42 leftCall:2 isInLoop:0
-virtReg:%43 leftCall:2 isInLoop:0
-virtReg:%44 leftCall:2 isInLoop:0
-virtReg:%45 leftCall:2 isInLoop:0
-virtReg:%46 leftCall:2 isInLoop:0
-virtReg:%47 leftCall:2 isInLoop:0
-virtReg:%48 leftCall:2 isInLoop:0
-virtReg:%49 leftCall:2 isInLoop:0
-virtReg:%50 leftCall:2 isInLoop:0
-virtReg:%51 leftCall:2 isInLoop:0
-virtReg:%52 leftCall:2 isInLoop:0
-virtReg:%53 leftCall:2 isInLoop:0
-virtReg:%54 leftCall:2 isInLoop:0
-virtReg:%55 leftCall:2 isInLoop:0
-virtReg:%56 leftCall:2 isInLoop:0
-virtReg:%57 leftCall:2 isInLoop:0
-virtReg:%58 leftCall:2 isInLoop:0
-virtReg:%59 leftCall:2 isInLoop:0
-virtReg:%60 leftCall:2 isInLoop:0
-virtReg:%61 leftCall:2 isInLoop:0
-virtReg:%62 leftCall:2 isInLoop:0
-virtReg:%63 leftCall:2 isInLoop:0
-virtReg:%64 leftCall:2 isInLoop:0
-virtReg:%65 leftCall:2 isInLoop:0
-virtReg:%66 leftCall:2 isInLoop:0
-virtReg:%67 leftCall:2 isInLoop:0
-virtReg:%68 leftCall:2 isInLoop:0
-virtReg:%69 leftCall:2 isInLoop:0
-virtReg:%70 leftCall:26 isInLoop:1
-virtReg:%71 leftCall:3 isInLoop:0
-virtReg:%72 leftCall:2 isInLoop:1
-virtReg:%73 leftCall:2 isInLoop:1
-virtReg:%74 leftCall:2 isInLoop:1
-virtReg:%75 leftCall:2 isInLoop:1
-virtReg:%76 leftCall:2 isInLoop:1
-virtReg:%77 leftCall:2 isInLoop:1
-virtReg:%78 leftCall:2 isInLoop:1
-virtReg:%79 leftCall:2 isInLoop:1
-virtReg:%80 leftCall:2 isInLoop:1
-virtReg:%81 leftCall:2 isInLoop:1
-virtReg:%82 leftCall:2 isInLoop:1
-virtReg:%83 leftCall:2 isInLoop:1
-virtReg:%84 leftCall:2 isInLoop:1
-virtReg:%85 leftCall:2 isInLoop:1
-virtReg:%86 leftCall:2 isInLoop:1
-virtReg:%87 leftCall:2 isInLoop:1
-virtReg:%88 leftCall:2 isInLoop:1
-virtReg:%89 leftCall:2 isInLoop:1
-virtReg:%90 leftCall:2 isInLoop:1
-virtReg:%91 leftCall:2 isInLoop:1
-virtReg:%92 leftCall:2 isInLoop:1
-virtReg:%93 leftCall:2 isInLoop:1
-virtReg:%94 leftCall:2 isInLoop:1
-virtReg:%95 leftCall:2 isInLoop:1
-virtReg:%96 leftCall:2 isInLoop:1
-virtReg:%97 leftCall:2 isInLoop:1
-virtReg:%98 leftCall:2 isInLoop:1
-virtReg:%99 leftCall:2 isInLoop:1
-virtReg:%100 leftCall:2 isInLoop:1
-virtReg:%101 leftCall:2 isInLoop:1
-virtReg:%102 leftCall:2 isInLoop:1
-virtReg:%103 leftCall:2 isInLoop:1
-virtReg:%104 leftCall:2 isInLoop:1
-virtReg:%105 leftCall:2 isInLoop:1
-virtReg:%106 leftCall:2 isInLoop:1
-virtReg:%107 leftCall:2 isInLoop:1
-virtReg:%108 leftCall:2 isInLoop:1
-virtReg:%109 leftCall:2 isInLoop:1
-virtReg:%110 leftCall:2 isInLoop:1
-virtReg:%111 leftCall:2 isInLoop:1
-virtReg:%112 leftCall:2 isInLoop:1
-virtReg:%113 leftCall:2 isInLoop:1
-virtReg:%114 leftCall:2 isInLoop:0
-virtReg:%115 leftCall:2 isInLoop:0
-virtReg:%116 leftCall:2 isInLoop:0
-virtReg:%117 leftCall:2 isInLoop:0
-virtReg:%118 leftCall:2 isInLoop:0
-virtReg:%119 leftCall:2 isInLoop:0
+main
+	$zero not $ra 3
+	$zero not $ra 24
+$zero not $ra 31
+$zero not $ra 32
+$zero not $ra 34
+$zero not $ra 32
+$zero not $ra 24
+$zero not $ra 23
+$zero not $ra 3
+$zero not $ra 2
+$zero not $ra 32
+$zero not $ra 34
+$zero not $ra 2
+$zero not $ra 24
+$zero not $ra 23
+$zero not $ra 3
+$zero not $ra 2
+$zero not $ra 3
+$zero not $ra 24
+$zero not $ra 24
+$zero not $ra 24
+$zero not $ra 3
+$zero not $ra 24
+$zero not $ra 32
+$zero not $ra 24
+$zero not $ra 26
+$zero not $ra 3
+$zero not $ra 23
+$zero not $ra 23
+$zero not $ra 23
+$zero not $ra 3
+$zero not $ra 3
+$zero not $ra 2
+$zero not $ra 3
+$zero not $ra 2
+$zero not $ra 3
+$zero not $ra 24
+$zero not $ra 24
+$zero not $ra 24
+$zero not $ra 3
+$zero not $ra 24
+$zero not $ra 24
+$zero not $ra 26
+$zero not $ra 3
+$zero not $ra 23
+$zero not $ra 23
+$zero not $ra 23
+$zero not $ra 3
+$zero not $ra 3
+$zero not $ra 24
+$zero not $ra 3
+$zero not $ra 26
+$zero not $ra 3
+$zero not $ra 23
+$zero not $ra 3
+$zero not $ra 32
+$zero not $ra 24
+$zero not $ra 23
+$zero not $ra 3
+$zero not $ra 24
+$zero not $ra 24
+$zero not $ra 3
+$zero not $ra 24
+$zero not $ra 26
+$zero not $ra 3
+$zero not $ra 23
+$zero not $ra 23
+$zero not $ra 3
+$zero not $ra 2
+$zero not $ra 24
+$zero not $ra 23
+$zero not $ra 3
+$zero not $ra 24
+$zero not $ra 24
+$zero not $ra 3
+$zero not $ra 24
+$zero not $ra 26
+$zero not $ra 3
+$zero not $ra 23
+$zero not $ra 23
+$zero not $ra 3
+$zero not $ra 2
+$zero not $ra 3
+$zero not $ra 24
+$zero not $ra 24
+$zero not $ra 3
+$zero not $ra 24
+$zero not $ra 26
+$zero not $ra 3
+$zero not $ra 23
+$zero not $ra 23
+$zero not $ra 3
+$zero not $ra 2
+$zero not $ra 32
+$zero not $ra 2
+$zero not $ra 34
+$zero not $ra 31
+$zero not $ra 32
+$zero not $ra 34
+$zero not $ra 3
+$zero not $ra 2
+$zero not $ra 23
+$zero not $ra 3
+$zero not $ra 24
+$zero not $ra 24
+$zero not $ra 3
+$zero not $ra 24
+$zero not $ra 26
+$zero not $ra 3
+$zero not $ra 23
+$zero not $ra 23
+$zero not $ra 3
+$zero not $ra 2
+$zero not $ra 31
+$zero not $ra 32
+$zero not $ra 34
+$zero not $ra 32
+$zero not $ra 2
+$zero not $ra 34
+$zero not $ra 31
+$zero not $ra 32
+$zero not $ra 34
+$zero not $ra 3
+$zero not $ra 2
+$zero not $ra 31
+$zero not $ra 2
+$zero not $ra 3
+$zero not $ra 24
+$zero not $ra 24
+$zero not $ra 3
+$zero not $ra 24
+$zero not $ra 24
+$zero not $ra 32
+$zero not $ra 24
+$zero not $ra 26
+$zero not $ra 3
+$zero not $ra 23
+$zero not $ra 23
+$zero not $ra 3
+$zero not $ra 2
+$zero not $ra 3
+$zero not $ra 24
+$zero not $ra 3
+$zero not $ra 24
+$zero not $ra 26
+$zero not $ra 3
+$zero not $ra 23
+$zero not $ra 3
+$zero not $ra 2
+$zero not $ra 32
+$zero not $ra 2
+$zero not $ra 34
+$zero not $ra 31
+$zero not $ra 32
+$zero not $ra 34
+$zero not $ra 32
+$zero not $ra 24
+$zero not $ra 32
+$zero not $ra 10
+$zero not $ra 25
 
+	$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 2
+	$zero not $ra 24
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 2
+	$zero not $ra 24
+	$zero not $ra 31
+	$zero not $ra 23
+	$zero not $ra 31
+	$zero not $ra 23
+	$zero not $ra 19
+	$zero not $ra 10
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 2
+	$zero not $ra 24
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 2
+	$zero not $ra 24
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 32
+	$zero not $ra 24
+	$zero not $ra 32
+	$zero not $ra 24
+	$zero not $ra 32
+	$zero not $ra 24
+	$zero not $ra 23
+	$zero not $ra 23
+	$zero not $ra 21
+	$zero not $ra 10
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 3
+	$zero not $ra 3
+	$zero not $ra 32
+	$zero not $ra 24
+	$zero not $ra 26
+	$zero not $ra 3
+	$zero not $ra 3
+	$zero not $ra 2
+	$zero not $ra 19
+	$zero not $ra 10
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 2
+	$zero not $ra 24
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 23
+	$zero not $ra 16
+	$zero not $ra 10
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 3
+	$zero not $ra 3
+	$zero not $ra 32
+	$zero not $ra 24
+	$zero not $ra 26
+	$zero not $ra 3
+	$zero not $ra 3
+	$zero not $ra 2
+	$zero not $ra 20
+	$zero not $ra 10
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 32
+	$zero not $ra 10
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 2
+	$zero not $ra 24
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 18
+	$zero not $ra 2
+	$zero not $ra 18
+	$zero not $ra 2
+	$zero not $ra 19
+	$zero not $ra 10
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 3
+	$zero not $ra 3
+	$zero not $ra 32
+	$zero not $ra 24
+	$zero not $ra 26
+	$zero not $ra 3
+	$zero not $ra 3
+	$zero not $ra 2
+	$zero not $ra 19
+	$zero not $ra 10
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 32
+	$zero not $ra 10
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 2
+	$zero not $ra 24
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 3
+	$zero not $ra 24
+	$zero not $ra 3
+	$zero not $ra 24
+	$zero not $ra 26
+	$zero not $ra 3
+	$zero not $ra 23
+	$zero not $ra 3
+	$zero not $ra 2
+	$zero not $ra 32
+	$zero not $ra 2
+	$zero not $ra 34
+	$zero not $ra 31
+	$zero not $ra 32
+	$zero not $ra 34
+	$zero not $ra 32
+	$zero not $ra 24
+	$zero not $ra 32
+	$zero not $ra 24
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 17
+	$zero not $ra 10
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 2
+	$zero not $ra 24
+	$zero not $ra 23
+	$zero not $ra 2
+	$zero not $ra 24
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 32
+	$zero not $ra 24
+	$zero not $ra 32
+	$zero not $ra 24
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 22
+	$zero not $ra 10
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 18
+	$zero not $ra 10
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 2
+	$zero not $ra 24
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 2
+	$zero not $ra 24
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 32
+	$zero not $ra 24
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 17
+	$zero not $ra 10
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 2
+	$zero not $ra 24
+	$zero not $ra 23
+	$zero not $ra 2
+	$zero not $ra 24
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 32
+	$zero not $ra 24
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 22
+	$zero not $ra 10
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 23
+	$zero not $ra 2
+	$zero not $ra 24
+	$zero not $ra 23
+	$zero not $ra 24
+	$zero not $ra 2
+	$zero not $ra 24
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 24
+	$zero not $ra 23
+	$zero not $ra 24
+	$zero not $ra 20
+	$zero not $ra 10
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 24
+	$zero not $ra 23
+	$zero not $ra 24
+	$zero not $ra 2
+	$zero not $ra 24
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 24
+	$zero not $ra 23
+	$zero not $ra 24
+	$zero not $ra 22
+	$zero not $ra 10
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 24
+	$zero not $ra 23
+	$zero not $ra 24
+	$zero not $ra 2
+	$zero not $ra 24
+	$zero not $ra 24
+	$zero not $ra 23
+	$zero not $ra 24
+	$zero not $ra 2
+	$zero not $ra 24
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 32
+	$zero not $ra 24
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 24
+	$zero not $ra 23
+	$zero not $ra 24
+	$zero not $ra 2
+	$zero not $ra 24
+	$zero not $ra 24
+	$zero not $ra 23
+	$zero not $ra 24
+	$zero not $ra 21
+	$zero not $ra 10
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 24
+	$zero not $ra 23
+	$zero not $ra 24
+	$zero not $ra 2
+	$zero not $ra 24
+	$zero not $ra 25
+
+	$zero not $ra 35
+	$zero not $ra 24
+	$zero not $ra 23
+	$zero not $ra 3
+	$zero not $ra 24
+	$zero not $ra 24
+	$zero not $ra 24
+	$zero not $ra 24
+	$zero not $ra 24
+	$zero not $ra 24
+	$zero not $ra 24
+	$zero not $ra 24
+	$zero not $ra 24
+	$zero not $ra 24
+	$zero not $ra 24
+	$zero not $ra 24
+	$zero not $ra 24
+	$zero not $ra 24
+	$zero not $ra 24
+	$zero not $ra 24
+	$zero not $ra 24
+	$zero not $ra 24
+	$zero not $ra 24
+	$zero not $ra 24
+	$zero not $ra 24
+	$zero not $ra 24
+	$zero not $ra 24
+	$zero not $ra 24
+	$zero not $ra 24
+	$zero not $ra 3
+	$zero not $ra 24
+	$zero not $ra 26
+	$zero not $ra 3
+	$zero not $ra 23
+	$zero not $ra 23
+	$zero not $ra 23
+	$zero not $ra 23
+	$zero not $ra 23
+	$zero not $ra 23
+	$zero not $ra 23
+	$zero not $ra 23
+	$zero not $ra 23
+	$zero not $ra 23
+	$zero not $ra 23
+	$zero not $ra 23
+	$zero not $ra 23
+	$zero not $ra 23
+	$zero not $ra 23
+	$zero not $ra 23
+	$zero not $ra 23
+	$zero not $ra 23
+	$zero not $ra 23
+	$zero not $ra 23
+	$zero not $ra 23
+	$zero not $ra 23
+	$zero not $ra 23
+	$zero not $ra 23
+	$zero not $ra 23
+	$zero not $ra 3
+	$zero not $ra 2
+	$zero not $ra 32
+	$zero not $ra 2
+	$zero not $ra 34
+	$zero not $ra 31
+	$zero not $ra 32
+	$zero not $ra 34
+	$zero not $ra 31
+	$zero not $ra 23
+	$zero not $ra 32
+	$zero not $ra 2
+	$zero not $ra 34
+	$zero not $ra 31
+	$zero not $ra 32
+	$zero not $ra 34
+	$zero not $ra 31
+	$zero not $ra 32
+	$zero not $ra 34
+	$zero not $ra 32
+	$zero not $ra 25
+
+$zero not $ra 35
+	$zero not $ra 32
+	$zero not $ra 34
 

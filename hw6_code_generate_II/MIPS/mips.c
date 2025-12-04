@@ -10,7 +10,10 @@ MIPSMoudle* mipsMoudle = NULL;
 
 void Mips() {
     initialMipsMoudle();
-    printf("initialMipsMoudle finished!\n");
+    printf("MIPS Part.1 finished!\n");
+    MIPSGenerate();
+    printf("MIPS Part.2 finished!\n");
+
     fprintfMIPS();
     fclose(MIPS);
 }
@@ -56,13 +59,42 @@ void fprintfMIPS() {
     fprintf(MIPS, "\n\n.text\n");
     for (int i = 0; i < mipsMoudle->Text->mipsFuncsSize; i++) {
         fprintf(MIPS, "%s:\n", mipsMoudle->Text->mipsFuncs[i]->funcName);
-        fprintfRegVirt(i);
-
+        fprintfMipsFunc(i);
+        //fprintfRegVirt(i);
         fprintf(MIPS, "\n");
     }
     
 }
 
+
+void fprintfMipsFunc(int funcIdx) {
+    MIPSFunc* func = mipsMoudle->Text->mipsFuncs[funcIdx];
+    char* temp;
+
+    fprintf(MIPS, "%s\n", func->funcName);
+
+    // 函数序言
+    fprintf(MIPS, "\t%s\n", temp = MIPSInstructionToString(func->funcHead[0])); free(temp);
+    fprintf(MIPS, "\t%s\n", temp = MIPSInstructionToString(func->funcHead[1])); free(temp);   
+
+    // 函数主体
+    for (int i = 0; i < func->basicBlocksSize; i++) {
+        for (int j = 0; j < func->basicBlocks[i]->instructionsSize; j++) {
+            if (i) fprintf(MIPS, "\t"); // 第一条是标签
+            MIPSInstruction* ins = func->basicBlocks[i]->instructions[j];
+            fprintf(MIPS, "%s\n", temp = MIPSInstructionToString(ins));
+            free(temp);
+        }
+        fprintf(MIPS, "\n");
+    }
+
+    // 函数尾声
+    fprintf(MIPS, "%s\n", temp = MIPSInstructionToString(func->funcTail[0])); free(temp);
+    fprintf(MIPS, "\t%s\n", temp = MIPSInstructionToString(func->funcTail[1])); free(temp);
+    fprintf(MIPS, "\t%s\n", temp = MIPSInstructionToString(func->funcTail[2])); free(temp);
+    if (funcIdx < mipsMoudle->Text->mipsFuncsSize - 1)  // main函数只有三条尾声
+        { fprintf(MIPS, "\t%s\n", temp = MIPSInstructionToString(func->funcTail[3])); free(temp); }
+}
 
 void fprintfRegVirt(int funcIdx) {
     MIPSFunc* func = mipsMoudle->Text->mipsFuncs[funcIdx];

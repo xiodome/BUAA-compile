@@ -24,6 +24,7 @@ void MIPSGenerate() {   // 生成最终MIPS代码
         }
         // 非main函数需要完成函数尾声
         if (mipsFuncIdx != mipsMoudle->Text->mipsFuncsSize - 1) mipsFuncTailGenerate();
+        else mainFuncTailGenerate();
     }
 }
 
@@ -42,22 +43,41 @@ void mipsFuncHeadGenerate() {
 // 函数尾声： 恢复$ra+恢复栈帧+返回
 void mipsFuncTailGenerate() {
     MIPSFunc* func = mipsMoudle->Text->mipsFuncs[mipsFuncIdx];
+    char* label = malloc((8 + strlen(func->funcName)));
+    sprintf(label, "%s_tail", func->funcName);
+    MIPSInstruction* funcTailLable 
+        = newMipsInstruction(MIPS__LABEL, MIPSINS_NO_rs, MIPSINS_NO_rt, MIPSINS_NO_rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, label);
     MIPSInstruction* restore$ra = // lw $ra, [frameSize - 4]($sp)
         newMipsInstruction(MIPS__LW, $sp, $ra, MIPSINS_NO_rd, MIPSINS_NO_imm, func->frameSize - 4, MIPSINS_NO_s, NULL);
     MIPSInstruction* restoreFrame = // addiu $sp, $sp, frameSize
         newMipsInstruction(MIPS__ADDIU, $sp, MIPSINS_NO_rt, $sp, func->frameSize, MIPSINS_NO_offset, MIPSINS_NO_s, NULL); 
     MIPSInstruction* ret = // jr $ra
         newMipsInstruction(MIPS__JR, $ra, MIPSINS_NO_rt, MIPSINS_NO_rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
-    func->funcTail[0] = restore$ra;
-    func->funcTail[1] = restoreFrame;
-    func->funcTail[2] = ret;
+    func->funcTail[0] = funcTailLable;
+    func->funcTail[1] = restore$ra;
+    func->funcTail[2] = restoreFrame;
+    func->funcTail[3] = ret;
+}
+
+// main 函数尾声处理
+void mainFuncTailGenerate() {
+    MIPSFunc* func = mipsMoudle->Text->mipsFuncs[mipsFuncIdx];
+    char* label = malloc((8 + strlen(func->funcName)));
+    sprintf(label, "%s_tail", func->funcName);
+    MIPSInstruction* funcTailLable 
+        = newMipsInstruction(MIPS__LABEL, MIPSINS_NO_rs, MIPSINS_NO_rt, MIPSINS_NO_rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, label);
+    MIPSInstruction* liIns 
+        = newMipsInstruction(MIPS__LI, $v0, MIPSINS_NO_rt, MIPSINS_NO_rd, 10, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
+    MIPSInstruction* syscallIns 
+        = newMipsInstruction(MIPS__SYSCALL, MIPSINS_NO_rs, MIPSINS_NO_rt, MIPSINS_NO_rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
+    func->funcTail[0] = funcTailLable;
+    func->funcTail[1] = liIns;
+    func->funcTail[2] = syscallIns;
 }
 
 // 指令转换
 void LLVMInsToMIPSIns(Instruction* ins) {
     int opcode = ins->opCode;
-    int rs = -1, rt = -1, rd = -1, imm, offset, s;
-    char* label;
 
     if (opcode >= LLVM__ADD && opcode <= LLVM__REM) calculateInsToMipsIns(ins);
     else if (opcode == LLVM__ICMP) icmpInsToMipsIns(ins);
@@ -154,9 +174,9 @@ void icmpInsToMipsIns(Instruction* ins) {
         vRegNum2 = ins->value_Index[1]; vRegNum3 = ins->value_Index[2]; }
         
     int mipsOpCode;
-    if (cond == LLVM__EQ) mipsOpCode == MIPS__SEQ; else if (cond == LLVM__NE) mipsOpCode == MIPS__SNE;
-    else if (cond == LLVM__SGT) mipsOpCode == MIPS__SGT; else if (cond == LLVM__SGE) mipsOpCode == MIPS__SGE;
-    else if (cond == LLVM__SLT) mipsOpCode == MIPS__SLT; else if (cond == LLVM__SLE) mipsOpCode == MIPS__SLE;
+    if (cond == LLVM__EQ) mipsOpCode = MIPS__SEQ; else if (cond == LLVM__NE) mipsOpCode = MIPS__SNE;
+    else if (cond == LLVM__SGT) mipsOpCode = MIPS__SGT; else if (cond == LLVM__SGE) mipsOpCode = MIPS__SGE;
+    else if (cond == LLVM__SLT) mipsOpCode = MIPS__SLT; else if (cond == LLVM__SLE) mipsOpCode = MIPS__SLE;
     else printf("LLVM_ICMP unknow cond type:%d\n", cond);
 
     if (rt == -1) { // imm
@@ -173,13 +193,14 @@ void icmpInsToMipsIns(Instruction* ins) {
 
 
 void callInsToMipsIns(Instruction* ins) { // %result = call [ret attrs] <type> <function>(<argument list>)
-    if (ins->value_Source[1] = SOURCE_DECLARE) { declareInsToMipsIns(ins); return;}   // 先处理库函数
+    if (ins->value_Source[1] == SOURCE_DECLARE) { declareInsToMipsIns(ins); return;}   // 先处理库函数
         
+    MIPSInstruction* addiuIns;
     // 保存寄存器
     int restoreRegs[FREEREGSIZE], restoreRegsSize;
     restoreRegsSize = getRestoreRegs(restoreRegs);
     int offset = restoreRegsSize * 4;
-    MIPSInstruction* addiuIns = // addiu $sp, $sp, -offset
+    addiuIns = // addiu $sp, $sp, -offset
         newMipsInstruction(MIPS__ADDIU, $sp, MIPSINS_NO_rt, $sp, -offset, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
     addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], addiuIns); 
     for (int i = 0; i < restoreRegsSize; i++) {
@@ -191,7 +212,7 @@ void callInsToMipsIns(Instruction* ins) { // %result = call [ret attrs] <type> <
 
     // 传参
     int aramsSize = ins->valuesSize - 2; // 参数全通过栈来传输
-    MIPSInstruction* addiuIns = // addiu $sp, $sp, -offset
+    addiuIns = // addiu $sp, $sp, -offset
         newMipsInstruction(MIPS__ADDIU, $sp, MIPSINS_NO_rt, $sp, -4 * aramsSize, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
     addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], addiuIns); 
     
@@ -221,7 +242,7 @@ void callInsToMipsIns(Instruction* ins) { // %result = call [ret attrs] <type> <
 
 
     // 恢复参数占用的空间
-    MIPSInstruction* addiuIns = // addiu $sp, $sp, offset
+    addiuIns = // addiu $sp, $sp, offset
         newMipsInstruction(MIPS__ADDIU, $sp, MIPSINS_NO_rt, $sp, 4 * (aramsSize - 4), MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
     addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], addiuIns);
 
@@ -232,7 +253,7 @@ void callInsToMipsIns(Instruction* ins) { // %result = call [ret attrs] <type> <
             newMipsInstruction(MIPS__LW, $sp, restoreRegs[i], MIPSINS_NO_rd, MIPSINS_NO_imm, 4 * i, MIPSINS_NO_s, NULL);
         addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], lwIns); 
     }
-    MIPSInstruction* addiuIns = // addiu $sp, $sp, offset
+    addiuIns = // addiu $sp, $sp, offset
         newMipsInstruction(MIPS__ADDIU, $sp, MIPSINS_NO_rt, $sp, offset, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
     addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], addiuIns); 
 
@@ -395,6 +416,7 @@ void getElementptrInsToMipsIns(Instruction* ins) {
         if (vregNum4 == -1) // 索引是常数
             mipsIns = newMipsInstruction(MIPS__ADDI, rs, MIPSINS_NO_rt, rd, imm * 4, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
         else mipsIns = newMipsInstruction(MIPS__ADD, rs, rt, rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
+        addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], mipsIns);
 
         flushWastedReg(vregNum1);
         if (vregNum2 != -1) flushWastedReg(vregNum2);
@@ -484,7 +506,7 @@ void retInsToMipsIns(Instruction* ins) {
 void zextInsToMipsIns(Instruction* ins) {  // 实际上就是一个赋值
     int rs = -1, rd = getPhysRegNum(ins->value_Index[0], 0), imm;
     int vRegNum1 = ins->value_Index[0], vRegNum2 = -1;
-    if (ins->value_Source[1] = SOURCE_CONSTNUM) { imm = ins->value_Index[1]; }
+    if (ins->value_Source[1] == SOURCE_CONSTNUM) { imm = ins->value_Index[1]; }
     else { rs = getPhysRegNum(ins->value_Index[1], 1); vRegNum2 = ins->value_Index[1]; }
 
     MIPSInstruction* mipsIns;
