@@ -20,22 +20,32 @@ enum MIPS_OPCODE {  // MIPS 指令集
     MIPS__BGTZ,             // 大于0时转移      bgtz  rs, offset
     MIPS__BLEZ,             // 小于等于0时转移  blez  rs, offset
     MIPS__BLTZ,             // 小于0时转移      bltz  rs, offset
+    // 比较
+    MIPS__SLT,              // 小于时置1        slt   rd, rs, rt
+    MIPS__SLTI,             // 小于立即数时置1  slti  rd, rs, imm
+    MIPS__SEQ,      //(伪指令) 等于时置1        seq   rd, rs, rt(imm)
+    MIPS__SNE,      //(伪指令) 不等于时置1      sne   rd, rs, rt(imm)
+    MIPS__SLE,      //(伪指令) 小于等于时置1    sle   rd, rs, rt(imm)
+    MIPS__SGT,      //(伪指令) 大于时置1        sgt   rd, rs, rt(imm)
+    MIPS__SGE,      //(伪指令) 大于等于时置1    sge   rd, rs, rt(imm)
     // 内存
-    MIPS__LW,               // 加载字           lw    rt, offset(base)
-    MIPS__SW,               // 存储字           sw    rt, offset(base)
+    MIPS__LW,               // 加载字           lw    rt, offset(base[rs])
+    MIPS__SW,               // 存储字           sw    rt, offset(base[rs])
     // 跳转
-    MIPS__J,                // 跳转             j     target
-    MIPS__JAL,              // 跳转并链接       jal   target
+    MIPS__J,                // 跳转             j     target[label]
+    MIPS__JAL,              // 跳转并链接       jal   target[label]
     MIPS__JR,               // 跳转至寄存器     jr    rs
-    // 其他
-    MIPS__LA,       //(伪指令) 加载地址         la    rs, label
-    MIPS__LI,       //(伪指令) 加载32位立即数   li    rs, imm
-    MIPS__MOVE,     //(伪指令) 寄存器间拷贝     move  rs, rt
-    MIPS__SYSCALL,          // 系统调用         syscall
     // 位运算
     MIPS__SLL,              // 逻辑右移         sll   rd, rt, s
     MIPS__SRL,              // 逻辑右移         srl   rd, rt, s
-
+    // 逻辑运算
+    MIPS__ORI,              // 或立即数         ori   rd, rs, imm
+    // 其他
+    MIPS__LA,       //(伪指令) 加载地址         la    rs, label
+    MIPS__LI,       //(伪指令) 加载32位立即数   li    rs, imm(32)
+    MIPS__MOVE,     //(伪指令) 寄存器间拷贝     move  rs, rt
+    MIPS__SYSCALL,          // 系统调用         syscall
+    MIPS__LABEL,            // 标签
 };
 
 enum MIPS_REGISTER {    // MIPS寄存器
@@ -51,16 +61,22 @@ enum MIPS_REGISTER {    // MIPS寄存器
 };
 
 
-
+#define MIPSINS_NO_rs -1
+#define MIPSINS_NO_rt -1
+#define MIPSINS_NO_rd -1
+#define MIPSINS_NO_imm -1   // 实际上不看这个
+#define MIPSINS_NO_offset -1
+#define MIPSINS_NO_s -1
 typedef struct MIPSInstruction MIPSInstruction;
 struct MIPSInstruction {   
     int opCode;
     int rs;
-    int rt;     // 可能存结果
-    int rd;     // 可能存结果
-    int imm;    // 立即数
-    int offset; // 偏移
-    int s;      // sll srl指令
+    int rt;      // 可能存结果
+    int rd;      // 可能存结果
+    int imm;     // 立即数
+    int offset;  // 偏移
+    int s;       // sll srl指令
+    char* label; // 跳转和la指令
 };
 
 typedef struct MIPSBasicBlock MIPSBasicBlock;
@@ -83,6 +99,7 @@ struct VirtReg {    // 虚拟寄存器
     int isInLoop;       // 在循环中不能用完就释放(要放在栈上?)
 };
 
+#define FREEREGSIZE 22
 #define PHYSREG_NO_USED -1
 typedef struct PhysReg PhysReg;
 struct PhysReg {    // 物理寄存器
@@ -103,7 +120,11 @@ struct MIPSFunc {
     VirtReg** virtRegs;     // 函数内虚拟寄存器使用情况
     int virtRegsSize;       // 实际上是可知的
 
+    MIPSInstruction** funcHead; // 函数序言(大小为已知的2)
+    MIPSInstruction** funcTail; // 函数尾声(大小为已知的3)
+
     int spillOffset;        // 栈帧偏移量
+    int frameSize;          // 栈帧大小 ($ra保存在 fsize-4)
 };
 
 typedef struct MIPSText MIPSText;
@@ -200,7 +221,10 @@ MIPSVar* newMIPSVar(char* varName, int varSize, int* value, int isAllZero);
 char* LLVMStringConstToMIPSStrConst(char* LLVMString, int LLVMStringSize);
 void initialText();
 void initialMipsBasicBlock(int funcIdx);
-void initialVirtReg(int funcIdx);
+int initialVirtReg(int funcIdx);
+void initialAramsOffset(int funcIdx);
+MIPSInstruction* newMipsInstruction(int opCode, int rs, int rt, int rd, int imm, int offset, int s, char* label);
+void addMipsInstructionToMipsBasicBlock(MIPSBasicBlock* block, MIPSInstruction* ins);
 
 
 //toString.c
@@ -210,15 +234,26 @@ char* MIPSStrConstToString(MIPSStrConst* str);
 
 //MIPSGenerate.c
 void MIPSGenerate();
-void mipsBasicBlockGenerate();
 void mipsFuncHeadGenerate();
 void mipsFuncTailGenerate();
+void LLVMInsToMIPSIns(Instruction* ins);
+void calculateInsToMipsIns(Instruction* ins);
+void icmpInsToMipsIns(Instruction* ins);
+void callInsToMipsIns(Instruction* ins);
+void declareInsToMipsIns(Instruction* ins);
+void memInsToMipsIns(Instruction* ins);
+void getElementptrInsToMipsIns(Instruction* ins);
+void brInsToMipsIns(Instruction* ins);
+void retInsToMipsIns(Instruction* ins);
+void zextInsToMipsIns(Instruction* ins);
 int allocaOffset(int size);
 
 
 //physRegAllcoa.c
-int getPhysReg(int virtRegNum);
+int getPhysRegNum(int virtRegNum, int needLoad);
+int allocaPhysReg(int virtRegNum, int needLoad);
 void flushWastedReg(int virtRegNum);
+int getRestoreRegs(int* restoreRegs);
 void initialPhysRegsAndQueue();
 void inititalRegQueue();
 void addRegToHead(PhysRegQueue* queue, struct Link* reg);

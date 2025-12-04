@@ -125,11 +125,17 @@ void initialText() {
         func->virtRegsSize = module->functions[midEndModule->midEndFunctions[i]->llvmFuncIdx]->functionAramIdx;
         func->virtRegs = malloc((func->virtRegsSize + 8) * sizeof(VirtReg*));
         func->spillOffset = 0;  // 默认偏移为0
+        func->frameSize = func->virtRegsSize * 4 + 1 * 4 + 8 * 4;    // 栈帧大小: 虚拟寄存器 + $ra + 8 个冗余
+
+        // 函数序言和函数尾声
+        func->funcHead = malloc(2 * sizeof(MIPSInstruction*));
+        func->funcTail = malloc(3 * sizeof(MIPSInstruction*));
         
         mipsMoudle->Text->mipsFuncs[i] = func;
 
         initialMipsBasicBlock(i);
-        initialVirtReg(i);
+        func->frameSize += 4 * initialVirtReg(i);   // 增加栈帧大小
+        initialAramsOffset(i);
     }
 
     for (int idx = $zero; idx <= $ra; idx++) {
@@ -156,14 +162,15 @@ void initialMipsBasicBlock(int funcIdx) {
     //printf("func:%s blockSize:%d\n",mipsMoudle->Text->mipsFuncs[funcIdx]->funcName, mipsFunc->basicBlocksSize);
 }
 
-void initialVirtReg(int funcIdx) {
+int initialVirtReg(int funcIdx) {   // 返回alloca分配数组总的大小
     MIPSFunc* mipsFunc = mipsMoudle->Text->mipsFuncs[funcIdx];
     for (int i = 0; i < mipsFunc->virtRegsSize + 8; i++) { // 初始化虚拟寄存器群
         VirtReg* vreg = malloc(sizeof(VirtReg));
-        vreg->isInLoop = 0; vreg->leftCall = 0; vreg->offset = 0; vreg->physRegNum = VIRTREG_NO_USED; vreg->virtRegNum= i;
+        vreg->isInLoop = 0; vreg->leftCall = 0; vreg->offset = -1; vreg->physRegNum = VIRTREG_NO_USED; vreg->virtRegNum= i;
         mipsFunc->virtRegs[i] = vreg;
     }
     // 遍历指令,对所有虚拟寄存器进行处理
+    int returnSize = 0;
     for (int i = 0; i < mipsFunc->basicBlocksSize; i++) {
         MidEndBasicBlock* midEndBlock = mipsFunc->basicBlocks[i]->midEndBlock;
         int flag = midEndBlock->isInLoop;
@@ -176,6 +183,39 @@ void initialVirtReg(int funcIdx) {
                     mipsFunc->virtRegs[idx]->leftCall++;
                     if (flag) mipsFunc->virtRegs[idx]->isInLoop = 1; }
             }
+            if (midEndBlock->instructions[j]->opCode == LLVM__ALLOCA && midEndBlock->instructions[j]->type_Size[0] > 1)
+                returnSize += midEndBlock->instructions[j]->type_Size[0];
         }
     }
+    return returnSize;
+}
+
+void initialAramsOffset(int funcIdx) {  // 初始化参数的偏移(是从调用者带来的)
+    MIPSFunc* mipsFunc = mipsMoudle->Text->mipsFuncs[funcIdx];
+    for (int i = 0; i < mipsFunc->funcAramsSize; i++) 
+        mipsFunc->virtRegs[i]->offset = mipsFunc->frameSize + 4 * (mipsFunc->funcAramsSize - 1 - i);
+}
+
+
+MIPSInstruction* newMipsInstruction(int opCode, int rs, int rt, int rd, int imm, int offset, int s, char* label) {
+    MIPSInstruction* ins = malloc(sizeof(MIPSInstruction));
+    ins->opCode = opCode;
+    ins->rs = rs; ins->rt = rt; ins->rd = rd;
+    ins->imm = imm;
+    ins->offset = offset;
+    ins->s = s;
+    if (label != NULL) {
+        ins->label = malloc(strlen(label) * sizeof(char));
+        strcpy(ins->label, label); }
+    return ins;
+}
+
+void addMipsInstructionToMipsBasicBlock(MIPSBasicBlock* block, MIPSInstruction* ins) {
+    if (block->instructionsSize >= block->instructionsCapacity) {
+        block->instructionsCapacity *= 2;
+        block->instructions = realloc(block->instructions, block->instructionsCapacity * sizeof(MIPSInstruction*));
+        if (block->instructions == NULL) printf("MipsInstructions Memory allocation failed!\n");
+    }
+
+    block->instructions[block->instructionsSize++] = ins;
 }

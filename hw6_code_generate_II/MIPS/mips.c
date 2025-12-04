@@ -105,6 +105,7 @@ void freeMIPS() {
         // 函数基本块
         for (int j = 0; j < func->basicBlocksSize; j++) {
             for (int k = 0; k < func->basicBlocks[j]->instructionsSize; k++) {
+                free(func->basicBlocks[j]->instructions[k]->label);
                 free(func->basicBlocks[j]->instructions[k]);
             }
             func->basicBlocks[j]->midEndBlock = NULL;
@@ -116,6 +117,13 @@ void freeMIPS() {
         for (int i = 0; i < func->virtRegsSize + 8; i++)
             free(func->virtRegs[i]);
         free(func->virtRegs);
+        // 函数序言和函数尾声
+        free(func->funcHead[0]->label); free(func->funcHead[0]);
+        free(func->funcHead[1]->label); free(func->funcHead[1]);
+        free(func->funcTail[0]->label); free(func->funcTail[0]);
+        free(func->funcTail[1]->label); free(func->funcTail[1]);
+        free(func->funcTail[2]->label); free(func->funcTail[2]);
+        
         free(func);
     }
     // Text段物理寄存器表

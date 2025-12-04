@@ -4,13 +4,25 @@
 
 #include"../global.h"
 
-/* 可用于分配的寄存器：24个
- * $at $v1 $t0~$t9 $s0~$s7 $k0~$k1 $gp $fp */
-const int regs[24] = {$t0,$t1,$t2,$t3,$t4,$t5,$t6,$t7,$s0,$s1,$s2,$s3,$s4,$s5,$s6,$s7,$t8,$t9,$k0,$k1,$v1,$gp,$fp,$at};
+/* 可用于分配的寄存器：25个
+ * $at $t0~$t9 $s0~$s7 $a1~$a3 $k0 $fp $gp */
+const int regs[FREEREGSIZE] = {$t0,$t1,$t2,$t3,$t4,$t5,$t6,$t7,$s0,$s1,$s2,$s3,$s4,$s5,$s6,$s7,$t8,$t9,$a1,$a2,$a3,$k0,$gp,$fp,$at};
 
 PhysRegQueue* freeQueue = NULL, *busyQueue = NULL;
 
-int getPhysReg(int virtRegNum) { // 空闲队列的方法(LRU)
+int getPhysRegNum(int virtRegNum, int needLoad) { // 获取虚拟寄存器对应的物理寄存器
+    VirtReg* virtReg = mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->virtRegs[virtRegNum];
+    int physRegNum;
+    if (virtReg->physRegNum >= 0) { // 已经分配过了且还在队列中(更新)
+        physRegNum = virtReg->physRegNum;
+        struct Link* reg = delRegFromQueue(busyQueue, physRegNum);
+        addRegToHead(busyQueue, reg);
+    } else physRegNum = allocaPhysReg(virtRegNum, needLoad); // 没有或在栈上则分配
+    
+    return physRegNum;
+}
+
+int allocaPhysReg(int virtRegNum, int needLoad) { // 空闲队列的方法(LRU)
     VirtReg* virtReg = mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->virtRegs[virtRegNum];
     int physRegNum;
 
@@ -20,7 +32,7 @@ int getPhysReg(int virtRegNum) { // 空闲队列的方法(LRU)
         addRegToHead(busyQueue, reg);
         
         PhysReg* physReg = mipsMoudle->Text->physRegs[physRegNum];
-        virtReg->physRegNum = physRegNum; virtReg->leftCall--;
+        virtReg->physRegNum = physRegNum;
         physReg->virtRegNum = virtRegNum;   
     } else {    // 无空闲寄存器，选择最久没用的寄存器(LRU)
         physRegNum = busyQueue->tail->next->PhysRegNum;
@@ -33,24 +45,32 @@ int getPhysReg(int virtRegNum) { // 空闲队列的方法(LRU)
         int oldVirtRegNum = physReg->virtRegNum;
         VirtReg* oldVirtReg = mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->virtRegs[oldVirtRegNum];
         oldVirtReg->physRegNum = ON_STACK; // 旧的虚拟寄存器入栈
-        if (oldVirtReg->offset == 0) oldVirtReg->offset = allocaOffset(MIPS_WORD); // 分配栈空间
+        if (oldVirtReg->offset == -1) oldVirtReg->offset = allocaOffset(MIPS_WORD); // 分配栈空间
         // 生成 sw 指令: sw $physReg oldVirtReg->offset($sp)
-        // TODO
+        MIPSInstruction* ins = 
+            newMipsInstruction(MIPS__SW, $sp, physRegNum, MIPSINS_NO_rd, MIPSINS_NO_imm, oldVirtReg->offset, MIPSINS_NO_s, NULL);
+        addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], ins);
 
-        virtReg->physRegNum = physRegNum; virtReg->leftCall--;
+        virtReg->physRegNum = physRegNum;
         physReg->virtRegNum = virtRegNum;
     }
 
-    if (virtReg->offset != 0) { // 要分配空间的寄存器若已在栈上，则需要 load
+    if (virtReg->offset != -1 && needLoad) { // 要分配空间的寄存器若已在栈上且要load，则需要 load
         // 生成 lw 指令: lw $physReg virtReg->offset($sp)
-        // TODO
+        MIPSInstruction* ins = 
+            newMipsInstruction(MIPS__LW, $sp, physRegNum, MIPSINS_NO_rd, MIPSINS_NO_imm, virtReg->offset, MIPSINS_NO_s, NULL);
+        addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], ins);
     }
 
     return physRegNum;
 }
 
-void flushWastedReg(int virtRegNum) {   // 虚拟寄存器生命周期结束、若使用物理寄存器，可以返回空闲队列
+void flushWastedReg(int virtRegNum) {   // 若虚拟寄存器生命周期结束、若使用物理寄存器，可以返回空闲队列
     VirtReg* virtReg = mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->virtRegs[virtRegNum];
+    virtReg->leftCall--;
+
+    if (virtReg->leftCall > 0 || virtReg->isInLoop) return; 
+
     if (virtReg->physRegNum >= 0) {
         struct Link* reg = delRegFromQueue(busyQueue, virtReg->physRegNum);
         addRegToTail(freeQueue, reg);
@@ -59,6 +79,16 @@ void flushWastedReg(int virtRegNum) {   // 虚拟寄存器生命周期结束、�
         physReg->virtRegNum = VIRTREG_NO_USED;
         virtReg->physRegNum = PHYSREG_NO_USED;
     }
+}
+
+int getRestoreRegs(int* restoreRegs) {
+    int restoreRegsSize = busyQueue->size;
+    struct Link* node = busyQueue->tail->next;
+    for (int i = 0; i < restoreRegsSize; i++) {
+        restoreRegs[i++] = node->PhysRegNum;
+        node = node->next;
+    }
+    return restoreRegsSize;
 }
 
 void initialPhysRegsAndQueue() {  // 初始化物理寄存器使用(翻译完一个函数时使用)
@@ -89,7 +119,7 @@ void inititalRegQueue() {
     freeHead->last = freeTail; freeTail->next = freeHead;    
     freeQueue->head = freeHead; freeQueue->tail = freeTail; freeQueue->size = 0;
 
-    for(int i = 0; i < 24; i++) {   // 初始化空闲队列
+    for(int i = 0; i < FREEREGSIZE; i++) {   // 初始化空闲队列
         struct Link* reg = malloc(sizeof(struct Link));
         reg->PhysRegNum = regs[i]; 
         addRegToHead(freeQueue, reg);
