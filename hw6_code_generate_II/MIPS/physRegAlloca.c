@@ -47,10 +47,11 @@ int allocaPhysReg(int virtRegNum, int needLoad) { // 空闲队列的方法(LRU)
         oldVirtReg->physRegNum = ON_STACK; // 旧的虚拟寄存器入栈
         if (oldVirtReg->offset == -1) oldVirtReg->offset = allocaOffset(MIPS_WORD); // 分配栈空间
         // 生成 sw 指令: sw $physReg oldVirtReg->offset($sp)
-        MIPSInstruction* ins = 
-            newMipsInstruction(MIPS__SW, $sp, physRegNum, MIPSINS_NO_rd, MIPSINS_NO_imm, oldVirtReg->offset, MIPSINS_NO_s, NULL);
-        addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], ins);
-
+        if (oldVirtReg->isConst !=  1) { // 只有是可变的情况才存 
+            MIPSInstruction* ins = 
+                newMipsInstruction(MIPS__SW, $sp, physRegNum, MIPSINS_NO_rd, MIPSINS_NO_imm, oldVirtReg->offset, MIPSINS_NO_s, NULL);
+            addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], ins);
+        }
         virtReg->physRegNum = physRegNum;
         physReg->virtRegNum = virtRegNum;
     }

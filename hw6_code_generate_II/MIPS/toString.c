@@ -9,6 +9,7 @@ char* MIPSVarToString(MIPSVar* var) {
     int tempSize = strlen(var->varName) + (12 * var->varSize) + 16;
     char* temp = malloc(tempSize * sizeof(char));
     sprintf(temp, "%s: .word %d", var->varName, var->value[0]);
+    int isAllSame = 1;
 
     if (var->isAllZero && var->varSize > 2) { // 全零可以赋值
         char number[12] = {0};
@@ -16,10 +17,17 @@ char* MIPSVarToString(MIPSVar* var) {
         strcat(temp, number);
     } else {
         for (int i = 1; i < var->varSize; i++) {
+            if (var->value[i] != var->value[i - 1]) isAllSame = 0;
             char number[12] = {0};
             sprintf(number, ", %d", var->value[i]);
             strcat(temp, number);
         }
+    }
+
+    if (isAllSame && var->varSize > 2) {    // 全部值都相同
+        free(temp);
+        temp = malloc(164 * sizeof(char));
+        sprintf(temp, "%s: .word %d:%d", var->varName, var->value[0], var->varSize);
     }
     
     return temp;

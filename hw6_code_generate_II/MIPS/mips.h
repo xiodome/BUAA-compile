@@ -97,6 +97,8 @@ struct VirtReg {    // 虚拟寄存器
     int offset;         // 在栈上时的偏移
     int leftCall;       // 剩余的使用次数
     int isInLoop;       // 在循环中不能用完就释放(要放在栈上?)
+
+    int isConst;        // 用于数组参数的情况(这时是不能改变的值)
 };
 
 #define FREEREGSIZE 24

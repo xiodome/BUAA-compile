@@ -167,6 +167,7 @@ int initialVirtReg(int funcIdx) {   // 返回alloca分配数组总的大小
     for (int i = 0; i < mipsFunc->virtRegsSize + 8; i++) { // 初始化虚拟寄存器群
         VirtReg* vreg = malloc(sizeof(VirtReg));
         vreg->isInLoop = 0; vreg->leftCall = 0; vreg->offset = -1; vreg->physRegNum = VIRTREG_NO_USED; vreg->virtRegNum= i;
+        vreg->isConst = 0;
         mipsFunc->virtRegs[i] = vreg;
     }
     // 遍历指令,对所有虚拟寄存器进行处理
@@ -192,8 +193,11 @@ int initialVirtReg(int funcIdx) {   // 返回alloca分配数组总的大小
 
 void initialAramsOffset(int funcIdx) {  // 初始化参数的偏移(是从调用者带来的)
     MIPSFunc* mipsFunc = mipsMoudle->Text->mipsFuncs[funcIdx];
-    for (int i = 0; i < mipsFunc->funcAramsSize; i++) 
+    for (int i = 0; i < mipsFunc->funcAramsSize; i++) {
         mipsFunc->virtRegs[i]->offset = mipsFunc->frameSize + 4 * (mipsFunc->funcAramsSize - 1 - i);
+        if (module->functions[funcIdx]->functionArams[i] == LLVM__I32_PTR) // 数组参数传过来的是地址、不能改
+            mipsFunc->virtRegs[i]->isConst = 1;
+    }
 }
 
 

@@ -1,53 +1,93 @@
-1 a ConstInt
-values: 2
-
-1 b ConstIntArray
-values: {1, 2, 3}
-
-1 arr1 IntArray
-values: {1, 0, 0}
-
-1 c Int
-values: 3
-
-1 getNumber IntFunc
-1 min IntFunc
-1 max IntFunc
-1 fib IntFunc
-1 func0 IntFunc
-2 x StaticInt
+1 dot1 IntFunc
+1 dot2 IntFunc
+1 dot3 IntFunc
+2 n Int
 values: 0
 
-4 a Int
+2 wa Int
 values: 0
 
-4 b Int
+2 wb Int
 values: 0
 
-4 flag Int
+2 wc Int
 values: 0
 
-7 a Int
+2 a Int
 values: 0
 
-7 b Int
+2 b Int
 values: 0
 
-7 flag Int
+2 c Int
 values: 0
 
-10 x Int
+2 s Int
 values: 0
 
-12 p1 Int
+2 i Int
 values: 0
 
-12 p2 StaticInt
-values: 2
-
-12 p3 StaticInt
-values: 1
-
-12 fib_test Int
+3 n Int
 values: 0
+
+3 wa Int
+values: 0
+
+3 wb Int
+values: 0
+
+3 wc Int
+values: 0
+
+3 a IntArray
+values: {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+
+3 b IntArray
+values: {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+
+3 c IntArray
+values: {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+
+3 s Int
+values: 0
+
+3 i Int
+values: 0
+
+6 a IntArray
+values: {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+
+6 b IntArray
+values: {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+
+6 c IntArray
+values: {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+
+6 n Int
+values: 0
+
+6 wa Int
+values: 0
+
+6 wb Int
+values: 0
+
+6 wc Int
+values: 0
+
+6 s Int
+values: 0
+
+6 i Int
+values: 0
+
+9 a IntArray
+values: {0, 0, 0}
+
+9 b IntArray
+values: {0, 0, 0}
+
+9 c IntArray
+values: {0, 0, 0}
 
