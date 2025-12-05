@@ -14,12 +14,12 @@ enum MIPS_OPCODE {  // MIPS 指令集
     MIPS__MFHI,             // 读HI寄存器       mfhi  rd
     MIPS__MFLO,             // 读LO寄存器       mflo  rd
     // 分支
-    MIPS__BEQ,              // 相等时转移       beq   rs, rt, offset
-    MIPS__BNE,              // 不等于时转移     bne   rs, rt, offset
-    MIPS__BGEZ,             // 大于等于0时转移  bgez  rs, offset
-    MIPS__BGTZ,             // 大于0时转移      bgtz  rs, offset
-    MIPS__BLEZ,             // 小于等于0时转移  blez  rs, offset
-    MIPS__BLTZ,             // 小于0时转移      bltz  rs, offset
+    MIPS__BEQ,              // 相等时转移       beq   rs, rt, offset[label]
+    MIPS__BNE,              // 不等于时转移     bne   rs, rt, offset[label]
+    MIPS__BGEZ,             // 大于等于0时转移  bgez  rs, offset[label]
+    MIPS__BGTZ,             // 大于0时转移      bgtz  rs, offset[label]
+    MIPS__BLEZ,             // 小于等于0时转移  blez  rs, offset[label]
+    MIPS__BLTZ,             // 小于0时转移      bltz  rs, offset[label]
     // 比较
     MIPS__SLT,              // 小于时置1        slt   rd, rs, rt
     MIPS__SLTI,             // 小于立即数时置1  slti  rd, rs, imm
@@ -45,7 +45,7 @@ enum MIPS_OPCODE {  // MIPS 指令集
     MIPS__LI,       //(伪指令) 加载32位立即数   li    rs, imm(32)
     MIPS__MOVE,     //(伪指令) 寄存器间拷贝     move  rs, rt
     MIPS__SYSCALL,          // 系统调用         syscall
-    MIPS__LABEL,            // 标签
+    MIPS__LABEL,            // 标签             label:
 };
 
 enum MIPS_REGISTER {    // MIPS寄存器
@@ -232,6 +232,14 @@ void addMipsInstructionToMipsBasicBlock(MIPSBasicBlock* block, MIPSInstruction* 
 char* MIPSVarToString(MIPSVar* var);
 char* MIPSStrConstToString(MIPSStrConst* str);
 char* MIPSInstructionToString(MIPSInstruction* ins);
+void calculateInsToString(MIPSInstruction* ins, char* string);
+void branchInsToString(MIPSInstruction* ins, char* string);
+void cmpInsToString(MIPSInstruction* ins, char* string);
+void memInsToString(MIPSInstruction* ins, char* string);
+void jumpInsToString(MIPSInstruction* ins, char* string);
+void bitInsToString(MIPSInstruction* ins, char* string);
+void logicInsToString(MIPSInstruction* ins, char* string);
+void otherInsToString(MIPSInstruction* ins, char* string);
 
 
 //MIPSGenerate.c
