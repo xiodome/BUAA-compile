@@ -200,13 +200,15 @@ void callInsToMipsIns(Instruction* ins) { // %result = call [ret attrs] <type> <
     int restoreRegs[FREEREGSIZE], restoreRegsSize;
     restoreRegsSize = getRestoreRegs(restoreRegs);
     int offset = restoreRegsSize * 4;
-    addiuIns = // addiu $sp, $sp, -offset
-        newMipsInstruction(MIPS__ADDIU, $sp, MIPSINS_NO_rt, $sp, -offset, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
-    addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], addiuIns); 
-    for (int i = 0; i < restoreRegsSize; i++) {
-        MIPSInstruction* swIns = // sw $phys, [4*i]($sp)
-            newMipsInstruction(MIPS__SW, $sp, restoreRegs[i], MIPSINS_NO_rd, MIPSINS_NO_imm, 4 * i, MIPSINS_NO_s, NULL);
-        addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], swIns); 
+    if (restoreRegsSize) {
+        addiuIns = // addiu $sp, $sp, -offset
+            newMipsInstruction(MIPS__ADDIU, $sp, MIPSINS_NO_rt, $sp, -offset, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
+        addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], addiuIns); 
+        for (int i = 0; i < restoreRegsSize; i++) {
+            MIPSInstruction* swIns = // sw $phys, [4*i]($sp)
+                newMipsInstruction(MIPS__SW, $sp, restoreRegs[i], MIPSINS_NO_rd, MIPSINS_NO_imm, 4 * i, MIPSINS_NO_s, NULL);
+            addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], swIns); 
+        }
     }
 
 
@@ -225,7 +227,6 @@ void callInsToMipsIns(Instruction* ins) { // %result = call [ret attrs] <type> <
             addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], liIns);
             rt = $v1; }
         else { rt = getPhysRegNum(ins->value_Index[2 + i], 1); vRegNum = ins->value_Index[2 + i]; }
-
         MIPSInstruction* swIns = // sw $phys, [4*i]($sp)
             newMipsInstruction(MIPS__SW, $sp, rt, MIPSINS_NO_rd, MIPSINS_NO_imm, 4 * (aramsSize - 1 - i), MIPSINS_NO_s, NULL);
         addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], swIns);
@@ -243,7 +244,7 @@ void callInsToMipsIns(Instruction* ins) { // %result = call [ret attrs] <type> <
 
     // 恢复参数占用的空间
     addiuIns = // addiu $sp, $sp, offset
-        newMipsInstruction(MIPS__ADDIU, $sp, MIPSINS_NO_rt, $sp, 4 * (aramsSize - 4), MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
+        newMipsInstruction(MIPS__ADDIU, $sp, MIPSINS_NO_rt, $sp, 4 * aramsSize, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
     addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], addiuIns);
 
     
@@ -253,10 +254,11 @@ void callInsToMipsIns(Instruction* ins) { // %result = call [ret attrs] <type> <
             newMipsInstruction(MIPS__LW, $sp, restoreRegs[i], MIPSINS_NO_rd, MIPSINS_NO_imm, 4 * i, MIPSINS_NO_s, NULL);
         addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], lwIns); 
     }
-    addiuIns = // addiu $sp, $sp, offset
-        newMipsInstruction(MIPS__ADDIU, $sp, MIPSINS_NO_rt, $sp, offset, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
-    addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], addiuIns); 
-
+    if (restoreRegsSize) {
+        addiuIns = // addiu $sp, $sp, offset
+            newMipsInstruction(MIPS__ADDIU, $sp, MIPSINS_NO_rt, $sp, offset, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
+        addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], addiuIns); 
+    }
 
     // 获取返回值
     if (ins->value_Index[0] != -1) {    // 有返回值

@@ -60,7 +60,7 @@ static char opCode_map[48][12] = { // 指令
     // 内存
     "lw", "sw",
     // 跳转
-    "j", "jal", "jr"
+    "j", "jal", "jr",
     // 位运算
     "sll", "srl"
     // 逻辑运算
@@ -116,8 +116,8 @@ void branchInsToString(MIPSInstruction* ins, char* string) {
 // "slt", "slti", 
 // "seq", "sne", "sle", "sgt", "sge",
 void cmpInsToString(MIPSInstruction* ins, char* string) {
-    int opCode = ins->opCode, rt = ins->rt, imm = ins->imm;
-    if (rt != MIPSINS_NO_rt) {  // 有rt
+    int opCode = ins->opCode;
+    if (ins->rt != MIPSINS_NO_rt) {  // 有rt
         sprintf(string, "%s %s, %s, %s", opCode_map[opCode], reg_map[ins->rd], reg_map[ins->rs], reg_map[ins->rt]);
     } else { // imm
         sprintf(string, "%s %s, %s, %d", opCode_map[opCode], reg_map[ins->rd], reg_map[ins->rs], ins->imm);
@@ -128,7 +128,7 @@ void cmpInsToString(MIPSInstruction* ins, char* string) {
 void memInsToString(MIPSInstruction* ins, char* string) {
     int opCode = ins->opCode;
     if (opCode == MIPS__LW || opCode == MIPS__SW) {
-        sprintf(string, "%s %s, %d(%s)", opCode_map[opCode], reg_map[ins->rt], ins->offset, reg_map[ins->rt]);
+        sprintf(string, "%s %s, %d(%s)", opCode_map[opCode], reg_map[ins->rt], ins->offset, reg_map[ins->rs]);
     } else printf("unknow memIns opCode:%d\n", opCode);
 }
 
@@ -164,7 +164,7 @@ void otherInsToString(MIPSInstruction* ins, char* string) {
     if (opCode == MIPS__LA) {
         sprintf(string, "%s %s, %s", opCode_map[opCode], reg_map[ins->rs], ins->label);
     } else if (opCode == MIPS__LI) {
-        sprintf(string, "%s %s, %s", opCode_map[opCode], reg_map[ins->rs], ins->imm);
+        sprintf(string, "%s %s, %d", opCode_map[opCode], reg_map[ins->rs], ins->imm);
     } else if (opCode == MIPS__MOVE) {
         sprintf(string, "%s %s, %s", opCode_map[opCode], reg_map[ins->rs], reg_map[ins->rt]);
     } else if (opCode == MIPS__SYSCALL) {

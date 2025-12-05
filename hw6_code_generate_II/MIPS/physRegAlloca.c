@@ -85,7 +85,7 @@ int getRestoreRegs(int* restoreRegs) {
     int restoreRegsSize = busyQueue->size;
     struct Link* node = busyQueue->tail->next;
     for (int i = 0; i < restoreRegsSize; i++) {
-        restoreRegs[i++] = node->PhysRegNum;
+        restoreRegs[i] = node->PhysRegNum;
         node = node->next;
     }
     return restoreRegsSize;

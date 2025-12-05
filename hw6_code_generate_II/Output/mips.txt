@@ -37,795 +37,810 @@
 
 
 .text
+#######factorial BEGIN#######
 factorial:
-factorial
-	$zero not $ra 3
-	$zero not $ra 24
-$zero not $ra 23
-$zero not $ra 24
-$zero not $ra 23
-$zero not $ra 17
-$zero not $ra 10
-$zero not $ra 25
+	addiu $sp, $sp, -96
+	sw $ra, 92($sp)
+	lw $at, 96($sp)
+	sw $at, 0($sp)
+	lw $fp, 0($sp)
+	slti $gp, $fp, 0
+	beq $gp, $zero, label2
+	j label1
 
-	$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 31
-	$zero not $ra 32
-	$zero not $ra 34
-	$zero not $ra 32
-	$zero not $ra 2
-	$zero not $ra 34
-	$zero not $ra 31
-	$zero not $ra 32
-	$zero not $ra 34
-	$zero not $ra 32
-	$zero not $ra 25
+label1:
+	lw $k0, 0($sp)
+	li $a0, putstr
+	move $v0, 4
+	label
+	move $v0, 1
+	addi $a0, $k0, 0
+	label
+	li $a0, putstr
+	move $v0, 4
+	label
+	move $v0, 0
+	j factorial_tail
 
-	$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 18
-	$zero not $ra 10
-	$zero not $ra 25
+label2:
+	lw $a3, 0($sp)
+	seq $a2, $a3, 0
+	beq $a2, $zero, label5
+	j label4
 
-	$zero not $ra 35
-	$zero not $ra 32
-	$zero not $ra 25
+label4:
+	move $v0, 1
+	j factorial_tail
 
-	$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 23
-	$zero not $ra 2
-	$zero not $ra 3
-	$zero not $ra 24
-	$zero not $ra 24
-	$zero not $ra 3
-	$zero not $ra 24
-	$zero not $ra 26
-	$zero not $ra 3
-	$zero not $ra 23
-	$zero not $ra 23
-	$zero not $ra 3
-	$zero not $ra 2
-	$zero not $ra 6
-	$zero not $ra 9
-	$zero not $ra 0
-	$zero not $ra 25
+label5:
+	lw $a1, 0($sp)
+	lw $t9, 0($sp)
+	addi $t8, $t9, -1
+	addiu $sp, $sp, -8
+	sw $a1, 0($sp)
+	sw $t8, 4($sp)
+	addiu $sp, $sp, -4
+	sw $t8, 0($sp)
+	jal factorial
+	addiu $sp, $sp, 4
+	lw $a1, 0($sp)
+	lw $t8, 4($sp)
+	addiu $sp, $sp, 8
+	addi $s7, $v0, 0
+	mult $a1, $s7
+	mflo $s6
+	add $v0, $s6, $zero
+	j factorial_tail
 
-$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 3
-	$zero not $ra 27
+factorial_tail:
+	lw $ra, 92($sp)
+	addiu $sp, $sp, 96
+	jr $ra
+#######factorial END#######
 
+
+
+#######swap0 BEGIN#######
 swap0:
-swap0
-	$zero not $ra 3
-	$zero not $ra 24
-$zero not $ra 23
-$zero not $ra 2
-$zero not $ra 23
-$zero not $ra 24
-$zero not $ra 2
-$zero not $ra 23
-$zero not $ra 2
-$zero not $ra 23
-$zero not $ra 24
-$zero not $ra 2
-$zero not $ra 23
-$zero not $ra 24
-$zero not $ra 25
+	addiu $sp, $sp, -80
+	sw $ra, 76($sp)
+	lw $at, 84($sp)
+	addi $fp, $at, 0
+	lw $gp, -1($sp)
+	sw $gp, 0($sp)
+	addi $k0, $at, 0
+	lw $a3, 80($sp)
+	addi $a2, $a3, 0
+	lw $a1, -1($sp)
+	sw $a1, -1($sp)
+	addi $t9, $a3, 0
+	lw $t8, 0($sp)
+	sw $t8, -1($sp)
+	j swap0_tail
 
-$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 3
-	$zero not $ra 27
+swap0_tail:
+	lw $ra, 76($sp)
+	addiu $sp, $sp, 80
+	jr $ra
+#######swap0 END#######
 
+
+
+#######copyEven BEGIN#######
 copyEven:
-copyEven
-	$zero not $ra 3
-	$zero not $ra 24
-$zero not $ra 23
-$zero not $ra 24
-$zero not $ra 32
-$zero not $ra 24
-$zero not $ra 32
-$zero not $ra 24
-$zero not $ra 32
-$zero not $ra 24
-$zero not $ra 25
+	addiu $sp, $sp, -136
+	sw $ra, 132($sp)
+	lw $at, 136($sp)
+	sw $at, 0($sp)
+	move $v1, 0
+	sw $v1, 4($sp)
+	move $v1, 0
+	sw $v1, 8($sp)
+	move $v1, 0
+	sw $v1, 8($sp)
+	j label1
 
-	$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 23
-	$zero not $ra 16
-	$zero not $ra 10
-	$zero not $ra 25
+label1:
+	lw $fp, 8($sp)
+	lw $gp, 0($sp)
+	slt $k0, $fp, $gp
+	beq $k0, $zero, label3
+	j label2
 
-	$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 23
-	$zero not $ra 28
-	$zero not $ra 0
-	$zero not $ra 23
-	$zero not $ra 32
-	$zero not $ra 7
-	$zero not $ra 8
-	$zero not $ra 18
-	$zero not $ra 10
-	$zero not $ra 25
+label2:
+	lw $a3, 8($sp)
+	lw $a2, 140($sp)
+	sll $v1, $a3, 2
+	add $a1, $a2, $v1
+	lw $t9, -1($sp)
+	move $v1, 2
+	div $t9, $v1
+	mfhi $t8
+	seq $s7, $t8, 0
+	beq $s7, $zero, label5
+	j label4
 
-	$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 23
-	$zero not $ra 28
-	$zero not $ra 0
-	$zero not $ra 23
-	$zero not $ra 28
-	$zero not $ra 0
-	$zero not $ra 23
-	$zero not $ra 24
-	$zero not $ra 23
-	$zero not $ra 2
-	$zero not $ra 24
-	$zero not $ra 25
+label4:
+	lw $s6, 8($sp)
+	lw $s5, 144($sp)
+	sll $v1, $s6, 2
+	add $s4, $s5, $v1
+	lw $s3, 8($sp)
+	sll $v1, $s3, 2
+	add $s2, $a2, $v1
+	lw $s1, -1($sp)
+	sw $s1, -1($sp)
+	lw $s0, 4($sp)
+	addi $t7, $s0, 1
+	sw $t7, 4($sp)
+	j label5
 
-	$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 2
-	$zero not $ra 24
-	$zero not $ra 25
+label5:
+	lw $t6, 8($sp)
+	addi $t5, $t6, 1
+	sw $t5, 8($sp)
+	j label1
 
-	$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 0
-	$zero not $ra 25
+label3:
+	lw $t4, 4($sp)
+	add $v0, $t4, $zero
+	j copyEven_tail
 
-$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 3
-	$zero not $ra 27
+copyEven_tail:
+	lw $ra, 132($sp)
+	addiu $sp, $sp, 136
+	jr $ra
+#######copyEven END#######
 
+
+
+#######map BEGIN#######
 map:
-map
-	$zero not $ra 3
-	$zero not $ra 24
-$zero not $ra 23
-$zero not $ra 24
-$zero not $ra 31
-$zero not $ra 23
-$zero not $ra 2
-$zero not $ra 24
-$zero not $ra 23
-$zero not $ra 2
-$zero not $ra 31
-$zero not $ra 23
-$zero not $ra 0
-$zero not $ra 32
-$zero not $ra 6
-$zero not $ra 9
-$zero not $ra 32
-$zero not $ra 7
-$zero not $ra 8
-$zero not $ra 0
-$zero not $ra 25
+	addiu $sp, $sp, -80
+	sw $ra, 76($sp)
+	lw $at, 80($sp)
+	sw $at, 0($sp)
+	li $v1, map.map_cnt.0
+	lw $fp, 0($v1)
+	addi $gp, $fp, 1
+	sw $gp, -1($sp)
+	lw $k0, 0($sp)
+	addi $a3, $k0, 31
+	li $v1, map.map_cnt.0
+	lw $a2, 0($v1)
+	add $a1, $a3, $a2
+	move $v1, 5
+	mult $a1, $v1
+	mflo $t9
+	move $v1, 17
+	div $t9, $v1
+	mfhi $t8
+	add $v0, $t8, $zero
+	j map_tail
 
-$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 3
-	$zero not $ra 27
+map_tail:
+	lw $ra, 76($sp)
+	addiu $sp, $sp, 80
+	jr $ra
+#######map END#######
 
+
+
+#######meow BEGIN#######
 meow:
-meow
-	$zero not $ra 3
-	$zero not $ra 24
-$zero not $ra 31
-$zero not $ra 32
-$zero not $ra 34
-$zero not $ra 25
+	addiu $sp, $sp, -44
+	sw $ra, 40($sp)
+	li $a0, putstr
+	move $v0, 4
+	label
+	j meow_tail
 
-$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 3
-	$zero not $ra 27
+meow_tail:
+	lw $ra, 40($sp)
+	addiu $sp, $sp, 44
+	jr $ra
+#######meow END#######
 
+
+
+#######getArr BEGIN#######
 getArr:
-getArr
-	$zero not $ra 3
-	$zero not $ra 24
-$zero not $ra 23
-$zero not $ra 24
-$zero not $ra 32
-$zero not $ra 24
-$zero not $ra 25
+	addiu $sp, $sp, -88
+	sw $ra, 84($sp)
+	lw $at, 88($sp)
+	sw $at, 0($sp)
+	move $v1, 0
+	sw $v1, 4($sp)
+	j label1
 
-	$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 23
-	$zero not $ra 16
-	$zero not $ra 10
-	$zero not $ra 25
+label1:
+	lw $fp, 4($sp)
+	lw $gp, 0($sp)
+	slt $k0, $fp, $gp
+	beq $k0, $zero, label3
+	j label2
 
-	$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 23
-	$zero not $ra 28
-	$zero not $ra 0
-	$zero not $ra 32
-	$zero not $ra 34
-	$zero not $ra 2
-	$zero not $ra 24
-	$zero not $ra 23
-	$zero not $ra 2
-	$zero not $ra 24
-	$zero not $ra 25
+label2:
+	lw $a3, 4($sp)
+	lw $a2, 92($sp)
+	sll $v1, $a3, 2
+	add $a1, $a2, $v1
+	move $v0, 5
+	label
+	addi $t9, $v0, 0
+	sw $t9, -1($sp)
+	lw $t8, 4($sp)
+	addi $s7, $t8, 1
+	sw $s7, 4($sp)
+	j label1
 
-	$zero not $ra 35
-	$zero not $ra 25
+label3:
+	j getArr_tail
 
-$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 3
-	$zero not $ra 27
+getArr_tail:
+	lw $ra, 84($sp)
+	addiu $sp, $sp, 88
+	jr $ra
+#######getArr END#######
 
+
+
+#######main BEGIN#######
 main:
-main
-	$zero not $ra 3
-	$zero not $ra 24
-$zero not $ra 31
-$zero not $ra 32
-$zero not $ra 34
-$zero not $ra 32
-$zero not $ra 24
-$zero not $ra 23
-$zero not $ra 3
-$zero not $ra 2
-$zero not $ra 32
-$zero not $ra 34
-$zero not $ra 2
-$zero not $ra 24
-$zero not $ra 23
-$zero not $ra 3
-$zero not $ra 2
-$zero not $ra 3
-$zero not $ra 24
-$zero not $ra 24
-$zero not $ra 24
-$zero not $ra 3
-$zero not $ra 24
-$zero not $ra 32
-$zero not $ra 24
-$zero not $ra 26
-$zero not $ra 3
-$zero not $ra 23
-$zero not $ra 23
-$zero not $ra 23
-$zero not $ra 3
-$zero not $ra 3
-$zero not $ra 2
-$zero not $ra 3
-$zero not $ra 2
-$zero not $ra 3
-$zero not $ra 24
-$zero not $ra 24
-$zero not $ra 24
-$zero not $ra 3
-$zero not $ra 24
-$zero not $ra 24
-$zero not $ra 26
-$zero not $ra 3
-$zero not $ra 23
-$zero not $ra 23
-$zero not $ra 23
-$zero not $ra 3
-$zero not $ra 3
-$zero not $ra 24
-$zero not $ra 3
-$zero not $ra 26
-$zero not $ra 3
-$zero not $ra 23
-$zero not $ra 3
-$zero not $ra 32
-$zero not $ra 24
-$zero not $ra 23
-$zero not $ra 3
-$zero not $ra 24
-$zero not $ra 24
-$zero not $ra 3
-$zero not $ra 24
-$zero not $ra 26
-$zero not $ra 3
-$zero not $ra 23
-$zero not $ra 23
-$zero not $ra 3
-$zero not $ra 2
-$zero not $ra 24
-$zero not $ra 23
-$zero not $ra 3
-$zero not $ra 24
-$zero not $ra 24
-$zero not $ra 3
-$zero not $ra 24
-$zero not $ra 26
-$zero not $ra 3
-$zero not $ra 23
-$zero not $ra 23
-$zero not $ra 3
-$zero not $ra 2
-$zero not $ra 3
-$zero not $ra 24
-$zero not $ra 24
-$zero not $ra 3
-$zero not $ra 24
-$zero not $ra 26
-$zero not $ra 3
-$zero not $ra 23
-$zero not $ra 23
-$zero not $ra 3
-$zero not $ra 2
-$zero not $ra 32
-$zero not $ra 2
-$zero not $ra 34
-$zero not $ra 31
-$zero not $ra 32
-$zero not $ra 34
-$zero not $ra 3
-$zero not $ra 2
-$zero not $ra 23
-$zero not $ra 3
-$zero not $ra 24
-$zero not $ra 24
-$zero not $ra 3
-$zero not $ra 24
-$zero not $ra 26
-$zero not $ra 3
-$zero not $ra 23
-$zero not $ra 23
-$zero not $ra 3
-$zero not $ra 2
-$zero not $ra 31
-$zero not $ra 32
-$zero not $ra 34
-$zero not $ra 32
-$zero not $ra 2
-$zero not $ra 34
-$zero not $ra 31
-$zero not $ra 32
-$zero not $ra 34
-$zero not $ra 3
-$zero not $ra 2
-$zero not $ra 31
-$zero not $ra 2
-$zero not $ra 3
-$zero not $ra 24
-$zero not $ra 24
-$zero not $ra 3
-$zero not $ra 24
-$zero not $ra 24
-$zero not $ra 32
-$zero not $ra 24
-$zero not $ra 26
-$zero not $ra 3
-$zero not $ra 23
-$zero not $ra 23
-$zero not $ra 3
-$zero not $ra 2
-$zero not $ra 3
-$zero not $ra 24
-$zero not $ra 3
-$zero not $ra 24
-$zero not $ra 26
-$zero not $ra 3
-$zero not $ra 23
-$zero not $ra 3
-$zero not $ra 2
-$zero not $ra 32
-$zero not $ra 2
-$zero not $ra 34
-$zero not $ra 31
-$zero not $ra 32
-$zero not $ra 34
-$zero not $ra 32
-$zero not $ra 24
-$zero not $ra 32
-$zero not $ra 10
-$zero not $ra 25
+	addiu $sp, $sp, -536
+	sw $ra, 532($sp)
+	li $a0, putstr
+	move $v0, 4
+	label
+	move $v1, 6
+	sw $v1, 8($sp)
+	lw $fp, 32($sp)
+	addiu $fp, $sp, 32
+	addi $at, $fp, 0
+	move $v0, 5
+	label
+	addi $gp, $v0, 0
+	sw $gp, -1($sp)
+	lw $a3, 12($sp)
+	addiu $a3, $sp, 12
+	addi $k0, $a3, 0
+	addiu $sp, $sp, -12
+	sw $fp, 0($sp)
+	sw $k0, 4($sp)
+	sw $a3, 8($sp)
+	addiu $sp, $sp, -8
+	sw $k0, 4($sp)
+	move $v1, 3
+	sw $v1, 0($sp)
+	jal getArr
+	addiu $sp, $sp, 8
+	lw $fp, 0($sp)
+	lw $k0, 4($sp)
+	lw $a3, 8($sp)
+	addiu $sp, $sp, 12
+	addiu $a3, $sp, 12
+	addi $a2, $a3, 0
+	addiu $fp, $sp, 32
+	addi $a1, $fp, 0
+	addiu $sp, $sp, -12
+	sw $a2, 0($sp)
+	sw $a3, 4($sp)
+	sw $a1, 8($sp)
+	addiu $sp, $sp, -8
+	sw $a2, 4($sp)
+	sw $a1, 0($sp)
+	jal swap0
+	addiu $sp, $sp, 8
+	lw $a2, 0($sp)
+	lw $a3, 4($sp)
+	lw $a1, 8($sp)
+	addiu $sp, $sp, 12
+	addiu $sp, $sp, -4
+	sw $a3, 0($sp)
+	addiu $sp, $sp, 0
+	jal meow
+	addiu $sp, $sp, 0
+	lw $a3, 0($sp)
+	addiu $sp, $sp, 4
+	move $v1, -1
+	sw $v1, 0($sp)
+	lw $t9, 0($sp)
+	addiu $sp, $sp, -8
+	sw $a3, 0($sp)
+	sw $t9, 4($sp)
+	addiu $sp, $sp, -4
+	sw $t9, 0($sp)
+	jal factorial
+	addiu $sp, $sp, 4
+	lw $a3, 0($sp)
+	lw $t9, 4($sp)
+	addiu $sp, $sp, 8
+	addi $t8, $v0, 0
+	sw $t8, 4($sp)
+	lw $s7, 8($sp)
+	addiu $sp, $sp, -8
+	sw $a3, 0($sp)
+	sw $s7, 4($sp)
+	addiu $sp, $sp, -4
+	sw $s7, 0($sp)
+	jal factorial
+	addiu $sp, $sp, 4
+	lw $a3, 0($sp)
+	lw $s7, 4($sp)
+	addiu $sp, $sp, 8
+	addi $s6, $v0, 0
+	addiu $sp, $sp, -8
+	sw $a3, 0($sp)
+	sw $s6, 4($sp)
+	addiu $sp, $sp, -4
+	sw $s6, 0($sp)
+	jal map
+	addiu $sp, $sp, 4
+	lw $a3, 0($sp)
+	lw $s6, 4($sp)
+	addiu $sp, $sp, 8
+	addi $s5, $v0, 0
+	move $v0, 1
+	addi $a0, $s5, 0
+	label
+	li $a0, putstr
+	move $v0, 4
+	label
+	addiu $a3, $sp, 12
+	addi $s4, $a3, 0
+	lw $s3, -1($sp)
+	addiu $sp, $sp, -8
+	sw $a3, 0($sp)
+	sw $s3, 4($sp)
+	addiu $sp, $sp, -4
+	sw $s3, 0($sp)
+	jal map
+	addiu $sp, $sp, 4
+	lw $a3, 0($sp)
+	lw $s3, 4($sp)
+	addiu $sp, $sp, 8
+	addi $s2, $v0, 0
+	li $a0, putstr
+	move $v0, 4
+	label
+	move $v0, 1
+	addi $a0, $s2, 0
+	label
+	li $a0, putstr
+	move $v0, 4
+	label
+	addiu $a3, $sp, 12
+	addi $s1, $a3, 0
+	li $v1, g_arr
+	addi $s0, $v1, 0
+	addiu $sp, $sp, -8
+	sw $s1, 0($sp)
+	sw $s0, 4($sp)
+	addiu $sp, $sp, -12
+	sw $s1, 8($sp)
+	sw $s0, 4($sp)
+	move $v1, 5
+	sw $v1, 0($sp)
+	jal copyEven
+	addiu $sp, $sp, 12
+	lw $s1, 0($sp)
+	lw $s0, 4($sp)
+	addiu $sp, $sp, 8
+	addi $t7, $v0, 0
+	addiu $sp, $sp, -4
+	sw $t7, 0($sp)
+	addiu $sp, $sp, -4
+	sw $t7, 0($sp)
+	jal map
+	addiu $sp, $sp, 4
+	lw $t7, 0($sp)
+	addiu $sp, $sp, 4
+	addi $t6, $v0, 0
+	move $v0, 1
+	addi $a0, $t6, 0
+	label
+	li $a0, putstr
+	move $v0, 4
+	label
+	move $v1, 0
+	sw $v1, 36($sp)
+	move $t5, 0
+	beq $t5, $zero, label2
+	j label1
 
-	$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 2
-	$zero not $ra 24
-	$zero not $ra 25
+label1:
+	lw $t4, 36($sp)
+	addi $t3, $t4, 1
+	sw $t3, 36($sp)
+	j label2
 
-	$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 2
-	$zero not $ra 24
-	$zero not $ra 31
-	$zero not $ra 23
-	$zero not $ra 31
-	$zero not $ra 23
-	$zero not $ra 19
-	$zero not $ra 10
-	$zero not $ra 25
+label2:
+	lw $t2, 36($sp)
+	addi $t1, $t2, 1
+	sw $t1, 36($sp)
+	li $v1, G_CON1
+	lw $t0, 0($v1)
+	li $v1, G_CON2
+	lw $gp, 0($v1)
+	sne $at, $t0, $gp
+	beq $at, $zero, label4
+	j label3
 
-	$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 2
-	$zero not $ra 24
-	$zero not $ra 25
+label3:
+	lw $k0, 36($sp)
+	addi $fp, $k0, 1
+	sw $fp, 36($sp)
+	j label5
 
-	$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 2
-	$zero not $ra 24
-	$zero not $ra 25
+label4:
+	lw $a2, 36($sp)
+	addi $a1, $a2, 100
+	sw $a1, 36($sp)
+	j label5
 
-	$zero not $ra 35
-	$zero not $ra 32
-	$zero not $ra 24
-	$zero not $ra 32
-	$zero not $ra 24
-	$zero not $ra 32
-	$zero not $ra 24
-	$zero not $ra 23
-	$zero not $ra 23
-	$zero not $ra 21
-	$zero not $ra 10
-	$zero not $ra 25
+label5:
+	move $v1, 5
+	sw $v1, 0($sp)
+	move $v1, 3
+	sw $v1, 4($sp)
+	move $v1, 1
+	sw $v1, 8($sp)
+	lw $t9, 0($sp)
+	lw $t8, 4($sp)
+	sgt $s7, $t9, $t8
+	beq $s7, $zero, label8
+	j label6
 
-	$zero not $ra 35
-	$zero not $ra 3
-	$zero not $ra 3
-	$zero not $ra 32
-	$zero not $ra 24
-	$zero not $ra 26
-	$zero not $ra 3
-	$zero not $ra 3
-	$zero not $ra 2
-	$zero not $ra 19
-	$zero not $ra 10
-	$zero not $ra 25
+label8:
+	addiu $sp, $sp, -4
+	move $v1, 0
+	sw $v1, 0($sp)
+	jal map
+	addiu $sp, $sp, 4
+	addi $s6, $v0, 0
+	sne $s5, $s6, 0
+	beq $s5, $zero, label7
+	j label6
 
-	$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 2
-	$zero not $ra 24
-	$zero not $ra 25
+label6:
+	lw $s4, 36($sp)
+	addi $s3, $s4, 10
+	sw $s3, 36($sp)
+	j label7
 
-	$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 23
-	$zero not $ra 16
-	$zero not $ra 10
-	$zero not $ra 25
+label7:
+	lw $s2, 0($sp)
+	lw $a3, 8($sp)
+	slt $s1, $s2, $a3
+	beq $s1, $zero, label10
+	j label12
 
-	$zero not $ra 35
-	$zero not $ra 3
-	$zero not $ra 3
-	$zero not $ra 32
-	$zero not $ra 24
-	$zero not $ra 26
-	$zero not $ra 3
-	$zero not $ra 3
-	$zero not $ra 2
-	$zero not $ra 20
-	$zero not $ra 10
-	$zero not $ra 25
+label12:
+	addiu $sp, $sp, -4
+	move $v1, 1
+	sw $v1, 0($sp)
+	jal map
+	addiu $sp, $sp, 4
+	addi $s0, $v0, 0
+	sle $t7, $s0, 0
+	beq $t7, $zero, label10
+	j label11
 
-	$zero not $ra 35
-	$zero not $ra 32
-	$zero not $ra 10
-	$zero not $ra 25
+label11:
+	move $t6, 1
+	beq $t6, $zero, label10
+	j label9
 
-	$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 2
-	$zero not $ra 24
-	$zero not $ra 25
+label9:
+	lw $t5, 36($sp)
+	addi $t4, $t5, 10
+	sw $t4, 36($sp)
+	j label10
 
-	$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 18
-	$zero not $ra 2
-	$zero not $ra 18
-	$zero not $ra 2
-	$zero not $ra 19
-	$zero not $ra 10
-	$zero not $ra 25
+label10:
+	lw $t3, 4($sp)
+	seq $t2, $t3, 0
+	addi $t1, $t2, -1
+	seq $t0, $t1, 0
+	addi $gp, $t0, -1
+	sne $at, $gp, 0
+	beq $at, $zero, label15
+	j label16
 
-	$zero not $ra 35
-	$zero not $ra 3
-	$zero not $ra 3
-	$zero not $ra 32
-	$zero not $ra 24
-	$zero not $ra 26
-	$zero not $ra 3
-	$zero not $ra 3
-	$zero not $ra 2
-	$zero not $ra 19
-	$zero not $ra 10
-	$zero not $ra 25
+label16:
+	addiu $sp, $sp, -4
+	move $v1, 2
+	sw $v1, 0($sp)
+	jal map
+	addiu $sp, $sp, 4
+	addi $k0, $v0, 0
+	sne $fp, $k0, 0
+	beq $fp, $zero, label15
+	j label13
 
-	$zero not $ra 35
-	$zero not $ra 32
-	$zero not $ra 10
-	$zero not $ra 25
+label15:
+	move $a2, 1
+	beq $a2, $zero, label14
+	j label13
 
-	$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 2
-	$zero not $ra 24
-	$zero not $ra 25
+label13:
+	lw $a1, 36($sp)
+	addi $t9, $a1, 10
+	sw $t9, 36($sp)
+	j label14
 
-	$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 3
-	$zero not $ra 24
-	$zero not $ra 3
-	$zero not $ra 24
-	$zero not $ra 26
-	$zero not $ra 3
-	$zero not $ra 23
-	$zero not $ra 3
-	$zero not $ra 2
-	$zero not $ra 32
-	$zero not $ra 2
-	$zero not $ra 34
-	$zero not $ra 31
-	$zero not $ra 32
-	$zero not $ra 34
-	$zero not $ra 32
-	$zero not $ra 24
-	$zero not $ra 32
-	$zero not $ra 24
-	$zero not $ra 25
+label14:
+	lw $t8, 36($sp)
+	addiu $sp, $sp, -4
+	sw $t8, 0($sp)
+	addiu $sp, $sp, -4
+	sw $t8, 0($sp)
+	jal map
+	addiu $sp, $sp, 4
+	lw $t8, 0($sp)
+	addiu $sp, $sp, 4
+	addi $s7, $v0, 0
+	move $v0, 1
+	addi $a0, $s7, 0
+	label
+	li $a0, putstr
+	move $v0, 4
+	label
+	move $v1, 0
+	sw $v1, 40($sp)
+	move $v1, 1
+	sw $v1, 44($sp)
+	j label17
 
-	$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 17
-	$zero not $ra 10
-	$zero not $ra 25
+label17:
+	lw $s6, 40($sp)
+	slti $s5, $s6, 2
+	beq $s5, $zero, label19
+	j label18
 
-	$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 2
-	$zero not $ra 24
-	$zero not $ra 23
-	$zero not $ra 2
-	$zero not $ra 24
-	$zero not $ra 25
+label18:
+	lw $s4, 36($sp)
+	addi $s3, $s4, 1
+	sw $s3, 36($sp)
+	lw $s2, 40($sp)
+	addi $a3, $s2, 2
+	sw $a3, 40($sp)
+	j label17
 
-	$zero not $ra 35
-	$zero not $ra 32
-	$zero not $ra 24
-	$zero not $ra 32
-	$zero not $ra 24
-	$zero not $ra 25
+label19:
+	move $v1, 0
+	sw $v1, 40($sp)
+	move $v1, 1
+	sw $v1, 44($sp)
+	j label21
 
-	$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 22
-	$zero not $ra 10
-	$zero not $ra 25
+label21:
+	lw $s1, 40($sp)
+	sge $s0, $s1, 5
+	beq $s0, $zero, label24
+	j label23
 
-	$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 18
-	$zero not $ra 10
-	$zero not $ra 25
+label24:
+	lw $t7, 40($sp)
+	seq $t6, $t7, 2
+	beq $t6, $zero, label29
+	j label28
 
-	$zero not $ra 35
-	$zero not $ra 25
+label28:
+	j label30
 
-	$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 2
-	$zero not $ra 24
-	$zero not $ra 25
+label29:
+	lw $t5, 36($sp)
+	addi $t4, $t5, 2
+	sw $t4, 36($sp)
+	j label32
 
-	$zero not $ra 35
-	$zero not $ra 25
+label32:
+	j label27
 
-	$zero not $ra 35
-	$zero not $ra 25
+label27:
+	j label30
 
-	$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 2
-	$zero not $ra 24
-	$zero not $ra 25
+label30:
+	lw $t3, 40($sp)
+	addi $t2, $t3, 1
+	sw $t2, 40($sp)
+	j label21
 
-	$zero not $ra 35
-	$zero not $ra 32
-	$zero not $ra 24
-	$zero not $ra 25
+label23:
+	move $v1, 0
+	sw $v1, 40($sp)
+	j label33
 
-	$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 17
-	$zero not $ra 10
-	$zero not $ra 25
+label33:
+	lw $t1, 40($sp)
+	slti $t0, $t1, 3
+	beq $t0, $zero, label35
+	j label34
 
-	$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 2
-	$zero not $ra 24
-	$zero not $ra 23
-	$zero not $ra 2
-	$zero not $ra 24
-	$zero not $ra 25
+label34:
+	lw $gp, 40($sp)
+	addi $at, $gp, 1
+	sw $at, 40($sp)
+	lw $k0, 36($sp)
+	addi $fp, $k0, 1
+	sw $fp, 36($sp)
+	j label33
 
-	$zero not $ra 35
-	$zero not $ra 32
-	$zero not $ra 24
-	$zero not $ra 25
+label35:
+	move $v1, 0
+	sw $v1, 40($sp)
+	j label37
 
-	$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 22
-	$zero not $ra 10
-	$zero not $ra 25
+label37:
+	lw $a2, 40($sp)
+	sge $a1, $a2, 2
+	beq $a1, $zero, label40
+	j label39
 
-	$zero not $ra 35
-	$zero not $ra 23
-	$zero not $ra 2
-	$zero not $ra 24
-	$zero not $ra 23
-	$zero not $ra 24
-	$zero not $ra 2
-	$zero not $ra 24
-	$zero not $ra 25
+label40:
+	lw $t9, 36($sp)
+	addi $t8, $t9, 1
+	sw $t8, 36($sp)
+	lw $s7, 40($sp)
+	sw $s6, 48($sp)
+	addi $s6, $s7, 1
+	sw $s6, 40($sp)
+	j label37
 
-	$zero not $ra 35
-	$zero not $ra 25
+label39:
+	j label44
 
-	$zero not $ra 35
-	$zero not $ra 24
-	$zero not $ra 23
-	$zero not $ra 24
-	$zero not $ra 20
-	$zero not $ra 10
-	$zero not $ra 25
+label44:
+	sw $s5, 52($sp)
+	lw $s5, 40($sp)
+	sw $s4, 56($sp)
+	sle $s4, $s5, 1
+	beq $s4, $zero, label46
+	j label45
 
-	$zero not $ra 35
-	$zero not $ra 24
-	$zero not $ra 23
-	$zero not $ra 24
-	$zero not $ra 2
-	$zero not $ra 24
-	$zero not $ra 25
+label45:
+	sw $s3, 60($sp)
+	lw $s3, 36($sp)
+	sw $s2, 64($sp)
+	addi $s2, $s3, 1
+	sw $s2, 36($sp)
+	j label44
 
-	$zero not $ra 35
-	$zero not $ra 25
+label46:
+	j label48
 
-	$zero not $ra 35
-	$zero not $ra 24
-	$zero not $ra 23
-	$zero not $ra 24
-	$zero not $ra 22
-	$zero not $ra 10
-	$zero not $ra 25
+label48:
+	sw $a3, 68($sp)
+	lw $a3, 40($sp)
+	sw $s1, 72($sp)
+	sge $s1, $a3, 5
+	beq $s1, $zero, label51
+	j label50
 
-	$zero not $ra 35
-	$zero not $ra 24
-	$zero not $ra 23
-	$zero not $ra 24
-	$zero not $ra 2
-	$zero not $ra 24
-	$zero not $ra 24
-	$zero not $ra 23
-	$zero not $ra 24
-	$zero not $ra 2
-	$zero not $ra 24
-	$zero not $ra 25
+label51:
+	sw $s0, 76($sp)
+	lw $s0, 36($sp)
+	sw $t7, 80($sp)
+	addi $t7, $s0, 1
+	sw $t7, 36($sp)
+	sw $t6, 84($sp)
+	lw $t6, 40($sp)
+	sw $t5, 88($sp)
+	addi $t5, $t6, 1
+	sw $t5, 40($sp)
+	j label48
 
-	$zero not $ra 35
-	$zero not $ra 32
-	$zero not $ra 24
-	$zero not $ra 25
+label50:
+	move $v1, 0
+	sw $v1, 40($sp)
+	j label55
 
-	$zero not $ra 35
-	$zero not $ra 24
-	$zero not $ra 23
-	$zero not $ra 24
-	$zero not $ra 2
-	$zero not $ra 24
-	$zero not $ra 24
-	$zero not $ra 23
-	$zero not $ra 24
-	$zero not $ra 21
-	$zero not $ra 10
-	$zero not $ra 25
+label55:
+	sw $t4, 92($sp)
+	lw $t4, 36($sp)
+	sw $t3, 96($sp)
+	addi $t3, $t4, 1
+	sw $t3, 36($sp)
+	sw $t2, 100($sp)
+	lw $t2, 40($sp)
+	sw $t1, 104($sp)
+	sgt $t1, $t2, 10
+	beq $t1, $zero, label58
+	j label57
 
-	$zero not $ra 35
-	$zero not $ra 24
-	$zero not $ra 23
-	$zero not $ra 24
-	$zero not $ra 2
-	$zero not $ra 24
-	$zero not $ra 25
+label58:
+	sw $t0, 108($sp)
+	lw $t0, 40($sp)
+	sw $gp, 112($sp)
+	addi $gp, $t0, 1
+	sw $gp, 40($sp)
+	j label55
 
-	$zero not $ra 35
-	$zero not $ra 24
-	$zero not $ra 23
-	$zero not $ra 3
-	$zero not $ra 24
-	$zero not $ra 24
-	$zero not $ra 24
-	$zero not $ra 24
-	$zero not $ra 24
-	$zero not $ra 24
-	$zero not $ra 24
-	$zero not $ra 24
-	$zero not $ra 24
-	$zero not $ra 24
-	$zero not $ra 24
-	$zero not $ra 24
-	$zero not $ra 24
-	$zero not $ra 24
-	$zero not $ra 24
-	$zero not $ra 24
-	$zero not $ra 24
-	$zero not $ra 24
-	$zero not $ra 24
-	$zero not $ra 24
-	$zero not $ra 24
-	$zero not $ra 24
-	$zero not $ra 24
-	$zero not $ra 24
-	$zero not $ra 24
-	$zero not $ra 3
-	$zero not $ra 24
-	$zero not $ra 26
-	$zero not $ra 3
-	$zero not $ra 23
-	$zero not $ra 23
-	$zero not $ra 23
-	$zero not $ra 23
-	$zero not $ra 23
-	$zero not $ra 23
-	$zero not $ra 23
-	$zero not $ra 23
-	$zero not $ra 23
-	$zero not $ra 23
-	$zero not $ra 23
-	$zero not $ra 23
-	$zero not $ra 23
-	$zero not $ra 23
-	$zero not $ra 23
-	$zero not $ra 23
-	$zero not $ra 23
-	$zero not $ra 23
-	$zero not $ra 23
-	$zero not $ra 23
-	$zero not $ra 23
-	$zero not $ra 23
-	$zero not $ra 23
-	$zero not $ra 23
-	$zero not $ra 23
-	$zero not $ra 3
-	$zero not $ra 2
-	$zero not $ra 32
-	$zero not $ra 2
-	$zero not $ra 34
-	$zero not $ra 31
-	$zero not $ra 32
-	$zero not $ra 34
-	$zero not $ra 31
-	$zero not $ra 23
-	$zero not $ra 32
-	$zero not $ra 2
-	$zero not $ra 34
-	$zero not $ra 31
-	$zero not $ra 32
-	$zero not $ra 34
-	$zero not $ra 31
-	$zero not $ra 32
-	$zero not $ra 34
-	$zero not $ra 32
-	$zero not $ra 25
+label57:
+	sw $at, 116($sp)
+	lw $at, 36($sp)
+	addiu $sp, $sp, -100
+	sw $k0, 0($sp)
+	sw $fp, 4($sp)
+	sw $a2, 8($sp)
+	sw $a1, 12($sp)
+	sw $t9, 16($sp)
+	sw $t8, 20($sp)
+	sw $s7, 24($sp)
+	sw $s6, 28($sp)
+	sw $s5, 32($sp)
+	sw $s4, 36($sp)
+	sw $s3, 40($sp)
+	sw $s2, 44($sp)
+	sw $a3, 48($sp)
+	sw $s1, 52($sp)
+	sw $s0, 56($sp)
+	sw $t7, 60($sp)
+	sw $t6, 64($sp)
+	sw $t5, 68($sp)
+	sw $t4, 72($sp)
+	sw $t3, 76($sp)
+	sw $t2, 80($sp)
+	sw $t1, 84($sp)
+	sw $t0, 88($sp)
+	sw $gp, 92($sp)
+	sw $at, 96($sp)
+	addiu $sp, $sp, -4
+	sw $at, 0($sp)
+	jal map
+	addiu $sp, $sp, 4
+	lw $k0, 0($sp)
+	lw $fp, 4($sp)
+	lw $a2, 8($sp)
+	lw $a1, 12($sp)
+	lw $t9, 16($sp)
+	lw $t8, 20($sp)
+	lw $s7, 24($sp)
+	lw $s6, 28($sp)
+	lw $s5, 32($sp)
+	lw $s4, 36($sp)
+	lw $s3, 40($sp)
+	lw $s2, 44($sp)
+	lw $a3, 48($sp)
+	lw $s1, 52($sp)
+	lw $s0, 56($sp)
+	lw $t7, 60($sp)
+	lw $t6, 64($sp)
+	lw $t5, 68($sp)
+	lw $t4, 72($sp)
+	lw $t3, 76($sp)
+	lw $t2, 80($sp)
+	lw $t1, 84($sp)
+	lw $t0, 88($sp)
+	lw $gp, 92($sp)
+	lw $at, 96($sp)
+	addiu $sp, $sp, 100
+	addi $at, $v0, 0
+	move $v0, 1
+	addi $a0, $at, 0
+	label
+	li $a0, putstr
+	move $v0, 4
+	label
+	li $v1, g_default
+	lw $at, 0($v1)
+	move $v0, 1
+	addi $a0, $at, 0
+	label
+	li $a0, putstr
+	move $v0, 4
+	label
+	li $a0, putstr
+	move $v0, 4
+	label
+	move $v0, 0
+	j main_tail
 
-$zero not $ra 35
-	$zero not $ra 32
-	$zero not $ra 34
+main_tail:
+	move $v0, 10
+	label
+#######main END#######
+
+
 

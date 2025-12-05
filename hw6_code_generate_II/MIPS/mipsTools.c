@@ -123,13 +123,13 @@ void initialText() {
         func->basicBlocksSize = 0;
         func->basicBlocks = malloc((midEndModule->midEndFunctions[i]->mergedBasicBlocksSize + 4) * sizeof(MIPSBasicBlock*));    // 实际上+2好像就够
         func->virtRegsSize = module->functions[midEndModule->midEndFunctions[i]->llvmFuncIdx]->functionAramIdx;
-        func->virtRegs = malloc((func->virtRegsSize + 8) * sizeof(VirtReg*));
+        func->virtRegs = calloc(func->virtRegsSize + 8, sizeof(VirtReg*));
         func->spillOffset = 0;  // 默认偏移为0
         func->frameSize = func->virtRegsSize * 4 + 1 * 4 + 8 * 4;    // 栈帧大小: 虚拟寄存器 + $ra + 8 个冗余
 
         // 函数序言和函数尾声
-        func->funcHead = malloc(8 * sizeof(MIPSInstruction*));
-        func->funcTail = malloc(8 * sizeof(MIPSInstruction*));
+        func->funcHead = calloc(8, sizeof(MIPSInstruction*));
+        func->funcTail = calloc(8, sizeof(MIPSInstruction*));
         
         mipsMoudle->Text->mipsFuncs[i] = func;
 

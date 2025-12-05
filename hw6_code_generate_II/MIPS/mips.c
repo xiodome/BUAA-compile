@@ -58,10 +58,12 @@ void fprintfMIPS() {
     // Text 段
     fprintf(MIPS, "\n\n.text\n");
     for (int i = 0; i < mipsMoudle->Text->mipsFuncsSize; i++) {
+        fprintf(MIPS, "#######%s BEGIN#######\n", mipsMoudle->Text->mipsFuncs[i]->funcName);
         fprintf(MIPS, "%s:\n", mipsMoudle->Text->mipsFuncs[i]->funcName);
         fprintfMipsFunc(i);
         //fprintfRegVirt(i);
-        fprintf(MIPS, "\n");
+        fprintf(MIPS, "#######%s END#######\n", mipsMoudle->Text->mipsFuncs[i]->funcName);
+        fprintf(MIPS, "\n\n\n");
     }
     
 }
@@ -71,7 +73,6 @@ void fprintfMipsFunc(int funcIdx) {
     MIPSFunc* func = mipsMoudle->Text->mipsFuncs[funcIdx];
     char* temp;
 
-    fprintf(MIPS, "%s\n", func->funcName);
 
     // 函数序言
     fprintf(MIPS, "\t%s\n", temp = MIPSInstructionToString(func->funcHead[0])); free(temp);
@@ -80,8 +81,8 @@ void fprintfMipsFunc(int funcIdx) {
     // 函数主体
     for (int i = 0; i < func->basicBlocksSize; i++) {
         for (int j = 0; j < func->basicBlocks[i]->instructionsSize; j++) {
-            if (i) fprintf(MIPS, "\t"); // 第一条是标签
             MIPSInstruction* ins = func->basicBlocks[i]->instructions[j];
+            if (ins->opCode != MIPS__LABEL) fprintf(MIPS, "\t"); // 标签不用缩进
             fprintf(MIPS, "%s\n", temp = MIPSInstructionToString(ins));
             free(temp);
         }
@@ -132,35 +133,38 @@ void freeMIPS() {
     free(mipsMoudle->RoData);
     
     // Text段
+    
     for(int i = 0; i < mipsMoudle->Text->mipsFuncsSize; i++) {
+        //printf("%d\n", i);
         MIPSFunc* func = mipsMoudle->Text->mipsFuncs[i];
         // 函数基本块
         for (int j = 0; j < func->basicBlocksSize; j++) {
             for (int k = 0; k < func->basicBlocks[j]->instructionsSize; k++) {
-                free(func->basicBlocks[j]->instructions[k]->label);
                 free(func->basicBlocks[j]->instructions[k]);
             }
-            func->basicBlocks[j]->midEndBlock = NULL;
             free(func->basicBlocks[j]->instructions);
             free(func->basicBlocks[j]);
         }
         free(func->basicBlocks);
         // 函数虚拟寄存器表
-        for (int i = 0; i < func->virtRegsSize + 8; i++)
-            free(func->virtRegs[i]);
+        for (int j = 0; j < func->virtRegsSize + 8; j++)
+            { if (func->virtRegs[j] != NULL) free(func->virtRegs[j]); }
         free(func->virtRegs);
         // 函数序言和函数尾声
-        free(func->funcHead[0]->label); free(func->funcHead[0]);
-        free(func->funcHead[1]->label); free(func->funcHead[1]);
-        free(func->funcTail[0]->label); free(func->funcTail[0]);
-        free(func->funcTail[1]->label); free(func->funcTail[1]);
-        free(func->funcTail[2]->label); free(func->funcTail[2]);
-        
+        for (int j = 0; j < 8; j++) {
+            if (func->funcHead[j] != NULL) free(func->funcHead[j]);
+            if (func->funcTail[j] != NULL) free(func->funcTail[j]);
+        }
+        free(func->funcHead);
+        free(func->funcTail);
+
         free(func);
     }
+    free(mipsMoudle->Text->mipsFuncs);
+        
     // Text段物理寄存器表
     for (int i = $zero; i <= $ra; i++)
-        free(mipsMoudle->Text->physRegs[i]);
+        free(mipsMoudle->Text->physRegs[i]);   
     free(mipsMoudle->Text);
 
     free(mipsMoudle);
