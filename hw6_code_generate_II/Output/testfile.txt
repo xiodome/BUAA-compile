@@ -1,39 +1,8 @@
-int dot1(int n, int wa, int wb, int wc, int a, int b, int c){
-    printf("dot1\n");
-    int s = 0; int i;
-    printf("1 a=%d b=%d c=%d\n", a, b, c);
-    s = s + a*wa + b*wb + c*wc;
-    return s;
+int f(int f) {
+    return f;
 }
-int dot2(int n, int wa, int wb, int wc, int a[], int b[], int c[]){
-    printf("dot2\n");
-    int s = 0; int i;
-    for(i=0; i<3; i=i+1){
-        printf("for2start\n");
-        printf("2 a[%d]=%d b[%d]=%d c[%d]=%d\n", i, a[i], i, b[i], i, c[i]);
-        printf("for2end\n");
-    }
-    for(i=0; i<n; i=i+1){
-        s = s + a[i]*wa + b[i]*wb + c[i]*wc;
-    }
-    return s;
-}
-int dot3(int a[], int b[], int c[], int n, int wa, int wb, int wc){
-    int s = 0; int i;
-    for(i=0; i<3; i=i+1){
-        printf("3 a[%d]=%d b[%d]=%d c[%d]=%d\n", i, a[i], i, b[i], i, c[i]);
-    }
-    for(i=0; i<n; i=i+1){
-        s = s + a[i]*wa + b[i]*wb + c[i]*wc;
-    }
-    return s;
-}
-int main(){
-    int a[3]={1,2,3}; int b[3]={4,5,6}; int c[3]={7,8,9};
-    printf("%d", dot1(3,1,0,2, 2,4,7));
-    printf("HERE1\n");
-    printf("%d", dot2(3,1,0,2, a,b,c));
-    printf("HERE2\n");
-    printf("%d", dot3(a,b,c,3,1,0,2));
+
+int main() {
+    printf("%d\n", f(1));
     return 0;
 }

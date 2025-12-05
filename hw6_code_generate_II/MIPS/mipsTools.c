@@ -195,8 +195,7 @@ void initialAramsOffset(int funcIdx) {  // 初始化参数的偏移(是从调用
     MIPSFunc* mipsFunc = mipsMoudle->Text->mipsFuncs[funcIdx];
     for (int i = 0; i < mipsFunc->funcAramsSize; i++) {
         mipsFunc->virtRegs[i]->offset = mipsFunc->frameSize + 4 * (mipsFunc->funcAramsSize - 1 - i);
-        if (module->functions[funcIdx]->functionArams[i] == LLVM__I32_PTR) // 数组参数传过来的是地址、不能改
-            mipsFunc->virtRegs[i]->isConst = 1;
+        mipsFunc->virtRegs[i]->isConst = 1; //数组参数不能改
     }
 }
 

@@ -26,7 +26,7 @@ char* MIPSVarToString(MIPSVar* var) {
 
     if (isAllSame && var->varSize > 2) {    // 全部值都相同
         free(temp);
-        temp = malloc(164 * sizeof(char));
+        temp = malloc(tempSize * sizeof(char));
         sprintf(temp, "%s: .word %d:%d", var->varName, var->value[0], var->varSize);
     }
     

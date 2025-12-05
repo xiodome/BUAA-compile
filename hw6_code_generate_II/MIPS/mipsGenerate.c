@@ -115,13 +115,13 @@ void calculateInsToMipsIns(Instruction* ins) {  // 运算指令转换
 
     if (opCode == LLVM__ADD || opCode == LLVM__SUB) {
         if (rt != -1) {
-            if (opCode == LLVM__ADD) mipsIns = newMipsInstruction(MIPS__ADD, rs, rt, rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
-            else mipsIns = newMipsInstruction(MIPS__SUB, rs, rt, rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
+            if (opCode == LLVM__ADD) mipsIns = newMipsInstruction(MIPS__ADDU, rs, rt, rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
+            else mipsIns = newMipsInstruction(MIPS__SUBU, rs, rt, rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
         } else {    // imm
             if (opCode == LLVM__SUB) { // 减法要判断常数在哪边 (没有subi，用addi)
                 if (pos == 0) { // 左边要倒置操作数
                     MIPSInstruction* subIns 
-                        = newMipsInstruction(MIPS__SUB, $zero, rs, $v1, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
+                        = newMipsInstruction(MIPS__SUBU, $zero, rs, $v1, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
                     addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], subIns);
                     rs = $v1;     
                 } else imm = -imm;  // 在右边直接倒置立即数即可
@@ -130,7 +130,7 @@ void calculateInsToMipsIns(Instruction* ins) {  // 运算指令转换
                 MIPSInstruction* liIns 
                     = newMipsInstruction(MIPS__LI, $v1, MIPSINS_NO_rt, MIPSINS_NO_rd, imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
                 addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], liIns);
-                mipsIns = newMipsInstruction(MIPS__ADD, rs, $v1, rd, imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
+                mipsIns = newMipsInstruction(MIPS__ADDU, rs, $v1, rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
 
             } else mipsIns = newMipsInstruction(MIPS__ADDI, rs, MIPSINS_NO_rt, rd, imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
         }
@@ -489,7 +489,7 @@ void getElementptrInsToMipsIns(Instruction* ins) {
         MIPSInstruction* mipsIns;
         if (vregNum4 == -1) // 索引是常数
             mipsIns = newMipsInstruction(MIPS__ADDI, rs, MIPSINS_NO_rt, rd, imm * 4, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
-        else mipsIns = newMipsInstruction(MIPS__ADD, rs, rt, rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
+        else mipsIns = newMipsInstruction(MIPS__ADDU, rs, rt, rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
         addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], mipsIns);
 
         flushWastedReg(vregNum1);
@@ -514,9 +514,9 @@ void getElementptrInsToMipsIns(Instruction* ins) {
                 // 用 li + add 代替 addi
                 MIPSInstruction* liIns = newMipsInstruction(MIPS__LI, $k1, MIPSINS_NO_rt, MIPSINS_NO_rd, imm * 4, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
                 addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], liIns);
-                mipsIns = newMipsInstruction(MIPS__ADD, rs, $k1, rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
+                mipsIns = newMipsInstruction(MIPS__ADDU, rs, $k1, rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
             } else mipsIns = newMipsInstruction(MIPS__ADDI, rs, MIPSINS_NO_rt, rd, imm * 4, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
-        } else mipsIns = newMipsInstruction(MIPS__ADD, rs, $v1, rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
+        } else mipsIns = newMipsInstruction(MIPS__ADDU, rs, $v1, rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
         
         addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], mipsIns);
 
@@ -569,7 +569,7 @@ void retInsToMipsIns(Instruction* ins) {
         else { 
             int rs = getPhysRegNum(ins->value_Index[0], 1);
             vRegNum = ins->value_Index[0];
-            mipsIns = newMipsInstruction(MIPS__ADD, rs, $zero, $v0, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL); }
+            mipsIns = newMipsInstruction(MIPS__ADDU, rs, $zero, $v0, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL); }
 
         addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], mipsIns); 
         if (vRegNum != -1) flushWastedReg(vRegNum);
@@ -590,7 +590,7 @@ void zextInsToMipsIns(Instruction* ins) {  // 实际上就是一个赋值
 
     MIPSInstruction* mipsIns;
     if (rs == -1) mipsIns = newMipsInstruction(MIPS__ADDI, $zero, MIPSINS_NO_rt, rd, imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
-    else mipsIns = newMipsInstruction(MIPS__ADD, rs, $zero, rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
+    else mipsIns = newMipsInstruction(MIPS__ADDU, rs, $zero, rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
     addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], mipsIns);
 
     flushWastedReg(vRegNum1);
