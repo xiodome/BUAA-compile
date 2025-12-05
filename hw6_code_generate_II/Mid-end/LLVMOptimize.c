@@ -161,10 +161,9 @@ MidEndBasicBlock** getMergedBasicBlocks(MidEndBasicBlock** divisedBasicBlocks, i
                     divisedBasicBlocks[i]->instructionsCapacity = divisedBasicBlocks[lastBlockIdx]->instructionsCapacity;
                     divisedBasicBlocks[i]->labelNum = divisedBasicBlocks[lastBlockIdx]->labelNum;
                     
-                    // 合并前后是否在循环的状态不会改变、不可能出现一个在循环内一个在循环外的情况
-                    if (divisedBasicBlocks[i]->isInLoop + divisedBasicBlocks[lastBlockIdx]->isInLoop == 1)
-                        {printf("-----------------how you can merge?\n");
-                        printf("%s\n", instructionToString(divisedBasicBlocks[i]->instructions[1]));}
+                    // 若有任意块合并前为循环内，合并后的块也为循环内
+                    divisedBasicBlocks[i]->isInLoop 
+                        = (divisedBasicBlocks[i]->isInLoop || divisedBasicBlocks[lastBlockIdx]->isInLoop);
 
                     merged[lastBlockIdx] = 1;
                     changed = 1;

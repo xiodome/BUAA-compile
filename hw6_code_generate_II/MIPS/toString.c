@@ -62,7 +62,7 @@ static char opCode_map[48][12] = { // 指令
     // 跳转
     "j", "jal", "jr",
     // 位运算
-    "sll", "srl"
+    "sll", "srl",
     // 逻辑运算
     "ori",
     // 其他

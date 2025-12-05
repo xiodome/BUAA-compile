@@ -204,9 +204,8 @@ MIPSInstruction* newMipsInstruction(int opCode, int rs, int rt, int rd, int imm,
     ins->imm = imm;
     ins->offset = offset;
     ins->s = s;
-    if (label != NULL) {
-        ins->label = malloc(strlen(label) * sizeof(char));
-        strcpy(ins->label, label); }
+    if (label != NULL) strcpy(ins->label, label);
+    else ins->label[0] = '\0';  // 要设为空
     return ins;
 }
 

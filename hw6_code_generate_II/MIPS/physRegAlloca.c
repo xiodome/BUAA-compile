@@ -4,9 +4,9 @@
 
 #include"../global.h"
 
-/* 可用于分配的寄存器：25个
- * $at $t0~$t9 $s0~$s7 $a1~$a3 $k0 $fp $gp */
-const int regs[FREEREGSIZE] = {$t0,$t1,$t2,$t3,$t4,$t5,$t6,$t7,$s0,$s1,$s2,$s3,$s4,$s5,$s6,$s7,$t8,$t9,$a1,$a2,$a3,$k0,$gp,$fp,$at};
+/* 可用于分配的寄存器：24个
+ * $t0~$t9 $s0~$s7 $a1~$a3 $k0 $fp $gp */
+const int regs[FREEREGSIZE] = {$t0,$t1,$t2,$t3,$t4,$t5,$t6,$t7,$s0,$s1,$s2,$s3,$s4,$s5,$s6,$s7,$t8,$t9,$a1,$a2,$a3,$k0,$gp,$fp};
 
 PhysRegQueue* freeQueue = NULL, *busyQueue = NULL;
 

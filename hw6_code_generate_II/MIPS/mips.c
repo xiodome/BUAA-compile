@@ -44,7 +44,8 @@ void fprintfMIPS() {
     // RoData 段
     if (mipsMoudle->RoData->globalConstVarsSize || mipsMoudle->RoData->globalConstArrayVarsSize 
         || mipsMoudle->RoData->strConstsSize)
-        fprintf(MIPS, "\n\n.rodata\n");
+        { //fprintf(MIPS, "\n\n.rodata\n");
+        fprintf(MIPS, "\n#破 MARS 没有 .rodata 段\n"); }
     if (mipsMoudle->RoData->globalConstVarsSize) fprintf(MIPS, "\n\t#全局常量\n");
     for (int i = 0; i < mipsMoudle->RoData->globalConstVarsSize; i++)
         {fprintf(MIPS, "\t%s\n", temp = MIPSVarToString(mipsMoudle->RoData->globalConstVars[i])); free(temp); }
@@ -57,7 +58,8 @@ void fprintfMIPS() {
 
     // Text 段
     fprintf(MIPS, "\n\n.text\n");
-    for (int i = 0; i < mipsMoudle->Text->mipsFuncsSize; i++) {
+    fprintf(MIPS, ".globl main\n");    // 必须有这行
+    for (int i = mipsMoudle->Text->mipsFuncsSize - 1; i >= 0; i--) {    //  反过来输出，先是main  
         fprintf(MIPS, "#######%s BEGIN#######\n", mipsMoudle->Text->mipsFuncs[i]->funcName);
         fprintf(MIPS, "%s:\n", mipsMoudle->Text->mipsFuncs[i]->funcName);
         fprintfMipsFunc(i);
@@ -84,6 +86,7 @@ void fprintfMipsFunc(int funcIdx) {
             MIPSInstruction* ins = func->basicBlocks[i]->instructions[j];
             if (ins->opCode != MIPS__LABEL) fprintf(MIPS, "\t"); // 标签不用缩进
             fprintf(MIPS, "%s\n", temp = MIPSInstructionToString(ins));
+            //printf("%d %d %s\n", i, j, temp);
             free(temp);
         }
         fprintf(MIPS, "\n");

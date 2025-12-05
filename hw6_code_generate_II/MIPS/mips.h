@@ -76,7 +76,7 @@ struct MIPSInstruction {
     int imm;     // 立即数
     int offset;  // 偏移
     int s;       // sll srl指令
-    char* label; // 跳转和la指令
+    char label[192]; // 跳转和la指令
 };
 
 typedef struct MIPSBasicBlock MIPSBasicBlock;
@@ -99,7 +99,7 @@ struct VirtReg {    // 虚拟寄存器
     int isInLoop;       // 在循环中不能用完就释放(要放在栈上?)
 };
 
-#define FREEREGSIZE 25
+#define FREEREGSIZE 24
 #define PHYSREG_NO_USED -1
 typedef struct PhysReg PhysReg;
 struct PhysReg {    // 物理寄存器

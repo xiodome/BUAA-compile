@@ -87,8 +87,8 @@ void LLVMInsToMIPSIns(Instruction* ins) {
     else if (opcode == LLVM__BR) brInsToMipsIns(ins);
     else if (opcode == LLVM__RET) retInsToMipsIns(ins);
     else if (opcode == LLVM__LABEL) {
-        char* label = malloc(16 * sizeof(char));
-        sprintf(label, "label%d", ins->value_Index[0]);
+        char* label = malloc(192 * sizeof(char));
+        sprintf(label, "%s_label%d", mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->funcName, ins->value_Index[0]);
         MIPSInstruction* mipsIns = newMipsInstruction(MIPS__LABEL, MIPSINS_NO_rs, MIPSINS_NO_rt, MIPSINS_NO_rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, label);
         addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], mipsIns);
     
@@ -214,9 +214,11 @@ void callInsToMipsIns(Instruction* ins) { // %result = call [ret attrs] <type> <
 
     // 传参
     int aramsSize = ins->valuesSize - 2; // 参数全通过栈来传输
-    addiuIns = // addiu $sp, $sp, -offset
-        newMipsInstruction(MIPS__ADDIU, $sp, MIPSINS_NO_rt, $sp, -4 * aramsSize, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
-    addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], addiuIns); 
+    if (aramsSize) {    // 没有就不传
+        addiuIns = // addiu $sp, $sp, -offset
+            newMipsInstruction(MIPS__ADDIU, $sp, MIPSINS_NO_rt, $sp, -4 * aramsSize, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
+        addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], addiuIns); 
+    }
     
     for (int i = 0; i < aramsSize; i++) {
         int rt = -1, vRegNum = -1, imm = 0;
@@ -243,10 +245,11 @@ void callInsToMipsIns(Instruction* ins) { // %result = call [ret attrs] <type> <
 
 
     // 恢复参数占用的空间
-    addiuIns = // addiu $sp, $sp, offset
-        newMipsInstruction(MIPS__ADDIU, $sp, MIPSINS_NO_rt, $sp, 4 * aramsSize, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
-    addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], addiuIns);
-
+    if (aramsSize) {
+        addiuIns = // addiu $sp, $sp, offset
+            newMipsInstruction(MIPS__ADDIU, $sp, MIPSINS_NO_rt, $sp, 4 * aramsSize, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
+        addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], addiuIns);
+    }
     
     // 恢复寄存器
     for (int i = 0; i < restoreRegsSize; i++) {
@@ -310,7 +313,7 @@ void declareInsToMipsIns(Instruction* ins) {
         Instruction* lastIns = mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx]->midEndBlock->instructions[instructionIdx - 1];
         if (lastIns->opCode != LLVM__GETELEMENTPTR) printf("pustr should follow by GETELEMENTPTR\n");
 
-        char* original = valueToString(ins, 1); char* label = original + 1;  // 去掉第一个@
+        char* original = valueToString(lastIns, 1); char* label = original + 1;  // 去掉第一个@
         MIPSInstruction* laIns 
             = newMipsInstruction(MIPS__LA, $a0, MIPSINS_NO_rt, MIPSINS_NO_rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, label);
         addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], laIns);
@@ -337,15 +340,28 @@ void memInsToMipsIns(Instruction* ins) {
         int vregNum1 = ins->value_Index[0], vregNum2 = -1;
         int offset = -1;
 
-        if (ins->value_Source[1] != SOURCE_LOCAL) { // 全局变量
+        if (ins->value_Source[1] != SOURCE_LOCAL) { // 全局变量(需要通过la和lw来读值)
             char* original = valueToString(ins, 1); char* label = original + 1;  // 去掉第一个@
             MIPSInstruction* laIns 
                 = newMipsInstruction(MIPS__LA, $v1, MIPSINS_NO_rt, MIPSINS_NO_rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, label);
             addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], laIns);
-            rs = $v1; offset = 0;
-        } else {
-            rs = $sp; vregNum2 = ins->value_Index[1];
-            offset = mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->virtRegs[vregNum2]->offset;
+            rs = $v1, offset = 0;
+
+        } else {    // 局部变量、先检查是否有物理寄存器(有则不用lw，直接获取那个寄存器的值即可、否则应该在栈上)
+            vregNum2 = ins->value_Index[1];
+            VirtReg* vReg = mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->virtRegs[vregNum2];
+            if (vReg->physRegNum >= 0) { // 有物理寄存器 里面是地址值)
+                /*
+                MIPSInstruction* moveIns 
+                    = newMipsInstruction(MIPS__MOVE, rt, vReg->physRegNum, MIPSINS_NO_rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
+                addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], moveIns);
+                flushWastedReg(vregNum1); flushWastedReg(vregNum2);
+                return;
+                */
+                rs = vReg->physRegNum; offset = 0;
+            } else if (vReg->physRegNum == ON_STACK) {  // 在栈上
+                rs = $sp; offset = vReg->offset;  
+            } else printf("lw how can you be not used! vRegNum:%d\n", vregNum2);
         }
 
         MIPSInstruction* mipsIns 
@@ -356,9 +372,10 @@ void memInsToMipsIns(Instruction* ins) {
         if (vregNum2 != -1) flushWastedReg(vregNum2);    
 
     } else if (opCode == LLVM__STORE) { // sw | store <type> <value>, <type>* <ptr>
-        int rt = -1, imm = -1;
-        int vregNum1 = -1, vregNum2 = ins->value_Index[1];
-        int offset = mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->virtRegs[vregNum2]->offset;
+        int rs = -1, rt = -1, imm = -1;
+        int vregNum1 = -1, vregNum2 = -1;
+        int offset = -1;
+        // <value>
         if (ins->value_Source[0] == SOURCE_CONSTNUM) {  // 存常数
             imm = ins->value_Index[0];
             MIPSInstruction* liIns 
@@ -366,12 +383,40 @@ void memInsToMipsIns(Instruction* ins) {
             addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], liIns);
             rt = $v1;
         } else { rt = getPhysRegNum(ins->value_Index[0], 1); vregNum1 = ins->value_Index[0]; }
+
+        // <ptr>
+        if (ins->value_Source[1] != SOURCE_LOCAL) { // 全局变量或静态变量
+            char* original = valueToString(ins, 1); char* label = original + 1;  // 去掉第一个@
+            MIPSInstruction* laIns 
+                = newMipsInstruction(MIPS__LA, $k1, MIPSINS_NO_rt, MIPSINS_NO_rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, label);
+            addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], laIns);
+            rs = $k1; offset = 0;
+
+        } else { // 局部变量、先检查是否有物理寄存器(有则不用sw，直接存到那个寄存器即可、否则应该在栈上)
+            vregNum2 = ins->value_Index[1];
+            VirtReg* vReg = mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->virtRegs[vregNum2];
+
+            if (vReg->physRegNum >= 0) { // 有物理寄存器 (里面是地址)
+                /*
+                MIPSInstruction* moveIns 
+                    = newMipsInstruction(MIPS__MOVE, vReg->physRegNum, rt, MIPSINS_NO_rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
+                addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], moveIns);
+                if (vregNum1 != - 1) flushWastedReg(vregNum1); 
+                flushWastedReg(vregNum2);
+                return;
+                */
+                rs = vReg->physRegNum; offset = 0;
+            } else if (vReg->physRegNum == ON_STACK) {  // 在栈上
+                rs = $sp; offset = vReg->offset;  
+            } else printf("sw how can you be not used! vRegNum:%d\n", vregNum2);              
+        }
+
         MIPSInstruction* mipsIns 
-            = newMipsInstruction(MIPS__SW, $sp, rt, MIPSINS_NO_rd, MIPSINS_NO_imm, offset, MIPSINS_NO_s, NULL); 
+            = newMipsInstruction(MIPS__SW, rs, rt, MIPSINS_NO_rd, MIPSINS_NO_imm, offset, MIPSINS_NO_s, NULL); 
         addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], mipsIns);
 
         if (vregNum1 != -1) flushWastedReg(vregNum1);
-        flushWastedReg(vregNum2);
+        if (vregNum2 != -1) flushWastedReg(vregNum2);
 
     } else { // opCode == LLVM__ALLOCA    
         // 不用分配指令(只需要给他分配个偏移即可)
@@ -379,6 +424,7 @@ void memInsToMipsIns(Instruction* ins) {
         int offset = allocaOffset(size);
         int vRegNum = ins->value_Index[0];
         mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->virtRegs[vRegNum]->offset = offset;
+        mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->virtRegs[vRegNum]->physRegNum = ON_STACK; //显示在栈上
 
         flushWastedReg(vRegNum);    // 但是还是要减少引用次数
     }
@@ -412,6 +458,7 @@ void getElementptrInsToMipsIns(Instruction* ins) {
             MIPSInstruction* sllIns     // 通过sll指令获得偏移
                 = newMipsInstruction(MIPS__SLL, MIPSINS_NO_rs, rt, $k1, MIPSINS_NO_imm, MIPSINS_NO_offset, 2, NULL);
             addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], sllIns);
+            rt = $k1;
         }
 
         MIPSInstruction* mipsIns;
@@ -453,8 +500,8 @@ void getElementptrInsToMipsIns(Instruction* ins) {
 void brInsToMipsIns(Instruction* ins) {
     MIPSInstruction* mipsIns;
     if (ins->valuesSize == 1) { // 无条件跳转
-        char* label = malloc(16 * sizeof(char));
-        sprintf(label, "label%d", ins->value_Index[0]);
+        char* label = malloc(192 * sizeof(char));
+        sprintf(label, "%s_label%d", mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->funcName, ins->value_Index[0]);
 
         mipsIns = newMipsInstruction(MIPS__J, MIPSINS_NO_rs, MIPSINS_NO_rt, MIPSINS_NO_rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, label);
         addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], mipsIns);
@@ -466,16 +513,16 @@ void brInsToMipsIns(Instruction* ins) {
         } else {
             rs = getPhysRegNum(ins->value_Index[0], 1);  vRegNum = ins->value_Index[0];
             iftrueLabelNum = ins->value_Index[1];
-            char* iffalseLabel = malloc(16 * sizeof(char));
-            sprintf(iffalseLabel, "label%d", ins->value_Index[2]);
+            char* iffalseLabel = malloc(192 * sizeof(char));
+            sprintf(iffalseLabel, "%s_label%d", mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->funcName, ins->value_Index[2]);
 
             MIPSInstruction* beqIns = newMipsInstruction(MIPS__BEQ, rs, $zero, MIPSINS_NO_rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, iffalseLabel);
             addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], beqIns);
             flushWastedReg(vRegNum);
         }
 
-        char* iftrueLabel = malloc(16 * sizeof(char));
-        sprintf(iftrueLabel, "label%d", iftrueLabelNum);
+        char* iftrueLabel = malloc(192 * sizeof(char));
+        sprintf(iftrueLabel, "%s_label%d", mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->funcName, iftrueLabelNum);
 
         mipsIns = newMipsInstruction(MIPS__J, MIPSINS_NO_rs, MIPSINS_NO_rt, MIPSINS_NO_rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, iftrueLabel);
         addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], mipsIns); 
