@@ -1,49 +1,63 @@
 INTTK int
-<FuncType>
-IDENFR f
-LPARENT (
-INTTK int
 <BType>
-IDENFR f
-<FuncFParam>
-<FuncFParams>
-RPARENT )
-LBRACE {
-RETURNTK return
-IDENFR f
-<LVal>
+IDENFR a
+LBRACK [
+INTCON 536870912
+<Number>
 <PrimaryExp>
 <UnaryExp>
 <MulExp>
 <AddExp>
-<Exp>
+<ConstExp>
+RBRACK ]
+<VarDef>
 SEMICN ;
-<ReturnStmt>
-<Stmt>
-<BlockItem>
-RBRACE }
-<Block>
-<FuncDef>
+<VarDecl>
+<Decl>
 INTTK int
 MAINTK main
 LPARENT (
 RPARENT )
 LBRACE {
-PRINTFTK printf
-LPARENT (
-STRCON "%d\n"
-COMMA ,
-IDENFR f
-LPARENT (
-INTCON 1
+IDENFR a
+LBRACK [
+INTCON 114514
 <Number>
 <PrimaryExp>
 <UnaryExp>
 <MulExp>
 <AddExp>
 <Exp>
-<FuncRParams>
-RPARENT )
+RBRACK ]
+<LVal>
+ASSIGN =
+INTCON 114514
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+SEMICN ;
+<LValStmt>
+<Stmt>
+<BlockItem>
+PRINTFTK printf
+LPARENT (
+STRCON "it's:%d"
+COMMA ,
+IDENFR a
+LBRACK [
+INTCON 114514
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+RBRACK ]
+<LVal>
+<PrimaryExp>
 <UnaryExp>
 <MulExp>
 <AddExp>

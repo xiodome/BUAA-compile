@@ -18,7 +18,7 @@ void Symbol() {
         fprintfErrors();
         //fprintfSymbol();
     } else {
-        fprintfSymbol();
+        //fprintfSymbol();
     } 
 }
 

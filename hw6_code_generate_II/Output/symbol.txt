@@ -1,4 +1,0 @@
-1 f IntFunc
-2 f Int
-values: 0
-

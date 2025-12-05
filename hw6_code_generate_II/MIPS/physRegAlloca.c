@@ -10,19 +10,19 @@ const int regs[FREEREGSIZE] = {$t0,$t1,$t2,$t3,$t4,$t5,$t6,$t7,$s0,$s1,$s2,$s3,$
 
 PhysRegQueue* freeQueue = NULL, *busyQueue = NULL;
 
-int getPhysRegNum(int virtRegNum, int needLoad) { // 获取虚拟寄存器对应的物理寄存器
+int getPhysRegNum(int virtRegNum, int needLoad, int offset) { // 获取虚拟寄存器对应的物理寄存器
     VirtReg* virtReg = mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->virtRegs[virtRegNum];
     int physRegNum;
     if (virtReg->physRegNum >= 0) { // 已经分配过了且还在队列中(更新)
         physRegNum = virtReg->physRegNum;
         struct Link* reg = delRegFromQueue(busyQueue, physRegNum);
         addRegToHead(busyQueue, reg);
-    } else physRegNum = allocaPhysReg(virtRegNum, needLoad); // 没有或在栈上则分配
+    } else physRegNum = allocaPhysReg(virtRegNum, needLoad, offset); // 没有或在栈上则分配
     
     return physRegNum;
 }
 
-int allocaPhysReg(int virtRegNum, int needLoad) { // 空闲队列的方法(LRU)
+int allocaPhysReg(int virtRegNum, int needLoad, int offset) { // 空闲队列的方法(LRU)
     VirtReg* virtReg = mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->virtRegs[virtRegNum];
     int physRegNum;
 
@@ -49,7 +49,7 @@ int allocaPhysReg(int virtRegNum, int needLoad) { // 空闲队列的方法(LRU)
         // 生成 sw 指令: sw $physReg oldVirtReg->offset($sp)
         if (oldVirtReg->isConst !=  1) { // 只有是可变的情况才存 
             MIPSInstruction* ins = 
-                newMipsInstruction(MIPS__SW, $sp, physRegNum, MIPSINS_NO_rd, MIPSINS_NO_imm, oldVirtReg->offset, MIPSINS_NO_s, NULL);
+                newMipsInstruction(MIPS__SW, $sp, physRegNum, MIPSINS_NO_rd, MIPSINS_NO_imm, oldVirtReg->offset + offset, MIPSINS_NO_s, NULL);
             addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], ins);
         }
         virtReg->physRegNum = physRegNum;
@@ -59,7 +59,7 @@ int allocaPhysReg(int virtRegNum, int needLoad) { // 空闲队列的方法(LRU)
     if (virtReg->offset != -1 && needLoad) { // 要分配空间的寄存器若已在栈上且要load，则需要 load
         // 生成 lw 指令: lw $physReg virtReg->offset($sp)
         MIPSInstruction* ins = 
-            newMipsInstruction(MIPS__LW, $sp, physRegNum, MIPSINS_NO_rd, MIPSINS_NO_imm, virtReg->offset, MIPSINS_NO_s, NULL);
+            newMipsInstruction(MIPS__LW, $sp, physRegNum, MIPSINS_NO_rd, MIPSINS_NO_imm, virtReg->offset + offset, MIPSINS_NO_s, NULL);
         addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], ins);
     }
 

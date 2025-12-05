@@ -5,23 +5,20 @@ declare dso_local void @putch(i32) #1
 declare dso_local void @putstr(i8*) #1
 
 ; stringConsts:
-@.str.0 = internal global [2 x i8] c"\0A\00"
+@.str.0 = internal global [6 x i8] c"it's:\00"
 
-; func:f
-define dso_local i32 @f(i32 %0) #0 {
-  %2 = alloca i32
-  store i32 %0, i32* %2
-  %3 = load i32, i32* %2
-  ret i32 %3
- }
-
+; globalVars:
+@a = dso_local global [536870912 x i32] zeroinitializer
 
 ; func:main
 define dso_local i32 @main() #0 {
-  %1 = call i32 @f(i32 1)
-  call void @putint(i32 %1)
-  %2 = getelementptr inbounds [2 x i8], [2 x i8]* @.str.0, i64 0, i64 0
-  call void @putstr(i8* %2)
+  %1 = getelementptr inbounds [536870912 x i32], [536870912 x i32]* @a, i32 0, i32 114514
+  store i32 114514, i32* %1
+  %2 = getelementptr inbounds [536870912 x i32], [536870912 x i32]* @a, i32 0, i32 114514
+  %3 = load i32, i32* %2
+  %4 = getelementptr inbounds [6 x i8], [6 x i8]* @.str.0, i64 0, i64 0
+  call void @putstr(i8* %4)
+  call void @putint(i32 %3)
   ret i32 0
  }
 

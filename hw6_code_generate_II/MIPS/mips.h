@@ -263,8 +263,8 @@ int allocaOffset(int size);
 
 
 //physRegAllcoa.c
-int getPhysRegNum(int virtRegNum, int needLoad);
-int allocaPhysReg(int virtRegNum, int needLoad);
+int getPhysRegNum(int virtRegNum, int needLoad, int offset);
+int allocaPhysReg(int virtRegNum, int needLoad, int offset);
 void flushWastedReg(int virtRegNum);
 int getRestoreRegs(int* restoreRegs);
 void initialPhysRegsAndQueue();

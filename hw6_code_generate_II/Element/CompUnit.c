@@ -25,7 +25,7 @@ void dealCompUnit(Node* CompUnit) {
 int processCompUnit(Node* CompUnit) {
     int i = 0;
     while (CompUnit->children[i]->type == DeclNd) {
-        processDecl(CompUnit->children[i++]);
+        processDecl(CompUnit->children[i++]); 
     }
     while (CompUnit->children[i]->type == FuncDefNd) {
         processFuncDef(CompUnit->children[i++]);

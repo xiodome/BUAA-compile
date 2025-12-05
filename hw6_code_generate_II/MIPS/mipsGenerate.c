@@ -99,15 +99,15 @@ void LLVMInsToMIPSIns(Instruction* ins) {
 
 
 void calculateInsToMipsIns(Instruction* ins) {  // 运算指令转换
-    int rs = -1, rt = -1, rd = getPhysRegNum(ins->value_Index[0], 0); 
+    int rs = -1, rt = -1, rd = getPhysRegNum(ins->value_Index[0], 0, 0); 
     int vRegNum1 = ins->value_Index[0], vRegNum2 = -1, vRegNum3 = -1;    // 生成完指令后要清除
     int imm, pos;   // 立即数要判断是左边(0)还是右边(1)
     if (ins->value_Source[1] == SOURCE_CONSTNUM) {
-        rs = getPhysRegNum(ins->value_Index[2], 1); imm = ins->value_Index[1]; pos = 0; vRegNum3 = ins->value_Index[2]; }
+        rs = getPhysRegNum(ins->value_Index[2], 1, 0); imm = ins->value_Index[1]; pos = 0; vRegNum3 = ins->value_Index[2]; }
     else if (ins->value_Source[2] == SOURCE_CONSTNUM) {
-        rs = getPhysRegNum(ins->value_Index[1], 1); imm = ins->value_Index[2]; pos = 1; vRegNum2 = ins->value_Index[1]; }
+        rs = getPhysRegNum(ins->value_Index[1], 1, 0); imm = ins->value_Index[2]; pos = 1; vRegNum2 = ins->value_Index[1]; }
     else {
-        rs = getPhysRegNum(ins->value_Index[1], 1); rt = getPhysRegNum(ins->value_Index[2], 1); 
+        rs = getPhysRegNum(ins->value_Index[1], 1, 0); rt = getPhysRegNum(ins->value_Index[2], 1, 0); 
         vRegNum2 = ins->value_Index[1]; vRegNum3 = ins->value_Index[2]; }
 
     MIPSInstruction* mipsIns;
@@ -162,7 +162,7 @@ void calculateInsToMipsIns(Instruction* ins) {  // 运算指令转换
 
 
 void icmpInsToMipsIns(Instruction* ins) {
-    int imm, rs = -1, rt = -1, rd = getPhysRegNum(ins->value_Index[0], 0); 
+    int imm, rs = -1, rt = -1, rd = getPhysRegNum(ins->value_Index[0], 0, 0); 
     int vRegNum1 = ins->value_Index[0], vRegNum2 = -1, vRegNum3 = -1;
     
     MIPSInstruction* mipsIns;
@@ -183,11 +183,11 @@ void icmpInsToMipsIns(Instruction* ins) {
     }
 
     if (ins->value_Source[1] == SOURCE_CONSTNUM) {
-        rs = getPhysRegNum(ins->value_Index[2], 1); imm = ins->value_Index[1]; vRegNum3 = ins->value_Index[2]; }
+        rs = getPhysRegNum(ins->value_Index[2], 1, 0); imm = ins->value_Index[1]; vRegNum3 = ins->value_Index[2]; }
     else if (ins->value_Source[2] == SOURCE_CONSTNUM) {
-        rs = getPhysRegNum(ins->value_Index[1], 1); imm = ins->value_Index[2]; vRegNum2 = ins->value_Index[1]; }
+        rs = getPhysRegNum(ins->value_Index[1], 1, 0); imm = ins->value_Index[2]; vRegNum2 = ins->value_Index[1]; }
     else {
-        rs = getPhysRegNum(ins->value_Index[1], 1); rt = getPhysRegNum(ins->value_Index[2], 1);
+        rs = getPhysRegNum(ins->value_Index[1], 1, 0); rt = getPhysRegNum(ins->value_Index[2], 1, 0);
         vRegNum2 = ins->value_Index[1]; vRegNum3 = ins->value_Index[2]; }
         
     int mipsOpCode;
@@ -212,11 +212,13 @@ void icmpInsToMipsIns(Instruction* ins) {
 void callInsToMipsIns(Instruction* ins) { // %result = call [ret attrs] <type> <function>(<argument list>)
     if (ins->value_Source[1] == SOURCE_DECLARE) { declareInsToMipsIns(ins); return;}   // 先处理库函数
         
+    int offset$sp = 0;  // $sp 的偏移
     MIPSInstruction* addiuIns;
     // 保存寄存器
     int restoreRegs[FREEREGSIZE], restoreRegsSize;
     restoreRegsSize = getRestoreRegs(restoreRegs);
     int offset = restoreRegsSize * 4;
+    offset$sp += offset;
     if (restoreRegsSize) {
         addiuIns = // addiu $sp, $sp, -offset
             newMipsInstruction(MIPS__ADDIU, $sp, MIPSINS_NO_rt, $sp, -offset, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
@@ -231,6 +233,7 @@ void callInsToMipsIns(Instruction* ins) { // %result = call [ret attrs] <type> <
 
     // 传参
     int aramsSize = ins->valuesSize - 2; // 参数全通过栈来传输
+    offset$sp += 4 * aramsSize;
     if (aramsSize) {    // 没有就不传
         addiuIns = // addiu $sp, $sp, -offset
             newMipsInstruction(MIPS__ADDIU, $sp, MIPSINS_NO_rt, $sp, -4 * aramsSize, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
@@ -245,7 +248,9 @@ void callInsToMipsIns(Instruction* ins) { // %result = call [ret attrs] <type> <
                 newMipsInstruction(MIPS__LI, $v1, MIPSINS_NO_rt, MIPSINS_NO_rd, imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
             addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], liIns);
             rt = $v1; }
-        else { rt = getPhysRegNum(ins->value_Index[2 + i], 1); vRegNum = ins->value_Index[2 + i]; }
+        else { 
+            rt = getPhysRegNum(ins->value_Index[2 + i], 1, offset$sp);  // 这里要带偏移、不然就乱了
+            vRegNum = ins->value_Index[2 + i]; }
         MIPSInstruction* swIns = // sw $phys, [4*i]($sp)
             newMipsInstruction(MIPS__SW, $sp, rt, MIPSINS_NO_rd, MIPSINS_NO_imm, 4 * (aramsSize - 1 - i), MIPSINS_NO_s, NULL);
         addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], swIns);
@@ -282,7 +287,7 @@ void callInsToMipsIns(Instruction* ins) { // %result = call [ret attrs] <type> <
 
     // 获取返回值
     if (ins->value_Index[0] != -1) {    // 有返回值
-        int vRegNum = ins->value_Index[0], rd = getPhysRegNum(ins->value_Index[0], 0);
+        int vRegNum = ins->value_Index[0], rd = getPhysRegNum(ins->value_Index[0], 0, 0);
         MIPSInstruction* addiIns 
             = newMipsInstruction(MIPS__ADDI, $v0, MIPSINS_NO_rt, rd, 0, MIPSINS_NO_offset, MIPSINS_NO_s, NULL); 
         addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], addiIns); 
@@ -293,7 +298,7 @@ void callInsToMipsIns(Instruction* ins) { // %result = call [ret attrs] <type> <
 
 void declareInsToMipsIns(Instruction* ins) {
     if (ins->value_Index[1] == 0) { // %result = call type getint()
-        int rd = getPhysRegNum(ins->value_Index[0], 0);
+        int rd = getPhysRegNum(ins->value_Index[0], 0, 0);
         int vRegNum = ins->value_Index[0];
 
         MIPSInstruction* liIns 
@@ -311,7 +316,7 @@ void declareInsToMipsIns(Instruction* ins) {
     } else if (ins->value_Index[1] == 1) {  // putint(i32 %r)
         int rs = -1, vRegNum = -1, imm = -1;
         if (ins->value_Source[2] == SOURCE_CONSTNUM) { imm = ins->value_Index[2]; }
-        else { rs = getPhysRegNum(ins->value_Index[2], 1); vRegNum = ins->value_Index[2]; }
+        else { rs = getPhysRegNum(ins->value_Index[2], 1, 0); vRegNum = ins->value_Index[2]; }
 
         MIPSInstruction* liIns 
             = newMipsInstruction(MIPS__LI, $v0, MIPSINS_NO_rt, MIPSINS_NO_rd, 1, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
@@ -361,7 +366,7 @@ void memInsToMipsIns(Instruction* ins) {
     int opCode = ins->opCode;
     
     if (opCode == LLVM__LOAD) { // lw | %result = load <type>, <type>* <ptr>
-        int rs = -1, rt = getPhysRegNum(ins->value_Index[0], 0);
+        int rs = -1, rt = getPhysRegNum(ins->value_Index[0], 0, 0);
         int vregNum1 = ins->value_Index[0], vregNum2 = -1;
         int offset = -1;
 
@@ -407,7 +412,7 @@ void memInsToMipsIns(Instruction* ins) {
                 = newMipsInstruction(MIPS__LI, $v1, MIPSINS_NO_rt, MIPSINS_NO_rd, imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
             addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], liIns);
             rt = $v1;
-        } else { rt = getPhysRegNum(ins->value_Index[0], 1); vregNum1 = ins->value_Index[0]; }
+        } else { rt = getPhysRegNum(ins->value_Index[0], 1, 0); vregNum1 = ins->value_Index[0]; }
 
         // <ptr>
         if (ins->value_Source[1] != SOURCE_LOCAL) { // 全局变量或静态变量
@@ -459,11 +464,11 @@ void memInsToMipsIns(Instruction* ins) {
 void getElementptrInsToMipsIns(Instruction* ins) {
     if (ins->typesSize == 4 && ins->type_Type[3] == LLVM__I64) return;  // 这是字符串的，跟函数调用一起处理
     if (ins->valuesSize == 4) { // 两个索引、更常见的形式   %6 = getelementptr [12 x i8], [12 x i8]* @.str.6, i64 0, i64 0
-        int rs = -1, rt = -1, rd = getPhysRegNum(ins->value_Index[0], 0), imm;
+        int rs = -1, rt = -1, rd = getPhysRegNum(ins->value_Index[0], 0, 0), imm;
         int vregNum1 = ins->value_Index[0], vregNum2 = -1, vregNum4 = -1;
 
         if (ins->value_Source[1] == SOURCE_LOCAL) { // 局部数组
-            rs = getPhysRegNum(ins->value_Index[1], 1);
+            rs = getPhysRegNum(ins->value_Index[1], 1, 0);
             vregNum2 = ins->value_Index[1];
             int offset = mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->virtRegs[vregNum2]->offset;
             MIPSInstruction* addiuIns 
@@ -479,7 +484,7 @@ void getElementptrInsToMipsIns(Instruction* ins) {
 
         if (ins->value_Source[3] == SOURCE_CONSTNUM) { imm = ins->value_Index[3]; }
         else {
-            vregNum4 = ins->value_Index[3]; rt = getPhysRegNum(ins->value_Index[3], 1);
+            vregNum4 = ins->value_Index[3]; rt = getPhysRegNum(ins->value_Index[3], 1, 0);
             MIPSInstruction* sllIns     // 通过sll指令获得偏移
                 = newMipsInstruction(MIPS__SLL, MIPSINS_NO_rs, rt, $k1, MIPSINS_NO_imm, MIPSINS_NO_offset, 2, NULL);
             addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], sllIns);
@@ -498,11 +503,11 @@ void getElementptrInsToMipsIns(Instruction* ins) {
 
     /*=================================================================*/
     } else { // 一个索引    %r = getelementptr i32, i32* %0, i32 %idx
-        int rs = getPhysRegNum(ins->value_Index[1], 1), rt = -1, rd = getPhysRegNum(ins->value_Index[0], 0), imm = -1;
+        int rs = getPhysRegNum(ins->value_Index[1], 1, 0), rt = -1, rd = getPhysRegNum(ins->value_Index[0], 0, 0), imm = -1;
         int vregNum1 = ins->value_Index[0], vregNum2 = ins->value_Index[1], vregNum3 = -1;
         if (ins->value_Source[2] == SOURCE_CONSTNUM) {imm = ins->value_Index[2]; }
         else { // 索引是一个寄存器
-            vregNum3 = ins->value_Index[2]; rt = getPhysRegNum(ins->value_Index[2], 1);
+            vregNum3 = ins->value_Index[2]; rt = getPhysRegNum(ins->value_Index[2], 1, 0);
             MIPSInstruction* sllIns     // 通过sll指令获得偏移
                 = newMipsInstruction(MIPS__SLL, MIPSINS_NO_rs, rt, $v1, MIPSINS_NO_imm, MIPSINS_NO_offset, 2, NULL);
             addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], sllIns);
@@ -541,7 +546,7 @@ void brInsToMipsIns(Instruction* ins) {
         if (ins->value_Source[0] == SOURCE_CONSTNUM) {  // 见鬼怎么会有常数
             iftrueLabelNum = (ins->value_Index[0] != 0) ? ins->value_Index[1] : ins->value_Index[2];  // 此时跳转的标签已经固定
         } else {
-            rs = getPhysRegNum(ins->value_Index[0], 1);  vRegNum = ins->value_Index[0];
+            rs = getPhysRegNum(ins->value_Index[0], 1, 0);  vRegNum = ins->value_Index[0];
             iftrueLabelNum = ins->value_Index[1];
             char* iffalseLabel = malloc(192 * sizeof(char));
             sprintf(iffalseLabel, "%s_label%d", mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->funcName, ins->value_Index[2]);
@@ -567,7 +572,7 @@ void retInsToMipsIns(Instruction* ins) {
         if (ins->value_Source[0] == SOURCE_CONSTNUM) mipsIns =
             newMipsInstruction(MIPS__LI, $v0, MIPSINS_NO_rt, MIPSINS_NO_rd, ins->value_Index[0], MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
         else { 
-            int rs = getPhysRegNum(ins->value_Index[0], 1);
+            int rs = getPhysRegNum(ins->value_Index[0], 1, 0);
             vRegNum = ins->value_Index[0];
             mipsIns = newMipsInstruction(MIPS__ADDU, rs, $zero, $v0, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL); }
 
@@ -583,10 +588,10 @@ void retInsToMipsIns(Instruction* ins) {
 
 
 void zextInsToMipsIns(Instruction* ins) {  // 实际上就是一个赋值
-    int rs = -1, rd = getPhysRegNum(ins->value_Index[0], 0), imm;
+    int rs = -1, rd = getPhysRegNum(ins->value_Index[0], 0, 0), imm;
     int vRegNum1 = ins->value_Index[0], vRegNum2 = -1;
     if (ins->value_Source[1] == SOURCE_CONSTNUM) { imm = ins->value_Index[1]; }
-    else { rs = getPhysRegNum(ins->value_Index[1], 1); vRegNum2 = ins->value_Index[1]; }
+    else { rs = getPhysRegNum(ins->value_Index[1], 1, 0); vRegNum2 = ins->value_Index[1]; }
 
     MIPSInstruction* mipsIns;
     if (rs == -1) mipsIns = newMipsInstruction(MIPS__ADDI, $zero, MIPSINS_NO_rt, rd, imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);

@@ -49,12 +49,12 @@ int processVarDef(Node* VarDef, int NtTypeVal) {
         processToken(VarDef->children[i++], "LBRACK");
         ntTypeVal = (ntTypeVal == INT) ? INTARRAY : STATICINTARRAY;
         strcat(ntType, "Array");
-        size = processConstExp(VarDef->children[i++]);
+        size = processConstExp(VarDef->children[i++]); 
         if (VarDef->ndError == false) processToken(VarDef->children[i++], "RBRACK");
     }
     value[0][1] = size;
     value[1] = malloc((size + 10) * sizeof(int));
-    for (int i = 0; i < size; i++) value[1][i] = 0; 
+    for (int j = 0; j < size; j++) value[1][j] = 0; 
 
     // error b
     if (canVarDefined(ntName) == false) {
@@ -88,13 +88,12 @@ int processVarDef(Node* VarDef, int NtTypeVal) {
             nt = map->ntMap[map->nowDepth][map->mapColSize[map->nowDepth] - 1];
         }
         int isAllzero = 1;
-        for (int i = 0; i < size; i++) {
-            if (value[1][i]) isAllzero = 0; 
-            nt->value[i] = value[1][i];
+        for (int j = 0; j < size; j++) {
+            if (value[1][j]) isAllzero = 0; 
+            nt->value[j] = value[1][j];
         }
         nt->isAllZero = isAllzero;
     }
-
     free(value[0]);
     free(value[1]);
     free(value);
