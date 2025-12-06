@@ -1,7 +1,31 @@
-int a[1] = {0};
+void level3(int a[], int b[]) {
+    int temp = a[0];
+    a[0] = b[0];
+    b[0] = temp;
+    a[1] = a[1] + b[1];
+}
+
+void level2(int a[], int b[], int c[]) {
+    level3(a, b);
+    level3(b, c);
+    a[0] = a[0] + c[0];
+}
+
+void level1(int a[], int b[], int c[], int d[]) {
+    level2(a, b, c);
+    level2(b, c, d);
+    d[1] = a[0] + b[0] + c[0] + d[0];
+}
 
 int main() {
-const int a = 3, b[1] = {a / 3};
-printf("%d %d\n", a, b[0]);
-return 0;
+    int w[2] = {1, 10};
+    int x[2] = {2, 20};
+    int y[2] = {3, 30};
+    int z[2] = {4, 40};
+    level1(w, x, y, z);
+    printf("%d %d\n", w[0], w[1]);  // w
+    printf("%d %d\n", x[0], x[1]);  // x
+    printf("%d %d\n", y[0], y[1]);  // y
+    printf("%d %d\n", z[0], z[1]);  // z
+    return 0;
 }

@@ -135,7 +135,9 @@ void initialText() {
 
         initialMipsBasicBlock(i);
         func->frameSize += 4 * initialVirtReg(i);   // 增加栈帧大小
+        if (func->frameSize > 30000) func->frameSize = 30000;
         initialAramsOffset(i);
+   
     }
 
     for (int idx = $zero; idx <= $ra; idx++) {
