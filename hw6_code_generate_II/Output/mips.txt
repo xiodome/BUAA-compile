@@ -1,36 +1,21 @@
 .data
 
 	#全局数组
-	a: .space 536870912
+	a: .word 0
 
 #破 MARS 没有 .rodata 段
 
 	#字符串常量
-	.str.0: .asciiz "it's:"
+	.str.0: .asciiz " "
+	.str.1: .asciiz "\n"
 
 
 .text
 .globl main
 #######main BEGIN#######
 main:
-	addiu $sp, $sp, -56
-	sw $ra, 52($sp)
-	la $v1, a
-	addi $fp, $v1, 458056
-	li $v1, 114514
-	sw $v1, 0($fp)
-	la $v1, a
-	addi $gp, $v1, 458056
-	lw $k0, 0($gp)
-	la $a0, .str.0
-	li $v0, 4
-	syscall
-	li $v0, 1
-	addu $a0, $k0, $zero
-	syscall
-	li $v0, 0
-	j main_tail
-
+	addiu $sp, $sp, -72
+	sw $ra, 68($sp)
 main_tail:
 	li $v0, 10
 	syscall

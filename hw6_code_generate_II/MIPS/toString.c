@@ -7,10 +7,10 @@
 /*-------------------------------------------Data段和RoData段-------------------------------------------*/
 char* MIPSVarToString(MIPSVar* var) {
     // 特判超大数组 (用 .space)
-    if (var->varSize > 1000000) {
-        int tempSize = strlen(var->varName) + 16;
+    if (var->varSize > 100000) {
+        int tempSize = strlen(var->varName) + 64;
         char* temp = malloc(tempSize * sizeof(char));
-        sprintf(temp, "%s: .space %d", var->varName, var->varSize);
+        sprintf(temp, "%s: .space %d", var->varName, var->varSize * 4);
         return temp;
     }
 
@@ -26,7 +26,7 @@ char* MIPSVarToString(MIPSVar* var) {
     } else {
         for (int i = 1; i < var->varSize; i++) {
             if (var->value[i] != var->value[i - 1]) isAllSame = 0;
-            char number[12] = {0};
+            char number[16] = {0};
             sprintf(number, ", %d", var->value[i]);
             strcat(temp, number);
         }

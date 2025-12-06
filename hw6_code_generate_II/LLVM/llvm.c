@@ -209,7 +209,8 @@ void freeBasicBlock(Function* function) {
 
 void freeFunctionInsides(Function* function) {
     for (int i = 0; i < function->insidesSize; i++) {
-        free(function->insides[i]);
+        function->insides[i] = NULL;
+        //free(function->insides[i]);
     }
     free(function->insides);
     function->insides = NULL;

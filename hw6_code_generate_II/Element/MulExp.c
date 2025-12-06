@@ -47,8 +47,10 @@ int processMulExp(Node* MulExp, int* Mode) { //返回类型
 
         if (Mode[0] == CONSTEXP) {  // 要求值
             if (Op == MULT) Mode[1] = value * Mode[1];
-            else if (Op == DIV) Mode[1] = value / Mode[1];
-            else Mode[1] = value % Mode[1];
+            if (Mode[1] != 0) { 
+                if (Op == DIV) Mode[1] = value / Mode[1];
+                else if (Op == MOD) Mode[1] = value % Mode[1];
+            } else Mode[1] = 0; // 除零会出错
         }
     } else mulExpType = processUnaryExp(MulExp->children[0], Mode);
 

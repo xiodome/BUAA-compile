@@ -2,7 +2,7 @@ INTTK int
 <BType>
 IDENFR a
 LBRACK [
-INTCON 536870912
+INTCON 1
 <Number>
 <PrimaryExp>
 <UnaryExp>
@@ -10,6 +10,17 @@ INTCON 536870912
 <AddExp>
 <ConstExp>
 RBRACK ]
+ASSIGN =
+LBRACE {
+INTCON 0
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+RBRACE }
+<InitVal>
 <VarDef>
 SEMICN ;
 <VarDecl>
@@ -19,36 +30,68 @@ MAINTK main
 LPARENT (
 RPARENT )
 LBRACE {
+CONSTTK const
+INTTK int
+<BType>
 IDENFR a
-LBRACK [
-INTCON 114514
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-RBRACK ]
-<LVal>
 ASSIGN =
-INTCON 114514
+INTCON 3
 <Number>
 <PrimaryExp>
 <UnaryExp>
 <MulExp>
 <AddExp>
-<Exp>
+<ConstExp>
+<ConstInitVal>
+<ConstDef>
+COMMA ,
+IDENFR b
+LBRACK [
+INTCON 1
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<ConstExp>
+RBRACK ]
+ASSIGN =
+LBRACE {
+IDENFR a
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+DIV /
+INTCON 3
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<ConstExp>
+RBRACE }
+<ConstInitVal>
+<ConstDef>
 SEMICN ;
-<LValStmt>
-<Stmt>
+<ConstDecl>
+<Decl>
 <BlockItem>
 PRINTFTK printf
 LPARENT (
-STRCON "it's:%d"
+STRCON "%d %d\n"
 COMMA ,
 IDENFR a
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+COMMA ,
+IDENFR b
 LBRACK [
-INTCON 114514
+INTCON 0
 <Number>
 <PrimaryExp>
 <UnaryExp>

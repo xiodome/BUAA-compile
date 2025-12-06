@@ -55,6 +55,10 @@ MidEndBasicBlock** initialMergedBasicBlocks(int funcIdx, int* mergedBasicBlocksS
     MidEndBasicBlock** mergedBasicBlocks = getMergedBasicBlocks(divisedBasicBlocks, divisedBasicBlocksSize, mergedBasicBlocksSize, mergedBasicBlocksCapacity);
     getBasicBlocksNeighbors(mergedBasicBlocks, (*mergedBasicBlocksSize));
     return mergedBasicBlocks;
+
+    //(*mergedBasicBlocksSize) = divisedBasicBlocksSize; 
+    //(*mergedBasicBlocksCapacity) = divisedBasicBlocksCapacity;
+    //return divisedBasicBlocks;
 }
 
 
@@ -69,7 +73,8 @@ MidEndBasicBlock** getDivisedBasicBlocks(int funcIdx, int* divisedBasicBlocksSiz
         int lastIdx = 0;
         for (int j = 0; j < basicBlock->instructionsSize; j++) {
             Instruction* instruction = basicBlock->instructions[j];
-            if (instruction->opCode == LLVM__BR || instruction->opCode == LLVM__RET) {  // 一个基本块的结束
+            if ((instruction->opCode == LLVM__BR || instruction->opCode == LLVM__RET)) {  // 一个基本块的结束
+                // (j == basicBlock->instructionsSize - 1) &&  (不分割的条件)
                 MidEndBasicBlock* midEndBasicBlock = malloc(sizeof(MidEndBasicBlock));
                 midEndBasicBlock->instructionsSize = 0;
                 midEndBasicBlock->instructionsCapacity = j - lastIdx + 1 + 1;

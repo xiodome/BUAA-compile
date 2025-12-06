@@ -22,7 +22,7 @@ void Mips() {
  *D:\\Workspace\\github\\BUAA-compile\\hw6_code_generate_II\\Output\\
  */
 void fprintfMIPS() {
-    MIPS = fopen("mips.txt", "w");
+    MIPS = fopen("D:\\Workspace\\github\\BUAA-compile\\hw6_code_generate_II\\Output\\mips.txt", "w"); 
     char* temp;
     
     // Data 段

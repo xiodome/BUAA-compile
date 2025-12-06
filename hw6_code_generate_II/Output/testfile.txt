@@ -1,7 +1,7 @@
-int a[536870912];
+int a[1] = {0};
 
-int main(){
-    a[114514] = 114514;
-    printf("it's:%d", a[114514]);
-    return 0;
+int main() {
+const int a = 3, b[1] = {a / 3};
+printf("%d %d\n", a, b[0]);
+return 0;
 }

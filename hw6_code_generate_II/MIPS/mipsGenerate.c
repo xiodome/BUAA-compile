@@ -138,6 +138,7 @@ void calculateInsToMipsIns(Instruction* ins) {  // 运算指令转换
     
     } else {  // 乘除取余
         if (rt == -1) { // imm
+            if (imm == 0 && opCode != LLVM__MUL) imm = 1;  // 不能除0；
             MIPSInstruction* liIns = newMipsInstruction(MIPS__LI, $v1, MIPSINS_NO_rt, MIPSINS_NO_rd, imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
             addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], liIns);
             rt = $v1; 
