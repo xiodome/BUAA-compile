@@ -22,7 +22,7 @@ void Mips() {
  *D:\\Workspace\\github\\BUAA-compile\\hw6_code_generate_II\\Output\\
  */
 void fprintfMIPS() {
-    MIPS = fopen("mips.txt", "w"); 
+    MIPS = fopen("D:\\Workspace\\github\\BUAA-compile\\hw6_code_generate_II\\Output\\mips.txt", "w"); 
     char* temp;
     
     // Data 段
@@ -77,8 +77,8 @@ void fprintfMipsFunc(int funcIdx) {
 
 
     // 函数序言
-    fprintf(MIPS, "\t%s\n", temp = MIPSInstructionToString(func->funcHead[0])); free(temp);
-    fprintf(MIPS, "\t%s\n", temp = MIPSInstructionToString(func->funcHead[1])); free(temp);   
+    for (int i = 0; i < func->funcHeadSize; i++) //
+        { fprintf(MIPS, "\t%s\n", temp = MIPSInstructionToString(func->funcHead[i])); free(temp); }
 
     // 函数主体
     for (int i = 0; i < func->basicBlocksSize; i++) {
@@ -154,10 +154,10 @@ void freeMIPS() {
             { if (func->virtRegs[j] != NULL) free(func->virtRegs[j]); }
         free(func->virtRegs);
         // 函数序言和函数尾声
-        for (int j = 0; j < 8; j++) {
+        for (int j = 0; j < func->funcHeadSize; j++)
             if (func->funcHead[j] != NULL) free(func->funcHead[j]);
+        for (int j = 0; j < 8; j++) 
             if (func->funcTail[j] != NULL) free(func->funcTail[j]);
-        }
         free(func->funcHead);
         free(func->funcTail);
 

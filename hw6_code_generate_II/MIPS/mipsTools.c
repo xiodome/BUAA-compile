@@ -125,17 +125,17 @@ void initialText() {
         func->virtRegsSize = module->functions[midEndModule->midEndFunctions[i]->llvmFuncIdx]->functionAramIdx;
         func->virtRegs = calloc(func->virtRegsSize + 8, sizeof(VirtReg*));
         func->spillOffset = 0;  // 默认偏移为0
-        func->frameSize = func->virtRegsSize * 4 + 1 * 4 + 8 * 4;    // 栈帧大小: 虚拟寄存器 + $ra + 8 个冗余
+        func->frameSize = func->virtRegsSize * 4 + 1 * 4 + 40 * 4;    // 栈帧大小: 虚拟寄存器 + $ra + 8 个冗余
 
         // 函数序言和函数尾声
-        func->funcHead = calloc(8, sizeof(MIPSInstruction*));
+        func->funcHeadSize = 0;
+        func->funcHead = calloc((func->funcAramsSize + 8), sizeof(MIPSInstruction*));
         func->funcTail = calloc(8, sizeof(MIPSInstruction*));
         
         mipsMoudle->Text->mipsFuncs[i] = func;
 
         initialMipsBasicBlock(i);
         func->frameSize += 4 * initialVirtReg(i);   // 增加栈帧大小
-        if (func->frameSize > 30000) func->frameSize = 30000;
         initialAramsOffset(i);
    
     }
@@ -197,6 +197,7 @@ void initialAramsOffset(int funcIdx) {  // 初始化参数的偏移(是从调用
     MIPSFunc* mipsFunc = mipsMoudle->Text->mipsFuncs[funcIdx];
     for (int i = 0; i < mipsFunc->funcAramsSize; i++) {
         mipsFunc->virtRegs[i]->offset = mipsFunc->frameSize + 4 * (mipsFunc->funcAramsSize - 1 - i);
+        if (midEndModule->midEndFunctions[funcIdx]->functionArams[i] == LLVM__I32_PTR)
         mipsFunc->virtRegs[i]->isConst = 1; //数组参数不能改
     }
 }

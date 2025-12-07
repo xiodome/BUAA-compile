@@ -122,6 +122,7 @@ struct MIPSFunc {
     VirtReg** virtRegs;     // 函数内虚拟寄存器使用情况
     int virtRegsSize;       // 实际上是可知的
 
+    int funcHeadSize;
     MIPSInstruction** funcHead; // 函数序言(大小为已知的3)
     MIPSInstruction** funcTail; // 函数尾声(大小为已知的4)
 

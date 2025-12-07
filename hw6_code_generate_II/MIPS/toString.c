@@ -7,7 +7,7 @@
 /*-------------------------------------------Data段和RoData段-------------------------------------------*/
 char* MIPSVarToString(MIPSVar* var) {
     // 特判超大数组 (用 .space)
-    if (var->varSize > 100000) {
+    if (var->varSize > 10000000) {
         int tempSize = strlen(var->varName) + 64;
         char* temp = malloc(tempSize * sizeof(char));
         sprintf(temp, "%s: .space %d", var->varName, var->varSize * 4);

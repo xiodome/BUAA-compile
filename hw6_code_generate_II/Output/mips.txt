@@ -3,159 +3,23 @@
 #破 MARS 没有 .rodata 段
 
 	#字符串常量
-	.str.0: .asciiz " "
-	.str.1: .asciiz "\n"
+	.str.0: .asciiz "\n"
 
 
 .text
 .globl main
 #######main BEGIN#######
 main:
-	addiu $sp, $sp, -232
-	sw $ra, 228($sp)
+	addiu $sp, $sp, -184
+	sw $ra, 180($sp)
+	jal processArrays
+	addi $fp, $v0, 0
+	sw $fp, 0($sp)
 	lw $gp, 0($sp)
-	addiu $gp, $sp, 0
-	addi $fp, $gp, 0
-	li $v1, 1
-	sw $v1, 0($fp)
-	addiu $gp, $sp, 0
-	addi $k0, $gp, 4
-	li $v1, 10
-	sw $v1, 0($k0)
-	lw $a2, 8($sp)
-	addiu $a2, $sp, 8
-	addi $a3, $a2, 0
-	li $v1, 2
-	sw $v1, 0($a3)
-	addiu $a2, $sp, 8
-	addi $a1, $a2, 4
-	li $v1, 20
-	sw $v1, 0($a1)
-	lw $t8, 16($sp)
-	addiu $t8, $sp, 16
-	addi $t9, $t8, 0
-	li $v1, 3
-	sw $v1, 0($t9)
-	addiu $t8, $sp, 16
-	addi $s7, $t8, 4
-	li $v1, 30
-	sw $v1, 0($s7)
-	lw $s5, 24($sp)
-	addiu $s5, $sp, 24
-	addi $s6, $s5, 0
-	li $v1, 4
-	sw $v1, 0($s6)
-	addiu $s5, $sp, 24
-	addi $s4, $s5, 4
-	li $v1, 40
-	sw $v1, 0($s4)
-	addiu $gp, $sp, 0
-	addi $s3, $gp, 0
-	addiu $a2, $sp, 8
-	addi $s2, $a2, 0
-	addiu $t8, $sp, 16
-	addi $s1, $t8, 0
-	addiu $s5, $sp, 24
-	addi $s0, $s5, 0
-	addiu $sp, $sp, -32
-	sw $s3, 0($sp)
-	sw $gp, 4($sp)
-	sw $s2, 8($sp)
-	sw $a2, 12($sp)
-	sw $s1, 16($sp)
-	sw $t8, 20($sp)
-	sw $s0, 24($sp)
-	sw $s5, 28($sp)
-	addiu $sp, $sp, -16
-	sw $s3, 12($sp)
-	sw $s2, 8($sp)
-	sw $s1, 4($sp)
-	sw $s0, 0($sp)
-	jal level1
-	lw $s0, 0($sp)
-	lw $s1, 4($sp)
-	lw $s2, 8($sp)
-	lw $s3, 12($sp)
-	addiu $sp, $sp, 16
-	lw $s3, 0($sp)
-	lw $gp, 4($sp)
-	lw $s2, 8($sp)
-	lw $a2, 12($sp)
-	lw $s1, 16($sp)
-	lw $t8, 20($sp)
-	lw $s0, 24($sp)
-	lw $s5, 28($sp)
-	addiu $sp, $sp, 32
-	addiu $gp, $sp, 0
-	addi $t7, $gp, 0
-	lw $t6, 0($t7)
-	addiu $gp, $sp, 0
-	addi $t5, $gp, 4
-	lw $t4, 0($t5)
 	li $v0, 1
-	addu $a0, $t6, $zero
+	addu $a0, $gp, $zero
 	syscall
 	la $a0, .str.0
-	li $v0, 4
-	syscall
-	li $v0, 1
-	addu $a0, $t4, $zero
-	syscall
-	la $a0, .str.1
-	li $v0, 4
-	syscall
-	addiu $a2, $sp, 8
-	addi $t3, $a2, 0
-	lw $t2, 0($t3)
-	addiu $a2, $sp, 8
-	addi $t1, $a2, 4
-	lw $t0, 0($t1)
-	li $v0, 1
-	addu $a0, $t2, $zero
-	syscall
-	la $a0, .str.0
-	li $v0, 4
-	syscall
-	li $v0, 1
-	addu $a0, $t0, $zero
-	syscall
-	la $a0, .str.1
-	li $v0, 4
-	syscall
-	addiu $t8, $sp, 16
-	addi $fp, $t8, 0
-	lw $k0, 0($fp)
-	addiu $t8, $sp, 16
-	addi $a3, $t8, 4
-	lw $a1, 0($a3)
-	li $v0, 1
-	addu $a0, $k0, $zero
-	syscall
-	la $a0, .str.0
-	li $v0, 4
-	syscall
-	li $v0, 1
-	addu $a0, $a1, $zero
-	syscall
-	la $a0, .str.1
-	li $v0, 4
-	syscall
-	addiu $s5, $sp, 24
-	addi $t9, $s5, 0
-	lw $s7, 0($t9)
-	addiu $s5, $sp, 24
-	addi $s6, $s5, 4
-	lw $s4, 0($s6)
-	li $v0, 1
-	addu $a0, $s7, $zero
-	syscall
-	la $a0, .str.0
-	li $v0, 4
-	syscall
-	li $v0, 1
-	addu $a0, $s4, $zero
-	syscall
-	la $a0, .str.1
 	li $v0, 4
 	syscall
 	li $v0, 0
@@ -168,137 +32,165 @@ main_tail:
 
 
 
-#######level1 BEGIN#######
-level1:
-	addiu $sp, $sp, -104
-	sw $ra, 100($sp)
-	addiu $sp, $sp, -12
-	lw $fp, 128($sp)
-	sw $fp, 8($sp)
-	lw $gp, 124($sp)
-	sw $gp, 4($sp)
-	lw $k0, 120($sp)
-	sw $k0, 0($sp)
-	jal level2
-	lw $k0, 0($sp)
-	lw $gp, 4($sp)
-	lw $fp, 8($sp)
-	addiu $sp, $sp, 12
-	addiu $sp, $sp, -12
-	sw $fp, 0($sp)
-	sw $gp, 4($sp)
-	sw $k0, 8($sp)
-	addiu $sp, $sp, -12
-	sw $gp, 8($sp)
-	sw $k0, 4($sp)
-	lw $a3, 128($sp)
-	sw $a3, 0($sp)
-	jal level2
-	lw $a3, 0($sp)
-	lw $k0, 4($sp)
-	lw $gp, 8($sp)
-	addiu $sp, $sp, 12
-	lw $fp, 0($sp)
-	lw $gp, 4($sp)
-	lw $k0, 8($sp)
-	addiu $sp, $sp, 12
-	addi $a2, $a3, 4
-	addi $a1, $fp, 0
-	lw $t9, 0($a1)
-	addi $t8, $gp, 0
-	lw $s7, 0($t8)
-	addu $s6, $t9, $s7
-	addi $s5, $k0, 0
-	lw $s4, 0($s5)
-	addu $s3, $s6, $s4
-	addi $s2, $a3, 0
-	lw $s1, 0($s2)
-	addu $s0, $s3, $s1
-	sw $s0, 0($a2)
-	j level1_tail
+#######processArrays BEGIN#######
+processArrays:
+	addiu $sp, $sp, -36400
+	sw $ra, 36396($sp)
+	li $v1, 0
+	sw $v1, 36000($sp)
+	li $v1, 0
+	sw $v1, 36000($sp)
+	j processArrays_label1
 
-level1_tail:
-	lw $ra, 100($sp)
-	addiu $sp, $sp, 104
-	jr $ra
-#######level1 END#######
+processArrays_label1:
+	lw $fp, 36000($sp)
+	slti $gp, $fp, 3000
+	beq $gp, $zero, processArrays_label3
+	j processArrays_label2
 
+processArrays_label2:
+	lw $k0, 36000($sp)
+	addiu $a2, $sp, 0
+	sll $k1, $k0, 2
+	addu $a3, $a2, $k1
+	lw $a1, 36000($sp)
+	sw $a1, 0($a3)
+	lw $t9, 36000($sp)
+	addiu $s7, $sp, 12000
+	sll $k1, $t9, 2
+	addu $t8, $s7, $k1
+	lw $s6, 36000($sp)
+	addu $s5, $s6, $s6
+	sw $s5, 0($t8)
+	lw $s4, 36000($sp)
+	addiu $s2, $sp, 24000
+	sll $k1, $s4, 2
+	addu $s3, $s2, $k1
+	lw $s1, 36000($sp)
+	addu $s0, $s1, $s1
+	addu $t7, $s0, $s1
+	sw $t7, 0($s3)
+	lw $t6, 36000($sp)
+	addi $t5, $t6, 1
+	sw $t5, 36000($sp)
+	j processArrays_label1
 
+processArrays_label3:
+	li $v1, 0
+	sw $v1, 36004($sp)
+	li $v1, 0
+	sw $v1, 36000($sp)
+	j processArrays_label5
 
-#######level2 BEGIN#######
-level2:
-	addiu $sp, $sp, -76
-	sw $ra, 72($sp)
-	addiu $sp, $sp, -8
-	lw $fp, 92($sp)
-	sw $fp, 4($sp)
-	lw $gp, 88($sp)
-	sw $gp, 0($sp)
-	jal level3
-	lw $gp, 0($sp)
-	lw $fp, 4($sp)
-	addiu $sp, $sp, 8
-	addiu $sp, $sp, -8
-	sw $fp, 0($sp)
-	sw $gp, 4($sp)
-	addiu $sp, $sp, -8
-	sw $gp, 4($sp)
-	lw $k0, 92($sp)
-	sw $k0, 0($sp)
-	jal level3
-	lw $k0, 0($sp)
-	lw $gp, 4($sp)
-	addiu $sp, $sp, 8
-	lw $fp, 0($sp)
-	lw $gp, 4($sp)
-	addiu $sp, $sp, 8
-	addi $a3, $fp, 0
-	addi $a2, $fp, 0
-	lw $a1, 0($a2)
-	addi $t9, $k0, 0
-	lw $t8, 0($t9)
-	addu $s7, $a1, $t8
-	sw $s7, 0($a3)
-	j level2_tail
+processArrays_label5:
+	lw $t4, 36000($sp)
+	slti $t3, $t4, 3000
+	beq $t3, $zero, processArrays_label7
+	j processArrays_label6
 
-level2_tail:
-	lw $ra, 72($sp)
-	addiu $sp, $sp, 76
-	jr $ra
-#######level2 END#######
-
-
-
-#######level3 BEGIN#######
-level3:
-	addiu $sp, $sp, -104
-	sw $ra, 100($sp)
-	lw $fp, 108($sp)
-	addi $gp, $fp, 0
-	lw $k0, 0($gp)
-	sw $k0, 0($sp)
-	addi $a3, $fp, 0
-	lw $a2, 104($sp)
-	addi $a1, $a2, 0
-	lw $t9, 0($a1)
-	sw $t9, 0($a3)
-	addi $t8, $a2, 0
-	lw $s7, 0($sp)
-	sw $s7, 0($t8)
-	addi $s6, $fp, 4
-	addi $s5, $fp, 4
-	lw $s4, 0($s5)
-	addi $s3, $a2, 4
+processArrays_label6:
+	lw $t2, 36000($sp)
+	addiu $a2, $sp, 0
+	sll $k1, $t2, 2
+	addu $t1, $a2, $k1
+	lw $t0, 36000($sp)
+	sw $fp, 36008($sp)
+	addiu $a2, $sp, 0
+	sll $k1, $t0, 2
+	addu $fp, $a2, $k1
+	sw $gp, 36012($sp)
+	lw $gp, 0($fp)
+	sw $a3, 36016($sp)
+	lw $a3, 36000($sp)
+	sw $k0, 36020($sp)
+	addiu $s7, $sp, 12000
+	sll $k1, $a3, 2
+	addu $k0, $s7, $k1
+	sw $a1, 36024($sp)
+	lw $a1, 0($k0)
+	sw $t8, 36028($sp)
+	addu $t8, $gp, $a1
+	sw $t8, 0($t1)
+	sw $t9, 36032($sp)
+	lw $t9, 36000($sp)
+	sw $s6, 36036($sp)
+	addiu $s7, $sp, 12000
+	sll $k1, $t9, 2
+	addu $s6, $s7, $k1
+	sw $s5, 36040($sp)
+	lw $s5, 36000($sp)
+	sw $s3, 36044($sp)
+	addiu $s7, $sp, 12000
+	sll $k1, $s5, 2
+	addu $s3, $s7, $k1
 	lw $s2, 0($s3)
-	addu $s1, $s4, $s2
-	sw $s1, 0($s6)
-	j level3_tail
+	sw $s4, 36048($sp)
+	lw $s4, 36000($sp)
+	sw $s0, 36052($sp)
+	sw $s1, 36056($sp)
+	addiu $s1, $sp, 24000
+	sll $k1, $s4, 2
+	addu $s0, $s1, $k1
+	sw $t7, 36060($sp)
+	lw $t7, 0($s0)
+	sw $t6, 36064($sp)
+	addu $t6, $s2, $t7
+	sw $t6, 0($s6)
+	sw $t5, 36068($sp)
+	lw $t5, 36000($sp)
+	sw $t4, 36072($sp)
+	addiu $s1, $sp, 24000
+	sll $k1, $t5, 2
+	addu $t4, $s1, $k1
+	sw $t3, 36076($sp)
+	lw $t3, 36000($sp)
+	sw $t1, 36080($sp)
+	addiu $a2, $sp, 0
+	sll $k1, $t3, 2
+	addu $t1, $a2, $k1
+	sw $t2, 36084($sp)
+	lw $t2, 0($t1)
+	sw $fp, 36088($sp)
+	lw $fp, 36000($sp)
+	sw $t0, 36092($sp)
+	addiu $s1, $sp, 24000
+	sll $k1, $fp, 2
+	addu $t0, $s1, $k1
+	sw $k0, 36096($sp)
+	lw $k0, 0($t0)
+	sw $a3, 36100($sp)
+	addu $a3, $t2, $k0
+	sw $a3, 0($t4)
+	sw $gp, 36104($sp)
+	lw $gp, 36004($sp)
+	sw $a1, 36108($sp)
+	lw $a1, 36000($sp)
+	sw $t8, 36112($sp)
+	addiu $s1, $sp, 24000
+	sll $k1, $a1, 2
+	addu $t8, $s1, $k1
+	sw $s6, 36116($sp)
+	lw $s6, 0($t8)
+	sw $t9, 36120($sp)
+	addu $t9, $gp, $s6
+	sw $t9, 36004($sp)
+	sw $s3, 36124($sp)
+	lw $s3, 36000($sp)
+	addi $s7, $s3, 1
+	sw $s7, 36000($sp)
+	j processArrays_label5
 
-level3_tail:
-	lw $ra, 100($sp)
-	addiu $sp, $sp, 104
+processArrays_label7:
+	sw $s5, 36128($sp)
+	lw $s5, 36004($sp)
+	addu $v0, $s5, $zero
+	j processArrays_tail
+
+processArrays_tail:
+	lw $ra, 36396($sp)
+	addiu $sp, $sp, 36400
 	jr $ra
-#######level3 END#######
+#######processArrays END#######
 
 
 

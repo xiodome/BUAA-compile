@@ -17,7 +17,17 @@ int getPhysRegNum(int virtRegNum, int needLoad, int offset) { // 获取虚拟寄
         physRegNum = virtReg->physRegNum;
         struct Link* reg = delRegFromQueue(busyQueue, physRegNum);
         addRegToHead(busyQueue, reg);
-    } else physRegNum = allocaPhysReg(virtRegNum, needLoad, offset); // 没有或在栈上则分配
+
+        if (offset == -1) { // 数组参数 lw一下
+            MIPSInstruction* ins = 
+                newMipsInstruction(MIPS__LW, $sp, physRegNum, MIPSINS_NO_rd, MIPSINS_NO_imm, virtReg->offset, MIPSINS_NO_s, NULL);
+            addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], ins);
+        }
+
+    } else {
+        if (offset == -1) offset = 0;
+        physRegNum = allocaPhysReg(virtRegNum, needLoad, offset); // 没有或在栈上则分配
+    }
     
     return physRegNum;
 }

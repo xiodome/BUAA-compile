@@ -173,7 +173,8 @@ int LLVMUnaryExp(Node* UnaryExp, int* Mode) {
             LLVMUnaryExp(UnaryExp->children[1], Mode);
             
             if (Mode[0] == SOURCE_CONSTNUM) { // 常数折叠
-                Mode[1] = -Mode[1];
+                if (Mode[1] == 23373273) Mode[1] = -2147483648; // magicNumber
+                else Mode[1] = -Mode[1];
                 return 0;
             }
 

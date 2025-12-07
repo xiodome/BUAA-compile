@@ -17,6 +17,7 @@ int processNumber(Node* Number, int* Mode) {
 
 int LLVMNumber(Node* Number, int* Mode) {
     Mode[0] = SOURCE_CONSTNUM;
-    Mode[1] = atoi(Number->children[0]->content); // 返回值
+    if (strcmp(Number->children[0]->content, "2147483648") == 0) Mode[1] = 23373273; // magicNumber
+    else Mode[1] = atoi(Number->children[0]->content); // 返回值
     return 0;
 }

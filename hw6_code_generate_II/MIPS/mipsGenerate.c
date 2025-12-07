@@ -29,15 +29,26 @@ void MIPSGenerate() {   // 生成最终MIPS代码
 }
 
 
-// 函数序言： 分配栈帧+保存$ra
+// 函数序言： 分配栈帧+保存$ra+保存数组
 void mipsFuncHeadGenerate() {
     MIPSFunc* func = mipsMoudle->Text->mipsFuncs[mipsFuncIdx];    
     MIPSInstruction* allocaFrame = // addiu $sp, $sp, -frameSize
         newMipsInstruction(MIPS__ADDIU, $sp, MIPSINS_NO_rt, $sp, -func->frameSize, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);   
     MIPSInstruction* save$ra = // sw $ra, [frameSize - 4]($sp)
         newMipsInstruction(MIPS__SW, $sp, $ra, MIPSINS_NO_rd, MIPSINS_NO_imm, func->frameSize - 4, MIPSINS_NO_s, NULL);
-    func->funcHead[0] = allocaFrame;
-    func->funcHead[1] = save$ra;
+    func->funcHead[func->funcHeadSize++] = allocaFrame;
+    func->funcHead[func->funcHeadSize++] = save$ra;
+    /*
+    for (int i = 0; i < func->funcAramsSize; i++) {
+        if (midEndModule->midEndFunctions[mipsFuncIdx]->functionArams[i] == LLVM__I32_PTR) {
+            VirtReg* virtReg = mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->virtRegs[i];
+            int physRegNum = getPhysRegNum(i, 0, 0);    // 把数组lw出来
+            MIPSInstruction* lwIns = 
+                newMipsInstruction(MIPS__LW, $sp, physRegNum, MIPSINS_NO_rd, MIPSINS_NO_imm, virtReg->offset, MIPSINS_NO_s, NULL);
+            func->funcHead[func->funcHeadSize++] = lwIns;
+            // 不是真的指令、不用flush
+        }
+    }*/
 }
 
 // 函数尾声： 恢复$ra+恢复栈帧+返回
@@ -291,7 +302,7 @@ void callInsToMipsIns(Instruction* ins) { // %result = call [ret attrs] <type> <
     }
     
     // 恢复寄存器
-    for (int i = 0; i < restoreRegsSize; i++) {
+    for (int i = restoreRegsSize - 1; i >= 0 ; i--) {
         MIPSInstruction* lwIns = // lw $phys, [4*i]($sp)
             newMipsInstruction(MIPS__LW, $sp, restoreRegs[i], MIPSINS_NO_rd, MIPSINS_NO_imm, 4 * i, MIPSINS_NO_s, NULL);
         addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], lwIns); 
@@ -458,6 +469,8 @@ void memInsToMipsIns(Instruction* ins) {
         int vRegNum = ins->value_Index[0];
         mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->virtRegs[vRegNum]->offset = offset;
         mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->virtRegs[vRegNum]->physRegNum = ON_STACK; //显示在栈上
+        if (ins->type_Type[0] == LLVM__I32_ARRAY)   // 数组不能变
+            mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->virtRegs[vRegNum]->isConst = 1;
 
         flushWastedReg(vRegNum);    // 但是还是要减少引用次数
     }
@@ -471,7 +484,7 @@ void getElementptrInsToMipsIns(Instruction* ins) {
         int vregNum1 = ins->value_Index[0], vregNum2 = -1, vregNum4 = -1;
 
         if (ins->value_Source[1] == SOURCE_LOCAL) { // 局部数组
-            rs = getPhysRegNum(ins->value_Index[1], 1, 0);
+            rs = getPhysRegNum(ins->value_Index[1], 0, 0);
             vregNum2 = ins->value_Index[1];
             int offset = mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->virtRegs[vregNum2]->offset;
             MIPSInstruction* addiuIns 
@@ -511,7 +524,7 @@ void getElementptrInsToMipsIns(Instruction* ins) {
 
     /*=================================================================*/
     } else { // 一个索引    %r = getelementptr i32, i32* %0, i32 %idx
-        int rs = getPhysRegNum(ins->value_Index[1], 1, 0), rt = -1, rd = getPhysRegNum(ins->value_Index[0], 0, 0), imm = -1;
+        int rs = getPhysRegNum(ins->value_Index[1], 1, -1), rt = -1, rd = getPhysRegNum(ins->value_Index[0], 0, 0), imm = -1;
         int vregNum1 = ins->value_Index[0], vregNum2 = ins->value_Index[1], vregNum3 = -1;
         if (ins->value_Source[2] == SOURCE_CONSTNUM) {imm = ins->value_Index[2]; }
         else { // 索引是一个寄存器
