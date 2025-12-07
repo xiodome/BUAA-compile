@@ -38,7 +38,7 @@ void mipsFuncHeadGenerate() {
         newMipsInstruction(MIPS__SW, $sp, $ra, MIPSINS_NO_rd, MIPSINS_NO_imm, func->frameSize - 4, MIPSINS_NO_s, NULL);
     func->funcHead[func->funcHeadSize++] = allocaFrame;
     func->funcHead[func->funcHeadSize++] = save$ra;
-    /*
+    
     for (int i = 0; i < func->funcAramsSize; i++) {
         if (midEndModule->midEndFunctions[mipsFuncIdx]->functionArams[i] == LLVM__I32_PTR) {
             VirtReg* virtReg = mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->virtRegs[i];
@@ -48,7 +48,7 @@ void mipsFuncHeadGenerate() {
             func->funcHead[func->funcHeadSize++] = lwIns;
             // 不是真的指令、不用flush
         }
-    }*/
+    }
 }
 
 // 函数尾声： 恢复$ra+恢复栈帧+返回
@@ -198,7 +198,7 @@ void icmpInsToMipsIns(Instruction* ins) {
         rs = getPhysRegNum(ins->value_Index[2], 1, 0); imm = ins->value_Index[1]; vRegNum3 = ins->value_Index[2]; }
     else if (ins->value_Source[2] == SOURCE_CONSTNUM) {
         rs = getPhysRegNum(ins->value_Index[1], 1, 0); imm = ins->value_Index[2]; vRegNum2 = ins->value_Index[1]; }
-    else { 
+    else { if(ins->value_Source[1] != SOURCE_LOCAL ||ins->value_Source[2] != SOURCE_LOCAL) exit(1);
         rs = getPhysRegNum(ins->value_Index[1], 1, 0); rt = getPhysRegNum(ins->value_Index[2], 1, 0);
         vRegNum2 = ins->value_Index[1]; vRegNum3 = ins->value_Index[2]; }
         

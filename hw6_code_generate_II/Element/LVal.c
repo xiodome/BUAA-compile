@@ -30,7 +30,7 @@ int processLVal(Node* LVal, int* Mode) { // 返回调用的类型
     int varTypeVal;
     char varName[128];
 
-    int arrayIdx[2] = {CONSTEXP, 0}; //用于计算数组下标
+    int arrayIdx[2] = {Mode[0], 0}; //用于计算数组下标
     int where[2] = {0, 0};
 
     strcpy(varName, LVal->children[i]->content);

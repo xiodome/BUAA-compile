@@ -1,5 +1,8 @@
 .data
 
+	#静态变量
+	main.a.1: .word 5
+
 #破 MARS 没有 .rodata 段
 
 	#字符串常量
@@ -10,14 +13,18 @@
 .globl main
 #######main BEGIN#######
 main:
-	addiu $sp, $sp, -184
-	sw $ra, 180($sp)
-	jal processArrays
-	addi $fp, $v0, 0
-	sw $fp, 0($sp)
-	lw $gp, 0($sp)
+	addiu $sp, $sp, -176
+	sw $ra, 172($sp)
+	li $fp, 0
+	beq $fp, $zero, main_label2
+	j main_label1
+
+main_label1:
+	j main_label2
+
+main_label2:
 	li $v0, 1
-	addu $a0, $gp, $zero
+	li $a0, 0
 	syscall
 	la $a0, .str.0
 	li $v0, 4
@@ -29,168 +36,6 @@ main_tail:
 	li $v0, 10
 	syscall
 #######main END#######
-
-
-
-#######processArrays BEGIN#######
-processArrays:
-	addiu $sp, $sp, -36400
-	sw $ra, 36396($sp)
-	li $v1, 0
-	sw $v1, 36000($sp)
-	li $v1, 0
-	sw $v1, 36000($sp)
-	j processArrays_label1
-
-processArrays_label1:
-	lw $fp, 36000($sp)
-	slti $gp, $fp, 3000
-	beq $gp, $zero, processArrays_label3
-	j processArrays_label2
-
-processArrays_label2:
-	lw $k0, 36000($sp)
-	addiu $a2, $sp, 0
-	sll $k1, $k0, 2
-	addu $a3, $a2, $k1
-	lw $a1, 36000($sp)
-	sw $a1, 0($a3)
-	lw $t9, 36000($sp)
-	addiu $s7, $sp, 12000
-	sll $k1, $t9, 2
-	addu $t8, $s7, $k1
-	lw $s6, 36000($sp)
-	addu $s5, $s6, $s6
-	sw $s5, 0($t8)
-	lw $s4, 36000($sp)
-	addiu $s2, $sp, 24000
-	sll $k1, $s4, 2
-	addu $s3, $s2, $k1
-	lw $s1, 36000($sp)
-	addu $s0, $s1, $s1
-	addu $t7, $s0, $s1
-	sw $t7, 0($s3)
-	lw $t6, 36000($sp)
-	addi $t5, $t6, 1
-	sw $t5, 36000($sp)
-	j processArrays_label1
-
-processArrays_label3:
-	li $v1, 0
-	sw $v1, 36004($sp)
-	li $v1, 0
-	sw $v1, 36000($sp)
-	j processArrays_label5
-
-processArrays_label5:
-	lw $t4, 36000($sp)
-	slti $t3, $t4, 3000
-	beq $t3, $zero, processArrays_label7
-	j processArrays_label6
-
-processArrays_label6:
-	lw $t2, 36000($sp)
-	addiu $a2, $sp, 0
-	sll $k1, $t2, 2
-	addu $t1, $a2, $k1
-	lw $t0, 36000($sp)
-	sw $fp, 36008($sp)
-	addiu $a2, $sp, 0
-	sll $k1, $t0, 2
-	addu $fp, $a2, $k1
-	sw $gp, 36012($sp)
-	lw $gp, 0($fp)
-	sw $a3, 36016($sp)
-	lw $a3, 36000($sp)
-	sw $k0, 36020($sp)
-	addiu $s7, $sp, 12000
-	sll $k1, $a3, 2
-	addu $k0, $s7, $k1
-	sw $a1, 36024($sp)
-	lw $a1, 0($k0)
-	sw $t8, 36028($sp)
-	addu $t8, $gp, $a1
-	sw $t8, 0($t1)
-	sw $t9, 36032($sp)
-	lw $t9, 36000($sp)
-	sw $s6, 36036($sp)
-	addiu $s7, $sp, 12000
-	sll $k1, $t9, 2
-	addu $s6, $s7, $k1
-	sw $s5, 36040($sp)
-	lw $s5, 36000($sp)
-	sw $s3, 36044($sp)
-	addiu $s7, $sp, 12000
-	sll $k1, $s5, 2
-	addu $s3, $s7, $k1
-	lw $s2, 0($s3)
-	sw $s4, 36048($sp)
-	lw $s4, 36000($sp)
-	sw $s0, 36052($sp)
-	sw $s1, 36056($sp)
-	addiu $s1, $sp, 24000
-	sll $k1, $s4, 2
-	addu $s0, $s1, $k1
-	sw $t7, 36060($sp)
-	lw $t7, 0($s0)
-	sw $t6, 36064($sp)
-	addu $t6, $s2, $t7
-	sw $t6, 0($s6)
-	sw $t5, 36068($sp)
-	lw $t5, 36000($sp)
-	sw $t4, 36072($sp)
-	addiu $s1, $sp, 24000
-	sll $k1, $t5, 2
-	addu $t4, $s1, $k1
-	sw $t3, 36076($sp)
-	lw $t3, 36000($sp)
-	sw $t1, 36080($sp)
-	addiu $a2, $sp, 0
-	sll $k1, $t3, 2
-	addu $t1, $a2, $k1
-	sw $t2, 36084($sp)
-	lw $t2, 0($t1)
-	sw $fp, 36088($sp)
-	lw $fp, 36000($sp)
-	sw $t0, 36092($sp)
-	addiu $s1, $sp, 24000
-	sll $k1, $fp, 2
-	addu $t0, $s1, $k1
-	sw $k0, 36096($sp)
-	lw $k0, 0($t0)
-	sw $a3, 36100($sp)
-	addu $a3, $t2, $k0
-	sw $a3, 0($t4)
-	sw $gp, 36104($sp)
-	lw $gp, 36004($sp)
-	sw $a1, 36108($sp)
-	lw $a1, 36000($sp)
-	sw $t8, 36112($sp)
-	addiu $s1, $sp, 24000
-	sll $k1, $a1, 2
-	addu $t8, $s1, $k1
-	sw $s6, 36116($sp)
-	lw $s6, 0($t8)
-	sw $t9, 36120($sp)
-	addu $t9, $gp, $s6
-	sw $t9, 36004($sp)
-	sw $s3, 36124($sp)
-	lw $s3, 36000($sp)
-	addi $s7, $s3, 1
-	sw $s7, 36000($sp)
-	j processArrays_label5
-
-processArrays_label7:
-	sw $s5, 36128($sp)
-	lw $s5, 36004($sp)
-	addu $v0, $s5, $zero
-	j processArrays_tail
-
-processArrays_tail:
-	lw $ra, 36396($sp)
-	addiu $sp, $sp, 36400
-	jr $ra
-#######processArrays END#######
 
 
 
