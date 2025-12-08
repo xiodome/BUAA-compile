@@ -1,32 +1,38 @@
 .data
 
-	#静态变量
-	main.a.1: .word 5
-
 #破 MARS 没有 .rodata 段
 
 	#字符串常量
-	.str.0: .asciiz "\n"
+	.str.0: .asciiz " "
+	.str.1: .asciiz "\n"
 
 
 .text
 .globl main
 #######main BEGIN#######
 main:
-	addiu $sp, $sp, -176
-	sw $ra, 172($sp)
-	li $fp, 0
-	beq $fp, $zero, main_label2
-	j main_label1
-
-main_label1:
-	j main_label2
-
-main_label2:
+	addiu $sp, $sp, -204
+	sw $ra, 200($sp)
+	li $v1, -2147483648
+	sw $v1, 0($sp)
+	li $v1, -1
+	sw $v1, 4($sp)
+	lw $fp, 0($sp)
+	lw $gp, 4($sp)
+	mult $fp, $gp
+	mflo $k0
+	sw $k0, 8($sp)
+	lw $a3, 8($sp)
 	li $v0, 1
-	li $a0, 0
+	addu $a0, $a3, $zero
 	syscall
 	la $a0, .str.0
+	li $v0, 4
+	syscall
+	li $v0, 1
+	li $a0, -2147483648
+	syscall
+	la $a0, .str.1
 	li $v0, 4
 	syscall
 	li $v0, 0

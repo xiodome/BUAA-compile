@@ -112,7 +112,7 @@ void LLVMInsToMIPSIns(Instruction* ins) {
 void calculateInsToMipsIns(Instruction* ins) {  // 运算指令转换
     int rs = -1, rt = -1, rd = getPhysRegNum(ins->value_Index[0], 0, 0); 
     int vRegNum1 = ins->value_Index[0], vRegNum2 = -1, vRegNum3 = -1;    // 生成完指令后要清除
-    int imm, pos;   // 立即数要判断是左边(0)还是右边(1)
+    int imm = -1, pos = -1;   // 立即数要判断是左边(0)还是右边(1)
     if (ins->value_Source[1] == SOURCE_CONSTNUM) {
         rs = getPhysRegNum(ins->value_Index[2], 1, 0); imm = ins->value_Index[1]; pos = 0; vRegNum3 = ins->value_Index[2]; }
     else if (ins->value_Source[2] == SOURCE_CONSTNUM) {
@@ -149,14 +149,17 @@ void calculateInsToMipsIns(Instruction* ins) {  // 运算指令转换
     
     } else {  // 乘除取余
         if (rt == -1) { // imm
-            if (imm == 0 && opCode != LLVM__MUL) imm = 1;  // 不能除0；
+            //if (imm == 0 && opCode != LLVM__MUL) imm = 1;  // 不能除0；
             MIPSInstruction* liIns = newMipsInstruction(MIPS__LI, $v1, MIPSINS_NO_rt, MIPSINS_NO_rd, imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
             addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], liIns);
             rt = $v1; 
             if (pos == 0) {int temp = rs; rs = rt; rt = temp;}  // imm 在左边要交换
         }
 
-        if (opCode == LLVM__MUL) mipsIns = newMipsInstruction(MIPS__MULT, rs, rt, MIPSINS_NO_rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
+              
+
+        if (opCode == LLVM__MUL) mipsIns 
+            = newMipsInstruction(MIPS__MULT, rs, rt, MIPSINS_NO_rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
         else mipsIns = newMipsInstruction(MIPS__DIV, rs, rt, MIPSINS_NO_rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
         addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], mipsIns);
 

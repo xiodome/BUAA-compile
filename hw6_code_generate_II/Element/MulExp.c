@@ -76,7 +76,12 @@ int LLVMMulExp(Node* MulExp, int* Mode) {
         //--------------常数折叠--------------
         if (l_source == SOURCE_CONSTNUM && r_source == SOURCE_CONSTNUM) { 
             if (OpCode == LLVM__MUL) { Mode[0] = SOURCE_CONSTNUM; Mode[1] = l_index * r_index; } 
-            else if (OpCode == LLVM__DIV) { Mode[0] = SOURCE_CONSTNUM; Mode[1] = l_index / r_index; }
+            else if (OpCode == LLVM__DIV) {
+                if (l_index == -2147483648 && r_index == -1) {
+                    Mode[0] = SOURCE_CONSTNUM; 
+                    Mode[1] = -2147483648;
+                } else { Mode[0] = SOURCE_CONSTNUM; Mode[1] = l_index / r_index; }
+            }
             else { Mode[0] = SOURCE_CONSTNUM; Mode[1] = l_index % r_index; }
             return 0;
         }
@@ -163,6 +168,7 @@ int LLVMMulExp(Node* MulExp, int* Mode) {
                 }
             }
         }
+        
             
         //------------------------------------
         

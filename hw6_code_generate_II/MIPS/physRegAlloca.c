@@ -80,7 +80,7 @@ void flushWastedReg(int virtRegNum) {   // 若虚拟寄存器生命周期结束�
     VirtReg* virtReg = mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->virtRegs[virtRegNum];
     virtReg->leftCall--;
 
-    if (virtReg->leftCall > 0 || virtReg->isInLoop) return; 
+    if (virtReg->leftCall > 0 ) return; //|| virtReg->isInLoop
 
     if (virtReg->physRegNum >= 0) {
         struct Link* reg = delRegFromQueue(busyQueue, virtReg->physRegNum);
