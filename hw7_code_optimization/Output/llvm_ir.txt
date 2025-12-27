@@ -31,6 +31,22 @@ declare dso_local void @putstr(i8*) #1
 @map.map_cnt.0 = internal global i32 0
 
 
+; func:loop
+define dso_local void @loop() #0 {
+  br label %label1
+label1:
+  br label %label2
+label2:
+  br label %label3
+label4:
+  br label %label3
+label3:
+  br label %label1
+label5:
+  ret void
+}
+
+
 ; func:factorial
 define dso_local i32 @factorial(i32 %0) #0 {
   %2 = alloca i32
@@ -184,6 +200,7 @@ label3:
 
 ; func:main
 define dso_local i32 @main() #0 {
+  call void @loop()
   %1 = getelementptr inbounds [10 x i8], [10 x i8]* @.str.0, i64 0, i64 0
   call void @putstr(i8* %1)
   %2 = alloca i32

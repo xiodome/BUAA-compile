@@ -212,6 +212,33 @@ RBRACE }
 SEMICN ;
 <VarDecl>
 <Decl>
+VOIDTK void
+<FuncType>
+IDENFR loop
+LPARENT (
+RPARENT )
+LBRACE {
+FORTK for
+LPARENT (
+SEMICN ;
+SEMICN ;
+RPARENT )
+LBRACE {
+CONTINUETK continue
+SEMICN ;
+<ContinueStmt>
+<Stmt>
+<BlockItem>
+RBRACE }
+<Block>
+<BlockStmt>
+<Stmt>
+<ForsStmt>
+<Stmt>
+<BlockItem>
+RBRACE }
+<Block>
+<FuncDef>
 INTTK int
 <FuncType>
 IDENFR factorial
@@ -927,6 +954,17 @@ MAINTK main
 LPARENT (
 RPARENT )
 LBRACE {
+IDENFR loop
+LPARENT (
+RPARENT )
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+SEMICN ;
+<EmptyStmt>
+<Stmt>
+<BlockItem>
 PRINTFTK printf
 LPARENT (
 STRCON "23371015\n"

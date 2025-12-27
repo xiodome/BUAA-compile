@@ -45,6 +45,8 @@ typedef struct CFGBasicBlock CFGBasicBlock;
 struct CFGBasicBlock { // CFG 中的基本块节点
     int id; // 基本块对应的id(实际上就是下标)
     
+    int* doms; // 基本块的支配块
+    int domsSize;
 };
 
 typedef struct CFG CFG;
@@ -89,6 +91,7 @@ void freeMergedBlocks();
 
 // LLVMOptimize_BASIC.c
 void initialCFGs();
+void getDoms();
 void freeCFGs();
 void fprintfCFGs();
 

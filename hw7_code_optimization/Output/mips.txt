@@ -41,6 +41,7 @@
 main:
 	addiu $sp, $sp, -664
 	sw $ra, 660($sp)
+	jal loop
 	la $a0, .str.0
 	li $v0, 4
 	syscall
@@ -793,6 +794,26 @@ factorial_tail:
 	addiu $sp, $sp, 224
 	jr $ra
 #######factorial END#######
+
+
+
+#######loop BEGIN#######
+loop:
+	addiu $sp, $sp, -168
+	sw $ra, 164($sp)
+	j loop_label1
+
+loop_label1:
+	j loop_label3
+
+loop_label3:
+	j loop_label1
+
+loop_tail:
+	lw $ra, 164($sp)
+	addiu $sp, $sp, 168
+	jr $ra
+#######loop END#######
 
 
 

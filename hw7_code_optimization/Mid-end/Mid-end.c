@@ -13,12 +13,15 @@ char* temp1;
 void LLVMOptimization(int optimizationLevel) {
     if (optimizationLevel >= OPTIMIZATION_LEVEL_NONE) { // 最低级
         initialMidEndModule();  // 完成基本块的拆分和合并(翻译为MIPS时必须进行)
+
         //fprintfIsInLoop();
         printf("Mid-end LEVEL_NONE optimization finished!\n");
     }
 
     if (optimizationLevel >= OPTIMIZATION_LEVEL_BASIC) { // 基础
         initialCFGs();
+        getDoms();
+
         fprintfCFGs();
         printf("Mid-end LEVEL_BASIC optimization finished!\n");
     }
