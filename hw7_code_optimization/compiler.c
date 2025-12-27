@@ -1,0 +1,56 @@
+#include<stdio.h>
+#include<stdlib.h>
+
+#include"global.h"
+
+// 测试用 & C:/Users/27138/AppData/Local/Programs/Python/Python39/python.exe d:/Workspace/python/ParserTest/run_tests.py symbol
+
+/*--------------GLOBAL--------------*/
+FILE* TESTFILE = NULL;
+
+int main() {
+    /* 当前工作目录是：E:\gcc15.2.0\mingw64\bin
+     * fopen中的路径如上，提交时要改成相对路径
+     * 平时输入： D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\\
+     */
+    TESTFILE = fopen("D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\testfile.txt", "r");
+    if (TESTFILE == NULL) {
+        printf("can't open testfile.txt!\n");
+        return 1;
+    }
+    
+    Lexer();
+    printf("Lexer finished!\n");
+
+    Parser();
+    printf("Parser finished!\n");
+
+    Symbol();
+    printf("Symbol finished!\n");
+
+    if (isError == false) {
+        LLVM();
+        printf("LLVM finished!\n");
+
+        int optimizationLevel = OPTIMIZATION_LEVEL_NONE;
+        LLVMOptimization(optimizationLevel);
+        printf("Mid-end finished! LEVEL:%d\n", optimizationLevel);
+        
+        Mips();
+        printf("MIPS finished!\n");
+    } else printf("testfile wrong!\n");
+    
+
+    fclose(TESTFILE);
+    freeLexer();    
+    freeParser();    
+    freeSymbol();    
+    if (isError == false) {
+        freeLLVM();    
+        freeMidEnd();
+        freeMIPS();
+    }
+    freeError();
+    
+    return 0;   
+}
