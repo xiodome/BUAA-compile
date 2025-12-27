@@ -1,254 +1,531 @@
 .data
 
+	#全局变量
+	g_default: .word 0
+	g_var: .word 20
+
 	#全局数组
-	a: .word 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
+	g_arr: .word 2, 3, 0, 0, 0, 0, 0, 0, 0, 0
+
+	#静态变量
+	main.sa.0: .word 0
+	main.sb.0: .word 0
+	main.sc.0: .word 1
+	map.map_cnt.0: .word 0
 
 #破 MARS 没有 .rodata 段
 
 	#全局常量
-	N: .word 10
+	G_CON1: .word 203
+	G_CON2: .word 1
+	G_CON3: .word 2
+	G_CON4: .word 3
+
+	#常量数组
+	G_CON_ARR: .word 4, 3, 2, 1
 
 	#字符串常量
-	.str.0: .asciiz ", "
+	.str.0: .asciiz "23371015\n"
 	.str.1: .asciiz "\n"
+	.str.2: .asciiz "   "
+	.str.3: .asciiz "x\n"
+	.str.4: .asciiz "test finished!\n"
+	.str.5: .asciiz "meow~ meow~\n"
+	.str.6: .asciiz "error: n = "
+	.str.7: .asciiz " < 0\n"
 
 
 .text
 .globl main
 #######main BEGIN#######
 main:
-	addiu $sp, $sp, -616
-	sw $ra, 612($sp)
-	li $v1, 2
-	sw $v1, 0($sp)
-	li $v1, 5
-	sw $v1, 4($sp)
-	li $v1, 1
+	addiu $sp, $sp, -664
+	sw $ra, 660($sp)
+	la $a0, .str.0
+	li $v0, 4
+	syscall
+	li $v1, 6
 	sw $v1, 8($sp)
-	li $v1, 2
-	sw $v1, 12($sp)
+	addiu $gp, $sp, 32
+	addi $fp, $gp, 0
 	li $v0, 5
 	syscall
-	addu $fp, $v0, $zero
-	sw $fp, 0($sp)
-	li $v0, 5
-	syscall
-	addu $gp, $v0, $zero
-	sw $gp, 4($sp)
-	lw $k0, 0($sp)
+	addu $k0, $v0, $zero
+	sw $k0, 0($fp)
+	addiu $a2, $sp, 12
+	addi $a3, $a2, 0
+	addiu $sp, $sp, -12
+	sw $gp, 0($sp)
+	sw $a3, 4($sp)
+	sw $a2, 8($sp)
+	addiu $sp, $sp, -8
+	sw $a3, 4($sp)
+	li $v1, 3
+	sw $v1, 0($sp)
+	jal getArr
 	lw $a3, 4($sp)
-	mult $k0, $a3
-	mflo $a2
-	subu $v1, $zero, $a2
-	addi $a1, $v1, 0
-	addiu $sp, $sp, -4
+	addiu $sp, $sp, 8
+	lw $a2, 8($sp)
+	lw $a3, 4($sp)
+	lw $gp, 0($sp)
+	addiu $sp, $sp, 12
+	addiu $a2, $sp, 12
+	addi $a1, $a2, 0
+	addiu $gp, $sp, 32
+	addi $t9, $gp, 0
+	addiu $sp, $sp, -12
 	sw $a1, 0($sp)
-	addiu $sp, $sp, -4
-	li $v1, 4
-	sw $v1, 0($sp)
-	jal fib
-	addiu $sp, $sp, 4
+	sw $a2, 4($sp)
+	sw $t9, 8($sp)
+	addiu $sp, $sp, -8
+	sw $a1, 4($sp)
+	sw $t9, 0($sp)
+	jal swap0
+	lw $t9, 0($sp)
+	lw $a1, 4($sp)
+	addiu $sp, $sp, 8
+	lw $t9, 8($sp)
+	lw $a2, 4($sp)
 	lw $a1, 0($sp)
-	addiu $sp, $sp, 4
-	addi $t9, $v0, 0
-	mult $a1, $t9
-	mflo $t8
-	la $v1, a
-	addi $s7, $v1, 4
-	lw $s6, 0($s7)
-	addu $s5, $t8, $s6
-	li $v1, 5
-	div $s5, $v1
-	mflo $s4
-	sw $s4, 0($sp)
+	addiu $sp, $sp, 12
 	addiu $sp, $sp, -4
-	li $v1, 5
-	sw $v1, 0($sp)
-	jal fib
-	addiu $sp, $sp, 4
-	addi $s3, $v0, 0
-	addi $s2, $s3, 2
-	addiu $sp, $sp, -4
-	sw $s2, 0($sp)
-	addiu $sp, $sp, -4
-	sw $s2, 0($sp)
-	jal fib
-	lw $s2, 0($sp)
-	addiu $sp, $sp, 4
-	lw $s2, 0($sp)
-	addiu $sp, $sp, 4
-	addi $s1, $v0, 0
-	subu $v1, $zero, $s1
-	addi $s0, $v1, 1197
-	lw $t7, 8($sp)
-	lw $t6, 12($sp)
-	addu $t5, $t7, $t6
-	addi $t4, $t5, -9186
-	addi $t3, $t4, -908
-	addu $t2, $s0, $t3
-	sw $t2, 4($sp)
-	li $v1, -6
-	sw $v1, 16($sp)
-	la $v1, a
-	addi $t1, $v1, 0
-	la $v1, a
-	addi $t0, $v1, 0
-	lw $fp, 0($t0)
-	lw $gp, 0($sp)
-	lw $k0, 0($sp)
-	mult $gp, $k0
-	mflo $a3
-	addu $a2, $fp, $a3
-	sw $a2, 0($t1)
-	la $v1, a
-	addi $a1, $v1, 4
-	la $v1, a
-	addi $t9, $v1, 4
-	lw $s7, 0($t9)
-	lw $t8, 0($sp)
-	lw $s6, 0($sp)
-	mult $t8, $s6
-	mflo $s5
-	addu $s4, $s7, $s5
-	sw $s4, 0($a1)
-	la $v1, a
-	addi $s3, $v1, 8
-	la $v1, a
-	addi $s2, $v1, 8
-	lw $s1, 0($s2)
-	lw $t7, 0($sp)
-	lw $t6, 0($sp)
-	mult $t7, $t6
-	mflo $t5
-	addu $t4, $s1, $t5
-	sw $t4, 0($s3)
-	la $v1, a
-	addi $s0, $v1, 12
-	la $v1, a
-	addi $t3, $v1, 12
-	lw $t2, 0($t3)
-	lw $t0, 0($sp)
-	lw $gp, 0($sp)
-	mult $t0, $gp
-	mflo $k0
-	addu $fp, $t2, $k0
-	sw $fp, 0($s0)
-	la $v1, a
-	addi $a3, $v1, 16
-	la $v1, a
-	addi $a2, $v1, 16
-	lw $t1, 0($a2)
-	lw $t9, 0($sp)
-	lw $t8, 0($sp)
-	mult $t9, $t8
-	mflo $s6
-	addu $s7, $t1, $s6
-	sw $s7, 0($a3)
-	la $v1, a
-	addi $s5, $v1, 20
-	la $v1, a
-	addi $s4, $v1, 20
-	lw $a1, 0($s4)
-	lw $s2, 0($sp)
-	lw $t7, 0($sp)
-	mult $s2, $t7
-	mflo $t6
-	addu $s1, $a1, $t6
-	sw $s1, 0($s5)
-	la $v1, a
-	addi $t5, $v1, 24
-	la $v1, a
-	addi $t4, $v1, 24
-	lw $s3, 0($t4)
-	lw $t3, 0($sp)
-	lw $t0, 0($sp)
-	mult $t3, $t0
-	mflo $gp
-	addu $t2, $s3, $gp
-	sw $t2, 0($t5)
-	la $v1, a
-	addi $k0, $v1, 28
-	la $v1, a
-	addi $fp, $v1, 28
-	lw $s0, 0($fp)
+	sw $a2, 0($sp)
+	jal meow
 	lw $a2, 0($sp)
-	lw $t9, 0($sp)
-	mult $a2, $t9
-	mflo $t8
-	addu $t1, $s0, $t8
-	sw $t1, 0($k0)
-	la $v1, a
-	addi $s6, $v1, 32
-	la $v1, a
-	addi $s7, $v1, 32
-	lw $a3, 0($s7)
-	lw $s4, 0($sp)
-	lw $s2, 0($sp)
-	mult $s4, $s2
-	mflo $t7
-	addu $a1, $a3, $t7
-	sw $a1, 0($s6)
-	la $v1, a
-	addi $t6, $v1, 36
-	la $v1, a
-	addi $s1, $v1, 36
-	lw $s5, 0($s1)
-	lw $t4, 0($sp)
-	lw $t3, 0($sp)
-	mult $t4, $t3
-	mflo $t0
-	addu $s3, $s5, $t0
-	sw $s3, 0($t6)
-	li $v1, 0
+	addiu $sp, $sp, 4
+	li $v1, -1
 	sw $v1, 0($sp)
+	lw $t8, 0($sp)
+	addiu $sp, $sp, -8
+	sw $a2, 0($sp)
+	sw $t8, 4($sp)
+	addiu $sp, $sp, -4
+	sw $t8, 0($sp)
+	jal factorial
+	lw $t8, 0($sp)
+	addiu $sp, $sp, 4
+	lw $t8, 4($sp)
+	lw $a2, 0($sp)
+	addiu $sp, $sp, 8
+	addi $s7, $v0, 0
+	sw $s7, 4($sp)
+	lw $s6, 8($sp)
+	addiu $sp, $sp, -8
+	sw $a2, 0($sp)
+	sw $s6, 4($sp)
+	addiu $sp, $sp, -4
+	sw $s6, 0($sp)
+	jal factorial
+	lw $s6, 0($sp)
+	addiu $sp, $sp, 4
+	lw $s6, 4($sp)
+	lw $a2, 0($sp)
+	addiu $sp, $sp, 8
+	addi $s5, $v0, 0
+	addiu $sp, $sp, -8
+	sw $a2, 0($sp)
+	sw $s5, 4($sp)
+	addiu $sp, $sp, -4
+	sw $s5, 0($sp)
+	jal map
+	lw $s5, 0($sp)
+	addiu $sp, $sp, 4
+	lw $s5, 4($sp)
+	lw $a2, 0($sp)
+	addiu $sp, $sp, 8
+	addi $s4, $v0, 0
+	li $v0, 1
+	addu $a0, $s4, $zero
+	syscall
+	la $a0, .str.1
+	li $v0, 4
+	syscall
+	addiu $a2, $sp, 12
+	addi $s3, $a2, 0
+	lw $s2, 0($s3)
+	addiu $sp, $sp, -8
+	sw $a2, 0($sp)
+	sw $s2, 4($sp)
+	addiu $sp, $sp, -4
+	sw $s2, 0($sp)
+	jal map
+	lw $s2, 0($sp)
+	addiu $sp, $sp, 4
+	lw $s2, 4($sp)
+	lw $a2, 0($sp)
+	addiu $sp, $sp, 8
+	addi $s1, $v0, 0
+	la $a0, .str.2
+	li $v0, 4
+	syscall
+	li $v0, 1
+	addu $a0, $s1, $zero
+	syscall
+	la $a0, .str.3
+	li $v0, 4
+	syscall
+	addiu $a2, $sp, 12
+	addi $s0, $a2, 0
+	la $v1, g_arr
+	addi $t7, $v1, 0
+	addiu $sp, $sp, -8
+	sw $s0, 0($sp)
+	sw $t7, 4($sp)
+	addiu $sp, $sp, -12
+	sw $s0, 8($sp)
+	sw $t7, 4($sp)
+	li $v1, 5
+	sw $v1, 0($sp)
+	jal copyEven
+	lw $t7, 4($sp)
+	lw $s0, 8($sp)
+	addiu $sp, $sp, 12
+	lw $t7, 4($sp)
+	lw $s0, 0($sp)
+	addiu $sp, $sp, 8
+	addi $t6, $v0, 0
+	addiu $sp, $sp, -4
+	sw $t6, 0($sp)
+	addiu $sp, $sp, -4
+	sw $t6, 0($sp)
+	jal map
+	lw $t6, 0($sp)
+	addiu $sp, $sp, 4
+	lw $t6, 0($sp)
+	addiu $sp, $sp, 4
+	addi $t5, $v0, 0
+	li $v0, 1
+	addu $a0, $t5, $zero
+	syscall
+	la $a0, .str.1
+	li $v0, 4
+	syscall
+	li $v1, 0
+	sw $v1, 36($sp)
+	li $t4, 0
+	beq $t4, $zero, main_label2
 	j main_label1
 
 main_label1:
-	lw $gp, 0($sp)
-	slti $t2, $gp, 10
-	beq $t2, $zero, main_label3
+	lw $t3, 36($sp)
+	addi $t2, $t3, 1
+	sw $t2, 36($sp)
 	j main_label2
 
 main_label2:
-	lw $t5, 0($sp)
-	la $v1, a
-	sll $k1, $t5, 2
-	addu $fp, $v1, $k1
-	lw $a2, 0($fp)
-	li $v0, 1
-	addu $a0, $a2, $zero
-	syscall
-	la $a0, .str.0
-	li $v0, 4
-	syscall
-	lw $t9, 0($sp)
-	addi $s0, $t9, 1
-	sw $s0, 0($sp)
-	j main_label1
+	lw $t1, 36($sp)
+	addi $t0, $t1, 1
+	sw $t0, 36($sp)
+	la $v1, G_CON1
+	lw $k0, 0($v1)
+	la $v1, G_CON2
+	lw $fp, 0($v1)
+	sne $a3, $k0, $fp
+	beq $a3, $zero, main_label4
+	j main_label3
 
 main_label3:
-	lw $t8, 0($sp)
+	lw $gp, 36($sp)
+	addi $a1, $gp, 1
+	sw $a1, 36($sp)
+	j main_label5
+
+main_label4:
+	lw $t9, 36($sp)
+	addi $t8, $t9, 100
+	sw $t8, 36($sp)
+	j main_label5
+
+main_label5:
+	li $v1, 5
+	sw $v1, 0($sp)
+	li $v1, 3
+	sw $v1, 4($sp)
+	li $v1, 1
+	sw $v1, 8($sp)
+	lw $s7, 0($sp)
+	lw $s6, 4($sp)
+	sgt $s5, $s7, $s6
+	beq $s5, $zero, main_label8
+	j main_label6
+
+main_label8:
+	addiu $sp, $sp, -4
+	li $v1, 0
+	sw $v1, 0($sp)
+	jal map
+	addiu $sp, $sp, 4
+	addi $s4, $v0, 0
+	sne $s3, $s4, 0
+	beq $s3, $zero, main_label7
+	j main_label6
+
+main_label6:
+	lw $s2, 36($sp)
+	addi $s1, $s2, 10
+	sw $s1, 36($sp)
+	j main_label7
+
+main_label7:
+	lw $a2, 0($sp)
+	lw $s0, 8($sp)
+	slt $t7, $a2, $s0
+	beq $t7, $zero, main_label10
+	j main_label12
+
+main_label12:
+	addiu $sp, $sp, -4
+	li $v1, 1
+	sw $v1, 0($sp)
+	jal map
+	addiu $sp, $sp, 4
+	addi $t6, $v0, 0
+	sle $t5, $t6, 0
+	beq $t5, $zero, main_label10
+	j main_label11
+
+main_label11:
+	li $t4, 1
+	beq $t4, $zero, main_label10
+	j main_label9
+
+main_label9:
+	lw $t3, 36($sp)
+	addi $t2, $t3, 10
+	sw $t2, 36($sp)
+	j main_label10
+
+main_label10:
 	lw $t1, 4($sp)
-	lw $k0, 16($sp)
+	seq $t0, $t1, 0
+	addu $k0, $t0, $zero
+	seq $fp, $k0, 0
+	addu $a3, $fp, $zero
+	sne $gp, $a3, 0
+	beq $gp, $zero, main_label15
+	j main_label16
+
+main_label16:
+	addiu $sp, $sp, -4
+	li $v1, 2
+	sw $v1, 0($sp)
+	jal map
+	addiu $sp, $sp, 4
+	addi $a1, $v0, 0
+	sne $t9, $a1, 0
+	beq $t9, $zero, main_label15
+	j main_label13
+
+main_label15:
+	li $t8, 1
+	beq $t8, $zero, main_label14
+	j main_label13
+
+main_label13:
+	lw $s7, 36($sp)
+	addi $s6, $s7, 10
+	sw $s6, 36($sp)
+	j main_label14
+
+main_label14:
+	lw $s5, 36($sp)
+	addiu $sp, $sp, -4
+	sw $s5, 0($sp)
+	addiu $sp, $sp, -4
+	sw $s5, 0($sp)
+	jal map
+	lw $s5, 0($sp)
+	addiu $sp, $sp, 4
+	lw $s5, 0($sp)
+	addiu $sp, $sp, 4
+	addi $s4, $v0, 0
+	li $v0, 1
+	addu $a0, $s4, $zero
+	syscall
 	la $a0, .str.1
 	li $v0, 4
 	syscall
+	li $v1, 0
+	sw $v1, 40($sp)
+	li $v1, 1
+	sw $v1, 44($sp)
+	j main_label17
+
+main_label17:
+	lw $s3, 40($sp)
+	slti $s2, $s3, 2
+	beq $s2, $zero, main_label19
+	j main_label18
+
+main_label18:
+	lw $s1, 36($sp)
+	addi $a2, $s1, 1
+	sw $a2, 36($sp)
+	lw $s0, 40($sp)
+	addi $t7, $s0, 2
+	sw $t7, 40($sp)
+	j main_label17
+
+main_label19:
+	li $v1, 0
+	sw $v1, 40($sp)
+	li $v1, 1
+	sw $v1, 44($sp)
+	j main_label21
+
+main_label21:
+	lw $t6, 40($sp)
+	sge $t5, $t6, 5
+	beq $t5, $zero, main_label24
+	j main_label23
+
+main_label24:
+	lw $t4, 40($sp)
+	seq $t3, $t4, 2
+	beq $t3, $zero, main_label29
+	j main_label28
+
+main_label28:
+	j main_label30
+
+main_label29:
+	lw $t2, 36($sp)
+	addi $t1, $t2, 2
+	sw $t1, 36($sp)
+	j main_label32
+
+main_label32:
+	j main_label27
+
+main_label27:
+	j main_label30
+
+main_label30:
+	lw $t0, 40($sp)
+	addi $k0, $t0, 1
+	sw $k0, 40($sp)
+	j main_label21
+
+main_label23:
+	li $v1, 0
+	sw $v1, 40($sp)
+	j main_label33
+
+main_label33:
+	lw $fp, 40($sp)
+	slti $a3, $fp, 3
+	beq $a3, $zero, main_label35
+	j main_label34
+
+main_label34:
+	lw $gp, 40($sp)
+	addi $a1, $gp, 1
+	sw $a1, 40($sp)
+	lw $t9, 36($sp)
+	addi $t8, $t9, 1
+	sw $t8, 36($sp)
+	j main_label33
+
+main_label35:
+	li $v1, 0
+	sw $v1, 40($sp)
+	j main_label37
+
+main_label37:
+	lw $s7, 40($sp)
+	sge $s6, $s7, 2
+	beq $s6, $zero, main_label40
+	j main_label39
+
+main_label40:
+	lw $s5, 36($sp)
+	addi $s4, $s5, 1
+	sw $s4, 36($sp)
+	lw $s3, 40($sp)
+	addi $s2, $s3, 1
+	sw $s2, 40($sp)
+	j main_label37
+
+main_label39:
+	j main_label44
+
+main_label44:
+	lw $s1, 40($sp)
+	sle $a2, $s1, 1
+	beq $a2, $zero, main_label46
+	j main_label45
+
+main_label45:
+	lw $s0, 36($sp)
+	addi $t7, $s0, 1
+	sw $t7, 36($sp)
+	j main_label44
+
+main_label46:
+	j main_label48
+
+main_label48:
+	lw $t6, 40($sp)
+	sge $t5, $t6, 5
+	beq $t5, $zero, main_label51
+	j main_label50
+
+main_label51:
+	lw $t4, 36($sp)
+	addi $t3, $t4, 1
+	sw $t3, 36($sp)
+	lw $t2, 40($sp)
+	addi $t1, $t2, 1
+	sw $t1, 40($sp)
+	j main_label48
+
+main_label50:
+	li $v1, 0
+	sw $v1, 40($sp)
+	j main_label55
+
+main_label55:
+	lw $t0, 36($sp)
+	addi $k0, $t0, 1
+	sw $k0, 36($sp)
+	lw $fp, 40($sp)
+	sgt $a3, $fp, 10
+	beq $a3, $zero, main_label58
+	j main_label57
+
+main_label58:
+	lw $gp, 40($sp)
+	addi $a1, $gp, 1
+	sw $a1, 40($sp)
+	j main_label55
+
+main_label57:
+	lw $t9, 36($sp)
+	addiu $sp, $sp, -4
+	sw $t9, 0($sp)
+	addiu $sp, $sp, -4
+	sw $t9, 0($sp)
+	jal map
+	lw $t9, 0($sp)
+	addiu $sp, $sp, 4
+	lw $t9, 0($sp)
+	addiu $sp, $sp, 4
+	addi $t8, $v0, 0
 	li $v0, 1
 	addu $a0, $t8, $zero
 	syscall
-	la $a0, .str.0
+	la $a0, .str.1
 	li $v0, 4
 	syscall
+	la $v1, g_default
+	lw $s7, 0($v1)
 	li $v0, 1
-	addu $a0, $t1, $zero
-	syscall
-	la $a0, .str.0
-	li $v0, 4
-	syscall
-	li $v0, 1
-	addu $a0, $k0, $zero
+	addu $a0, $s7, $zero
 	syscall
 	la $a0, .str.1
+	li $v0, 4
+	syscall
+	la $a0, .str.4
 	li $v0, 4
 	syscall
 	li $v0, 0
@@ -261,67 +538,261 @@ main_tail:
 
 
 
-#######fib BEGIN#######
-fib:
-	addiu $sp, $sp, -220
-	sw $ra, 216($sp)
+#######getArr BEGIN#######
+getArr:
+	addiu $sp, $sp, -216
+	sw $ra, 212($sp)
 	lw $fp, 220($sp)
+	lw $gp, 216($sp)
+	sw $gp, 0($sp)
+	li $v1, 0
+	sw $v1, 4($sp)
+	j getArr_label1
+
+getArr_label1:
+	lw $k0, 4($sp)
+	lw $a3, 0($sp)
+	slt $a2, $k0, $a3
+	beq $a2, $zero, getArr_label3
+	j getArr_label2
+
+getArr_label2:
+	lw $a1, 4($sp)
+	lw $fp, 220($sp)
+	sll $v1, $a1, 2
+	addu $t9, $fp, $v1
+	li $v0, 5
+	syscall
+	addu $t8, $v0, $zero
+	sw $t8, 0($t9)
+	lw $s7, 4($sp)
+	addi $s6, $s7, 1
+	sw $s6, 4($sp)
+	j getArr_label1
+
+getArr_label3:
+	j getArr_tail
+
+getArr_tail:
+	lw $ra, 212($sp)
+	addiu $sp, $sp, 216
+	jr $ra
+#######getArr END#######
+
+
+
+#######meow BEGIN#######
+meow:
+	addiu $sp, $sp, -172
+	sw $ra, 168($sp)
+	la $a0, .str.5
+	li $v0, 4
+	syscall
+	j meow_tail
+
+meow_tail:
+	lw $ra, 168($sp)
+	addiu $sp, $sp, 172
+	jr $ra
+#######meow END#######
+
+
+
+#######map BEGIN#######
+map:
+	addiu $sp, $sp, -208
+	sw $ra, 204($sp)
+	lw $fp, 208($sp)
+	sw $fp, 0($sp)
+	la $v1, map.map_cnt.0
+	lw $gp, 0($v1)
+	addi $k0, $gp, 1
+	la $k1, map.map_cnt.0
+	sw $k0, 0($k1)
+	lw $a3, 0($sp)
+	addi $a2, $a3, 31
+	la $v1, map.map_cnt.0
+	lw $a1, 0($v1)
+	addu $t9, $a2, $a1
+	li $v1, 5
+	mult $v1, $t9
+	mflo $t8
+	li $v1, 17
+	div $t8, $v1
+	mfhi $s7
+	addu $v0, $s7, $zero
+	j map_tail
+
+map_tail:
+	lw $ra, 204($sp)
+	addiu $sp, $sp, 208
+	jr $ra
+#######map END#######
+
+
+
+#######copyEven BEGIN#######
+copyEven:
+	addiu $sp, $sp, -264
+	sw $ra, 260($sp)
+	lw $fp, 272($sp)
+	lw $gp, 268($sp)
+	lw $k0, 264($sp)
+	sw $k0, 0($sp)
+	li $v1, 0
+	sw $v1, 4($sp)
+	li $v1, 0
+	sw $v1, 8($sp)
+	li $v1, 0
+	sw $v1, 8($sp)
+	j copyEven_label1
+
+copyEven_label1:
+	lw $a3, 8($sp)
+	lw $a2, 0($sp)
+	slt $a1, $a3, $a2
+	beq $a1, $zero, copyEven_label3
+	j copyEven_label2
+
+copyEven_label2:
+	lw $t9, 8($sp)
+	lw $gp, 268($sp)
+	sll $v1, $t9, 2
+	addu $t8, $gp, $v1
+	lw $s7, 0($t8)
+	li $v1, 2
+	div $s7, $v1
+	mfhi $s6
+	seq $s5, $s6, 0
+	beq $s5, $zero, copyEven_label5
+	j copyEven_label4
+
+copyEven_label4:
+	lw $s4, 8($sp)
+	lw $fp, 272($sp)
+	sll $v1, $s4, 2
+	addu $s3, $fp, $v1
+	lw $s2, 8($sp)
+	lw $gp, 268($sp)
+	sll $v1, $s2, 2
+	addu $s1, $gp, $v1
+	lw $s0, 0($s1)
+	sw $s0, 0($s3)
+	lw $t7, 4($sp)
+	addi $t6, $t7, 1
+	sw $t6, 4($sp)
+	j copyEven_label5
+
+copyEven_label5:
+	lw $t5, 8($sp)
+	addi $t4, $t5, 1
+	sw $t4, 8($sp)
+	j copyEven_label1
+
+copyEven_label3:
+	lw $t3, 4($sp)
+	addu $v0, $t3, $zero
+	j copyEven_tail
+
+copyEven_tail:
+	lw $ra, 260($sp)
+	addiu $sp, $sp, 264
+	jr $ra
+#######copyEven END#######
+
+
+
+#######swap0 BEGIN#######
+swap0:
+	addiu $sp, $sp, -208
+	sw $ra, 204($sp)
+	lw $fp, 212($sp)
+	lw $gp, 208($sp)
+	lw $fp, 212($sp)
+	addi $k0, $fp, 0
+	lw $a3, 0($k0)
+	sw $a3, 0($sp)
+	lw $fp, 212($sp)
+	addi $a2, $fp, 0
+	lw $gp, 208($sp)
+	addi $a1, $gp, 0
+	lw $t9, 0($a1)
+	sw $t9, 0($a2)
+	lw $gp, 208($sp)
+	addi $t8, $gp, 0
+	lw $s7, 0($sp)
+	sw $s7, 0($t8)
+	j swap0_tail
+
+swap0_tail:
+	lw $ra, 204($sp)
+	addiu $sp, $sp, 208
+	jr $ra
+#######swap0 END#######
+
+
+
+#######factorial BEGIN#######
+factorial:
+	addiu $sp, $sp, -224
+	sw $ra, 220($sp)
+	lw $fp, 224($sp)
 	sw $fp, 0($sp)
 	lw $gp, 0($sp)
-	seq $k0, $gp, 1
-	beq $k0, $zero, fib_label2
-	j fib_label1
+	slti $k0, $gp, 0
+	beq $k0, $zero, factorial_label2
+	j factorial_label1
 
-fib_label1:
-	li $v0, 1
-	j fib_tail
-
-fib_label2:
+factorial_label1:
 	lw $a3, 0($sp)
-	seq $a2, $a3, 2
-	beq $a2, $zero, fib_label5
-	j fib_label4
+	la $a0, .str.6
+	li $v0, 4
+	syscall
+	li $v0, 1
+	addu $a0, $a3, $zero
+	syscall
+	la $a0, .str.7
+	li $v0, 4
+	syscall
+	li $v0, 0
+	j factorial_tail
 
-fib_label4:
-	li $v0, 2
-	j fib_tail
+factorial_label2:
+	lw $a2, 0($sp)
+	seq $a1, $a2, 0
+	beq $a1, $zero, factorial_label5
+	j factorial_label4
 
-fib_label5:
-	lw $a1, 0($sp)
-	addi $t9, $a1, -1
-	addiu $sp, $sp, -4
-	sw $t9, 0($sp)
-	addiu $sp, $sp, -4
-	sw $t9, 0($sp)
-	jal fib
+factorial_label4:
+	li $v0, 1
+	j factorial_tail
+
+factorial_label5:
 	lw $t9, 0($sp)
-	addiu $sp, $sp, 4
-	lw $t9, 0($sp)
-	addiu $sp, $sp, 4
-	addi $t8, $v0, 0
-	lw $s7, 0($sp)
-	addi $s6, $s7, -2
-	addiu $sp, $sp, -8
-	sw $t8, 0($sp)
-	sw $s6, 4($sp)
-	addiu $sp, $sp, -4
-	sw $s6, 0($sp)
-	jal fib
-	lw $s6, 0($sp)
-	addiu $sp, $sp, 4
-	lw $s6, 4($sp)
 	lw $t8, 0($sp)
+	addi $s7, $t8, -1
+	addiu $sp, $sp, -8
+	sw $t9, 0($sp)
+	sw $s7, 4($sp)
+	addiu $sp, $sp, -4
+	sw $s7, 0($sp)
+	jal factorial
+	lw $s7, 0($sp)
+	addiu $sp, $sp, 4
+	lw $s7, 4($sp)
+	lw $t9, 0($sp)
 	addiu $sp, $sp, 8
-	addi $s5, $v0, 0
-	addu $s4, $t8, $s5
-	addu $v0, $s4, $zero
-	j fib_tail
+	addi $s6, $v0, 0
+	mult $t9, $s6
+	mflo $s5
+	addu $v0, $s5, $zero
+	j factorial_tail
 
-fib_tail:
-	lw $ra, 216($sp)
-	addiu $sp, $sp, 220
+factorial_tail:
+	lw $ra, 220($sp)
+	addiu $sp, $sp, 224
 	jr $ra
-#######fib END#######
+#######factorial END#######
 
 
 

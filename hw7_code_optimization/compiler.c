@@ -8,12 +8,14 @@
 /*--------------GLOBAL--------------*/
 FILE* TESTFILE = NULL;
 
+int optimizationLevel = OPTIMIZATION_LEVEL_BASIC; // 中端优化等级
+
 int main() {
     /* 当前工作目录是：E:\gcc15.2.0\mingw64\bin
      * fopen中的路径如上，提交时要改成相对路径
      * 平时输入： D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\\
      */
-    TESTFILE = fopen("D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\testfile.txt", "r");
+    TESTFILE = fopen("testfile.txt", "r");
     if (TESTFILE == NULL) {
         printf("can't open testfile.txt!\n");
         return 1;
@@ -32,7 +34,6 @@ int main() {
         LLVM();
         printf("LLVM finished!\n");
 
-        int optimizationLevel = OPTIMIZATION_LEVEL_NONE;
         LLVMOptimization(optimizationLevel);
         printf("Mid-end finished! LEVEL:%d\n", optimizationLevel);
         
@@ -47,7 +48,7 @@ int main() {
     freeSymbol();    
     if (isError == false) {
         freeLLVM();    
-        freeMidEnd();
+        freeMidEnd(optimizationLevel);
         freeMIPS();
     }
     freeError();

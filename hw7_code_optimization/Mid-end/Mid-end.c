@@ -13,8 +13,16 @@ char* temp1;
 void LLVMOptimization(int optimizationLevel) {
     if (optimizationLevel >= OPTIMIZATION_LEVEL_NONE) { // 最低级
         initialMidEndModule();  // 完成基本块的拆分和合并(翻译为MIPS时必须进行)
+        //fprintfIsInLoop();
         printf("Mid-end LEVEL_NONE optimization finished!\n");
     }
+
+    if (optimizationLevel >= OPTIMIZATION_LEVEL_BASIC) { // 基础
+        initialCFGs();
+        fprintfCFGs();
+        printf("Mid-end LEVEL_BASIC optimization finished!\n");
+    }
+
     
     fprintfLLVMOptimization();
     fclose(MID_END);
@@ -66,18 +74,33 @@ void fprintfLLVMOptimization() {
 }
 
 
-void freeMidEnd() {
-    for (int i = 0; i < midEndModule->midEndFunctionsSize; i++) {
-        free(midEndModule->midEndFunctions[i]->functionArams);
-        for (int j = 0; j < midEndModule->midEndFunctions[i]->mergedBasicBlocksSize; j++) {
-            free(midEndModule->midEndFunctions[i]->mergedBasicBlocks[j]->instructions);
-            free(midEndModule->midEndFunctions[i]->mergedBasicBlocks[j]->lastBlockIdxs);
-            free(midEndModule->midEndFunctions[i]->mergedBasicBlocks[j]);
-        }
-        free(midEndModule->midEndFunctions[i]->mergedBasicBlocks);
-        free(midEndModule->midEndFunctions[i]);
-    }
-    free(midEndModule->midEndFunctions);
+void freeMidEnd(int optimizationLevel) {
+    if (optimizationLevel >= OPTIMIZATION_LEVEL_NONE) freeMergedBlocks();
+    if (optimizationLevel >= OPTIMIZATION_LEVEL_BASIC) freeCFGs();
     free(midEndModule);
     midEndModule = NULL;
 }
+
+
+void fprintfIsInLoop() {
+    FILE* ISINLOOP = fopen("D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\\isInLoop.txt", "w");
+
+    for (int i = 0, j = 0; i < module->functionsSize; i++) {
+        if (module->functions[i]->isCalled == 0) continue;
+        fprintf(ISINLOOP, "; func:%s\n", module->functions[i]->functionName); 
+        
+        fprintf(ISINLOOP, " {\n"); 
+
+        for (int k = 0; k < midEndModule->midEndFunctions[j]->mergedBasicBlocksSize; k++) {
+            fprintf(ISINLOOP, "block:%d, isInLoop:%d\n", k, midEndModule->midEndFunctions[j]->mergedBasicBlocks[k]->isInLoop);
+        }
+
+        fprintf(ISINLOOP, " }\n"); 
+        fprintf(ISINLOOP, "\n\n");
+        j++;
+    }
+
+    fclose(ISINLOOP);
+}
+
+

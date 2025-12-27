@@ -1,0 +1,314 @@
+================ CFG of Function #0 ================
+funcName = factorial
+CFGsize = 7
+
+BasicBlock 0:
+  Preds (0): None
+  Succs (2): 1 3 
+
+BasicBlock 1:
+  Preds (1): 0 
+  Succs (0): None
+
+BasicBlock 2:
+  Preds (0): None
+  Succs (1): 3 
+
+BasicBlock 3:
+  Preds (2): 0 2 
+  Succs (2): 4 6 
+
+BasicBlock 4:
+  Preds (1): 3 
+  Succs (0): None
+
+BasicBlock 5:
+  Preds (0): None
+  Succs (1): 6 
+
+BasicBlock 6:
+  Preds (2): 3 5 
+  Succs (0): None
+
+====================================================
+
+================ CFG of Function #1 ================
+funcName = swap0
+CFGsize = 1
+
+BasicBlock 0:
+  Preds (0): None
+  Succs (0): None
+
+====================================================
+
+================ CFG of Function #2 ================
+funcName = copyEven
+CFGsize = 6
+
+BasicBlock 0:
+  Preds (0): None
+  Succs (1): 1 
+
+BasicBlock 1:
+  Preds (2): 0 4 
+  Succs (2): 2 5 
+
+BasicBlock 2:
+  Preds (1): 1 
+  Succs (2): 3 4 
+
+BasicBlock 3:
+  Preds (1): 2 
+  Succs (1): 4 
+
+BasicBlock 4:
+  Preds (2): 2 3 
+  Succs (1): 1 
+
+BasicBlock 5:
+  Preds (1): 1 
+  Succs (0): None
+
+====================================================
+
+================ CFG of Function #3 ================
+funcName = map
+CFGsize = 1
+
+BasicBlock 0:
+  Preds (0): None
+  Succs (0): None
+
+====================================================
+
+================ CFG of Function #4 ================
+funcName = meow
+CFGsize = 1
+
+BasicBlock 0:
+  Preds (0): None
+  Succs (0): None
+
+====================================================
+
+================ CFG of Function #5 ================
+funcName = getArr
+CFGsize = 4
+
+BasicBlock 0:
+  Preds (0): None
+  Succs (1): 1 
+
+BasicBlock 1:
+  Preds (2): 0 2 
+  Succs (2): 2 3 
+
+BasicBlock 2:
+  Preds (1): 1 
+  Succs (1): 1 
+
+BasicBlock 3:
+  Preds (1): 1 
+  Succs (0): None
+
+====================================================
+
+================ CFG of Function #6 ================
+funcName = main
+CFGsize = 48
+
+BasicBlock 0:
+  Preds (0): None
+  Succs (2): 1 2 
+
+BasicBlock 1:
+  Preds (1): 0 
+  Succs (1): 2 
+
+BasicBlock 2:
+  Preds (2): 0 1 
+  Succs (2): 3 4 
+
+BasicBlock 3:
+  Preds (1): 2 
+  Succs (1): 5 
+
+BasicBlock 4:
+  Preds (1): 2 
+  Succs (1): 5 
+
+BasicBlock 5:
+  Preds (2): 3 4 
+  Succs (2): 7 6 
+
+BasicBlock 6:
+  Preds (1): 5 
+  Succs (2): 7 8 
+
+BasicBlock 7:
+  Preds (2): 5 6 
+  Succs (1): 8 
+
+BasicBlock 8:
+  Preds (2): 6 7 
+  Succs (2): 9 12 
+
+BasicBlock 9:
+  Preds (1): 8 
+  Succs (2): 10 12 
+
+BasicBlock 10:
+  Preds (1): 9 
+  Succs (2): 11 12 
+
+BasicBlock 11:
+  Preds (1): 10 
+  Succs (1): 12 
+
+BasicBlock 12:
+  Preds (4): 8 9 10 11 
+  Succs (2): 13 14 
+
+BasicBlock 13:
+  Preds (1): 12 
+  Succs (2): 15 14 
+
+BasicBlock 14:
+  Preds (2): 12 13 
+  Succs (2): 15 16 
+
+BasicBlock 15:
+  Preds (2): 13 14 
+  Succs (1): 16 
+
+BasicBlock 16:
+  Preds (2): 14 15 
+  Succs (1): 17 
+
+BasicBlock 17:
+  Preds (2): 16 18 
+  Succs (2): 18 19 
+
+BasicBlock 18:
+  Preds (1): 17 
+  Succs (1): 17 
+
+BasicBlock 19:
+  Preds (1): 17 
+  Succs (1): 20 
+
+BasicBlock 20:
+  Preds (2): 19 28 
+  Succs (2): 29 22 
+
+BasicBlock 21:
+  Preds (0): None
+  Succs (1): 27 
+
+BasicBlock 22:
+  Preds (1): 20 
+  Succs (2): 23 25 
+
+BasicBlock 23:
+  Preds (1): 22 
+  Succs (1): 28 
+
+BasicBlock 24:
+  Preds (0): None
+  Succs (1): 26 
+
+BasicBlock 25:
+  Preds (1): 22 
+  Succs (1): 26 
+
+BasicBlock 26:
+  Preds (2): 24 25 
+  Succs (1): 27 
+
+BasicBlock 27:
+  Preds (2): 21 26 
+  Succs (1): 28 
+
+BasicBlock 28:
+  Preds (2): 23 27 
+  Succs (1): 20 
+
+BasicBlock 29:
+  Preds (1): 20 
+  Succs (1): 30 
+
+BasicBlock 30:
+  Preds (2): 29 31 
+  Succs (2): 31 32 
+
+BasicBlock 31:
+  Preds (1): 30 
+  Succs (1): 30 
+
+BasicBlock 32:
+  Preds (1): 30 
+  Succs (1): 33 
+
+BasicBlock 33:
+  Preds (2): 32 35 
+  Succs (2): 36 35 
+
+BasicBlock 34:
+  Preds (0): None
+  Succs (1): 35 
+
+BasicBlock 35:
+  Preds (2): 33 34 
+  Succs (1): 33 
+
+BasicBlock 36:
+  Preds (1): 33 
+  Succs (1): 37 
+
+BasicBlock 37:
+  Preds (2): 36 38 
+  Succs (2): 38 39 
+
+BasicBlock 38:
+  Preds (1): 37 
+  Succs (1): 37 
+
+BasicBlock 39:
+  Preds (1): 37 
+  Succs (1): 40 
+
+BasicBlock 40:
+  Preds (2): 39 42 
+  Succs (2): 43 42 
+
+BasicBlock 41:
+  Preds (0): None
+  Succs (1): 42 
+
+BasicBlock 42:
+  Preds (2): 40 41 
+  Succs (1): 40 
+
+BasicBlock 43:
+  Preds (1): 40 
+  Succs (1): 44 
+
+BasicBlock 44:
+  Preds (2): 43 46 
+  Succs (2): 47 46 
+
+BasicBlock 45:
+  Preds (0): None
+  Succs (1): 46 
+
+BasicBlock 46:
+  Preds (2): 44 45 
+  Succs (1): 44 
+
+BasicBlock 47:
+  Preds (1): 44 
+  Succs (0): None
+
+====================================================
+

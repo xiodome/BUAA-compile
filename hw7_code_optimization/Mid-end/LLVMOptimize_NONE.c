@@ -167,8 +167,15 @@ MidEndBasicBlock** getMergedBasicBlocks(MidEndBasicBlock** divisedBasicBlocks, i
                     divisedBasicBlocks[i]->labelNum = divisedBasicBlocks[lastBlockIdx]->labelNum;
                     
                     // 若有任意块合并前为循环内，合并后的块也为循环内
-                    divisedBasicBlocks[i]->isInLoop 
-                        = (divisedBasicBlocks[i]->isInLoop || divisedBasicBlocks[lastBlockIdx]->isInLoop);
+                    
+                    int front = divisedBasicBlocks[lastBlockIdx]->isInLoop, back = divisedBasicBlocks[i]->isInLoop;
+                    /*divisedBasicBlocks[i]->isInLoop = (!front && !back) ? 0 :
+                                                      (front && back) ? 1 :
+                                                      (front && !back) ? 2 :
+                                                      (!front && back) ? 3 : -1;*/
+                    // 实际上只有两个块均为循环内，合并之后的块也在循环内(一个在一个不在的情况只有break，而且一定是前在后不在)
+                    divisedBasicBlocks[i]->isInLoop = (front && back) ? 1 : 0;
+
 
                     merged[lastBlockIdx] = 1;
                     changed = 1;
@@ -243,4 +250,19 @@ void addInstructionToMidEndBasicBlock(MidEndBasicBlock* midEndBasicBlock, Instru
     
     midEndBasicBlock->instructions[midEndBasicBlock->instructionsSize++] = instruction;
     
+}
+
+
+void freeMergedBlocks() {
+    for (int i = 0; i < midEndModule->midEndFunctionsSize; i++) {
+        free(midEndModule->midEndFunctions[i]->functionArams);
+        for (int j = 0; j < midEndModule->midEndFunctions[i]->mergedBasicBlocksSize; j++) {
+            free(midEndModule->midEndFunctions[i]->mergedBasicBlocks[j]->instructions);
+            free(midEndModule->midEndFunctions[i]->mergedBasicBlocks[j]->lastBlockIdxs);
+            free(midEndModule->midEndFunctions[i]->mergedBasicBlocks[j]);
+        }
+        free(midEndModule->midEndFunctions[i]->mergedBasicBlocks);
+        free(midEndModule->midEndFunctions[i]);
+    }
+    free(midEndModule->midEndFunctions);
 }
