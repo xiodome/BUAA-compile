@@ -1,413 +1,1015 @@
 ================ CFG of Function #0 ================
 funcName = loop
 CFGsize = 5
+CFG vars:
+	NONE
+
+
 
 BasicBlock 0:
+reachable: 1
+DEFs: NONE
+PHIs: NONE
   Preds (0): None
   Succs (1): 1 
 doms: 0
+immDom: -1
+domTree: childCount:1
+	children: 1
+DF: None
 
 BasicBlock 1:
+reachable: 1
+DEFs: NONE
+PHIs: NONE
   Preds (2): 0 3 
   Succs (1): 3 
-doms: 1
+doms: 0 1
+immDom: 0
+domTree: childCount:1
+	children: 3
+DF: 1
 
 BasicBlock 2:
+reachable: 0
+DEFs: NONE
+PHIs: NONE
   Preds (0): None
   Succs (1): 3 
 doms: 2
+immDom: -1
+domTree: childCount:0
+	children: None
+DF: None
 
 BasicBlock 3:
+reachable: 1
+DEFs: NONE
+PHIs: NONE
   Preds (2): 1 2 
   Succs (1): 1 
-doms: 3
+doms: 0 1 3
+immDom: 1
+domTree: childCount:0
+	children: None
+DF: 1
 
 BasicBlock 4:
+reachable: 0
+DEFs: NONE
+PHIs: NONE
   Preds (0): None
   Succs (0): None
 doms: 4
+immDom: -1
+domTree: childCount:0
+	children: None
+DF: None
 
 ====================================================
 
 ================ CFG of Function #1 ================
 funcName = factorial
 CFGsize = 7
+CFG vars:
+	2
+		DEF blocks:{ 0 }
+		PHI blocks:{ NONE }
+
 
 BasicBlock 0:
+reachable: 1
+DEFs: 2
+PHIs: NONE
   Preds (0): None
   Succs (2): 1 3 
 doms: 0
+immDom: -1
+domTree: childCount:2
+	children: 1 3
+DF: None
 
 BasicBlock 1:
+reachable: 1
+DEFs: NONE
+PHIs: NONE
   Preds (1): 0 
   Succs (0): None
 doms: 0 1
+immDom: 0
+domTree: childCount:0
+	children: None
+DF: None
 
 BasicBlock 2:
+reachable: 0
+DEFs: NONE
+PHIs: NONE
   Preds (0): None
   Succs (1): 3 
 doms: 2
+immDom: -1
+domTree: childCount:0
+	children: None
+DF: None
 
 BasicBlock 3:
+reachable: 1
+DEFs: NONE
+PHIs: NONE
   Preds (2): 0 2 
   Succs (2): 4 6 
-doms: 3
+doms: 0 3
+immDom: 0
+domTree: childCount:2
+	children: 4 6
+DF: None
 
 BasicBlock 4:
+reachable: 1
+DEFs: NONE
+PHIs: NONE
   Preds (1): 3 
   Succs (0): None
-doms: 3 4
+doms: 0 3 4
+immDom: 3
+domTree: childCount:0
+	children: None
+DF: None
 
 BasicBlock 5:
+reachable: 0
+DEFs: NONE
+PHIs: NONE
   Preds (0): None
   Succs (1): 6 
 doms: 5
+immDom: -1
+domTree: childCount:0
+	children: None
+DF: None
 
 BasicBlock 6:
+reachable: 1
+DEFs: NONE
+PHIs: NONE
   Preds (2): 3 5 
   Succs (0): None
-doms: 6
+doms: 0 3 6
+immDom: 3
+domTree: childCount:0
+	children: None
+DF: None
 
 ====================================================
 
 ================ CFG of Function #2 ================
 funcName = swap0
 CFGsize = 1
+CFG vars:
+	3
+		DEF blocks:{ 0 }
+		PHI blocks:{ NONE }
+
 
 BasicBlock 0:
+reachable: 1
+DEFs: 3
+PHIs: NONE
   Preds (0): None
   Succs (0): None
 doms: 0
+immDom: -1
+domTree: childCount:0
+	children: None
+DF: None
 
 ====================================================
 
 ================ CFG of Function #3 ================
 funcName = copyEven
 CFGsize = 6
+CFG vars:
+	4
+		DEF blocks:{ 0 }
+		PHI blocks:{ NONE }
+	5
+		DEF blocks:{ 0 3 }
+		PHI blocks:{ 4 1 }
+	6
+		DEF blocks:{ 0 4 }
+		PHI blocks:{ 1 }
+
 
 BasicBlock 0:
+reachable: 1
+DEFs: 4 5 6
+PHIs: NONE
   Preds (0): None
   Succs (1): 1 
 doms: 0
+immDom: -1
+domTree: childCount:1
+	children: 1
+DF: None
 
 BasicBlock 1:
+reachable: 1
+DEFs: NONE
+PHIs:
+		varNum:5 varType:0 predsSize:2
+		varNum:6 varType:0 predsSize:2
   Preds (2): 0 4 
   Succs (2): 2 5 
 doms: 0 1
+immDom: 0
+domTree: childCount:2
+	children: 2 5
+DF: 1
 
 BasicBlock 2:
+reachable: 1
+DEFs: NONE
+PHIs: NONE
   Preds (1): 1 
   Succs (2): 3 4 
 doms: 0 1 2
+immDom: 1
+domTree: childCount:2
+	children: 3 4
+DF: 1
 
 BasicBlock 3:
+reachable: 1
+DEFs: 5
+PHIs: NONE
   Preds (1): 2 
   Succs (1): 4 
 doms: 0 1 2 3
+immDom: 2
+domTree: childCount:0
+	children: None
+DF: 4
 
 BasicBlock 4:
+reachable: 1
+DEFs: 6
+PHIs:
+		varNum:5 varType:0 predsSize:2
   Preds (2): 2 3 
   Succs (1): 1 
 doms: 0 1 2 4
+immDom: 2
+domTree: childCount:0
+	children: None
+DF: 1
 
 BasicBlock 5:
+reachable: 1
+DEFs: NONE
+PHIs: NONE
   Preds (1): 1 
   Succs (0): None
 doms: 0 1 5
+immDom: 1
+domTree: childCount:0
+	children: None
+DF: None
 
 ====================================================
 
 ================ CFG of Function #4 ================
 funcName = map
 CFGsize = 1
+CFG vars:
+	2
+		DEF blocks:{ 0 }
+		PHI blocks:{ NONE }
+
 
 BasicBlock 0:
+reachable: 1
+DEFs: 2
+PHIs: NONE
   Preds (0): None
   Succs (0): None
 doms: 0
+immDom: -1
+domTree: childCount:0
+	children: None
+DF: None
 
 ====================================================
 
 ================ CFG of Function #5 ================
 funcName = meow
 CFGsize = 1
+CFG vars:
+	NONE
+
+
 
 BasicBlock 0:
+reachable: 1
+DEFs: NONE
+PHIs: NONE
   Preds (0): None
   Succs (0): None
 doms: 0
+immDom: -1
+domTree: childCount:0
+	children: None
+DF: None
 
 ====================================================
 
 ================ CFG of Function #6 ================
 funcName = getArr
 CFGsize = 4
+CFG vars:
+	3
+		DEF blocks:{ 0 }
+		PHI blocks:{ NONE }
+	4
+		DEF blocks:{ 0 2 }
+		PHI blocks:{ 1 }
+
 
 BasicBlock 0:
+reachable: 1
+DEFs: 3 4
+PHIs: NONE
   Preds (0): None
   Succs (1): 1 
 doms: 0
+immDom: -1
+domTree: childCount:1
+	children: 1
+DF: None
 
 BasicBlock 1:
+reachable: 1
+DEFs: NONE
+PHIs:
+		varNum:4 varType:0 predsSize:2
   Preds (2): 0 2 
   Succs (2): 2 3 
 doms: 0 1
+immDom: 0
+domTree: childCount:2
+	children: 2 3
+DF: 1
 
 BasicBlock 2:
+reachable: 1
+DEFs: 4
+PHIs: NONE
   Preds (1): 1 
   Succs (1): 1 
 doms: 0 1 2
+immDom: 1
+domTree: childCount:0
+	children: None
+DF: 1
 
 BasicBlock 3:
+reachable: 1
+DEFs: NONE
+PHIs: NONE
   Preds (1): 1 
   Succs (0): None
 doms: 0 1 3
+immDom: 1
+domTree: childCount:0
+	children: None
+DF: None
 
 ====================================================
 
 ================ CFG of Function #7 ================
 funcName = main
 CFGsize = 48
+CFG vars:
+	2
+		DEF blocks:{ 0 5 }
+		PHI blocks:{ NONE }
+	3
+		DEF blocks:{ 0 5 }
+		PHI blocks:{ NONE }
+	4
+		DEF blocks:{ 0 5 }
+		PHI blocks:{ NONE }
+	5
+		DEF blocks:{ NONE }
+		PHI blocks:{ NONE }
+	6
+		DEF blocks:{ NONE }
+		PHI blocks:{ NONE }
+	28
+		DEF blocks:{ 0 1 2 3 4 7 11 15 18 25 31 35 38 42 44 }
+		PHI blocks:{ 44 40 37 33 30 28 20 17 16 12 8 5 2 }
+	70
+		DEF blocks:{ 16 18 19 28 29 31 32 35 42 43 46 }
+		PHI blocks:{ 44 40 33 30 20 17 }
+	71
+		DEF blocks:{ 16 19 }
+		PHI blocks:{ NONE }
+
 
 BasicBlock 0:
+reachable: 1
+DEFs: 4 2 3 28
+PHIs: NONE
   Preds (0): None
   Succs (2): 1 2 
 doms: 0
+immDom: -1
+domTree: childCount:2
+	children: 1 2
+DF: None
 
 BasicBlock 1:
+reachable: 1
+DEFs: 28
+PHIs: NONE
   Preds (1): 0 
   Succs (1): 2 
 doms: 0 1
+immDom: 0
+domTree: childCount:0
+	children: None
+DF: 2
 
 BasicBlock 2:
+reachable: 1
+DEFs: 28
+PHIs:
+		varNum:28 varType:0 predsSize:2
   Preds (2): 0 1 
   Succs (2): 3 4 
 doms: 0 2
+immDom: 0
+domTree: childCount:3
+	children: 3 4 5
+DF: None
 
 BasicBlock 3:
+reachable: 1
+DEFs: 28
+PHIs: NONE
   Preds (1): 2 
   Succs (1): 5 
 doms: 0 2 3
+immDom: 2
+domTree: childCount:0
+	children: None
+DF: 5
 
 BasicBlock 4:
+reachable: 1
+DEFs: 28
+PHIs: NONE
   Preds (1): 2 
   Succs (1): 5 
 doms: 0 2 4
+immDom: 2
+domTree: childCount:0
+	children: None
+DF: 5
 
 BasicBlock 5:
+reachable: 1
+DEFs: 2 3 4
+PHIs:
+		varNum:28 varType:0 predsSize:2
   Preds (2): 3 4 
   Succs (2): 7 6 
 doms: 0 2 5
+immDom: 2
+domTree: childCount:3
+	children: 6 7 8
+DF: None
 
 BasicBlock 6:
+reachable: 1
+DEFs: NONE
+PHIs: NONE
   Preds (1): 5 
   Succs (2): 7 8 
 doms: 0 2 5 6
+immDom: 5
+domTree: childCount:0
+	children: None
+DF: 7 8
 
 BasicBlock 7:
+reachable: 1
+DEFs: 28
+PHIs: NONE
   Preds (2): 5 6 
   Succs (1): 8 
 doms: 0 2 5 7
+immDom: 5
+domTree: childCount:0
+	children: None
+DF: 8
 
 BasicBlock 8:
+reachable: 1
+DEFs: NONE
+PHIs:
+		varNum:28 varType:0 predsSize:2
   Preds (2): 6 7 
   Succs (2): 9 12 
 doms: 0 2 5 8
+immDom: 5
+domTree: childCount:2
+	children: 9 12
+DF: None
 
 BasicBlock 9:
+reachable: 1
+DEFs: NONE
+PHIs: NONE
   Preds (1): 8 
   Succs (2): 10 12 
 doms: 0 2 5 8 9
+immDom: 8
+domTree: childCount:1
+	children: 10
+DF: 12
 
 BasicBlock 10:
+reachable: 1
+DEFs: NONE
+PHIs: NONE
   Preds (1): 9 
   Succs (2): 11 12 
 doms: 0 2 5 8 9 10
+immDom: 9
+domTree: childCount:1
+	children: 11
+DF: 12
 
 BasicBlock 11:
+reachable: 1
+DEFs: 28
+PHIs: NONE
   Preds (1): 10 
   Succs (1): 12 
 doms: 0 2 5 8 9 10 11
+immDom: 10
+domTree: childCount:0
+	children: None
+DF: 12
 
 BasicBlock 12:
+reachable: 1
+DEFs: NONE
+PHIs:
+		varNum:28 varType:0 predsSize:4
   Preds (4): 8 9 10 11 
   Succs (2): 13 14 
 doms: 0 2 5 8 12
+immDom: 8
+domTree: childCount:4
+	children: 13 14 15 16
+DF: None
 
 BasicBlock 13:
+reachable: 1
+DEFs: NONE
+PHIs: NONE
   Preds (1): 12 
   Succs (2): 15 14 
 doms: 0 2 5 8 12 13
+immDom: 12
+domTree: childCount:0
+	children: None
+DF: 14 15
 
 BasicBlock 14:
+reachable: 1
+DEFs: NONE
+PHIs: NONE
   Preds (2): 12 13 
   Succs (2): 15 16 
 doms: 0 2 5 8 12 14
+immDom: 12
+domTree: childCount:0
+	children: None
+DF: 15 16
 
 BasicBlock 15:
+reachable: 1
+DEFs: 28
+PHIs: NONE
   Preds (2): 13 14 
   Succs (1): 16 
 doms: 0 2 5 8 12 15
+immDom: 12
+domTree: childCount:0
+	children: None
+DF: 16
 
 BasicBlock 16:
+reachable: 1
+DEFs: 70 71
+PHIs:
+		varNum:28 varType:0 predsSize:2
   Preds (2): 14 15 
   Succs (1): 17 
 doms: 0 2 5 8 12 16
+immDom: 12
+domTree: childCount:1
+	children: 17
+DF: None
 
 BasicBlock 17:
+reachable: 1
+DEFs: NONE
+PHIs:
+		varNum:28 varType:0 predsSize:2
+		varNum:70 varType:0 predsSize:2
   Preds (2): 16 18 
   Succs (2): 18 19 
 doms: 0 2 5 8 12 16 17
+immDom: 16
+domTree: childCount:2
+	children: 18 19
+DF: 17
 
 BasicBlock 18:
+reachable: 1
+DEFs: 28 70
+PHIs: NONE
   Preds (1): 17 
   Succs (1): 17 
 doms: 0 2 5 8 12 16 17 18
+immDom: 17
+domTree: childCount:0
+	children: None
+DF: 17
 
 BasicBlock 19:
+reachable: 1
+DEFs: 70 71
+PHIs: NONE
   Preds (1): 17 
   Succs (1): 20 
 doms: 0 2 5 8 12 16 17 19
+immDom: 17
+domTree: childCount:1
+	children: 20
+DF: None
 
 BasicBlock 20:
+reachable: 1
+DEFs: NONE
+PHIs:
+		varNum:28 varType:0 predsSize:2
+		varNum:70 varType:0 predsSize:2
   Preds (2): 19 28 
   Succs (2): 29 22 
-doms: 20
+doms: 0 2 5 8 12 16 17 19 20
+immDom: 19
+domTree: childCount:2
+	children: 22 29
+DF: 20
 
 BasicBlock 21:
+reachable: 0
+DEFs: NONE
+PHIs: NONE
   Preds (0): None
   Succs (1): 27 
 doms: 21
+immDom: -1
+domTree: childCount:0
+	children: None
+DF: None
 
 BasicBlock 22:
+reachable: 1
+DEFs: NONE
+PHIs: NONE
   Preds (1): 20 
   Succs (2): 23 25 
-doms: 20 22
+doms: 0 2 5 8 12 16 17 19 20 22
+immDom: 20
+domTree: childCount:3
+	children: 23 25 28
+DF: 20
 
 BasicBlock 23:
+reachable: 1
+DEFs: NONE
+PHIs: NONE
   Preds (1): 22 
   Succs (1): 28 
-doms: 20 22 23
+doms: 0 2 5 8 12 16 17 19 20 22 23
+immDom: 22
+domTree: childCount:0
+	children: None
+DF: 28
 
 BasicBlock 24:
+reachable: 0
+DEFs: NONE
+PHIs: NONE
   Preds (0): None
   Succs (1): 26 
 doms: 24
+immDom: -1
+domTree: childCount:0
+	children: None
+DF: None
 
 BasicBlock 25:
+reachable: 1
+DEFs: 28
+PHIs: NONE
   Preds (1): 22 
   Succs (1): 26 
-doms: 20 22 25
+doms: 0 2 5 8 12 16 17 19 20 22 25
+immDom: 22
+domTree: childCount:1
+	children: 26
+DF: 28
 
 BasicBlock 26:
+reachable: 1
+DEFs: NONE
+PHIs: NONE
   Preds (2): 24 25 
   Succs (1): 27 
-doms: 26
+doms: 0 2 5 8 12 16 17 19 20 22 25 26
+immDom: 25
+domTree: childCount:1
+	children: 27
+DF: 28
 
 BasicBlock 27:
+reachable: 1
+DEFs: NONE
+PHIs: NONE
   Preds (2): 21 26 
   Succs (1): 28 
-doms: 27
+doms: 0 2 5 8 12 16 17 19 20 22 25 26 27
+immDom: 26
+domTree: childCount:0
+	children: None
+DF: 28
 
 BasicBlock 28:
+reachable: 1
+DEFs: 70
+PHIs:
+		varNum:28 varType:0 predsSize:2
   Preds (2): 23 27 
   Succs (1): 20 
-doms: 28
+doms: 0 2 5 8 12 16 17 19 20 22 28
+immDom: 22
+domTree: childCount:0
+	children: None
+DF: 20
 
 BasicBlock 29:
+reachable: 1
+DEFs: 70
+PHIs: NONE
   Preds (1): 20 
   Succs (1): 30 
-doms: 20 29
+doms: 0 2 5 8 12 16 17 19 20 29
+immDom: 20
+domTree: childCount:1
+	children: 30
+DF: None
 
 BasicBlock 30:
+reachable: 1
+DEFs: NONE
+PHIs:
+		varNum:28 varType:0 predsSize:2
+		varNum:70 varType:0 predsSize:2
   Preds (2): 29 31 
   Succs (2): 31 32 
-doms: 20 29 30
+doms: 0 2 5 8 12 16 17 19 20 29 30
+immDom: 29
+domTree: childCount:2
+	children: 31 32
+DF: 30
 
 BasicBlock 31:
+reachable: 1
+DEFs: 70 28
+PHIs: NONE
   Preds (1): 30 
   Succs (1): 30 
-doms: 20 29 30 31
+doms: 0 2 5 8 12 16 17 19 20 29 30 31
+immDom: 30
+domTree: childCount:0
+	children: None
+DF: 30
 
 BasicBlock 32:
+reachable: 1
+DEFs: 70
+PHIs: NONE
   Preds (1): 30 
   Succs (1): 33 
-doms: 20 29 30 32
+doms: 0 2 5 8 12 16 17 19 20 29 30 32
+immDom: 30
+domTree: childCount:1
+	children: 33
+DF: None
 
 BasicBlock 33:
+reachable: 1
+DEFs: NONE
+PHIs:
+		varNum:28 varType:0 predsSize:2
+		varNum:70 varType:0 predsSize:2
   Preds (2): 32 35 
   Succs (2): 36 35 
-doms: 33
+doms: 0 2 5 8 12 16 17 19 20 29 30 32 33
+immDom: 32
+domTree: childCount:2
+	children: 35 36
+DF: 33
 
 BasicBlock 34:
+reachable: 0
+DEFs: NONE
+PHIs: NONE
   Preds (0): None
   Succs (1): 35 
 doms: 34
+immDom: -1
+domTree: childCount:0
+	children: None
+DF: None
 
 BasicBlock 35:
+reachable: 1
+DEFs: 28 70
+PHIs: NONE
   Preds (2): 33 34 
   Succs (1): 33 
-doms: 35
+doms: 0 2 5 8 12 16 17 19 20 29 30 32 33 35
+immDom: 33
+domTree: childCount:0
+	children: None
+DF: 33
 
 BasicBlock 36:
+reachable: 1
+DEFs: NONE
+PHIs: NONE
   Preds (1): 33 
   Succs (1): 37 
-doms: 33 36
+doms: 0 2 5 8 12 16 17 19 20 29 30 32 33 36
+immDom: 33
+domTree: childCount:1
+	children: 37
+DF: None
 
 BasicBlock 37:
+reachable: 1
+DEFs: NONE
+PHIs:
+		varNum:28 varType:0 predsSize:2
   Preds (2): 36 38 
   Succs (2): 38 39 
-doms: 33 36 37
+doms: 0 2 5 8 12 16 17 19 20 29 30 32 33 36 37
+immDom: 36
+domTree: childCount:2
+	children: 38 39
+DF: 37
 
 BasicBlock 38:
+reachable: 1
+DEFs: 28
+PHIs: NONE
   Preds (1): 37 
   Succs (1): 37 
-doms: 33 36 37 38
+doms: 0 2 5 8 12 16 17 19 20 29 30 32 33 36 37 38
+immDom: 37
+domTree: childCount:0
+	children: None
+DF: 37
 
 BasicBlock 39:
+reachable: 1
+DEFs: NONE
+PHIs: NONE
   Preds (1): 37 
   Succs (1): 40 
-doms: 33 36 37 39
+doms: 0 2 5 8 12 16 17 19 20 29 30 32 33 36 37 39
+immDom: 37
+domTree: childCount:1
+	children: 40
+DF: None
 
 BasicBlock 40:
+reachable: 1
+DEFs: NONE
+PHIs:
+		varNum:28 varType:0 predsSize:2
+		varNum:70 varType:0 predsSize:2
   Preds (2): 39 42 
   Succs (2): 43 42 
-doms: 40
+doms: 0 2 5 8 12 16 17 19 20 29 30 32 33 36 37 39 40
+immDom: 39
+domTree: childCount:2
+	children: 42 43
+DF: 40
 
 BasicBlock 41:
+reachable: 0
+DEFs: NONE
+PHIs: NONE
   Preds (0): None
   Succs (1): 42 
 doms: 41
+immDom: -1
+domTree: childCount:0
+	children: None
+DF: None
 
 BasicBlock 42:
+reachable: 1
+DEFs: 28 70
+PHIs: NONE
   Preds (2): 40 41 
   Succs (1): 40 
-doms: 42
+doms: 0 2 5 8 12 16 17 19 20 29 30 32 33 36 37 39 40 42
+immDom: 40
+domTree: childCount:0
+	children: None
+DF: 40
 
 BasicBlock 43:
+reachable: 1
+DEFs: 70
+PHIs: NONE
   Preds (1): 40 
   Succs (1): 44 
-doms: 40 43
+doms: 0 2 5 8 12 16 17 19 20 29 30 32 33 36 37 39 40 43
+immDom: 40
+domTree: childCount:1
+	children: 44
+DF: None
 
 BasicBlock 44:
+reachable: 1
+DEFs: 28
+PHIs:
+		varNum:28 varType:0 predsSize:2
+		varNum:70 varType:0 predsSize:2
   Preds (2): 43 46 
   Succs (2): 47 46 
-doms: 44
+doms: 0 2 5 8 12 16 17 19 20 29 30 32 33 36 37 39 40 43 44
+immDom: 43
+domTree: childCount:2
+	children: 46 47
+DF: 44
 
 BasicBlock 45:
+reachable: 0
+DEFs: NONE
+PHIs: NONE
   Preds (0): None
   Succs (1): 46 
 doms: 45
+immDom: -1
+domTree: childCount:0
+	children: None
+DF: None
 
 BasicBlock 46:
+reachable: 1
+DEFs: 70
+PHIs: NONE
   Preds (2): 44 45 
   Succs (1): 44 
-doms: 46
+doms: 0 2 5 8 12 16 17 19 20 29 30 32 33 36 37 39 40 43 44 46
+immDom: 44
+domTree: childCount:0
+	children: None
+DF: 44
 
 BasicBlock 47:
+reachable: 1
+DEFs: NONE
+PHIs: NONE
   Preds (1): 44 
   Succs (0): None
-doms: 44 47
+doms: 0 2 5 8 12 16 17 19 20 29 30 32 33 36 37 39 40 43 44 47
+immDom: 44
+domTree: childCount:0
+	children: None
+DF: None
 
 ====================================================
 

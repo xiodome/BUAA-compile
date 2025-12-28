@@ -35,18 +35,59 @@ struct MidEndFunction {
     int mergedBasicBlocksSize;
     int mergedBasicBlocksCapacity;
 
+    
+
     int llvmFuncIdx;            // 对应未优化前的函数下标
 };
 
 
 
 /* =============================================== LEVEL_BASIC =============================================== */
+typedef struct phiIns phiIns;
+struct phiIns { // %result = phi %type [%val, %label] , ....
+    int varNum;
+    int varType;
+    int* predVals;
+    int* predLabels;
+    int predsSize;
+};
+
+typedef struct CFGVar CFGVar;
+struct CFGVar {
+    int VarNum;
+    int VarType;
+    int* DefBlocks; // 定义了变量的基本块： W
+    int DefBlocksSize;   
+
+    int* PhiBlocks; // 应该插入 phi 的基本块： F
+    int PhiBlocksSize;
+};
+
+
 typedef struct CFGBasicBlock CFGBasicBlock;
 struct CFGBasicBlock { // CFG 中的基本块节点
     int id; // 基本块对应的id(实际上就是下标)
+    int reachable;  // 基本块是否可达
     
     int* doms; // 基本块的支配块
     int domsSize;
+
+    int immDom; // 直接支配块
+
+    // 用于支配树
+    int* DomTreeChildren;    
+    int DomTreeChildCount;
+
+    int* DF;    // 支配边界
+    int DFSize; // 支配边界数量
+
+    // 该基本块中的定义
+    int* Defs;
+    int DefsSize;
+
+    // 要插入的 phi 指令
+    phiIns** phiInses;
+    int phiInsSize; 
 };
 
 typedef struct CFG CFG;
@@ -56,6 +97,10 @@ struct CFG { // 记录每个 function 的 CFG
     int* predsColSize;  
     int** succs;  // 每个基本块的后继块
     int* succsColSize; // 0 或 1 或 2
+
+    // 该函数中的定义
+    CFGVar** vars;
+    int varsSize;
 
     int CFGsize; // 实际上就是基本块数量
 };
@@ -92,8 +137,15 @@ void freeMergedBlocks();
 // LLVMOptimize_BASIC.c
 void initialCFGs();
 void getDoms();
+void getImmDoms();
+void getDomTree();
+void getDF();
+void getVarsAndDefs();
+void getPhis();
+void InsertPhiIns();
 void freeCFGs();
 void fprintfCFGs();
+void dfsReachable(int CFGIdx, int BlockId);
 
 
 #endif

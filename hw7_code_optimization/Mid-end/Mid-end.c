@@ -20,7 +20,16 @@ void LLVMOptimization(int optimizationLevel) {
 
     if (optimizationLevel >= OPTIMIZATION_LEVEL_BASIC) { // 基础
         initialCFGs();
+        for(int i = 0; i < midEndModule->midEndFunctionsSize; i++) 
+            dfsReachable(i, 0);
         getDoms();
+        getImmDoms();
+        getDomTree();
+        getDF();
+        getVarsAndDefs();
+        getPhis();
+        InsertPhiIns();
+
 
         fprintfCFGs();
         printf("Mid-end LEVEL_BASIC optimization finished!\n");
