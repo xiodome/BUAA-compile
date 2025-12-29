@@ -52,7 +52,8 @@ extern struct INS_TV TV;
 
 //MID-END
 extern MidEndMoudle* midEndModule;
-
+extern int CFGIdx;
+extern int newVal;
 
 
 //MIPS

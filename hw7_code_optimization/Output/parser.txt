@@ -1,185 +1,64 @@
 INTTK int
 <BType>
-IDENFR g_default
-<VarDef>
-SEMICN ;
-<VarDecl>
-<Decl>
-INTTK int
-<BType>
-IDENFR g_var
+IDENFR globalVar
 ASSIGN =
-INTCON 20
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-<InitVal>
-<VarDef>
-SEMICN ;
-<VarDecl>
-<Decl>
-CONSTTK const
-INTTK int
-<BType>
-IDENFR G_CON1
-ASSIGN =
-INTCON 10
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-MULT *
-INTCON 20
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-PLUS +
-INTCON 1
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-MULT *
-INTCON 3
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-DIV /
-INTCON 1
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<ConstExp>
-<ConstInitVal>
-<ConstDef>
-SEMICN ;
-<ConstDecl>
-<Decl>
-CONSTTK const
-INTTK int
-<BType>
-IDENFR G_CON2
-ASSIGN =
-INTCON 1
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<ConstExp>
-<ConstInitVal>
-<ConstDef>
-COMMA ,
-IDENFR G_CON3
-ASSIGN =
-INTCON 2
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<ConstExp>
-<ConstInitVal>
-<ConstDef>
-COMMA ,
-IDENFR G_CON4
-ASSIGN =
-INTCON 3
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<ConstExp>
-<ConstInitVal>
-<ConstDef>
-SEMICN ;
-<ConstDecl>
-<Decl>
-CONSTTK const
-INTTK int
-<BType>
-IDENFR G_CON_ARR
-LBRACK [
-INTCON 5
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-MINU -
-INTCON 1
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<ConstExp>
-RBRACK ]
-ASSIGN =
-LBRACE {
-INTCON 4
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<ConstExp>
-COMMA ,
-INTCON 3
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<ConstExp>
-COMMA ,
-INTCON 2
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<ConstExp>
-COMMA ,
 INTCON 0
 <Number>
 <PrimaryExp>
 <UnaryExp>
 <MulExp>
 <AddExp>
-PLUS +
-IDENFR G_CON3
-<LVal>
+<Exp>
+<InitVal>
+<VarDef>
+SEMICN ;
+<VarDecl>
+<Decl>
+INTTK int
+<BType>
+IDENFR var6
+<VarDef>
+SEMICN ;
+<VarDecl>
+<Decl>
+INTTK int
+<BType>
+IDENFR globalVar1
+<VarDef>
+COMMA ,
+IDENFR globalVar2
+ASSIGN =
+INTCON 0
+<Number>
 <PrimaryExp>
 <UnaryExp>
 <MulExp>
 <AddExp>
-MINU -
-INTCON 1
+<Exp>
+<InitVal>
+<VarDef>
+SEMICN ;
+<VarDecl>
+<Decl>
+INTTK int
+<BType>
+IDENFR vec
+LBRACK [
+INTCON 10
 <Number>
 <PrimaryExp>
 <UnaryExp>
 <MulExp>
 <AddExp>
 <ConstExp>
-RBRACE }
-<ConstInitVal>
-<ConstDef>
+RBRACK ]
+<VarDef>
 SEMICN ;
-<ConstDecl>
+<VarDecl>
 <Decl>
 INTTK int
 <BType>
-IDENFR g_arr
+IDENFR vec1
 LBRACK [
 INTCON 10
 <Number>
@@ -191,15 +70,7 @@ INTCON 10
 RBRACK ]
 ASSIGN =
 LBRACE {
-INTCON 2
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-COMMA ,
-INTCON 3
+INTCON 0
 <Number>
 <PrimaryExp>
 <UnaryExp>
@@ -212,16 +83,525 @@ RBRACE }
 SEMICN ;
 <VarDecl>
 <Decl>
+CONSTTK const
+INTTK int
+<BType>
+IDENFR const0
+ASSIGN =
+INTCON 0
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<ConstExp>
+<ConstInitVal>
+<ConstDef>
+COMMA ,
+IDENFR const12
+LBRACK [
+INTCON 2
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<ConstExp>
+RBRACK ]
+ASSIGN =
+LBRACE {
+INTCON 1
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<ConstExp>
+COMMA ,
+INTCON 2
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<ConstExp>
+RBRACE }
+<ConstInitVal>
+<ConstDef>
+SEMICN ;
+<ConstDecl>
+<Decl>
+CONSTTK const
+INTTK int
+<BType>
+IDENFR const3
+ASSIGN =
+INTCON 3
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<ConstExp>
+<ConstInitVal>
+<ConstDef>
+SEMICN ;
+<ConstDecl>
+<Decl>
 VOIDTK void
 <FuncType>
-IDENFR loop
+IDENFR declareFunc
 LPARENT (
 RPARENT )
 LBRACE {
+STATICTK static
+INTTK int
+<BType>
+IDENFR var
+<VarDef>
+COMMA ,
+IDENFR vars
+LBRACK [
+INTCON 10
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<ConstExp>
+RBRACK ]
+<VarDef>
+SEMICN ;
+<VarDecl>
+<Decl>
+<BlockItem>
+STATICTK static
+INTTK int
+<BType>
+IDENFR var2
+<VarDef>
+SEMICN ;
+<VarDecl>
+<Decl>
+<BlockItem>
+INTTK int
+<BType>
+IDENFR var3
+<VarDef>
+COMMA ,
+IDENFR var4
+ASSIGN =
+INTCON 1
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+<InitVal>
+<VarDef>
+SEMICN ;
+<VarDecl>
+<Decl>
+<BlockItem>
+INTTK int
+<BType>
+IDENFR var5
+<VarDef>
+SEMICN ;
+<VarDecl>
+<Decl>
+<BlockItem>
+IDENFR var
+<LVal>
+ASSIGN =
+INTCON 1
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+SEMICN ;
+<LValStmt>
+<Stmt>
+<BlockItem>
+IDENFR vars
+LBRACK [
+INTCON 0
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+RBRACK ]
+<LVal>
+ASSIGN =
+IDENFR const0
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+SEMICN ;
+<LValStmt>
+<Stmt>
+<BlockItem>
+RETURNTK return
+SEMICN ;
+<ReturnStmt>
+<Stmt>
+<BlockItem>
+RBRACE }
+<Block>
+<FuncDef>
+INTTK int
+<FuncType>
+IDENFR shortPath
+LPARENT (
+INTTK int
+<BType>
+IDENFR a
+<FuncFParam>
+<FuncFParams>
+RPARENT )
+LBRACE {
+STATICTK static
+INTTK int
+<BType>
+IDENFR sum
+ASSIGN =
+INTCON 0
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+<InitVal>
+<VarDef>
+SEMICN ;
+<VarDecl>
+<Decl>
+<BlockItem>
+IDENFR sum
+<LVal>
+ASSIGN =
+IDENFR sum
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+PLUS +
+INTCON 1
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+SEMICN ;
+<LValStmt>
+<Stmt>
+<BlockItem>
+RETURNTK return
+IDENFR sum
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+SEMICN ;
+<ReturnStmt>
+<Stmt>
+<BlockItem>
+RBRACE }
+<Block>
+<FuncDef>
+INTTK int
+<FuncType>
+IDENFR caculateFunc
+LPARENT (
+INTTK int
+<BType>
+IDENFR a
+<FuncFParam>
+COMMA ,
+INTTK int
+<BType>
+IDENFR b
+<FuncFParam>
+COMMA ,
+INTTK int
+<BType>
+IDENFR c
+LBRACK [
+RBRACK ]
+<FuncFParam>
+<FuncFParams>
+RPARENT )
+LBRACE {
+SEMICN ;
+<EmptyStmt>
+<Stmt>
+<BlockItem>
+IFTK if
+LPARENT (
+IDENFR a
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+GRE >
+IDENFR b
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+<EqExp>
+<LAndExp>
+<LOrExp>
+<Cond>
+RPARENT )
+RETURNTK return
+INTCON 0
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+SEMICN ;
+<ReturnStmt>
+<Stmt>
+<IfStmt>
+<Stmt>
+<BlockItem>
+IFTK if
+LPARENT (
+IDENFR a
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+<EqExp>
+NEQ !=
+IDENFR b
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+<EqExp>
+<LAndExp>
+<LOrExp>
+<Cond>
+RPARENT )
+RETURNTK return
+INTCON 0
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+SEMICN ;
+<ReturnStmt>
+<Stmt>
+<IfStmt>
+<Stmt>
+<BlockItem>
+IFTK if
+LPARENT (
+IDENFR a
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+<EqExp>
+NEQ !=
+IDENFR c
+LBRACK [
+INTCON 0
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+RBRACK ]
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+<EqExp>
+<LAndExp>
+<LOrExp>
+<Cond>
+RPARENT )
+RETURNTK return
+IDENFR c
+LBRACK [
+INTCON 0
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+RBRACK ]
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+SEMICN ;
+<ReturnStmt>
+<Stmt>
+<IfStmt>
+<Stmt>
+<BlockItem>
+INTTK int
+<BType>
+IDENFR i
+<VarDef>
+SEMICN ;
+<VarDecl>
+<Decl>
+<BlockItem>
 FORTK for
 LPARENT (
+IDENFR i
+<LVal>
+ASSIGN =
+INTCON 0
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+<ForStmt>
 SEMICN ;
+IDENFR i
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+LEQ <=
+IDENFR a
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+<EqExp>
+<LAndExp>
+<LOrExp>
+<Cond>
 SEMICN ;
+IDENFR i
+<LVal>
+ASSIGN =
+IDENFR i
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+PLUS +
+INTCON 1
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+<ForStmt>
+RPARENT )
+LBRACE {
+IFTK if
+LPARENT (
+IDENFR b
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+<EqExp>
+EQL ==
+INTCON 0
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+<EqExp>
+<LAndExp>
+<LOrExp>
+<Cond>
+RPARENT )
+BREAKTK break
+SEMICN ;
+<BreakStmt>
+<Stmt>
+<IfStmt>
+<Stmt>
+<BlockItem>
+IFTK if
+LPARENT (
+IDENFR c
+LBRACK [
+INTCON 0
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+RBRACK ]
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+<EqExp>
+<LAndExp>
+<LOrExp>
+OR ||
+INTCON 1
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+<EqExp>
+<LAndExp>
+<LOrExp>
+<Cond>
 RPARENT )
 LBRACE {
 CONTINUETK continue
@@ -233,33 +613,11 @@ RBRACE }
 <Block>
 <BlockStmt>
 <Stmt>
-<ForsStmt>
+<IfStmt>
 <Stmt>
 <BlockItem>
-RBRACE }
-<Block>
-<FuncDef>
-INTTK int
-<FuncType>
-IDENFR factorial
-LPARENT (
-INTTK int
-<BType>
-IDENFR n
-<FuncFParam>
-<FuncFParams>
-RPARENT )
-LBRACE {
 IFTK if
 LPARENT (
-IDENFR n
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-LSS <
 INTCON 0
 <Number>
 <PrimaryExp>
@@ -269,106 +627,11 @@ INTCON 0
 <RelExp>
 <EqExp>
 <LAndExp>
-<LOrExp>
-<Cond>
-RPARENT )
-LBRACE {
-PRINTFTK printf
+AND &&
+IDENFR shortPath
 LPARENT (
-STRCON "error: n = %d < 0\n"
-COMMA ,
-IDENFR n
+IDENFR a
 <LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-RPARENT )
-SEMICN ;
-<PrintfStmt>
-<Stmt>
-<BlockItem>
-RETURNTK return
-INTCON 0
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-SEMICN ;
-<ReturnStmt>
-<Stmt>
-<BlockItem>
-RBRACE }
-<Block>
-<BlockStmt>
-<Stmt>
-<IfStmt>
-<Stmt>
-<BlockItem>
-IFTK if
-LPARENT (
-IDENFR n
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-<EqExp>
-EQL ==
-INTCON 0
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-<EqExp>
-<LAndExp>
-<LOrExp>
-<Cond>
-RPARENT )
-LBRACE {
-RETURNTK return
-INTCON 1
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-SEMICN ;
-<ReturnStmt>
-<Stmt>
-<BlockItem>
-RBRACE }
-<Block>
-<BlockStmt>
-<Stmt>
-<IfStmt>
-<Stmt>
-<BlockItem>
-RETURNTK return
-IDENFR n
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-MULT *
-IDENFR factorial
-LPARENT (
-IDENFR n
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-MINU -
-INTCON 1
-<Number>
 <PrimaryExp>
 <UnaryExp>
 <MulExp>
@@ -379,6 +642,85 @@ RPARENT )
 <UnaryExp>
 <MulExp>
 <AddExp>
+<RelExp>
+<EqExp>
+<LAndExp>
+<LOrExp>
+<Cond>
+RPARENT )
+LBRACE {
+BREAKTK break
+SEMICN ;
+<BreakStmt>
+<Stmt>
+<BlockItem>
+RBRACE }
+<Block>
+<BlockStmt>
+<Stmt>
+<IfStmt>
+<Stmt>
+<BlockItem>
+IFTK if
+LPARENT (
+INTCON 1
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+<EqExp>
+<LAndExp>
+<LOrExp>
+OR ||
+IDENFR shortPath
+LPARENT (
+IDENFR b
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+<FuncRParams>
+RPARENT )
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+<EqExp>
+<LAndExp>
+<LOrExp>
+<Cond>
+RPARENT )
+LBRACE {
+BREAKTK break
+SEMICN ;
+<BreakStmt>
+<Stmt>
+<BlockItem>
+RBRACE }
+<Block>
+<BlockStmt>
+<Stmt>
+<IfStmt>
+<Stmt>
+<BlockItem>
+RBRACE }
+<Block>
+<BlockStmt>
+<Stmt>
+<ForsStmt>
+<Stmt>
+<BlockItem>
+RETURNTK return
+IDENFR b
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
 <Exp>
 SEMICN ;
 <ReturnStmt>
@@ -387,9 +729,9 @@ SEMICN ;
 RBRACE }
 <Block>
 <FuncDef>
-VOIDTK void
+INTTK int
 <FuncType>
-IDENFR swap0
+IDENFR sum
 LPARENT (
 INTTK int
 <BType>
@@ -400,125 +742,14 @@ RBRACK ]
 COMMA ,
 INTTK int
 <BType>
-IDENFR b
-LBRACK [
-RBRACK ]
+IDENFR n
 <FuncFParam>
 <FuncFParams>
 RPARENT )
 LBRACE {
 INTTK int
 <BType>
-IDENFR t
-ASSIGN =
-IDENFR a
-LBRACK [
-INTCON 0
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-RBRACK ]
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-<InitVal>
-<VarDef>
-SEMICN ;
-<VarDecl>
-<Decl>
-<BlockItem>
-IDENFR a
-LBRACK [
-INTCON 0
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-RBRACK ]
-<LVal>
-ASSIGN =
-IDENFR b
-LBRACK [
-INTCON 0
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-RBRACK ]
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-SEMICN ;
-<LValStmt>
-<Stmt>
-<BlockItem>
-IDENFR b
-LBRACK [
-INTCON 0
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-RBRACK ]
-<LVal>
-ASSIGN =
-IDENFR t
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-SEMICN ;
-<LValStmt>
-<Stmt>
-<BlockItem>
-RBRACE }
-<Block>
-<FuncDef>
-INTTK int
-<FuncType>
-IDENFR copyEven
-LPARENT (
-INTTK int
-<BType>
-IDENFR dst
-LBRACK [
-RBRACK ]
-<FuncFParam>
-COMMA ,
-INTTK int
-<BType>
-IDENFR src
-LBRACK [
-RBRACK ]
-<FuncFParam>
-COMMA ,
-INTTK int
-<BType>
-IDENFR len
-<FuncFParam>
-<FuncFParams>
-RPARENT )
-LBRACE {
-INTTK int
-<BType>
-IDENFR ret
+IDENFR sum1
 ASSIGN =
 INTCON 0
 <Number>
@@ -536,15 +767,14 @@ SEMICN ;
 INTTK int
 <BType>
 IDENFR i
-ASSIGN =
-INTCON 0
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-<InitVal>
+<VarDef>
+SEMICN ;
+<VarDecl>
+<Decl>
+<BlockItem>
+INTTK int
+<BType>
+IDENFR j
 <VarDef>
 SEMICN ;
 <VarDecl>
@@ -572,7 +802,7 @@ IDENFR i
 <AddExp>
 <RelExp>
 LSS <
-IDENFR len
+IDENFR n
 <LVal>
 <PrimaryExp>
 <UnaryExp>
@@ -604,58 +834,17 @@ INTCON 1
 <ForStmt>
 RPARENT )
 LBRACE {
-IFTK if
-LPARENT (
-IDENFR src
-LBRACK [
-IDENFR i
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-RBRACK ]
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-MOD %
-INTCON 2
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-<EqExp>
-EQL ==
-INTCON 0
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-<EqExp>
-<LAndExp>
-<LOrExp>
-<Cond>
-RPARENT )
-LBRACE {
-IDENFR dst
-LBRACK [
-IDENFR i
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-RBRACK ]
+IDENFR sum1
 <LVal>
 ASSIGN =
-IDENFR src
+IDENFR sum1
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+PLUS +
+IDENFR a
 LBRACK [
 IDENFR i
 <LVal>
@@ -675,16 +864,448 @@ SEMICN ;
 <LValStmt>
 <Stmt>
 <BlockItem>
-IDENFR ret
+RBRACE }
+<Block>
+<BlockStmt>
+<Stmt>
+<ForsStmt>
+<Stmt>
+<BlockItem>
+IFTK if
+LPARENT (
+INTCON 1
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+GRE >
+INTCON 2
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+<EqExp>
+<LAndExp>
+<LOrExp>
+<Cond>
+RPARENT )
+LBRACE {
+FORTK for
+LPARENT (
+SEMICN ;
+IDENFR i
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+LSS <
+IDENFR n
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+<EqExp>
+<LAndExp>
+<LOrExp>
+<Cond>
+SEMICN ;
+IDENFR i
 <LVal>
 ASSIGN =
-IDENFR ret
+IDENFR i
 <LVal>
 <PrimaryExp>
 <UnaryExp>
 <MulExp>
 <AddExp>
 PLUS +
+INTCON 1
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+<ForStmt>
+RPARENT )
+LBRACE {
+SEMICN ;
+<EmptyStmt>
+<Stmt>
+<BlockItem>
+RBRACE }
+<Block>
+<BlockStmt>
+<Stmt>
+<ForsStmt>
+<Stmt>
+<BlockItem>
+FORTK for
+LPARENT (
+SEMICN ;
+SEMICN ;
+IDENFR i
+<LVal>
+ASSIGN =
+IDENFR i
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+PLUS +
+INTCON 1
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+<ForStmt>
+RPARENT )
+LBRACE {
+SEMICN ;
+<EmptyStmt>
+<Stmt>
+<BlockItem>
+RBRACE }
+<Block>
+<BlockStmt>
+<Stmt>
+<ForsStmt>
+<Stmt>
+<BlockItem>
+FORTK for
+LPARENT (
+SEMICN ;
+SEMICN ;
+RPARENT )
+LBRACE {
+SEMICN ;
+<EmptyStmt>
+<Stmt>
+<BlockItem>
+RBRACE }
+<Block>
+<BlockStmt>
+<Stmt>
+<ForsStmt>
+<Stmt>
+<BlockItem>
+FORTK for
+LPARENT (
+IDENFR i
+<LVal>
+ASSIGN =
+INTCON 0
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+<ForStmt>
+SEMICN ;
+SEMICN ;
+IDENFR i
+<LVal>
+ASSIGN =
+IDENFR i
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+PLUS +
+INTCON 1
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+<ForStmt>
+RPARENT )
+LBRACE {
+SEMICN ;
+<EmptyStmt>
+<Stmt>
+<BlockItem>
+RBRACE }
+<Block>
+<BlockStmt>
+<Stmt>
+<ForsStmt>
+<Stmt>
+<BlockItem>
+FORTK for
+LPARENT (
+SEMICN ;
+IDENFR i
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+LSS <
+IDENFR n
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+<EqExp>
+<LAndExp>
+<LOrExp>
+<Cond>
+SEMICN ;
+RPARENT )
+LBRACE {
+SEMICN ;
+<EmptyStmt>
+<Stmt>
+<BlockItem>
+RBRACE }
+<Block>
+<BlockStmt>
+<Stmt>
+<ForsStmt>
+<Stmt>
+<BlockItem>
+FORTK for
+LPARENT (
+IDENFR i
+<LVal>
+ASSIGN =
+INTCON 0
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+<ForStmt>
+SEMICN ;
+IDENFR i
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+LSS <
+IDENFR n
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+<EqExp>
+<LAndExp>
+<LOrExp>
+<Cond>
+SEMICN ;
+RPARENT )
+LBRACE {
+SEMICN ;
+<EmptyStmt>
+<Stmt>
+<BlockItem>
+RBRACE }
+<Block>
+<BlockStmt>
+<Stmt>
+<ForsStmt>
+<Stmt>
+<BlockItem>
+FORTK for
+LPARENT (
+IDENFR i
+<LVal>
+ASSIGN =
+INTCON 0
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+<ForStmt>
+SEMICN ;
+SEMICN ;
+RPARENT )
+LBRACE {
+SEMICN ;
+<EmptyStmt>
+<Stmt>
+<BlockItem>
+RBRACE }
+<Block>
+<BlockStmt>
+<Stmt>
+<ForsStmt>
+<Stmt>
+<BlockItem>
+FORTK for
+LPARENT (
+IDENFR i
+<LVal>
+ASSIGN =
+INTCON 0
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+COMMA ,
+IDENFR j
+<LVal>
+ASSIGN =
+INTCON 0
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+<ForStmt>
+SEMICN ;
+SEMICN ;
+RPARENT )
+LBRACE {
+SEMICN ;
+<EmptyStmt>
+<Stmt>
+<BlockItem>
+RBRACE }
+<Block>
+<BlockStmt>
+<Stmt>
+<ForsStmt>
+<Stmt>
+<BlockItem>
+LBRACE {
+RBRACE }
+<Block>
+<BlockStmt>
+<Stmt>
+<BlockItem>
+IFTK if
+LPARENT (
+INTCON 1
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+GRE >
+INTCON 2
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+<EqExp>
+<LAndExp>
+<LOrExp>
+<Cond>
+RPARENT )
+LBRACE {
+RBRACE }
+<Block>
+<BlockStmt>
+<Stmt>
+ELSETK else
+LBRACE {
+RBRACE }
+<Block>
+<BlockStmt>
+<Stmt>
+<IfStmt>
+<Stmt>
+<BlockItem>
+IDENFR i
+<LVal>
+ASSIGN =
+PLUS +
+<UnaryOp>
+INTCON 1
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+SEMICN ;
+<LValStmt>
+<Stmt>
+<BlockItem>
+IDENFR i
+<LVal>
+ASSIGN =
+MINU -
+<UnaryOp>
+INTCON 1
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+SEMICN ;
+<LValStmt>
+<Stmt>
+<BlockItem>
+IDENFR i
+<LVal>
+ASSIGN =
+MINU -
+<UnaryOp>
+LPARENT (
+INTCON 1
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+PLUS +
+INTCON 1
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+RPARENT )
+<PrimaryExp>
+<UnaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+SEMICN ;
+<LValStmt>
+<Stmt>
+<BlockItem>
+IDENFR i
+<LVal>
+ASSIGN =
 INTCON 1
 <Number>
 <PrimaryExp>
@@ -703,15 +1324,12 @@ RBRACE }
 <IfStmt>
 <Stmt>
 <BlockItem>
-RBRACE }
-<Block>
-<BlockStmt>
-<Stmt>
-<ForsStmt>
+SEMICN ;
+<EmptyStmt>
 <Stmt>
 <BlockItem>
 RETURNTK return
-IDENFR ret
+IDENFR sum1
 <LVal>
 <PrimaryExp>
 <UnaryExp>
@@ -720,230 +1338,6 @@ IDENFR ret
 <Exp>
 SEMICN ;
 <ReturnStmt>
-<Stmt>
-<BlockItem>
-RBRACE }
-<Block>
-<FuncDef>
-INTTK int
-<FuncType>
-IDENFR map
-LPARENT (
-INTTK int
-<BType>
-IDENFR num
-<FuncFParam>
-<FuncFParams>
-RPARENT )
-LBRACE {
-STATICTK static
-INTTK int
-<BType>
-IDENFR map_cnt
-<VarDef>
-SEMICN ;
-<VarDecl>
-<Decl>
-<BlockItem>
-IDENFR map_cnt
-<LVal>
-ASSIGN =
-IDENFR map_cnt
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-PLUS +
-INTCON 1
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-SEMICN ;
-<LValStmt>
-<Stmt>
-<BlockItem>
-RETURNTK return
-LPARENT (
-INTCON 31
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-PLUS +
-IDENFR num
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-PLUS +
-IDENFR map_cnt
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-RPARENT )
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-MULT *
-INTCON 5
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-MOD %
-INTCON 17
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-SEMICN ;
-<ReturnStmt>
-<Stmt>
-<BlockItem>
-RBRACE }
-<Block>
-<FuncDef>
-VOIDTK void
-<FuncType>
-IDENFR meow
-LPARENT (
-RPARENT )
-LBRACE {
-PRINTFTK printf
-LPARENT (
-STRCON "meow~ meow~\n"
-RPARENT )
-SEMICN ;
-<PrintfStmt>
-<Stmt>
-<BlockItem>
-RETURNTK return
-SEMICN ;
-<ReturnStmt>
-<Stmt>
-<BlockItem>
-RBRACE }
-<Block>
-<FuncDef>
-VOIDTK void
-<FuncType>
-IDENFR getArr
-LPARENT (
-INTTK int
-<BType>
-IDENFR dst
-LBRACK [
-RBRACK ]
-<FuncFParam>
-COMMA ,
-INTTK int
-<BType>
-IDENFR n
-<FuncFParam>
-<FuncFParams>
-RPARENT )
-LBRACE {
-INTTK int
-<BType>
-IDENFR i
-<VarDef>
-SEMICN ;
-<VarDecl>
-<Decl>
-<BlockItem>
-FORTK for
-LPARENT (
-IDENFR i
-<LVal>
-ASSIGN =
-INTCON 0
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-<ForStmt>
-SEMICN ;
-IDENFR i
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-LSS <
-IDENFR n
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-<EqExp>
-<LAndExp>
-<LOrExp>
-<Cond>
-SEMICN ;
-IDENFR i
-<LVal>
-ASSIGN =
-IDENFR i
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-PLUS +
-INTCON 1
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-<ForStmt>
-RPARENT )
-LBRACE {
-IDENFR dst
-LBRACK [
-IDENFR i
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-RBRACK ]
-<LVal>
-ASSIGN =
-IDENFR getint
-LPARENT (
-RPARENT )
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-SEMICN ;
-<LValStmt>
-<Stmt>
-<BlockItem>
-RBRACE }
-<Block>
-<BlockStmt>
-<Stmt>
-<ForsStmt>
 <Stmt>
 <BlockItem>
 RBRACE }
@@ -954,35 +1348,139 @@ MAINTK main
 LPARENT (
 RPARENT )
 LBRACE {
-IDENFR loop
-LPARENT (
-RPARENT )
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-SEMICN ;
-<EmptyStmt>
-<Stmt>
-<BlockItem>
 PRINTFTK printf
 LPARENT (
-STRCON "23371015\n"
+STRCON "22376286\n"
 RPARENT )
 SEMICN ;
 <PrintfStmt>
 <Stmt>
 <BlockItem>
-STATICTK static
+CONSTTK const
 INTTK int
 <BType>
-IDENFR sa
-<VarDef>
+IDENFR c0
+ASSIGN =
+INTCON 0
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<ConstExp>
+<ConstInitVal>
+<ConstDef>
 COMMA ,
-IDENFR sb
-<VarDef>
+IDENFR c2
+LBRACK [
+INTCON 2
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<ConstExp>
+RBRACK ]
+ASSIGN =
+LBRACE {
+INTCON 1
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<ConstExp>
 COMMA ,
-IDENFR sc
+INTCON 2
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<ConstExp>
+RBRACE }
+<ConstInitVal>
+<ConstDef>
+SEMICN ;
+<ConstDecl>
+<Decl>
+<BlockItem>
+CONSTTK const
+INTTK int
+<BType>
+IDENFR c3
+ASSIGN =
+INTCON 3
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<ConstExp>
+<ConstInitVal>
+<ConstDef>
+SEMICN ;
+<ConstDecl>
+<Decl>
+<BlockItem>
+INTTK int
+<BType>
+IDENFR c11
+<VarDef>
+SEMICN ;
+<VarDecl>
+<Decl>
+<BlockItem>
+LBRACE {
+INTTK int
+<BType>
+IDENFR c0
+<VarDef>
+SEMICN ;
+<VarDecl>
+<Decl>
+<BlockItem>
+INTTK int
+<BType>
+IDENFR globalVar
+<VarDef>
+SEMICN ;
+<VarDecl>
+<Decl>
+<BlockItem>
+RBRACE }
+<Block>
+<BlockStmt>
+<Stmt>
+<BlockItem>
+IFTK if
+LPARENT (
+INTCON 1
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+<EqExp>
+<LAndExp>
+<LOrExp>
+OR ||
+INTCON 1
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+<EqExp>
+<LAndExp>
+<LOrExp>
+<Cond>
+RPARENT )
+LBRACE {
+IDENFR c11
+<LVal>
 ASSIGN =
 INTCON 1
 <Number>
@@ -991,36 +1489,136 @@ INTCON 1
 <MulExp>
 <AddExp>
 <Exp>
-<InitVal>
-<VarDef>
 SEMICN ;
-<VarDecl>
-<Decl>
-<BlockItem>
-SEMICN ;
-<EmptyStmt>
+<LValStmt>
 <Stmt>
 <BlockItem>
-SEMICN ;
-<EmptyStmt>
+RBRACE }
+<Block>
+<BlockStmt>
+<Stmt>
+<IfStmt>
 <Stmt>
 <BlockItem>
+PRINTFTK printf
+LPARENT (
+STRCON "%d\n"
+COMMA ,
+IDENFR c0
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+MULT *
+INTCON 1
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+MOD %
+INTCON 4
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+DIV /
+INTCON 2
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+RPARENT )
 SEMICN ;
-<EmptyStmt>
+<PrintfStmt>
 <Stmt>
 <BlockItem>
+IFTK if
+LPARENT (
+INTCON 1
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+GEQ >=
+INTCON 2
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<RelExp>
+<EqExp>
+<LAndExp>
+<LOrExp>
+<Cond>
+RPARENT )
+LBRACE {
 INTTK int
 <BType>
-IDENFR var1
-<VarDef>
-COMMA ,
-IDENFR var2
-<VarDef>
-COMMA ,
-IDENFR var3
+IDENFR a
 ASSIGN =
-INTCON 6
+INTCON 32
 <Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+PLUS +
+INTCON 2
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+MINU -
+INTCON 1
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+PLUS +
+IDENFR globalVar
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+MULT *
+LPARENT (
+INTCON 42
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+PLUS +
+IDENFR c2
+LBRACK [
+INTCON 1
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+RBRACK ]
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+MOD %
+INTCON 44
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+RPARENT )
 <PrimaryExp>
 <UnaryExp>
 <MulExp>
@@ -1032,11 +1630,42 @@ SEMICN ;
 <VarDecl>
 <Decl>
 <BlockItem>
+RBRACE }
+<Block>
+<BlockStmt>
+<Stmt>
+<IfStmt>
+<Stmt>
+<BlockItem>
 INTTK int
 <BType>
-IDENFR arr1
+IDENFR a
+ASSIGN =
+INTCON 2342
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+<InitVal>
+<VarDef>
+COMMA ,
+IDENFR b
+ASSIGN =
+INTCON 2323
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+<InitVal>
+<VarDef>
+COMMA ,
+IDENFR c
 LBRACK [
-INTCON 5
+INTCON 2
 <Number>
 <PrimaryExp>
 <UnaryExp>
@@ -1049,181 +1678,7 @@ SEMICN ;
 <VarDecl>
 <Decl>
 <BlockItem>
-INTTK int
-<BType>
-IDENFR arr2
-LBRACK [
-INTCON 1
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<ConstExp>
-RBRACK ]
-ASSIGN =
-LBRACE {
-IDENFR getint
-LPARENT (
-RPARENT )
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-RBRACE }
-<InitVal>
-<VarDef>
-SEMICN ;
-<VarDecl>
-<Decl>
-<BlockItem>
-IDENFR getArr
-LPARENT (
-IDENFR arr1
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-COMMA ,
-INTCON 3
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-<FuncRParams>
-RPARENT )
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-SEMICN ;
-<EmptyStmt>
-<Stmt>
-<BlockItem>
-IDENFR swap0
-LPARENT (
-IDENFR arr1
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-COMMA ,
-IDENFR arr2
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-<FuncRParams>
-RPARENT )
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-SEMICN ;
-<EmptyStmt>
-<Stmt>
-<BlockItem>
-IDENFR meow
-LPARENT (
-RPARENT )
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-SEMICN ;
-<EmptyStmt>
-<Stmt>
-<BlockItem>
-IDENFR var1
-<LVal>
-ASSIGN =
-INTCON 2
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-MINU -
-INTCON 3
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-SEMICN ;
-<LValStmt>
-<Stmt>
-<BlockItem>
-IDENFR var2
-<LVal>
-ASSIGN =
-IDENFR factorial
-LPARENT (
-IDENFR var1
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-<FuncRParams>
-RPARENT )
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-SEMICN ;
-<LValStmt>
-<Stmt>
-<BlockItem>
-PRINTFTK printf
-LPARENT (
-STRCON "%d\n"
-COMMA ,
-IDENFR map
-LPARENT (
-IDENFR factorial
-LPARENT (
-IDENFR var3
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-<FuncRParams>
-RPARENT )
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-<FuncRParams>
-RPARENT )
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-RPARENT )
-SEMICN ;
-<PrintfStmt>
-<Stmt>
-<BlockItem>
-PRINTFTK printf
-LPARENT (
-STRCON "   %dx\n"
-COMMA ,
-IDENFR map
-LPARENT (
-IDENFR arr1
+IDENFR c
 LBRACK [
 INTCON 0
 <Number>
@@ -1234,347 +1689,7 @@ INTCON 0
 <Exp>
 RBRACK ]
 <LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-<FuncRParams>
-RPARENT )
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-RPARENT )
-SEMICN ;
-<PrintfStmt>
-<Stmt>
-<BlockItem>
-PRINTFTK printf
-LPARENT (
-STRCON "%d\n"
-COMMA ,
-IDENFR map
-LPARENT (
-IDENFR copyEven
-LPARENT (
-IDENFR arr1
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-COMMA ,
-IDENFR g_arr
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-COMMA ,
-INTCON 5
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-<FuncRParams>
-RPARENT )
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-<FuncRParams>
-RPARENT )
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-RPARENT )
-SEMICN ;
-<PrintfStmt>
-<Stmt>
-<BlockItem>
-INTTK int
-<BType>
-IDENFR cnt
 ASSIGN =
-MINU -
-<UnaryOp>
-PLUS +
-<UnaryOp>
-MINU -
-<UnaryOp>
-INTCON 2
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<UnaryExp>
-<UnaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-PLUS +
-INTCON 1
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-MINU -
-INTCON 3
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-<InitVal>
-<VarDef>
-SEMICN ;
-<VarDecl>
-<Decl>
-<BlockItem>
-IFTK if
-LPARENT (
-INTCON 1
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-<EqExp>
-EQL ==
-INTCON 0
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-<EqExp>
-<LAndExp>
-<LOrExp>
-<Cond>
-RPARENT )
-IDENFR cnt
-<LVal>
-ASSIGN =
-IDENFR cnt
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-PLUS +
-INTCON 1
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-SEMICN ;
-<LValStmt>
-<Stmt>
-<IfStmt>
-<Stmt>
-<BlockItem>
-IDENFR cnt
-<LVal>
-ASSIGN =
-IDENFR cnt
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-PLUS +
-INTCON 1
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-SEMICN ;
-<LValStmt>
-<Stmt>
-<BlockItem>
-IFTK if
-LPARENT (
-IDENFR G_CON1
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-<EqExp>
-NEQ !=
-IDENFR G_CON2
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-<EqExp>
-<LAndExp>
-<LOrExp>
-<Cond>
-RPARENT )
-IDENFR cnt
-<LVal>
-ASSIGN =
-IDENFR cnt
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-PLUS +
-INTCON 1
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-SEMICN ;
-<LValStmt>
-<Stmt>
-ELSETK else
-IDENFR cnt
-<LVal>
-ASSIGN =
-IDENFR cnt
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-PLUS +
-INTCON 100
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-SEMICN ;
-<LValStmt>
-<Stmt>
-<IfStmt>
-<Stmt>
-<BlockItem>
-IDENFR var1
-<LVal>
-ASSIGN =
-INTCON 5
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-SEMICN ;
-<LValStmt>
-<Stmt>
-<BlockItem>
-IDENFR var2
-<LVal>
-ASSIGN =
-INTCON 3
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-SEMICN ;
-<LValStmt>
-<Stmt>
-<BlockItem>
-IDENFR var3
-<LVal>
-ASSIGN =
-INTCON 1
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-SEMICN ;
-<LValStmt>
-<Stmt>
-<BlockItem>
-IFTK if
-LPARENT (
-IDENFR var1
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-GRE >
-IDENFR var2
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-<EqExp>
-<LAndExp>
-<LOrExp>
-OR ||
-IDENFR map
-LPARENT (
-INTCON 0
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-<FuncRParams>
-RPARENT )
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-<EqExp>
-NEQ !=
-INTCON 0
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-<EqExp>
-<LAndExp>
-<LOrExp>
-<Cond>
-RPARENT )
-LBRACE {
-IDENFR cnt
-<LVal>
-ASSIGN =
-IDENFR cnt
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-PLUS +
 INTCON 10
 <Number>
 <PrimaryExp>
@@ -1586,35 +1701,8 @@ SEMICN ;
 <LValStmt>
 <Stmt>
 <BlockItem>
-RBRACE }
-<Block>
-<BlockStmt>
-<Stmt>
-<IfStmt>
-<Stmt>
-<BlockItem>
-IFTK if
-LPARENT (
-IDENFR var1
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-LSS <
-IDENFR var3
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-<EqExp>
-<LAndExp>
-AND &&
-IDENFR map
-LPARENT (
+IDENFR c
+LBRACK [
 INTCON 1
 <Number>
 <PrimaryExp>
@@ -1622,54 +1710,9 @@ INTCON 1
 <MulExp>
 <AddExp>
 <Exp>
-<FuncRParams>
-RPARENT )
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-LEQ <=
-INTCON 0
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-<EqExp>
-<LAndExp>
-AND &&
-INTCON 3
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-GEQ >=
-INTCON 2
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-<EqExp>
-<LAndExp>
-<LOrExp>
-<Cond>
-RPARENT )
-LBRACE {
-IDENFR cnt
+RBRACK ]
 <LVal>
 ASSIGN =
-IDENFR cnt
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-PLUS +
 INTCON 10
 <Number>
 <PrimaryExp>
@@ -1681,167 +1724,9 @@ SEMICN ;
 <LValStmt>
 <Stmt>
 <BlockItem>
-RBRACE }
-<Block>
-<BlockStmt>
-<Stmt>
-<IfStmt>
-<Stmt>
-<BlockItem>
-IFTK if
-LPARENT (
-NOT !
-<UnaryOp>
-NOT !
-<UnaryOp>
-LPARENT (
-IDENFR var2
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-RPARENT )
-<PrimaryExp>
-<UnaryExp>
-<UnaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-<EqExp>
-<LAndExp>
-AND &&
-IDENFR map
-LPARENT (
-INTCON 2
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-<FuncRParams>
-RPARENT )
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-<EqExp>
-NEQ !=
-INTCON 0
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-<EqExp>
-<LAndExp>
-<LOrExp>
-OR ||
-INTCON 5
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-PLUS +
-INTCON 6
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-<EqExp>
-EQL ==
-INTCON 11
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-<EqExp>
-<LAndExp>
-<LOrExp>
-<Cond>
-RPARENT )
-LBRACE {
-IDENFR cnt
-<LVal>
-ASSIGN =
-IDENFR cnt
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-PLUS +
-INTCON 10
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-SEMICN ;
-<LValStmt>
-<Stmt>
-<BlockItem>
-RBRACE }
-<Block>
-<BlockStmt>
-<Stmt>
-<IfStmt>
-<Stmt>
-<BlockItem>
-PRINTFTK printf
-LPARENT (
-STRCON "%d\n"
-COMMA ,
-IDENFR map
-LPARENT (
-IDENFR cnt
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-<FuncRParams>
-RPARENT )
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-RPARENT )
-SEMICN ;
-<PrintfStmt>
-<Stmt>
-<BlockItem>
 INTTK int
 <BType>
-IDENFR i
-ASSIGN =
-INTCON 0
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-<InitVal>
-<VarDef>
-SEMICN ;
-<VarDecl>
-<Decl>
-<BlockItem>
-INTTK int
-<BType>
-IDENFR j
+IDENFR sum1
 ASSIGN =
 INTCON 1
 <Number>
@@ -1856,188 +1741,19 @@ SEMICN ;
 <VarDecl>
 <Decl>
 <BlockItem>
-FORTK for
+IDENFR sum1
+<LVal>
+ASSIGN =
+IDENFR sum
 LPARENT (
-SEMICN ;
-IDENFR i
+IDENFR c
 <LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-LSS <
-INTCON 2
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-<EqExp>
-<LAndExp>
-<LOrExp>
-<Cond>
-SEMICN ;
-IDENFR i
-<LVal>
-ASSIGN =
-IDENFR i
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-PLUS +
-INTCON 2
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-<ForStmt>
-RPARENT )
-IDENFR cnt
-<LVal>
-ASSIGN =
-IDENFR cnt
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-PLUS +
-INTCON 1
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-SEMICN ;
-<LValStmt>
-<Stmt>
-<ForsStmt>
-<Stmt>
-<BlockItem>
-FORTK for
-LPARENT (
-IDENFR i
-<LVal>
-ASSIGN =
-INTCON 0
-<Number>
 <PrimaryExp>
 <UnaryExp>
 <MulExp>
 <AddExp>
 <Exp>
 COMMA ,
-IDENFR j
-<LVal>
-ASSIGN =
-INTCON 1
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-<ForStmt>
-SEMICN ;
-SEMICN ;
-IDENFR i
-<LVal>
-ASSIGN =
-IDENFR i
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-PLUS +
-INTCON 1
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-<ForStmt>
-RPARENT )
-LBRACE {
-IFTK if
-LPARENT (
-IDENFR i
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-GEQ >=
-INTCON 5
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-<EqExp>
-<LAndExp>
-<LOrExp>
-<Cond>
-RPARENT )
-BREAKTK break
-SEMICN ;
-<BreakStmt>
-<Stmt>
-ELSETK else
-IFTK if
-LPARENT (
-IDENFR i
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-<EqExp>
-EQL ==
-INTCON 2
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-<EqExp>
-<LAndExp>
-<LOrExp>
-<Cond>
-RPARENT )
-LBRACE {
-CONTINUETK continue
-SEMICN ;
-<ContinueStmt>
-<Stmt>
-<BlockItem>
-RBRACE }
-<Block>
-<BlockStmt>
-<Stmt>
-ELSETK else
-IDENFR cnt
-<LVal>
-ASSIGN =
-IDENFR cnt
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-PLUS +
 INTCON 2
 <Number>
 <PrimaryExp>
@@ -2045,434 +1761,87 @@ INTCON 2
 <MulExp>
 <AddExp>
 <Exp>
-SEMICN ;
-<LValStmt>
-<Stmt>
-<IfStmt>
-<Stmt>
-<IfStmt>
-<Stmt>
-<BlockItem>
-RBRACE }
-<Block>
-<BlockStmt>
-<Stmt>
-<ForsStmt>
-<Stmt>
-<BlockItem>
-FORTK for
-LPARENT (
-IDENFR i
-<LVal>
-ASSIGN =
-INTCON 0
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-<ForStmt>
-SEMICN ;
-IDENFR i
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-LSS <
-INTCON 3
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-<EqExp>
-<LAndExp>
-<LOrExp>
-<Cond>
-SEMICN ;
+<FuncRParams>
 RPARENT )
-LBRACE {
-IDENFR i
-<LVal>
-ASSIGN =
-IDENFR i
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-PLUS +
-INTCON 1
-<Number>
-<PrimaryExp>
 <UnaryExp>
 <MulExp>
 <AddExp>
 <Exp>
 SEMICN ;
 <LValStmt>
-<Stmt>
-<BlockItem>
-IDENFR cnt
-<LVal>
-ASSIGN =
-IDENFR cnt
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-PLUS +
-INTCON 1
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-SEMICN ;
-<LValStmt>
-<Stmt>
-<BlockItem>
-RBRACE }
-<Block>
-<BlockStmt>
-<Stmt>
-<ForsStmt>
-<Stmt>
-<BlockItem>
-FORTK for
-LPARENT (
-IDENFR i
-<LVal>
-ASSIGN =
-INTCON 0
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-<ForStmt>
-SEMICN ;
-SEMICN ;
-RPARENT )
-LBRACE {
-IFTK if
-LPARENT (
-IDENFR i
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-GEQ >=
-INTCON 2
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-<EqExp>
-<LAndExp>
-<LOrExp>
-<Cond>
-RPARENT )
-BREAKTK break
-SEMICN ;
-<BreakStmt>
-<Stmt>
-<IfStmt>
-<Stmt>
-<BlockItem>
-IDENFR cnt
-<LVal>
-ASSIGN =
-IDENFR cnt
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-PLUS +
-INTCON 1
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-SEMICN ;
-<LValStmt>
-<Stmt>
-<BlockItem>
-IDENFR i
-<LVal>
-ASSIGN =
-IDENFR i
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-PLUS +
-INTCON 1
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-SEMICN ;
-<LValStmt>
-<Stmt>
-<BlockItem>
-RBRACE }
-<Block>
-<BlockStmt>
-<Stmt>
-<ForsStmt>
-<Stmt>
-<BlockItem>
-FORTK for
-LPARENT (
-SEMICN ;
-IDENFR i
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-LEQ <=
-INTCON 1
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-<EqExp>
-<LAndExp>
-<LOrExp>
-<Cond>
-SEMICN ;
-RPARENT )
-IDENFR cnt
-<LVal>
-ASSIGN =
-IDENFR cnt
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-PLUS +
-INTCON 1
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-SEMICN ;
-<LValStmt>
-<Stmt>
-<ForsStmt>
-<Stmt>
-<BlockItem>
-FORTK for
-LPARENT (
-SEMICN ;
-SEMICN ;
-IDENFR i
-<LVal>
-ASSIGN =
-IDENFR i
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-PLUS +
-INTCON 1
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-<ForStmt>
-RPARENT )
-LBRACE {
-IFTK if
-LPARENT (
-IDENFR i
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-GEQ >=
-INTCON 5
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-<EqExp>
-<LAndExp>
-<LOrExp>
-<Cond>
-RPARENT )
-BREAKTK break
-SEMICN ;
-<BreakStmt>
-<Stmt>
-<IfStmt>
-<Stmt>
-<BlockItem>
-IDENFR cnt
-<LVal>
-ASSIGN =
-IDENFR cnt
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-PLUS +
-INTCON 1
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-SEMICN ;
-<LValStmt>
-<Stmt>
-<BlockItem>
-RBRACE }
-<Block>
-<BlockStmt>
-<Stmt>
-<ForsStmt>
-<Stmt>
-<BlockItem>
-IDENFR i
-<LVal>
-ASSIGN =
-INTCON 0
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-SEMICN ;
-<LValStmt>
-<Stmt>
-<BlockItem>
-FORTK for
-LPARENT (
-SEMICN ;
-SEMICN ;
-RPARENT )
-LBRACE {
-IDENFR cnt
-<LVal>
-ASSIGN =
-IDENFR cnt
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-PLUS +
-INTCON 1
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-SEMICN ;
-<LValStmt>
-<Stmt>
-<BlockItem>
-IFTK if
-LPARENT (
-IDENFR i
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-GRE >
-INTCON 10
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<RelExp>
-<EqExp>
-<LAndExp>
-<LOrExp>
-<Cond>
-RPARENT )
-BREAKTK break
-SEMICN ;
-<BreakStmt>
-<Stmt>
-<IfStmt>
-<Stmt>
-<BlockItem>
-IDENFR i
-<LVal>
-ASSIGN =
-IDENFR i
-<LVal>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-PLUS +
-INTCON 1
-<Number>
-<PrimaryExp>
-<UnaryExp>
-<MulExp>
-<AddExp>
-<Exp>
-SEMICN ;
-<LValStmt>
-<Stmt>
-<BlockItem>
-RBRACE }
-<Block>
-<BlockStmt>
-<Stmt>
-<ForsStmt>
 <Stmt>
 <BlockItem>
 PRINTFTK printf
 LPARENT (
-STRCON "%d\n"
+STRCON "globalVar=%d\n"
 COMMA ,
-IDENFR map
+IDENFR globalVar
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+RPARENT )
+SEMICN ;
+<PrintfStmt>
+<Stmt>
+<BlockItem>
+PRINTFTK printf
 LPARENT (
-IDENFR cnt
+STRCON "globalVar=%d\n"
+COMMA ,
+IDENFR globalVar1
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+RPARENT )
+SEMICN ;
+<PrintfStmt>
+<Stmt>
+<BlockItem>
+INTTK int
+<BType>
+IDENFR ans
+ASSIGN =
+INTCON 1
+<Number>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+<InitVal>
+<VarDef>
+SEMICN ;
+<VarDecl>
+<Decl>
+<BlockItem>
+IDENFR ans
+<LVal>
+ASSIGN =
+IDENFR caculateFunc
+LPARENT (
+IDENFR a
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+COMMA ,
+IDENFR b
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+COMMA ,
+IDENFR c
 <LVal>
 <PrimaryExp>
 <UnaryExp>
@@ -2485,23 +1854,43 @@ RPARENT )
 <MulExp>
 <AddExp>
 <Exp>
+SEMICN ;
+<LValStmt>
+<Stmt>
+<BlockItem>
+PRINTFTK printf
+LPARENT (
+STRCON "calculateFunc()=%d\n"
+COMMA ,
+IDENFR ans
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
 RPARENT )
 SEMICN ;
 <PrintfStmt>
 <Stmt>
 <BlockItem>
-LBRACE {
-RBRACE }
-<Block>
-<BlockStmt>
+IDENFR declareFunc
+LPARENT (
+RPARENT )
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
+SEMICN ;
+<EmptyStmt>
 <Stmt>
 <BlockItem>
 PRINTFTK printf
 LPARENT (
-STRCON "%d\n"
+STRCON "declareFunc()=%d\n"
 COMMA ,
-IDENFR g_default
-<LVal>
+INTCON 0
+<Number>
 <PrimaryExp>
 <UnaryExp>
 <MulExp>
@@ -2514,7 +1903,39 @@ SEMICN ;
 <BlockItem>
 PRINTFTK printf
 LPARENT (
-STRCON "test finished!\n"
+STRCON "0\n"
+RPARENT )
+SEMICN ;
+<PrintfStmt>
+<Stmt>
+<BlockItem>
+PRINTFTK printf
+LPARENT (
+STRCON "1\n"
+RPARENT )
+SEMICN ;
+<PrintfStmt>
+<Stmt>
+<BlockItem>
+PRINTFTK printf
+LPARENT (
+STRCON "2\n"
+RPARENT )
+SEMICN ;
+<PrintfStmt>
+<Stmt>
+<BlockItem>
+PRINTFTK printf
+LPARENT (
+STRCON "sum1=%d\n"
+COMMA ,
+IDENFR sum1
+<LVal>
+<PrimaryExp>
+<UnaryExp>
+<MulExp>
+<AddExp>
+<Exp>
 RPARENT )
 SEMICN ;
 <PrintfStmt>

@@ -37,8 +37,8 @@ int main() {
         LLVMOptimization(optimizationLevel);
         printf("Mid-end finished! LEVEL:%d\n", optimizationLevel);
         
-        Mips();
-        printf("MIPS finished!\n");
+        //Mips();
+        //printf("MIPS finished!\n");
     } else printf("testfile wrong!\n");
     
 
@@ -49,7 +49,7 @@ int main() {
     if (isError == false) {
         freeLLVM();    
         freeMidEnd(optimizationLevel);
-        freeMIPS();
+        //freeMIPS();
     }
     freeError();
     

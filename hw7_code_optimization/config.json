@@ -1,4 +1,4 @@
 {
     "programming language": "c",
-    "object code": "mips"
+    "object code": "llvm"
 }

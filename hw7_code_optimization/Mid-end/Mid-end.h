@@ -35,8 +35,6 @@ struct MidEndFunction {
     int mergedBasicBlocksSize;
     int mergedBasicBlocksCapacity;
 
-    
-
     int llvmFuncIdx;            // 对应未优化前的函数下标
 };
 
@@ -47,7 +45,9 @@ typedef struct phiIns phiIns;
 struct phiIns { // %result = phi %type [%val, %label] , ....
     int varNum;
     int varType;
+    int dst;
     int* predVals;
+    int* predValsSource;
     int* predLabels;
     int predsSize;
 };
@@ -88,6 +88,10 @@ struct CFGBasicBlock { // CFG 中的基本块节点
     // 要插入的 phi 指令
     phiIns** phiInses;
     int phiInsSize; 
+
+    // mem2reg 后基本块中的指令
+    Instruction** instructions;
+    int instructionsSize;
 };
 
 typedef struct CFG CFG;
@@ -105,7 +109,7 @@ struct CFG { // 记录每个 function 的 CFG
     int CFGsize; // 实际上就是基本块数量
 };
 
-
+#define UNDEFVAL -1
 
 
 
@@ -136,6 +140,7 @@ void freeMergedBlocks();
 
 // LLVMOptimize_BASIC.c
 void initialCFGs();
+void dfsReachable(int CFGIdx, int BlockId);
 void getDoms();
 void getImmDoms();
 void getDomTree();
@@ -143,9 +148,14 @@ void getDF();
 void getVarsAndDefs();
 void getPhis();
 void InsertPhiIns();
+void mem2regRename();
+void renameBlock(int blockIdx, int** originVals);
+
+// LLVMOptimizeTools.c
+void flushInstructionVirtRegs();
 void freeCFGs();
 void fprintfCFGs();
-void dfsReachable(int CFGIdx, int BlockId);
-
+void fprintfMem2regInses();
+char* phiToString(phiIns* ins);
 
 #endif

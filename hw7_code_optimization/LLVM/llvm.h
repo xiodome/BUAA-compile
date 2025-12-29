@@ -65,7 +65,7 @@ enum LLVM_OPCODE {  // 指令集
     LLVM__BR,               // 11：(无)条件跳转          br i1 <cond>, label <iftrue>, label <iffalse> | br label <dest> 
     LLVM__RET,              // 12：退出函数(并返回值)    ret <type> <value> | ret void
     LLVM__LABEL,            // 13：用作标签              laber%value:
-    LLVM__ZEXT              // 14: 拓展类型              %result = zext <type1> <value> to <type2>
+    LLVM__ZEXT,             // 14: 拓展类型              %result = zext <type1> <value> to <type2>
 };
 
 enum LLVM_COND { // icmp 指令 <cond> 参数
@@ -317,6 +317,7 @@ void pushStack(int ntMapI, int ntMapJ, int type, int varNum, int Type_type, int 
 void popStack();
 void addInstructionToBasicBlock(BasicBlock* basicBlock, Instruction* instruction);
 Instruction* newInstrution(int opCode, int form, int typesSize, int valuesSize, int cond, int modifier, char* extra);
+Instruction* copyInstrution(Instruction* ins);
 
 
 //llvmGenerate.c

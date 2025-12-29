@@ -433,6 +433,29 @@ Instruction* newInstrution(int opCode, int form, int typesSize, int valuesSize, 
     instruction->cond = cond; 
     instruction->modifier = modifier;
     if (extra) strcpy(instruction->extra, extra);
+    else strcpy(instruction->extra, "");
 
     return instruction;
+}
+
+Instruction* copyInstrution(Instruction* ins) {
+    Instruction* newIns = malloc(sizeof(Instruction));
+
+    newIns->opCode = ins->opCode;
+    newIns->form = ins->form;
+    newIns->typesSize = ins->typesSize;
+    for (int i = 0; i < newIns->typesSize; i++) {
+        newIns->type_Type[i] = ins->type_Type[i];
+        newIns->type_Size[i] = ins->type_Size[i];
+    }
+    newIns->valuesSize = ins->valuesSize;
+    for (int i = 0; i < newIns->valuesSize; i++) {
+        newIns->value_Source[i] = ins->value_Source[i];
+        newIns->value_Index[i] = ins->value_Index[i];
+    }
+    newIns->cond = ins->cond;
+    newIns->modifier = ins->modifier;
+    if (strlen(ins->extra)) strcpy(newIns->extra, ins->extra);
+    
+    return newIns;
 }

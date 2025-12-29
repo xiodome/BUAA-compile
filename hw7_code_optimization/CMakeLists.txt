@@ -26,6 +26,7 @@ set(SOURCES
     LLVM/toString.c
     LLVM/llvmGenerate.c
     Mid-end/Mid-end.c
+    Mid-end/LLVMOptimizeTools.c
     Mid-end/LLVMOptimize_NONE.c
     Mid-end/LLVMOptimize_BASIC.c
     MIPS/mips.c 

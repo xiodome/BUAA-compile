@@ -39,7 +39,7 @@ void initialMidEndFunctions() {
         midEndFunction->mergedBasicBlocksSize = 0;
         midEndFunction->mergedBasicBlocksCapacity = 0;
         midEndFunction->mergedBasicBlocks = initialMergedBasicBlocks(calledFuncIdx[i], &midEndFunction->mergedBasicBlocksSize, &midEndFunction->mergedBasicBlocksCapacity);
-
+        
         midEndFunction->llvmFuncIdx = calledFuncIdx[i];
 
         midEndModule->midEndFunctions[i] = midEndFunction;

@@ -4,6 +4,10 @@
 
 #include"../global.h"
 
+/*--------------GLOBAL--------------*/
+int CFGIdx = 0;
+int newVal = -1;
+
 void initialCFGs() {
     midEndModule->CFGs = malloc(midEndModule->midEndFunctionsSize * sizeof(CFG*));
 
@@ -44,6 +48,9 @@ void initialCFGs() {
             // phi 指令
             block->phiInses = NULL;
             block->phiInsSize = 0;
+            // 处理后的指令
+            block->instructions = NULL;
+            block->instructionsSize = 0;
 
             cfg->CFGBasicBlocks[j] = block;
 
@@ -182,23 +189,21 @@ void getVarsAndDefs() {
     for (int i = 0; i < midEndModule->midEndFunctionsSize; i++) {
         CFG* cfg = midEndModule->CFGs[i];
         MidEndFunction* func = midEndModule->midEndFunctions[i];
-        int var[2][module->functions[func->llvmFuncIdx]->functionAramsSize + 10];
+        int var[module->functions[func->llvmFuncIdx]->functionAramIdx + 10];
         int varSize = 0;
-
         for (int j = 0; j < func->mergedBasicBlocksSize; j++) {
-            int varDef[module->functions[func->llvmFuncIdx]->functionAramsSize + 10];
+            int varDef[module->functions[func->llvmFuncIdx]->functionAramIdx + 10];
             int varDefSize = 0;
             for (int k = 0; k < func->mergedBasicBlocks[j]->instructionsSize; k++) {
                 Instruction* instruction = func->mergedBasicBlocks[j]->instructions[k];
                 if (instruction->opCode == LLVM__ALLOCA) {
-                    var[0][varSize] = instruction->value_Index[0];
-                    var[1][varSize++] = instruction->type_Type[0];
+                    var[varSize++] = instruction->value_Index[0];
                 }
                 if (instruction->opCode == LLVM__STORE) {
                     int varIdx = instruction->value_Index[1];
                     int in = 0; // 先判断这个是不是alloca出来的
                     for (int l = 0; l < varSize; l++)
-                        if (var[0][l] == varIdx) {in = 1; break;}
+                        if (var[l] == varIdx) {in = 1; break;}
                     if (!in) continue;
 
                     int flag = 0;
@@ -218,8 +223,8 @@ void getVarsAndDefs() {
         if (varSize) cfg->vars = malloc(cfg->varsSize * sizeof(CFGVar*));
         for (int j = 0; j < cfg->varsSize; j++) {
             CFGVar* cfgvar = malloc(sizeof(CFGVar));
-            cfgvar->VarNum = var[0][j];
-            cfgvar->VarType = var[1][j];
+            cfgvar->VarNum = var[j];
+            cfgvar->VarType = LLVM__I32;
             cfgvar->DefBlocks = malloc(cfg->CFGsize * sizeof(int));
             cfgvar->DefBlocksSize = 0;
 
@@ -294,8 +299,10 @@ void InsertPhiIns() {
                 phiIns* phi = malloc(sizeof(phiIns));
                 phi->varNum = var->VarNum;
                 phi->varType = var->VarType;
+                phi->dst = -1;  // phi指令的目标
                 phi->predsSize = 0; // 之后才能确定
                 phi->predVals = malloc(predsSize * sizeof(int));
+                phi->predValsSource = malloc(predsSize * sizeof(int));
                 phi->predLabels = malloc(predsSize * sizeof(int));
 
                 block->phiInses[block->phiInsSize++] = phi;
@@ -305,131 +312,126 @@ void InsertPhiIns() {
 }
 
 
+void mem2regRename() {
+    for (CFGIdx = 0; CFGIdx < midEndModule->midEndFunctionsSize; CFGIdx++) {
+        newVal = module->functions[midEndModule->midEndFunctions[CFGIdx]->llvmFuncIdx]->functionAramIdx + 100; // 保证唯一
+        CFG* cfg = midEndModule->CFGs[CFGIdx];
+        int** IncomingVals = malloc(3 * sizeof(int*));  // 0: 变量是哪个 1: SSA值 2: 类型
+        IncomingVals[0] = malloc(cfg->varsSize * sizeof(int));
+        IncomingVals[1] = malloc(cfg->varsSize * sizeof(int)); 
+        IncomingVals[2] = malloc(cfg->varsSize * sizeof(int)); 
 
-void freeCFGs() {
-    for (int i = 0; i < midEndModule->midEndFunctionsSize; i++) {
-        for (int j = 0; j < midEndModule->CFGs[i]->CFGsize; j++) {
-            for (int k = 0; k < midEndModule->CFGs[i]->CFGBasicBlocks[j]->phiInsSize; k++) {
-                free(midEndModule->CFGs[i]->CFGBasicBlocks[j]->phiInses[k]->predLabels);
-                free(midEndModule->CFGs[i]->CFGBasicBlocks[j]->phiInses[k]->predVals);
-                free(midEndModule->CFGs[i]->CFGBasicBlocks[j]->phiInses[k]);
-            }
-            if (midEndModule->CFGs[i]->CFGBasicBlocks[j]->phiInses)
-                free(midEndModule->CFGs[i]->CFGBasicBlocks[j]->phiInses);
-            if (midEndModule->CFGs[i]->CFGBasicBlocks[j]->Defs) 
-                free(midEndModule->CFGs[i]->CFGBasicBlocks[j]->Defs);
-            free(midEndModule->CFGs[i]->CFGBasicBlocks[j]->DF);
-            free(midEndModule->CFGs[i]->CFGBasicBlocks[j]);
-            free(midEndModule->CFGs[i]->preds[j]);
-            free(midEndModule->CFGs[i]->succs[j]);
-        }
-        free(midEndModule->CFGs[i]->CFGBasicBlocks);
-        free(midEndModule->CFGs[i]->preds);
-        free(midEndModule->CFGs[i]->predsColSize);
-        free(midEndModule->CFGs[i]->succs);
-        free(midEndModule->CFGs[i]->succsColSize);
-        if (midEndModule->CFGs[i]->vars) {
-            for (int j = 0; j < midEndModule->CFGs[i]->varsSize; j++) {
-                free(midEndModule->CFGs[i]->vars[j]->PhiBlocks);
-                free(midEndModule->CFGs[i]->vars[j]->DefBlocks);
-                free(midEndModule->CFGs[i]->vars[j]);
-            }
-            free(midEndModule->CFGs[i]->vars);
-        }
-            
-    }
-    free(midEndModule->CFGs);
-}
-
-
-void fprintfCFGs() {
-    FILE* fp = fopen("D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\\CFG.txt", "w");
-
-    for (int i = 0; i < midEndModule->midEndFunctionsSize; i++) {
-        CFG* cfg = midEndModule->CFGs[i];
-
-        fprintf(fp, "================ CFG of Function #%d ================\n", i);
-        fprintf(fp, "funcName = %s\n", midEndModule->midEndFunctions[i]->functionName);
-        fprintf(fp, "CFGsize = %d\n", cfg->CFGsize);
-        fprintf(fp, "CFG vars:\n");
-        if (!cfg->varsSize) fprintf(fp, "\tNONE\n\n");
         for (int j = 0; j < cfg->varsSize; j++) {
-            fprintf(fp, "\t%d\n", cfg->vars[j]->VarNum);
-            // DEF
-            fprintf(fp, "\t\tDEF blocks:{");
-            if (!cfg->vars[j]->DefBlocksSize) fprintf(fp, " NONE");
-            for (int k = 0; k < cfg->vars[j]->DefBlocksSize; k++)
-                fprintf(fp, " %d", cfg->vars[j]->DefBlocks[k]);
-            fprintf(fp, " }\n");
-            // PHI
-            fprintf(fp, "\t\tPHI blocks:{");
-            if (!cfg->vars[j]->PhiBlocksSize) fprintf(fp, " NONE");
-            for (int k = 0; k < cfg->vars[j]->PhiBlocksSize; k++)
-                fprintf(fp, " %d", cfg->vars[j]->PhiBlocks[k]);
-            fprintf(fp, " }\n");
+            IncomingVals[0][j] = cfg->vars[j]->VarNum;
+            IncomingVals[1][j] = UNDEFVAL; // 初始化：所有变量都为 undef
+            IncomingVals[2][j] = UNDEFVAL; 
         }
-            
-        fprintf(fp, "\n\n");
-
-        for (int j = 0; j < cfg->CFGsize; j++) {
-            CFGBasicBlock* block = cfg->CFGBasicBlocks[j];
-            fprintf(fp, "BasicBlock %d:\n", block->id);
-            /* --------- 是否可达 --------- */
-            fprintf(fp, "reachable: %d\n", block->reachable);
-            /* --------- DEF --------- */
-            fprintf(fp, "DEFs:");
-            if (!block->DefsSize) fprintf(fp, " NONE");
-            for (int k = 0; k < block->DefsSize; k++)
-                fprintf(fp, " %d", block->Defs[k]);
-            fprintf(fp, "\n");
-            /* --------- PHI --------- */
-            fprintf(fp, "PHIs:");
-            if (!block->phiInsSize) fprintf(fp, " NONE");
-            for (int k = 0; k < block->phiInsSize; k++) 
-                fprintf(fp, "\n\t\tvarNum:%d varType:%d predsSize:%d", block->phiInses[k]->varNum, block->phiInses[k]->varType, block->phiInses[k]->predsSize);
-            fprintf(fp, "\n");
-            /* --------- 前驱 --------- */
-            fprintf(fp, "  Preds (%d): ", cfg->predsColSize[j]);
-            if (cfg->predsColSize[j] == 0) {
-                fprintf(fp, "None");
-            } else {
-                for (int k = 0; k < cfg->predsColSize[j]; k++) {
-                    fprintf(fp, "%d ", cfg->preds[j][k]);
-                }
-            }
-            fprintf(fp, "\n");
-            /* --------- 后继 --------- */
-            fprintf(fp, "  Succs (%d): ", cfg->succsColSize[j]);
-            if (cfg->succsColSize[j] == 0) {
-                fprintf(fp, "None");
-            } else {
-                for (int k = 0; k < cfg->succsColSize[j]; k++) {
-                    fprintf(fp, "%d ", cfg->succs[j][k]);
-                }
-            }
-            fprintf(fp, "\n");
-            /* --------- 支配 --------- */
-            fprintf(fp, "doms:");
-            for (int k = 0; k < cfg->CFGsize; k++) 
-                if (block->doms[k]) fprintf(fp, " %d", k);
-            fprintf(fp, "\n");
-            /* --------- 直接支配 --------- */
-            fprintf(fp, "immDom: %d\n", block->immDom);
-            /* --------- 支配树 --------- */
-            fprintf(fp, "domTree: childCount:%d\n\tchildren:", block->DomTreeChildCount);
-            if (!block->DomTreeChildCount) fprintf(fp, " None");
-            for (int k = 0; k < cfg->CFGsize; k++) 
-                if (block->DomTreeChildren[k]) fprintf(fp, " %d", k);
-            fprintf(fp, "\n");
-            /* --------- 支配边界 --------- */
-            fprintf(fp, "DF:");
-            if (!block->DFSize) fprintf(fp, " None");
-            for (int k = 0; k < cfg->CFGsize; k++) 
-                if (block->DF[k]) fprintf(fp, " %d", k);
-            fprintf(fp, "\n\n");
-        }
-
-        fprintf(fp, "====================================================\n\n");
+        renameBlock(0, IncomingVals);  // 核心
+        
+        free(IncomingVals[0]); free(IncomingVals[1]); free(IncomingVals);
     }
-    fclose(fp);
 }
+
+void renameBlock(int blockIdx, int** originVals) {
+    CFG* cfg = midEndModule->CFGs[CFGIdx];
+    // 拷贝 IncomingVals
+    int** IncomingVals = malloc(3 * sizeof(int*));
+    IncomingVals[0] = malloc(cfg->varsSize * sizeof(int));
+    IncomingVals[1] = malloc(cfg->varsSize * sizeof(int));
+    IncomingVals[2] = malloc(cfg->varsSize * sizeof(int));
+    for (int i = 0; i < cfg->varsSize; i++) {
+        IncomingVals[0][i] = originVals[0][i];
+        IncomingVals[1][i] = originVals[1][i];
+        IncomingVals[2][i] = originVals[2][i];
+    }
+    
+    CFGBasicBlock* cfgBlock = midEndModule->CFGs[CFGIdx]->CFGBasicBlocks[blockIdx];
+    MidEndBasicBlock* midBlock = midEndModule->midEndFunctions[CFGIdx]->mergedBasicBlocks[blockIdx];
+
+    // 初始化 mem2reg 后基本块中的指令
+    cfgBlock->instructions = malloc((midBlock->instructionsSize + 32) * sizeof(Instruction*));
+    cfgBlock->instructionsSize = 0;
+
+    // 先处理phi指令
+    for (int i = 0; i < cfgBlock->phiInsSize; i++) {    
+        int varNum = cfgBlock->phiInses[i]->varNum;
+        cfgBlock->phiInses[i]->dst = newVal; // 确定phi指令的dst
+        for (int j = 0; j < cfg->varsSize; j++)
+            if (IncomingVals[0][j] == varNum) {
+                IncomingVals[1][j] = newVal++;    // 确定phi指令的dst
+                IncomingVals[2][j] = SOURCE_LOCAL;
+            }
+    }
+
+    // 顺序扫描普通指令
+    for (int i = 0; i < midBlock->instructionsSize; i++) {
+        Instruction* ins = midBlock->instructions[i];
+        if (ins->opCode == LLVM__ALLOCA) continue; // 直接删除
+
+        else if (ins->opCode == LLVM__STORE && ins->value_Source[1] == SOURCE_LOCAL) {
+            int varNum = ins->value_Index[1];
+            for (int j = 0; j < cfg->varsSize; j++)
+                if (IncomingVals[0][j] == varNum) {
+                    IncomingVals[1][j] = ins->value_Index[0];
+                    IncomingVals[2][j] = ins->value_Source[0];
+                }
+
+        } else if (ins->opCode == LLVM__LOAD && ins->value_Source[1] == SOURCE_LOCAL) {
+            int varNum = ins->value_Index[1];
+            int IncomingVal = -2, IncomingType = -2;
+            for (int j = 0; j < cfg->varsSize; j++)
+                if (IncomingVals[0][j] == varNum) 
+                    { IncomingVal = IncomingVals[1][j]; IncomingType = IncomingVals[2][j];}
+            if (IncomingVal == -2) continue;
+
+            // 替换
+            int dst = ins->value_Index[0];
+            for (int j = 0; j < midBlock->instructionsSize; j++) {
+                Instruction* ins = midBlock->instructions[j];
+                for (int k = 0; k < ins->valuesSize; k++) {
+                    if (ins->value_Index[k] == dst && ins->value_Source[k] == SOURCE_LOCAL) 
+                        { ins->value_Index[k] = IncomingVal;  ins->value_Source[k] = IncomingType;}
+                }
+                    
+            }
+        }   
+    }
+
+    // 拷贝全部的普通指令
+    for (int i = 0; i < midBlock->instructionsSize; i++) {  
+        Instruction* ins = midBlock->instructions[i];
+        if (ins->opCode == LLVM__ALLOCA && ins->type_Type[0] == LLVM__I32) continue;
+        if ((ins->opCode == LLVM__STORE || ins->opCode == LLVM__LOAD) && ins->value_Source[1] == SOURCE_LOCAL) {
+            int varNum = ins->value_Index[1], flag = 0;
+            for (int i = 0; i < cfg->varsSize; i++) if (cfg->vars[i]->VarNum == varNum) flag = 1;
+            if (flag) continue;
+        }
+        cfgBlock->instructions[cfgBlock->instructionsSize++] = copyInstrution(ins); 
+    }
+
+    // 给后继块的 phi 填参数
+    for (int i = 0; i < cfg->succsColSize[blockIdx]; i++) {
+        int labelNum = midBlock->labelNum;
+
+        CFGBasicBlock* succBlock = cfg->CFGBasicBlocks[cfg->succs[blockIdx][i]];
+        for (int j = 0; j < succBlock->phiInsSize; j++) {
+            int idx = 0;
+            for (; IncomingVals[0][idx] != succBlock->phiInses[j]->varNum; idx++);
+
+            phiIns* phi = succBlock->phiInses[j];
+            phi->predLabels[phi->predsSize] = labelNum;
+            phi->predVals[phi->predsSize] = IncomingVals[1][idx];
+            phi->predValsSource[phi->predsSize++] = IncomingVals[2][idx];
+        }
+    }
+
+    // 递归 Dominator Tree 子节点
+    for (int i = 0; i < cfg->CFGsize; i++) {
+        if (!cfgBlock->DomTreeChildren[i]) continue;
+        renameBlock(i, IncomingVals);
+    }
+    free(IncomingVals[0]); free(IncomingVals[1]); free(IncomingVals[2]); free(IncomingVals);
+}
+
+
+

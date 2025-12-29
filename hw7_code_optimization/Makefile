@@ -6,7 +6,7 @@ SRC = compiler.c 																	\
 	  Parser/parser.c Parser/dealTool.c Parser/chooseType.c							\
 	  Symbol/symbol.c Symbol/processTool.c                      					\
 	  LLVM/llvm.c LLVM/llvmTools.c LLVM/toString.c LLVM/llvmGenerate.c				\
-	  Mid-end/Mid-end.c 															\
+	  Mid-end/Mid-end.c Mid-end/LLVMOptimizeTools.c									\
 	  Mid-end/LLVMOptimize_NONE.c Mid-end/LLVMOptimize_BASIC.c						\
 	  MIPS/mips.c MIPS/mipsTools.c MIPS/toString.c MIPS/mipsGenerate.c				\
 	  MIPS/physRegAlloca.c															\

@@ -15,6 +15,7 @@ void LLVMOptimization(int optimizationLevel) {
         initialMidEndModule();  // 完成基本块的拆分和合并(翻译为MIPS时必须进行)
 
         //fprintfIsInLoop();
+        fprintfLLVMOptimization();
         printf("Mid-end LEVEL_NONE optimization finished!\n");
     }
 
@@ -29,14 +30,18 @@ void LLVMOptimization(int optimizationLevel) {
         getVarsAndDefs();
         getPhis();
         InsertPhiIns();
-
+        
+        mem2regRename();
+        
+        flushInstructionVirtRegs();
 
         fprintfCFGs();
-        printf("Mid-end LEVEL_BASIC optimization finished!\n");
+        printf("\tfprintCFGS finished!\n");
+        fprintfMem2regInses();
+        printf("\tfprintfMem2regInses finished!\n");
     }
 
-    
-    fprintfLLVMOptimization();
+
     fclose(MID_END);
 }
 

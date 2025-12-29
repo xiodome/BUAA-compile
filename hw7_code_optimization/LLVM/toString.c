@@ -402,4 +402,3 @@ char* typeToString(Instruction* ins, int idx) {
     else sprintf(string, "%s", LLVM_TYPE_map[type_0]);
     return string;
 }
-
