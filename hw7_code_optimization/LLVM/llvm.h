@@ -66,6 +66,7 @@ enum LLVM_OPCODE {  // 指令集
     LLVM__RET,              // 12：退出函数(并返回值)    ret <type> <value> | ret void
     LLVM__LABEL,            // 13：用作标签              laber%value:
     LLVM__ZEXT,             // 14: 拓展类型              %result = zext <type1> <value> to <type2>
+    LLVM__PHI,              // 15: PHI                   %result = phi <type> [ <value>, <label>]{, [ <value>, <label>]}
 };
 
 enum LLVM_COND { // icmp 指令 <cond> 参数

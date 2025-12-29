@@ -104,6 +104,7 @@ void LLVMInsToMIPSIns(Instruction* ins) {
         addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], mipsIns);
     
     } else if (opcode == LLVM__ZEXT) zextInsToMipsIns(ins);
+    else if (opcode == LLVM__PHI) printf("its phi!\n");
     else printf("unknow opcode:%d\n", opcode);
 }
 

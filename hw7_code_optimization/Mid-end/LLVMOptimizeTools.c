@@ -34,6 +34,7 @@ void flushInstructionVirtRegs() {  // 重构代码中的虚拟寄存器
                 // 先给编号标值，再回填
                 for (int i = 0; i < ins->valuesSize; i++) { 
                     if (ins->value_Source[i] != SOURCE_LOCAL) continue;
+                    if (ins->value_Index[i] < 0) continue;
                     if (varNums[ins->value_Index[i]] == -1) varNums[ins->value_Index[i]] = newIdx++;
                     ins->value_Index[i] = varNums[ins->value_Index[i]];
                 }
@@ -91,10 +92,11 @@ char* phiToString(phiIns* ins) { // %result = phi <tpye> [ <val>, <label>] , ...
 void freeCFGs() {
     for (int i = 0; i < midEndModule->midEndFunctionsSize; i++) {
         for (int j = 0; j < midEndModule->CFGs[i]->CFGsize; j++) {
+            /*
             for (int k = 0; k < midEndModule->CFGs[i]->CFGBasicBlocks[j]->instructionsSize; k++) 
                 free(midEndModule->CFGs[i]->CFGBasicBlocks[j]->instructions[k]);
             if (midEndModule->CFGs[i]->CFGBasicBlocks[j]->instructions)
-                free(midEndModule->CFGs[i]->CFGBasicBlocks[j]->instructions);
+                free(midEndModule->CFGs[i]->CFGBasicBlocks[j]->instructions);*/
 
             for (int k = 0; k < midEndModule->CFGs[i]->CFGBasicBlocks[j]->phiInsSize; k++) {
                 free(midEndModule->CFGs[i]->CFGBasicBlocks[j]->phiInses[k]->predLabels);
@@ -229,7 +231,7 @@ void fprintfCFGs() {
 void fprintfMem2regInses() {
     // D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\\mem2reg.txt
     // llvm_ir.txt
-    FILE* MEM2REG = fopen("llvm_ir.txt", "w");
+    FILE* MEM2REG = fopen("D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\\mem2reg.txt", "w");
     
     fprintfLLVMNotInstructions(MEM2REG);
     fprintf(MEM2REG, "\n");
@@ -270,3 +272,45 @@ void fprintfMem2regInses() {
 }
 
 
+void exchangeMergedBasicBlock() {
+    for (int i = 0; i < midEndModule->midEndFunctionsSize; i++) {
+        for (int j = 0; j < midEndModule->CFGs[i]->CFGsize; j++) {
+            
+            MidEndBasicBlock* midBlock = midEndModule->midEndFunctions[i]->mergedBasicBlocks[j];
+            CFGBasicBlock* cfgBlock = midEndModule->CFGs[i]->CFGBasicBlocks[j];
+            
+            if (!cfgBlock->instructionsSize) continue;
+            free(midBlock->instructions);
+
+            
+            midBlock->instructionsSize = 0;
+            midBlock->instructionsCapacity = cfgBlock->instructionsSize + cfgBlock->phiInsSize + 32;
+            midBlock->instructions = malloc(midBlock->instructionsCapacity * sizeof(Instruction*));
+            
+
+            // 填标签
+            if (j) midBlock->instructions[midBlock->instructionsSize++] = cfgBlock->instructions[0];
+            // 填 phi
+            for (int k = 0; k < cfgBlock->phiInsSize; k++) {
+                phiIns* ins = cfgBlock->phiInses[k];
+                Instruction* phiIns = malloc(sizeof(Instruction));
+                phiIns->opCode = LLVM__PHI;
+                phiIns->typesSize = 1;
+                phiIns->type_Type[0] = LLVM__I32; phiIns->type_Size[0] = 1;
+                phiIns->valuesSize = 1 + 2 * ins->predsSize;
+                phiIns->value_Source[0] = SOURCE_LOCAL; phiIns->value_Index[0] = ins->dst;
+                for (int l = 0; l < phiIns->valuesSize; l++) {
+                    phiIns->value_Source[2 * l + 1] = ins->predValsSource[l]; phiIns->value_Index[2 * l + 1] = ins->predVals[l];
+                    phiIns->value_Source[2 * l + 2] = SOURCE_LABEL; phiIns->value_Index[2 * l + 2] = ins->predLabels[l];
+                }
+                midBlock->instructions[midBlock->instructionsSize++] = phiIns;
+            }
+
+            int k = (j == 0) ? 0 : 1;
+            for (; k < cfgBlock->instructionsSize; k++) {
+                midBlock->instructions[midBlock->instructionsSize++] = cfgBlock->instructions[k];
+            }
+                
+        }
+    }
+}

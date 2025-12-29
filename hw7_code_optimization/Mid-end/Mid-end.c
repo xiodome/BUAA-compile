@@ -39,6 +39,10 @@ void LLVMOptimization(int optimizationLevel) {
         printf("\tfprintCFGS finished!\n");
         fprintfMem2regInses();
         printf("\tfprintfMem2regInses finished!\n");
+
+        // 直接替换 mergedBasicBlock
+        exchangeMergedBasicBlock();
+        
     }
 
 

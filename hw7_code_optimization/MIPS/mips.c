@@ -150,7 +150,7 @@ void freeMIPS() {
         }
         free(func->basicBlocks);
         // 函数虚拟寄存器表
-        for (int j = 0; j < func->virtRegsSize + 8; j++)
+        for (int j = 0; j < func->virtRegsSize + 128; j++)
             { if (func->virtRegs[j] != NULL) free(func->virtRegs[j]); }
         free(func->virtRegs);
         // 函数序言和函数尾声

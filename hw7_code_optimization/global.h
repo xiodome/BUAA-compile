@@ -70,4 +70,8 @@ extern bool isError;
 extern Error* errors;
 extern int errorCount;
 
+
+// compiler.c
+extern int optimizationLevel;
+
 #endif

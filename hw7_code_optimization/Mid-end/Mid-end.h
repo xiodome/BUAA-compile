@@ -157,5 +157,6 @@ void freeCFGs();
 void fprintfCFGs();
 void fprintfMem2regInses();
 char* phiToString(phiIns* ins);
+void exchangeMergedBasicBlock();
 
 #endif

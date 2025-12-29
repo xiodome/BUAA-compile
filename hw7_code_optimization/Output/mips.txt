@@ -48,18 +48,14 @@ main:
 	la $a0, .str.0
 	li $v0, 4
 	syscall
-	li $v1, 0
-	sw $v1, 0($sp)
-	addiu $gp, $sp, 4
+	addiu $gp, $sp, 0
 	addi $fp, $gp, 0
 	li $v1, 1
 	sw $v1, 0($fp)
-	addiu $gp, $sp, 4
+	addiu $gp, $sp, 0
 	addi $k0, $gp, 4
 	li $v1, 2
 	sw $v1, 0($k0)
-	li $v1, 3
-	sw $v1, 12($sp)
 	li $a3, 1
 	beq $a3, $zero, main_label3
 	j main_label1
@@ -70,17 +66,14 @@ main_label3:
 	j main_label1
 
 main_label1:
-	li $v1, 1
-	sw $v1, 16($sp)
 	j main_label2
 
 main_label2:
-	lw $a1, 0($sp)
-	li $v1, 4
-	div $a1, $v1
-	mfhi $t9
+	li $v1, 0
+	div $v1, $t9
+	mfhi $a1
 	li $v1, 2
-	div $t9, $v1
+	div $a1, $v1
 	mflo $t8
 	li $v0, 1
 	addu $a0, $t8, $zero
@@ -95,7 +88,7 @@ main_label2:
 main_label4:
 	la $v1, globalVar
 	lw $s6, 0($v1)
-	addiu $gp, $sp, 4
+	addiu $gp, $sp, 0
 	addi $s5, $gp, 4
 	lw $s4, 0($s5)
 	li $v1, 44
@@ -105,29 +98,23 @@ main_label4:
 	mult $s6, $s2
 	mflo $s1
 	addi $s0, $s1, 33
-	sw $s0, 28($sp)
 	j main_label5
 
 main_label5:
-	li $v1, 2342
-	sw $v1, 32($sp)
-	li $v1, 2323
-	sw $v1, 36($sp)
-	addiu $t6, $sp, 40
+	addiu $t6, $sp, 8
 	addi $t7, $t6, 0
 	li $v1, 10
 	sw $v1, 0($t7)
-	addiu $t6, $sp, 40
+	addiu $t6, $sp, 8
 	addi $t5, $t6, 4
 	li $v1, 10
 	sw $v1, 0($t5)
-	li $v1, 1
-	sw $v1, 48($sp)
-	addiu $t6, $sp, 40
+	addiu $t6, $sp, 8
 	addi $t4, $t6, 0
-	addiu $sp, $sp, -8
-	sw $t4, 0($sp)
-	sw $t6, 4($sp)
+	addiu $sp, $sp, -12
+	sw $s0, 0($sp)
+	sw $t4, 4($sp)
+	sw $t6, 8($sp)
 	addiu $sp, $sp, -8
 	sw $t4, 4($sp)
 	li $v1, 2
@@ -135,11 +122,11 @@ main_label5:
 	jal sum
 	lw $t4, 4($sp)
 	addiu $sp, $sp, 8
-	lw $t6, 4($sp)
-	lw $t4, 0($sp)
-	addiu $sp, $sp, 8
+	lw $t6, 8($sp)
+	lw $t4, 4($sp)
+	lw $s0, 0($sp)
+	addiu $sp, $sp, 12
 	addi $t3, $v0, 0
-	sw $t3, 48($sp)
 	la $v1, globalVar
 	lw $t2, 0($v1)
 	la $a0, .str.2
@@ -162,42 +149,42 @@ main_label5:
 	la $a0, .str.1
 	li $v0, 4
 	syscall
-	li $v1, 1
-	sw $v1, 52($sp)
-	lw $t0, 32($sp)
-	lw $fp, 36($sp)
-	addiu $t6, $sp, 40
-	addi $k0, $t6, 0
+	addiu $t6, $sp, 8
+	addi $t0, $t6, 0
 	addiu $sp, $sp, -12
-	sw $t0, 0($sp)
-	sw $fp, 4($sp)
-	sw $k0, 8($sp)
-	addiu $sp, $sp, -12
+	sw $s0, 0($sp)
+	sw $t3, 4($sp)
 	sw $t0, 8($sp)
-	sw $fp, 4($sp)
-	sw $k0, 0($sp)
+	addiu $sp, $sp, -12
+	li $v1, 2342
+	sw $v1, 8($sp)
+	li $v1, 2323
+	sw $v1, 4($sp)
+	sw $t0, 0($sp)
 	jal caculateFunc
-	lw $k0, 0($sp)
-	lw $fp, 4($sp)
-	lw $t0, 8($sp)
-	addiu $sp, $sp, 12
-	lw $k0, 8($sp)
-	lw $fp, 4($sp)
 	lw $t0, 0($sp)
 	addiu $sp, $sp, 12
-	addi $a3, $v0, 0
-	sw $a3, 52($sp)
-	lw $a2, 52($sp)
+	lw $t0, 8($sp)
+	lw $t3, 4($sp)
+	lw $s0, 0($sp)
+	addiu $sp, $sp, 12
+	addi $fp, $v0, 0
 	la $a0, .str.3
 	li $v0, 4
 	syscall
 	li $v0, 1
-	addu $a0, $a2, $zero
+	addu $a0, $fp, $zero
 	syscall
 	la $a0, .str.1
 	li $v0, 4
 	syscall
+	addiu $sp, $sp, -8
+	sw $s0, 0($sp)
+	sw $t3, 4($sp)
 	jal declareFunc
+	lw $t3, 4($sp)
+	lw $s0, 0($sp)
+	addiu $sp, $sp, 8
 	la $a0, .str.4
 	li $v0, 4
 	syscall
@@ -216,12 +203,11 @@ main_label5:
 	la $a0, .str.7
 	li $v0, 4
 	syscall
-	lw $a1, 48($sp)
 	la $a0, .str.8
 	li $v0, 4
 	syscall
 	li $v0, 1
-	addu $a0, $a1, $zero
+	addu $a0, $t3, $zero
 	syscall
 	la $a0, .str.1
 	li $v0, 4
@@ -241,130 +227,49 @@ sum:
 	addiu $sp, $sp, -304
 	sw $ra, 300($sp)
 	lw $fp, 308($sp)
-	lw $gp, 304($sp)
-	sw $gp, 0($sp)
-	li $v1, 0
-	sw $v1, 4($sp)
-	li $v1, 0
-	sw $v1, 8($sp)
 	j sum_label1
 
 sum_label1:
-	lw $k0, 8($sp)
-	lw $a3, 0($sp)
-	slt $a2, $k0, $a3
-	beq $a2, $zero, sum_label3
+	lw $a3, 304($sp)
+	slt $gp, $k0, $a3
+	beq $gp, $zero, sum_label3
 	j sum_label2
 
 sum_label2:
-	lw $a1, 4($sp)
-	lw $t9, 8($sp)
 	lw $fp, 308($sp)
-	sll $v1, $t9, 2
-	addu $t8, $fp, $v1
-	lw $s7, 0($t8)
-	addu $s6, $a1, $s7
-	sw $s6, 4($sp)
-	lw $s5, 8($sp)
-	addi $s4, $s5, 1
-	sw $s4, 8($sp)
+	sll $v1, $k0, 2
+	addu $a2, $fp, $v1
+	lw $a1, 0($a2)
+	addu $t9, $t8, $a1
+	addi $s7, $k0, 1
 	j sum_label1
 
 sum_label3:
-	li $s3, 0
-	beq $s3, $zero, sum_label6
+	li $s6, 0
+	beq $s6, $zero, sum_label6
 	j sum_label5
 
 sum_label5:
 	j sum_label7
 
 sum_label7:
-	lw $s2, 8($sp)
-	lw $s1, 0($sp)
-	slt $s0, $s2, $s1
-	beq $s0, $zero, sum_label9
+	slt $s5, $s4, $a3
+	beq $s5, $zero, sum_label9
 	j sum_label8
 
 sum_label8:
-	lw $t7, 8($sp)
-	addi $t6, $t7, 1
-	sw $t6, 8($sp)
+	addi $s3, $s4, 1
 	j sum_label7
 
 sum_label9:
 	j sum_label11
 
 sum_label11:
-	lw $t5, 8($sp)
-	addi $t4, $t5, 1
-	sw $t4, 8($sp)
+	addi $s2, $s1, 1
 	j sum_label11
 
-sum_label15:
-	j sum_label15
-
-sum_label19:
-	lw $t3, 8($sp)
-	addi $t2, $t3, 1
-	sw $t2, 8($sp)
-	j sum_label19
-
-sum_label23:
-	lw $t1, 8($sp)
-	lw $t0, 0($sp)
-	slt $gp, $t1, $t0
-	beq $gp, $zero, sum_label25
-	j sum_label24
-
-sum_label24:
-	j sum_label23
-
-sum_label25:
-	li $v1, 0
-	sw $v1, 8($sp)
-	j sum_label27
-
-sum_label27:
-	lw $k0, 8($sp)
-	lw $a3, 0($sp)
-	slt $a2, $k0, $a3
-	beq $a2, $zero, sum_label29
-	j sum_label28
-
-sum_label28:
-	j sum_label27
-
-sum_label29:
-	li $v1, 0
-	sw $v1, 8($sp)
-	j sum_label31
-
-sum_label31:
-	j sum_label31
-
-sum_label35:
-	j sum_label35
-
-sum_label39:
-	j sum_label41
-
-sum_label40:
-	j sum_label41
-
-sum_label41:
-	li $v1, 1
-	sw $v1, 8($sp)
-	li $v1, -1
-	sw $v1, 8($sp)
-	li $v1, -2
-	sw $v1, 8($sp)
-	li $v1, 1
-	sw $v1, 8($sp)
-	j sum_label6
-
 sum_label6:
-	lw $fp, 4($sp)
-	addu $v0, $fp, $zero
+	addu $v0, $t8, $zero
 	j sum_tail
 
 sum_tail:
@@ -380,14 +285,10 @@ caculateFunc:
 	addiu $sp, $sp, -320
 	sw $ra, 316($sp)
 	lw $fp, 320($sp)
-	lw $gp, 328($sp)
-	sw $gp, 0($sp)
-	lw $k0, 324($sp)
-	sw $k0, 4($sp)
-	lw $a3, 0($sp)
-	lw $a2, 4($sp)
-	sgt $a1, $a3, $a2
-	beq $a1, $zero, caculateFunc_label2
+	lw $k0, 328($sp)
+	lw $a3, 324($sp)
+	sgt $gp, $k0, $a3
+	beq $gp, $zero, caculateFunc_label2
 	j caculateFunc_label1
 
 caculateFunc_label1:
@@ -395,10 +296,9 @@ caculateFunc_label1:
 	j caculateFunc_tail
 
 caculateFunc_label2:
-	lw $t9, 0($sp)
-	lw $t8, 4($sp)
-	sne $s7, $t9, $t8
-	beq $s7, $zero, caculateFunc_label5
+	lw $a1, 324($sp)
+	sne $a2, $k0, $a1
+	beq $t9, $zero, caculateFunc_label5
 	j caculateFunc_label4
 
 caculateFunc_label4:
@@ -406,101 +306,96 @@ caculateFunc_label4:
 	j caculateFunc_tail
 
 caculateFunc_label5:
-	lw $s6, 0($sp)
 	lw $fp, 320($sp)
-	addi $s5, $fp, 0
-	lw $s4, 0($s5)
-	sne $s3, $s6, $s4
-	beq $s3, $zero, caculateFunc_label8
+	addi $t8, $fp, 0
+	lw $s7, 0($t8)
+	sne $s6, $k0, $s7
+	beq $s6, $zero, caculateFunc_label8
 	j caculateFunc_label7
 
 caculateFunc_label7:
 	lw $fp, 320($sp)
-	addi $s2, $fp, 0
-	lw $s1, 0($s2)
-	addu $v0, $s1, $zero
+	addi $s5, $fp, 0
+	lw $s4, -1($sp)
+	addu $v0, $s3, $zero
 	j caculateFunc_tail
 
 caculateFunc_label8:
-	li $v1, 0
-	sw $v1, 8($sp)
 	j caculateFunc_label10
 
 caculateFunc_label10:
-	lw $s0, 8($sp)
-	lw $t7, 0($sp)
-	sle $t6, $s0, $t7
-	beq $t6, $zero, caculateFunc_label12
+	sle $s2, $s1, $k0
+	beq $s2, $zero, caculateFunc_label12
 	j caculateFunc_label11
 
 caculateFunc_label11:
-	lw $t5, 4($sp)
-	seq $t4, $t5, 0
-	beq $t4, $zero, caculateFunc_label14
+	lw $t7, 324($sp)
+	seq $s0, $t7, 0
+	beq $t6, $zero, caculateFunc_label14
 	j caculateFunc_label13
 
 caculateFunc_label13:
 	j caculateFunc_label12
 
 caculateFunc_label14:
-	lw $fp, 320($sp)
-	addi $t3, $fp, 0
-	lw $t2, 0($t3)
-	sne $t1, $t2, 0
-	beq $t1, $zero, caculateFunc_label18
+	lw $t5, 320($sp)
+	addi $t4, $t5, 0
+	lw $t3, 0($t4)
+	sne $t2, $t3, 0
+	beq $t2, $zero, caculateFunc_label18
 	j caculateFunc_label16
 
 caculateFunc_label18:
-	li $t0, 1
-	beq $t0, $zero, caculateFunc_label17
+	li $t1, 1
+	beq $t1, $zero, caculateFunc_label17
 	j caculateFunc_label16
 
 caculateFunc_label16:
 	j caculateFunc_label19
 
 caculateFunc_label17:
-	li $gp, 0
-	beq $gp, $zero, caculateFunc_label22
+	li $t0, 0
+	beq $a3, $zero, caculateFunc_label22
 	j caculateFunc_label23
 
 caculateFunc_label23:
-	lw $k0, 0($sp)
 	addiu $sp, $sp, -4
-	sw $k0, 0($sp)
+	sw $s1, 0($sp)
 	addiu $sp, $sp, -4
-	sw $k0, 0($sp)
+	lw $gp, 336($sp)
+	sw $gp, 0($sp)
 	jal shortPath
-	lw $k0, 0($sp)
+	lw $gp, 0($sp)
 	addiu $sp, $sp, 4
-	lw $k0, 0($sp)
+	lw $s1, 0($sp)
 	addiu $sp, $sp, 4
-	addi $a3, $v0, 0
-	sne $a2, $a3, 0
-	beq $a2, $zero, caculateFunc_label22
+	addi $a2, $v0, 0
+	sne $a1, $a2, 0
+	beq $a1, $zero, caculateFunc_label22
 	j caculateFunc_label21
 
 caculateFunc_label21:
 	j caculateFunc_label12
 
 caculateFunc_label22:
-	li $a1, 1
-	beq $a1, $zero, caculateFunc_label27
+	li $t9, 1
+	beq $t9, $zero, caculateFunc_label27
 	j caculateFunc_label25
 
 caculateFunc_label27:
-	lw $t9, 4($sp)
 	addiu $sp, $sp, -4
-	sw $t9, 0($sp)
+	sw $s1, 0($sp)
 	addiu $sp, $sp, -4
-	sw $t9, 0($sp)
+	lw $t8, 332($sp)
+	sw $t8, 0($sp)
 	jal shortPath
-	lw $t9, 0($sp)
+	lw $t8, 0($sp)
 	addiu $sp, $sp, 4
-	lw $t9, 0($sp)
+	lw $s1, 0($sp)
 	addiu $sp, $sp, 4
-	addi $t8, $v0, 0
-	sne $s7, $t8, 0
-	beq $s7, $zero, caculateFunc_label26
+	addi $s7, $v0, 0
+	sne $s6, $s5, 0
+	beq $fp, $zero, caculateFunc_label26
 	j caculateFunc_label25
 
 caculateFunc_label25:
@@ -510,14 +405,12 @@ caculateFunc_label26:
 	j caculateFunc_label19
 
 caculateFunc_label19:
-	lw $s5, 8($sp)
-	addi $s6, $s5, 1
-	sw $s6, 8($sp)
+	addi $s4, $s1, 1
 	j caculateFunc_label10
 
 caculateFunc_label12:
-	lw $s4, 4($sp)
-	addu $v0, $s4, $zero
+	lw $s3, 324($sp)
+	addu $v0, $s3, $zero
 	j caculateFunc_tail
 
 caculateFunc_tail:
@@ -532,16 +425,14 @@ caculateFunc_tail:
 shortPath:
 	addiu $sp, $sp, -188
 	sw $ra, 184($sp)
-	lw $fp, 188($sp)
-	sw $fp, 0($sp)
 	la $v1, shortPath.sum.0
-	lw $gp, 0($v1)
-	addi $k0, $gp, 1
+	lw $fp, 0($v1)
+	addi $gp, $fp, 1
 	la $k1, shortPath.sum.0
-	sw $k0, 0($k1)
+	sw $gp, 0($k1)
 	la $v1, shortPath.sum.0
-	lw $a3, 0($v1)
-	addu $v0, $a3, $zero
+	lw $k0, 0($v1)
+	addu $v0, $k0, $zero
 	j shortPath_tail
 
 shortPath_tail:
@@ -556,8 +447,6 @@ shortPath_tail:
 declareFunc:
 	addiu $sp, $sp, -188
 	sw $ra, 184($sp)
-	li $v1, 1
-	sw $v1, 4($sp)
 	li $v1, 1
 	la $k1, declareFunc.var.0
 	sw $v1, 0($k1)

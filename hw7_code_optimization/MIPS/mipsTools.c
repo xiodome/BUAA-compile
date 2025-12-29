@@ -123,7 +123,7 @@ void initialText() {
         func->basicBlocksSize = 0;
         func->basicBlocks = malloc((midEndModule->midEndFunctions[i]->mergedBasicBlocksSize + 4) * sizeof(MIPSBasicBlock*));    // 实际上+2好像就够
         func->virtRegsSize = module->functions[midEndModule->midEndFunctions[i]->llvmFuncIdx]->functionAramIdx;
-        func->virtRegs = calloc(func->virtRegsSize + 8, sizeof(VirtReg*));
+        func->virtRegs = calloc(func->virtRegsSize + 128, sizeof(VirtReg*));
         func->spillOffset = 0;  // 默认偏移为0
         func->frameSize = func->virtRegsSize * 4 + 1 * 4 + 40 * 4;    // 栈帧大小: 虚拟寄存器 + $ra + 8 个冗余
 
@@ -135,7 +135,7 @@ void initialText() {
         mipsMoudle->Text->mipsFuncs[i] = func;
 
         initialMipsBasicBlock(i);
-        func->frameSize += 4 * initialVirtReg(i);   // 增加栈帧大小
+        func->frameSize += 4 * initialVirtReg(i);  // 增加栈帧大小
         initialAramsOffset(i);
    
     }
@@ -151,6 +151,8 @@ void initialMipsBasicBlock(int funcIdx) {
     MidEndFunction* midEndFunc = midEndModule->midEndFunctions[funcIdx];
 
     for (int i = 0; i < midEndFunc->mergedBasicBlocksSize; i++) {
+        if (optimizationLevel == OPTIMIZATION_LEVEL_BASIC && !midEndModule->CFGs[funcIdx]->CFGBasicBlocks[i]->reachable) 
+            continue; // 不可达直接跳过
         if (i != 0 && midEndFunc->mergedBasicBlocks[i]->lastBlockSize == 0) 
             continue; // 不是第一个基本块且没有前驱的直接不翻译了
         MIPSBasicBlock* mipsBlock = malloc(sizeof(MIPSBasicBlock));
@@ -166,7 +168,7 @@ void initialMipsBasicBlock(int funcIdx) {
 
 int initialVirtReg(int funcIdx) {   // 返回alloca分配数组总的大小
     MIPSFunc* mipsFunc = mipsMoudle->Text->mipsFuncs[funcIdx];
-    for (int i = 0; i < mipsFunc->virtRegsSize + 8; i++) { // 初始化虚拟寄存器群
+    for (int i = 0; i < mipsFunc->virtRegsSize + 128; i++) { // 初始化虚拟寄存器群
         VirtReg* vreg = malloc(sizeof(VirtReg));
         vreg->isInLoop = 0; vreg->leftCall = 0; vreg->offset = -1; vreg->physRegNum = VIRTREG_NO_USED; vreg->virtRegNum= i;
         vreg->isConst = 0;
@@ -176,20 +178,25 @@ int initialVirtReg(int funcIdx) {   // 返回alloca分配数组总的大小
     int returnSize = 0;
     for (int i = 0; i < mipsFunc->basicBlocksSize; i++) {
         MidEndBasicBlock* midEndBlock = mipsFunc->basicBlocks[i]->midEndBlock;
+        if (optimizationLevel == OPTIMIZATION_LEVEL_BASIC && !midEndModule->CFGs[funcIdx]->CFGBasicBlocks[i]->reachable) 
+            continue; // 不可达直接跳过
+        if (i != 0 && midEndBlock->lastBlockSize == 0) 
+            continue; // 不是第一个基本块且没有前驱的直接不翻译了
+        
         int flag = midEndBlock->isInLoop;
         for (int j = 0; j < midEndBlock->instructionsSize; j++) {
-            int valueSize = midEndBlock->instructions[j]->valuesSize;
-            for (int k = 0; k < valueSize; k++) {
-                if (midEndBlock->instructions[j]->value_Source[k] == SOURCE_LOCAL) {
+            int valueSize = midEndBlock->instructions[j]->valuesSize; 
+            for (int k = 0; k < valueSize; k++) { 
+                if (midEndBlock->instructions[j]->value_Source[k] == SOURCE_LOCAL) { 
                     int idx = midEndBlock->instructions[j]->value_Index[k];
                     if (idx < 0) continue;
-                    mipsFunc->virtRegs[idx]->leftCall++;
+                    mipsFunc->virtRegs[idx]->leftCall++; 
                     if (flag) mipsFunc->virtRegs[idx]->isInLoop = 1; }
-            }
+            } 
             if (midEndBlock->instructions[j]->opCode == LLVM__ALLOCA && midEndBlock->instructions[j]->type_Size[0] > 1)
                 returnSize += midEndBlock->instructions[j]->type_Size[0];
         }
-    }
+    } 
     return returnSize;
 }
 
