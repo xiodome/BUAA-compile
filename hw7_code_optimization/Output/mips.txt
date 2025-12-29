@@ -1,742 +1,229 @@
 .data
 
 	#全局变量
-	i: .word 0
-	ii: .word 0
-	global_var: .word 0
+	globalVar: .word 0
+	var6: .word 0
+	globalVar1: .word 0
+	globalVar2: .word 0
+
+	#全局数组
+	vec: .word 0:10
+	vec1: .word 0:10
 
 	#静态变量
-	func.x.0: .word 1
-	func.x1.0: .word 1
-	func.x2.0: .word 2
+	shortPath.sum.0: .word 0
+	declareFunc.var.0: .word 0
+	declareFunc.var2.0: .word 0
+
+	#静态数组
+	declareFunc.vars.0: .word 0:10
 
 #破 MARS 没有 .rodata 段
 
+	#全局常量
+	const0: .word 0
+	const3: .word 3
+
+	#常量数组
+	const12: .word 1, 2
+
 	#字符串常量
-	.str.0: .asciiz "22373340\n"
-	.str.1: .asciiz "if 1 condition\n"
-	.str.2: .asciiz "if 1 else\n"
-	.str.3: .asciiz "You should see this\n"
-	.str.4: .asciiz "continue test\n"
-	.str.5: .asciiz "The "
-	.str.6: .asciiz " time run for\n"
-	.str.7: .asciiz "break test\n"
-	.str.8: .asciiz "test fot const array:"
-	.str.9: .asciiz " "
-	.str.10: .asciiz "\n"
-	.str.11: .asciiz "Should be seen in ||\n"
-	.str.12: .asciiz "Shouldn't be seen in &&\n"
-	.str.13: .asciiz "Should in continue step("
-	.str.14: .asciiz ") with complex condition\n"
-	.str.15: .asciiz " Shouldn't be seen\n"
-	.str.16: .asciiz " crsb\n"
-	.str.17: .asciiz "crsb\n"
+	.str.0: .asciiz "22376286\n"
+	.str.1: .asciiz "\n"
+	.str.2: .asciiz "globalVar="
+	.str.3: .asciiz "calculateFunc()="
+	.str.4: .asciiz "declareFunc()="
+	.str.5: .asciiz "0\n"
+	.str.6: .asciiz "1\n"
+	.str.7: .asciiz "2\n"
+	.str.8: .asciiz "sum1="
 
 
 .text
 .globl main
 #######main BEGIN#######
 main:
-	addiu $sp, $sp, -1004
-	sw $ra, 1000($sp)
+	addiu $sp, $sp, -400
+	sw $ra, 396($sp)
 	la $a0, .str.0
 	li $v0, 4
 	syscall
-	li $fp, 0
-	beq $fp, $zero, main_label2
-	j main_label3
+	li $v1, 0
+	sw $v1, 0($sp)
+	addiu $gp, $sp, 4
+	addi $fp, $gp, 0
+	li $v1, 1
+	sw $v1, 0($fp)
+	addiu $gp, $sp, 4
+	addi $k0, $gp, 4
+	li $v1, 2
+	sw $v1, 0($k0)
+	li $v1, 3
+	sw $v1, 12($sp)
+	li $a3, 1
+	beq $a3, $zero, main_label3
+	j main_label1
 
 main_label3:
-	jal func
-	addi $gp, $v0, 0
-	sne $k0, $gp, 0
-	beq $k0, $zero, main_label2
+	li $a2, 1
+	beq $a2, $zero, main_label2
 	j main_label1
 
 main_label1:
+	li $v1, 1
+	sw $v1, 16($sp)
 	j main_label2
 
 main_label2:
-	la $v1, global_var
-	lw $a3, 0($v1)
-	li $v0, 1
-	addu $a0, $a3, $zero
-	syscall
-	li $a2, 1
-	beq $a2, $zero, main_label6
-	j main_label4
-
-main_label6:
-	jal func
-	addi $a1, $v0, 0
-	sne $t9, $a1, 0
-	beq $t9, $zero, main_label5
-	j main_label4
-
-main_label4:
-	j main_label5
-
-main_label5:
-	la $v1, global_var
-	lw $t8, 0($v1)
+	lw $a1, 0($sp)
+	li $v1, 4
+	div $a1, $v1
+	mfhi $t9
+	li $v1, 2
+	div $t9, $v1
+	mflo $t8
 	li $v0, 1
 	addu $a0, $t8, $zero
 	syscall
+	la $a0, .str.1
+	li $v0, 4
+	syscall
+	li $s7, 0
+	beq $s7, $zero, main_label5
+	j main_label4
+
+main_label4:
+	la $v1, globalVar
+	lw $s6, 0($v1)
+	addiu $gp, $sp, 4
+	addi $s5, $gp, 4
+	lw $s4, 0($s5)
+	li $v1, 44
+	div $s4, $v1
+	mfhi $s3
+	addi $s2, $s3, 42
+	mult $s6, $s2
+	mflo $s1
+	addi $s0, $s1, 33
+	sw $s0, 28($sp)
+	j main_label5
+
+main_label5:
+	li $v1, 2342
+	sw $v1, 32($sp)
+	li $v1, 2323
+	sw $v1, 36($sp)
+	addiu $t6, $sp, 40
+	addi $t7, $t6, 0
+	li $v1, 10
+	sw $v1, 0($t7)
+	addiu $t6, $sp, 40
+	addi $t5, $t6, 4
+	li $v1, 10
+	sw $v1, 0($t5)
 	li $v1, 1
-	la $k1, i
-	sw $v1, 0($k1)
-	la $v1, i
-	lw $s7, 0($v1)
-	seq $s6, $s7, 1
-	beq $s6, $zero, main_label8
-	j main_label7
-
-main_label7:
-	la $a0, .str.1
-	li $v0, 4
-	syscall
-	j main_label8
-
-main_label8:
-	la $v1, i
-	lw $s5, 0($v1)
-	sge $s4, $s5, 1
-	beq $s4, $zero, main_label10
-	j main_label9
-
-main_label9:
-	la $a0, .str.1
-	li $v0, 4
-	syscall
-	j main_label11
-
-main_label10:
-	la $a0, .str.2
-	li $v0, 4
-	syscall
-	j main_label11
-
-main_label11:
-	la $v1, i
-	lw $s3, 0($v1)
-	sle $s2, $s3, 1
-	beq $s2, $zero, main_label13
-	j main_label12
-
-main_label12:
-	la $a0, .str.1
-	li $v0, 4
-	syscall
-	j main_label14
-
-main_label13:
-	la $a0, .str.2
-	li $v0, 4
-	syscall
-	j main_label14
-
-main_label14:
-	la $v1, i
-	lw $s1, 0($v1)
-	sne $s0, $s1, 1
-	beq $s0, $zero, main_label16
-	j main_label15
-
-main_label15:
-	la $a0, .str.1
-	li $v0, 4
-	syscall
-	j main_label17
-
-main_label16:
-	la $a0, .str.2
-	li $v0, 4
-	syscall
-	j main_label17
-
-main_label17:
-	la $v1, i
-	lw $t7, 0($v1)
-	slti $t6, $t7, 1
-	beq $t6, $zero, main_label19
-	j main_label18
-
-main_label18:
-	la $a0, .str.1
-	li $v0, 4
-	syscall
-	j main_label20
-
-main_label19:
-	la $a0, .str.2
-	li $v0, 4
-	syscall
-	j main_label20
-
-main_label20:
-	la $v1, i
-	lw $t5, 0($v1)
-	sgt $t4, $t5, 1
-	beq $t4, $zero, main_label22
-	j main_label21
-
-main_label21:
-	la $a0, .str.1
-	li $v0, 4
-	syscall
-	j main_label23
-
-main_label22:
-	la $a0, .str.2
-	li $v0, 4
-	syscall
-	j main_label23
-
-main_label23:
-	la $v1, i
-	lw $t3, 0($v1)
-	la $v1, i
+	sw $v1, 48($sp)
+	addiu $t6, $sp, 40
+	addi $t4, $t6, 0
+	addiu $sp, $sp, -8
+	sw $t4, 0($sp)
+	sw $t6, 4($sp)
+	addiu $sp, $sp, -8
+	sw $t4, 4($sp)
+	li $v1, 2
+	sw $v1, 0($sp)
+	jal sum
+	lw $t4, 4($sp)
+	addiu $sp, $sp, 8
+	lw $t6, 4($sp)
+	lw $t4, 0($sp)
+	addiu $sp, $sp, 8
+	addi $t3, $v0, 0
+	sw $t3, 48($sp)
+	la $v1, globalVar
 	lw $t2, 0($v1)
-	seq $t1, $t2, 0
-	addu $t0, $t1, $zero
-	sne $fp, $t3, $t0
-	beq $fp, $zero, main_label25
-	j main_label24
-
-main_label24:
+	la $a0, .str.2
+	li $v0, 4
+	syscall
+	li $v0, 1
+	addu $a0, $t2, $zero
+	syscall
+	la $a0, .str.1
+	li $v0, 4
+	syscall
+	la $v1, globalVar1
+	lw $t1, 0($v1)
+	la $a0, .str.2
+	li $v0, 4
+	syscall
+	li $v0, 1
+	addu $a0, $t1, $zero
+	syscall
+	la $a0, .str.1
+	li $v0, 4
+	syscall
+	li $v1, 1
+	sw $v1, 52($sp)
+	lw $t0, 32($sp)
+	lw $fp, 36($sp)
+	addiu $t6, $sp, 40
+	addi $k0, $t6, 0
+	addiu $sp, $sp, -12
+	sw $t0, 0($sp)
+	sw $fp, 4($sp)
+	sw $k0, 8($sp)
+	addiu $sp, $sp, -12
+	sw $t0, 8($sp)
+	sw $fp, 4($sp)
+	sw $k0, 0($sp)
+	jal caculateFunc
+	lw $k0, 0($sp)
+	lw $fp, 4($sp)
+	lw $t0, 8($sp)
+	addiu $sp, $sp, 12
+	lw $k0, 8($sp)
+	lw $fp, 4($sp)
+	lw $t0, 0($sp)
+	addiu $sp, $sp, 12
+	addi $a3, $v0, 0
+	sw $a3, 52($sp)
+	lw $a2, 52($sp)
 	la $a0, .str.3
 	li $v0, 4
 	syscall
-	j main_label25
-
-main_label25:
-	li $v1, 0
-	la $k1, i
-	sw $v1, 0($k1)
-	j main_label26
-
-main_label26:
-	la $v1, i
-	lw $gp, 0($v1)
-	slti $k0, $gp, 10
-	beq $k0, $zero, main_label28
-	j main_label27
-
-main_label27:
-	la $v1, i
-	lw $a3, 0($v1)
-	seq $a2, $a3, 0
-	beq $a2, $zero, main_label30
-	j main_label29
-
-main_label29:
+	li $v0, 1
+	addu $a0, $a2, $zero
+	syscall
+	la $a0, .str.1
+	li $v0, 4
+	syscall
+	jal declareFunc
 	la $a0, .str.4
 	li $v0, 4
 	syscall
-	j main_label31
-
-main_label30:
-	la $v1, i
-	lw $a1, 0($v1)
+	li $v0, 1
+	li $a0, 0
+	syscall
+	la $a0, .str.1
+	li $v0, 4
+	syscall
 	la $a0, .str.5
+	li $v0, 4
+	syscall
+	la $a0, .str.6
+	li $v0, 4
+	syscall
+	la $a0, .str.7
+	li $v0, 4
+	syscall
+	lw $a1, 48($sp)
+	la $a0, .str.8
 	li $v0, 4
 	syscall
 	li $v0, 1
 	addu $a0, $a1, $zero
 	syscall
-	la $a0, .str.6
-	li $v0, 4
-	syscall
-	la $v1, i
-	lw $t9, 0($v1)
-	seq $t8, $t9, 9
-	beq $t8, $zero, main_label34
-	j main_label33
-
-main_label33:
-	la $a0, .str.7
-	li $v0, 4
-	syscall
-	j main_label28
-
-main_label34:
-	j main_label31
-
-main_label31:
-	la $v1, i
-	lw $s7, 0($v1)
-	addi $s6, $s7, 1
-	la $k1, i
-	sw $s6, 0($k1)
-	j main_label26
-
-main_label28:
-	li $v1, 1
-	sw $v1, 0($sp)
-	li $v1, 114
-	sw $v1, 4($sp)
-	li $v1, 1
-	sw $v1, 8($sp)
-	li $v1, 2
-	sw $v1, 12($sp)
-	li $v1, 114
-	sw $v1, 16($sp)
-	li $v1, 514
-	sw $v1, 20($sp)
-	addiu $s4, $sp, 24
-	addi $s5, $s4, 0
-	li $v1, 1
-	sw $v1, 0($s5)
-	addiu $s4, $sp, 24
-	addi $s3, $s4, 4
-	li $v1, 2
-	sw $v1, 0($s3)
-	addiu $s4, $sp, 24
-	addi $s2, $s4, 8
-	li $v1, 3
-	sw $v1, 0($s2)
-	addiu $s4, $sp, 24
-	addi $s1, $s4, 12
-	li $v1, 4
-	sw $v1, 0($s1)
-	addiu $s4, $sp, 24
-	addi $s0, $s4, 16
-	li $v1, 5
-	sw $v1, 0($s0)
-	addiu $t6, $sp, 44
-	addi $t7, $t6, 0
-	li $v1, 6
-	sw $v1, 0($t7)
-	addiu $t6, $sp, 44
-	addi $t5, $t6, 4
-	li $v1, 7
-	sw $v1, 0($t5)
-	addiu $t6, $sp, 44
-	addi $t4, $t6, 8
-	li $v1, 8
-	sw $v1, 0($t4)
-	addiu $t6, $sp, 44
-	addi $t2, $t6, 12
-	li $v1, 9
-	sw $v1, 0($t2)
-	addiu $t6, $sp, 44
-	addi $t1, $t6, 16
-	li $v1, 0
-	sw $v1, 0($t1)
-	addiu $t0, $sp, 64
-	addi $t3, $t0, 0
-	li $v1, 10
-	sw $v1, 0($t3)
-	addiu $t0, $sp, 64
-	addi $fp, $t0, 4
-	li $v1, 11
-	sw $v1, 0($fp)
-	addiu $t0, $sp, 64
-	addi $gp, $t0, 8
-	li $v1, 12
-	sw $v1, 0($gp)
-	addiu $t0, $sp, 64
-	addi $k0, $t0, 12
-	li $v1, 0
-	sw $v1, 0($k0)
-	addiu $t0, $sp, 64
-	addi $a3, $t0, 16
-	li $v1, 0
-	sw $v1, 0($a3)
-	addiu $t0, $sp, 64
-	addi $a2, $t0, 20
-	li $v1, 0
-	sw $v1, 0($a2)
-	addiu $s4, $sp, 24
-	addi $a1, $s4, 0
-	lw $t9, 0($a1)
-	addiu $t6, $sp, 44
-	addi $t8, $t6, 8
-	lw $s7, 0($t8)
-	addiu $t0, $sp, 64
-	addi $s6, $t0, 4
-	lw $s5, 0($s6)
-	la $a0, .str.8
-	li $v0, 4
-	syscall
-	li $v0, 1
-	addu $a0, $t9, $zero
-	syscall
-	la $a0, .str.9
-	li $v0, 4
-	syscall
-	li $v0, 1
-	addu $a0, $s7, $zero
-	syscall
-	la $a0, .str.9
-	li $v0, 4
-	syscall
-	li $v0, 1
-	addu $a0, $s5, $zero
-	syscall
-	la $a0, .str.10
-	li $v0, 4
-	syscall
-	addiu $s2, $sp, 112
-	addi $s3, $s2, 0
-	li $v1, 1
-	sw $v1, 0($s3)
-	addiu $s2, $sp, 112
-	addi $s1, $s2, 4
-	li $v1, 2
-	sw $v1, 0($s1)
-	addiu $s2, $sp, 112
-	addi $s0, $s2, 8
-	li $v1, 3
-	sw $v1, 0($s0)
-	addiu $s2, $sp, 112
-	addi $t7, $s2, 12
-	li $v1, 4
-	sw $v1, 0($t7)
-	addiu $s2, $sp, 112
-	addi $t5, $s2, 16
-	li $v1, 5
-	sw $v1, 0($t5)
-	addiu $t2, $sp, 152
-	addi $t4, $t2, 0
-	li $v1, 1
-	sw $v1, 0($t4)
-	addiu $t2, $sp, 152
-	addi $t1, $t2, 4
-	li $v1, 2
-	sw $v1, 0($t1)
-	addiu $t2, $sp, 152
-	addi $t3, $t2, 8
-	li $v1, 3
-	sw $v1, 0($t3)
-	addiu $t2, $sp, 152
-	addi $fp, $t2, 12
-	li $v1, 4
-	sw $v1, 0($fp)
-	addiu $k0, $sp, 172
-	addi $gp, $k0, 0
-	li $v1, 5
-	sw $v1, 0($gp)
-	addiu $k0, $sp, 172
-	addi $a3, $k0, 4
-	li $v1, 6
-	sw $v1, 0($a3)
-	addiu $k0, $sp, 172
-	addi $a2, $k0, 8
-	li $v1, 7
-	sw $v1, 0($a2)
-	addiu $k0, $sp, 172
-	addi $s4, $k0, 12
-	li $v1, 8
-	sw $v1, 0($s4)
-	addiu $k0, $sp, 172
-	addi $a1, $k0, 16
-	li $v1, 9
-	sw $v1, 0($a1)
-	li $v1, 1
-	sw $v1, 88($sp)
-	li $v1, -1
-	sw $v1, 88($sp)
-	li $v1, 2
-	sw $v1, 88($sp)
-	li $v1, 1
-	sw $v1, 88($sp)
-	li $v1, 1
-	sw $v1, 88($sp)
-	li $v1, 0
-	sw $v1, 88($sp)
-	li $v1, 1
-	sw $v1, 88($sp)
-	lw $t6, 88($sp)
-	addu $t8, $t6, $t6
-	sw $t8, 88($sp)
-	li $v1, 58
-	sw $v1, 88($sp)
-	lw $t0, 88($sp)
-	addu $s6, $t0, $t0
-	sw $s6, 88($sp)
-	lw $t9, 88($sp)
-	addi $s7, $t9, 2
-	sw $s7, 88($sp)
-	lw $s5, 88($sp)
-	sw $s5, 88($sp)
-	lw $s3, 88($sp)
-	li $v1, 2
-	div $s3, $v1
-	mfhi $s1
-	sw $s1, 88($sp)
-	lw $s0, 88($sp)
-	addi $t7, $s0, -2
-	sw $t7, 88($sp)
-	addiu $sp, $sp, -8
-	sw $s2, 0($sp)
-	sw $t2, 4($sp)
-	jal func1
-	lw $t2, 4($sp)
-	lw $s2, 0($sp)
-	addiu $sp, $sp, 8
-	lw $t5, 0($sp)
-	addiu $sp, $sp, -12
-	sw $s2, 0($sp)
-	sw $t2, 4($sp)
-	sw $t5, 8($sp)
-	addiu $sp, $sp, -4
-	sw $t5, 0($sp)
-	jal func2
-	lw $t5, 0($sp)
-	addiu $sp, $sp, 4
-	lw $t5, 8($sp)
-	lw $t2, 4($sp)
-	lw $s2, 0($sp)
-	addiu $sp, $sp, 12
-	addi $t4, $v0, 0
-	addiu $s2, $sp, 112
-	addi $t1, $s2, 0
-	addiu $sp, $sp, -8
-	sw $t2, 0($sp)
-	sw $t1, 4($sp)
-	addiu $sp, $sp, -4
-	sw $t1, 0($sp)
-	jal func3
-	lw $t1, 0($sp)
-	addiu $sp, $sp, 4
-	lw $t1, 4($sp)
-	lw $t2, 0($sp)
-	addiu $sp, $sp, 8
-	lw $t3, 0($sp)
-	lw $fp, 4($sp)
-	addiu $sp, $sp, -12
-	sw $t2, 0($sp)
-	sw $t3, 4($sp)
-	sw $fp, 8($sp)
-	addiu $sp, $sp, -8
-	sw $t3, 4($sp)
-	sw $fp, 0($sp)
-	jal func4
-	lw $fp, 0($sp)
-	lw $t3, 4($sp)
-	addiu $sp, $sp, 8
-	lw $fp, 8($sp)
-	lw $t3, 4($sp)
-	lw $t2, 0($sp)
-	addiu $sp, $sp, 12
-	addi $gp, $v0, 0
-	addiu $t2, $sp, 152
-	addi $a3, $t2, 0
-	lw $a2, 0($sp)
-	addiu $sp, $sp, -8
-	sw $a3, 0($sp)
-	sw $a2, 4($sp)
-	addiu $sp, $sp, -8
-	sw $a3, 4($sp)
-	sw $a2, 0($sp)
-	jal func5
-	lw $a2, 0($sp)
-	lw $a3, 4($sp)
-	addiu $sp, $sp, 8
-	lw $a2, 4($sp)
-	lw $a3, 0($sp)
-	addiu $sp, $sp, 8
-	lw $s4, 0($sp)
-	seq $k0, $s4, 1
-	beq $k0, $zero, main_label38
-	j main_label36
-
-main_label38:
-	lw $a1, 4($sp)
-	seq $t6, $a1, 2
-	beq $t6, $zero, main_label37
-	j main_label36
-
-main_label36:
-	la $a0, .str.11
-	li $v0, 4
-	syscall
-	j main_label39
-
-main_label37:
-	j main_label39
-
-main_label39:
-	lw $t8, 0($sp)
-	seq $t0, $t8, 1
-	beq $t0, $zero, main_label41
-	j main_label42
-
-main_label42:
-	lw $s6, 4($sp)
-	seq $t9, $s6, 2
-	beq $t9, $zero, main_label41
-	j main_label40
-
-main_label40:
-	la $a0, .str.12
-	li $v0, 4
-	syscall
-	j main_label41
-
-main_label41:
-	li $v1, 0
-	la $k1, i
-	sw $v1, 0($k1)
-	j main_label43
-
-main_label43:
-	la $v1, i
-	lw $s7, 0($v1)
-	sle $s5, $s7, 10
-	beq $s5, $zero, main_label45
-	j main_label44
-
-main_label44:
-	la $v1, i
-	lw $s3, 0($v1)
-	seq $s1, $s3, 1
-	beq $s1, $zero, main_label48
-	j main_label46
-
-main_label48:
-	lw $s0, 0($sp)
-	seq $t7, $s0, 1
-	beq $t7, $zero, main_label47
-	j main_label49
-
-main_label49:
-	lw $t5, 4($sp)
-	seq $t4, $t5, 2
-	beq $t4, $zero, main_label47
-	j main_label46
-
-main_label46:
-	la $v1, i
-	lw $s2, 0($v1)
-	la $a0, .str.13
-	li $v0, 4
-	syscall
-	li $v0, 1
-	addu $a0, $s2, $zero
-	syscall
-	la $a0, .str.14
-	li $v0, 4
-	syscall
-	j main_label50
-
-main_label47:
-	la $v1, i
-	lw $t1, 0($v1)
-	sne $t3, $t1, -2
-	beq $t3, $zero, main_label53
-	j main_label52
-
-main_label52:
-	la $v1, i
-	lw $fp, 0($v1)
-	li $v0, 1
-	addu $a0, $fp, $zero
-	syscall
-	la $a0, .str.15
-	li $v0, 4
-	syscall
-	j main_label50
-
-main_label53:
-	j main_label45
-
-main_label50:
-	la $v1, i
-	lw $gp, 0($v1)
-	addi $t2, $gp, 1
-	la $k1, i
-	sw $t2, 0($k1)
-	j main_label43
-
-main_label45:
-	j main_label56
-
-main_label56:
-	lw $a3, 0($sp)
-	seq $a2, $a3, 1
-	beq $a2, $zero, main_label58
-	j main_label57
-
-main_label57:
-	j main_label58
-
-main_label58:
-	li $v1, 0
-	la $k1, i
-	sw $v1, 0($k1)
-	j main_label61
-
-main_label61:
-	li $v1, 0
-	la $k1, i
-	sw $v1, 0($k1)
-	j main_label66
-
-main_label66:
-	la $v1, i
-	lw $s4, 0($v1)
-	slti $k0, $s4, 10
-	beq $k0, $zero, main_label68
-	j main_label67
-
-main_label67:
-	j main_label68
-
-main_label68:
-	li $v1, 0
-	la $k1, i
-	sw $v1, 0($k1)
-	j main_label71
-
-main_label71:
-	j main_label76
-
-main_label76:
-	lw $a1, 0($sp)
-	seq $t6, $a1, 1
-	beq $t6, $zero, main_label78
-	j main_label77
-
-main_label77:
-	j main_label78
-
-main_label78:
-	j main_label81
-
-main_label81:
-	j main_label86
-
-main_label86:
-	li $v0, 5
-	syscall
-	addu $t8, $v0, $zero
-	sw $t8, 88($sp)
-	lw $t0, 88($sp)
-	li $v0, 1
-	addu $a0, $t0, $zero
-	syscall
-	la $a0, .str.10
-	li $v0, 4
-	syscall
-	li $v0, 5
-	syscall
-	addu $s6, $v0, $zero
-	sw $s6, 92($sp)
-	lw $t9, 92($sp)
-	li $v0, 1
-	addu $a0, $t9, $zero
-	syscall
-	li $v0, 5
-	syscall
-	addu $s7, $v0, $zero
-	sw $s7, 92($sp)
-	lw $s5, 92($sp)
-	li $v0, 1
-	addu $a0, $s5, $zero
-	syscall
-	la $a0, .str.10
+	la $a0, .str.1
 	li $v0, 4
 	syscall
 	li $v0, 0
@@ -749,168 +236,343 @@ main_tail:
 
 
 
-#######func5 BEGIN#######
-func5:
-	addiu $sp, $sp, -200
-	sw $ra, 196($sp)
-	lw $fp, 204($sp)
-	lw $gp, 200($sp)
+#######sum BEGIN#######
+sum:
+	addiu $sp, $sp, -304
+	sw $ra, 300($sp)
+	lw $fp, 308($sp)
+	lw $gp, 304($sp)
 	sw $gp, 0($sp)
-	lw $fp, 204($sp)
-	addi $k0, $fp, 0
-	lw $a3, 0($k0)
-	lw $a2, 0($sp)
-	li $v0, 1
-	addu $a0, $a3, $zero
-	syscall
-	la $a0, .str.9
-	li $v0, 4
-	syscall
-	li $v0, 1
-	addu $a0, $a2, $zero
-	syscall
-	la $a0, .str.16
-	li $v0, 4
-	syscall
-	j func5_tail
-
-func5_tail:
-	lw $ra, 196($sp)
-	addiu $sp, $sp, 200
-	jr $ra
-#######func5 END#######
-
-
-
-#######func4 BEGIN#######
-func4:
-	addiu $sp, $sp, -204
-	sw $ra, 200($sp)
-	lw $fp, 208($sp)
-	sw $fp, 0($sp)
-	lw $gp, 204($sp)
-	sw $gp, 4($sp)
-	lw $k0, 0($sp)
-	lw $a3, 4($sp)
-	li $v0, 1
-	addu $a0, $k0, $zero
-	syscall
-	la $a0, .str.9
-	li $v0, 4
-	syscall
-	li $v0, 1
-	addu $a0, $a3, $zero
-	syscall
-	la $a0, .str.16
-	li $v0, 4
-	syscall
-	lw $a2, 4($sp)
-	addu $v0, $a2, $zero
-	j func4_tail
-
-func4_tail:
-	lw $ra, 200($sp)
-	addiu $sp, $sp, 204
-	jr $ra
-#######func4 END#######
-
-
-
-#######func3 BEGIN#######
-func3:
-	addiu $sp, $sp, -184
-	sw $ra, 180($sp)
-	lw $fp, 184($sp)
-	lw $fp, 184($sp)
-	addi $gp, $fp, 0
-	lw $k0, 0($gp)
-	li $v0, 1
-	addu $a0, $k0, $zero
-	syscall
-	la $a0, .str.16
-	li $v0, 4
-	syscall
-	j func3_tail
-
-func3_tail:
-	lw $ra, 180($sp)
-	addiu $sp, $sp, 184
-	jr $ra
-#######func3 END#######
-
-
-
-#######func2 BEGIN#######
-func2:
-	addiu $sp, $sp, -188
-	sw $ra, 184($sp)
-	lw $fp, 188($sp)
-	sw $fp, 0($sp)
-	lw $gp, 0($sp)
-	li $v0, 1
-	addu $a0, $gp, $zero
-	syscall
-	la $a0, .str.16
-	li $v0, 4
-	syscall
-	lw $k0, 0($sp)
-	addu $v0, $k0, $zero
-	j func2_tail
-
-func2_tail:
-	lw $ra, 184($sp)
-	addiu $sp, $sp, 188
-	jr $ra
-#######func2 END#######
-
-
-
-#######func1 BEGIN#######
-func1:
-	addiu $sp, $sp, -172
-	sw $ra, 168($sp)
-	la $a0, .str.17
-	li $v0, 4
-	syscall
-	j func1_tail
-
-func1_tail:
-	lw $ra, 168($sp)
-	addiu $sp, $sp, 172
-	jr $ra
-#######func1 END#######
-
-
-
-#######func BEGIN#######
-func:
-	addiu $sp, $sp, -212
-	sw $ra, 208($sp)
-	li $v1, 0
-	sw $v1, 0($sp)
 	li $v1, 0
 	sw $v1, 4($sp)
 	li $v1, 0
 	sw $v1, 8($sp)
-	j func_label1
+	j sum_label1
 
-func_label1:
-	lw $fp, 0($sp)
-	addi $gp, $fp, 1
-	sw $gp, 0($sp)
-	lw $k0, 4($sp)
-	addi $a3, $k0, 2
-	sw $a3, 4($sp)
-	lw $a2, 8($sp)
-	addi $a1, $a2, 3
-	sw $a1, 8($sp)
-	j func_label1
+sum_label1:
+	lw $k0, 8($sp)
+	lw $a3, 0($sp)
+	slt $a2, $k0, $a3
+	beq $a2, $zero, sum_label3
+	j sum_label2
 
-func_tail:
-	lw $ra, 208($sp)
-	addiu $sp, $sp, 212
+sum_label2:
+	lw $a1, 4($sp)
+	lw $t9, 8($sp)
+	lw $fp, 308($sp)
+	sll $v1, $t9, 2
+	addu $t8, $fp, $v1
+	lw $s7, 0($t8)
+	addu $s6, $a1, $s7
+	sw $s6, 4($sp)
+	lw $s5, 8($sp)
+	addi $s4, $s5, 1
+	sw $s4, 8($sp)
+	j sum_label1
+
+sum_label3:
+	li $s3, 0
+	beq $s3, $zero, sum_label6
+	j sum_label5
+
+sum_label5:
+	j sum_label7
+
+sum_label7:
+	lw $s2, 8($sp)
+	lw $s1, 0($sp)
+	slt $s0, $s2, $s1
+	beq $s0, $zero, sum_label9
+	j sum_label8
+
+sum_label8:
+	lw $t7, 8($sp)
+	addi $t6, $t7, 1
+	sw $t6, 8($sp)
+	j sum_label7
+
+sum_label9:
+	j sum_label11
+
+sum_label11:
+	lw $t5, 8($sp)
+	addi $t4, $t5, 1
+	sw $t4, 8($sp)
+	j sum_label11
+
+sum_label15:
+	j sum_label15
+
+sum_label19:
+	lw $t3, 8($sp)
+	addi $t2, $t3, 1
+	sw $t2, 8($sp)
+	j sum_label19
+
+sum_label23:
+	lw $t1, 8($sp)
+	lw $t0, 0($sp)
+	slt $gp, $t1, $t0
+	beq $gp, $zero, sum_label25
+	j sum_label24
+
+sum_label24:
+	j sum_label23
+
+sum_label25:
+	li $v1, 0
+	sw $v1, 8($sp)
+	j sum_label27
+
+sum_label27:
+	lw $k0, 8($sp)
+	lw $a3, 0($sp)
+	slt $a2, $k0, $a3
+	beq $a2, $zero, sum_label29
+	j sum_label28
+
+sum_label28:
+	j sum_label27
+
+sum_label29:
+	li $v1, 0
+	sw $v1, 8($sp)
+	j sum_label31
+
+sum_label31:
+	j sum_label31
+
+sum_label35:
+	j sum_label35
+
+sum_label39:
+	j sum_label41
+
+sum_label40:
+	j sum_label41
+
+sum_label41:
+	li $v1, 1
+	sw $v1, 8($sp)
+	li $v1, -1
+	sw $v1, 8($sp)
+	li $v1, -2
+	sw $v1, 8($sp)
+	li $v1, 1
+	sw $v1, 8($sp)
+	j sum_label6
+
+sum_label6:
+	lw $fp, 4($sp)
+	addu $v0, $fp, $zero
+	j sum_tail
+
+sum_tail:
+	lw $ra, 300($sp)
+	addiu $sp, $sp, 304
 	jr $ra
-#######func END#######
+#######sum END#######
+
+
+
+#######caculateFunc BEGIN#######
+caculateFunc:
+	addiu $sp, $sp, -320
+	sw $ra, 316($sp)
+	lw $fp, 320($sp)
+	lw $gp, 328($sp)
+	sw $gp, 0($sp)
+	lw $k0, 324($sp)
+	sw $k0, 4($sp)
+	lw $a3, 0($sp)
+	lw $a2, 4($sp)
+	sgt $a1, $a3, $a2
+	beq $a1, $zero, caculateFunc_label2
+	j caculateFunc_label1
+
+caculateFunc_label1:
+	li $v0, 0
+	j caculateFunc_tail
+
+caculateFunc_label2:
+	lw $t9, 0($sp)
+	lw $t8, 4($sp)
+	sne $s7, $t9, $t8
+	beq $s7, $zero, caculateFunc_label5
+	j caculateFunc_label4
+
+caculateFunc_label4:
+	li $v0, 0
+	j caculateFunc_tail
+
+caculateFunc_label5:
+	lw $s6, 0($sp)
+	lw $fp, 320($sp)
+	addi $s5, $fp, 0
+	lw $s4, 0($s5)
+	sne $s3, $s6, $s4
+	beq $s3, $zero, caculateFunc_label8
+	j caculateFunc_label7
+
+caculateFunc_label7:
+	lw $fp, 320($sp)
+	addi $s2, $fp, 0
+	lw $s1, 0($s2)
+	addu $v0, $s1, $zero
+	j caculateFunc_tail
+
+caculateFunc_label8:
+	li $v1, 0
+	sw $v1, 8($sp)
+	j caculateFunc_label10
+
+caculateFunc_label10:
+	lw $s0, 8($sp)
+	lw $t7, 0($sp)
+	sle $t6, $s0, $t7
+	beq $t6, $zero, caculateFunc_label12
+	j caculateFunc_label11
+
+caculateFunc_label11:
+	lw $t5, 4($sp)
+	seq $t4, $t5, 0
+	beq $t4, $zero, caculateFunc_label14
+	j caculateFunc_label13
+
+caculateFunc_label13:
+	j caculateFunc_label12
+
+caculateFunc_label14:
+	lw $fp, 320($sp)
+	addi $t3, $fp, 0
+	lw $t2, 0($t3)
+	sne $t1, $t2, 0
+	beq $t1, $zero, caculateFunc_label18
+	j caculateFunc_label16
+
+caculateFunc_label18:
+	li $t0, 1
+	beq $t0, $zero, caculateFunc_label17
+	j caculateFunc_label16
+
+caculateFunc_label16:
+	j caculateFunc_label19
+
+caculateFunc_label17:
+	li $gp, 0
+	beq $gp, $zero, caculateFunc_label22
+	j caculateFunc_label23
+
+caculateFunc_label23:
+	lw $k0, 0($sp)
+	addiu $sp, $sp, -4
+	sw $k0, 0($sp)
+	addiu $sp, $sp, -4
+	sw $k0, 0($sp)
+	jal shortPath
+	lw $k0, 0($sp)
+	addiu $sp, $sp, 4
+	lw $k0, 0($sp)
+	addiu $sp, $sp, 4
+	addi $a3, $v0, 0
+	sne $a2, $a3, 0
+	beq $a2, $zero, caculateFunc_label22
+	j caculateFunc_label21
+
+caculateFunc_label21:
+	j caculateFunc_label12
+
+caculateFunc_label22:
+	li $a1, 1
+	beq $a1, $zero, caculateFunc_label27
+	j caculateFunc_label25
+
+caculateFunc_label27:
+	lw $t9, 4($sp)
+	addiu $sp, $sp, -4
+	sw $t9, 0($sp)
+	addiu $sp, $sp, -4
+	sw $t9, 0($sp)
+	jal shortPath
+	lw $t9, 0($sp)
+	addiu $sp, $sp, 4
+	lw $t9, 0($sp)
+	addiu $sp, $sp, 4
+	addi $t8, $v0, 0
+	sne $s7, $t8, 0
+	beq $s7, $zero, caculateFunc_label26
+	j caculateFunc_label25
+
+caculateFunc_label25:
+	j caculateFunc_label12
+
+caculateFunc_label26:
+	j caculateFunc_label19
+
+caculateFunc_label19:
+	lw $s5, 8($sp)
+	addi $s6, $s5, 1
+	sw $s6, 8($sp)
+	j caculateFunc_label10
+
+caculateFunc_label12:
+	lw $s4, 4($sp)
+	addu $v0, $s4, $zero
+	j caculateFunc_tail
+
+caculateFunc_tail:
+	lw $ra, 316($sp)
+	addiu $sp, $sp, 320
+	jr $ra
+#######caculateFunc END#######
+
+
+
+#######shortPath BEGIN#######
+shortPath:
+	addiu $sp, $sp, -188
+	sw $ra, 184($sp)
+	lw $fp, 188($sp)
+	sw $fp, 0($sp)
+	la $v1, shortPath.sum.0
+	lw $gp, 0($v1)
+	addi $k0, $gp, 1
+	la $k1, shortPath.sum.0
+	sw $k0, 0($k1)
+	la $v1, shortPath.sum.0
+	lw $a3, 0($v1)
+	addu $v0, $a3, $zero
+	j shortPath_tail
+
+shortPath_tail:
+	lw $ra, 184($sp)
+	addiu $sp, $sp, 188
+	jr $ra
+#######shortPath END#######
+
+
+
+#######declareFunc BEGIN#######
+declareFunc:
+	addiu $sp, $sp, -188
+	sw $ra, 184($sp)
+	li $v1, 1
+	sw $v1, 4($sp)
+	li $v1, 1
+	la $k1, declareFunc.var.0
+	sw $v1, 0($k1)
+	la $v1, declareFunc.vars.0
+	addi $fp, $v1, 0
+	la $v1, const0
+	lw $gp, 0($v1)
+	sw $gp, 0($fp)
+	j declareFunc_tail
+
+declareFunc_tail:
+	lw $ra, 184($sp)
+	addiu $sp, $sp, 188
+	jr $ra
+#######declareFunc END#######
 
 
 

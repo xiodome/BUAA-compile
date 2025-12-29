@@ -229,7 +229,7 @@ void fprintfCFGs() {
 void fprintfMem2regInses() {
     // D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\\mem2reg.txt
     // llvm_ir.txt
-    FILE* MEM2REG = fopen("D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\\mem2reg.txt", "w");
+    FILE* MEM2REG = fopen("llvm_ir.txt", "w");
     
     fprintfLLVMNotInstructions(MEM2REG);
     fprintf(MEM2REG, "\n");

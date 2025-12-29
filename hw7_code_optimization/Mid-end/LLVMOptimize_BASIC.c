@@ -363,9 +363,16 @@ void renameBlock(int blockIdx, int** originVals) {
             }
     }
 
+    // 拷贝全部的指令
+    Instruction** tempInses = malloc((midBlock->instructionsSize + 32) * sizeof(Instruction*));
+    for (int i = 0; i < midBlock->instructionsSize; i++) {  
+        Instruction* ins = midBlock->instructions[i];
+        tempInses[i] = copyInstrution(ins); 
+    }
+
     // 顺序扫描普通指令
     for (int i = 0; i < midBlock->instructionsSize; i++) {
-        Instruction* ins = midBlock->instructions[i];
+        Instruction* ins = tempInses[i];
         if (ins->opCode == LLVM__ALLOCA) continue; // 直接删除
 
         else if (ins->opCode == LLVM__STORE && ins->value_Source[1] == SOURCE_LOCAL) {
@@ -387,7 +394,7 @@ void renameBlock(int blockIdx, int** originVals) {
             // 替换
             int dst = ins->value_Index[0];
             for (int j = 0; j < midBlock->instructionsSize; j++) {
-                Instruction* ins = midBlock->instructions[j];
+                Instruction* ins = tempInses[j];
                 for (int k = 0; k < ins->valuesSize; k++) {
                     if (ins->value_Index[k] == dst && ins->value_Source[k] == SOURCE_LOCAL) 
                         { ins->value_Index[k] = IncomingVal;  ins->value_Source[k] = IncomingType;}
@@ -397,9 +404,9 @@ void renameBlock(int blockIdx, int** originVals) {
         }   
     }
 
-    // 拷贝全部的普通指令
+    // 拷贝全部的指令
     for (int i = 0; i < midBlock->instructionsSize; i++) {  
-        Instruction* ins = midBlock->instructions[i];
+        Instruction* ins =tempInses[i];
         if (ins->opCode == LLVM__ALLOCA && ins->type_Type[0] == LLVM__I32) continue;
         if ((ins->opCode == LLVM__STORE || ins->opCode == LLVM__LOAD) && ins->value_Source[1] == SOURCE_LOCAL) {
             int varNum = ins->value_Index[1], flag = 0;
@@ -407,7 +414,10 @@ void renameBlock(int blockIdx, int** originVals) {
             if (flag) continue;
         }
         cfgBlock->instructions[cfgBlock->instructionsSize++] = copyInstrution(ins); 
+        free(ins);
     }
+    free(tempInses);
+
 
     // 给后继块的 phi 填参数
     for (int i = 0; i < cfg->succsColSize[blockIdx]; i++) {
