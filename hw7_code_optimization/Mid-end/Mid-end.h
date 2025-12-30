@@ -49,6 +49,7 @@ struct phiIns { // %result = phi %type [%val, %label] , ....
     int* predVals;
     int* predValsSource;
     int* predLabels;
+    int* predBlockIdxs;
     int predsSize;
 };
 
@@ -150,6 +151,7 @@ void getPhis();
 void InsertPhiIns();
 void mem2regRename();
 void renameBlock(int blockIdx, int** originVals);
+void eliminatePhi();
 
 // LLVMOptimizeTools.c
 void flushInstructionVirtRegs();
@@ -158,5 +160,6 @@ void fprintfCFGs();
 void fprintfMem2regInses();
 char* phiToString(phiIns* ins);
 void exchangeMergedBasicBlock();
+void fprintfBrWithPhi(FILE* MEM2REG, Instruction* ins);
 
 #endif

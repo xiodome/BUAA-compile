@@ -35,6 +35,8 @@ void LLVMOptimization(int optimizationLevel) {
         
         flushInstructionVirtRegs();
 
+        eliminatePhi();
+
         fprintfCFGs();
         printf("\tfprintCFGS finished!\n");
         fprintfMem2regInses();

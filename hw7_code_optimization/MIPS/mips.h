@@ -43,7 +43,7 @@ enum MIPS_OPCODE {  // MIPS 指令集
     // 其他
     MIPS__LA,       //(伪指令) 加载地址         la    rs, label
     MIPS__LI,       //(伪指令) 加载32位立即数   li    rs, imm(32)
-    MIPS__MOVE,     //(伪指令) 寄存器间拷贝     move  rs, rt
+    MIPS__MOVE,     //(伪指令) 寄存器间拷贝     move  rd, rs
     MIPS__SYSCALL,          // 系统调用         syscall
     MIPS__LABEL,            // 标签             label:
 };
@@ -261,6 +261,7 @@ void brInsToMipsIns(Instruction* ins);
 void retInsToMipsIns(Instruction* ins);
 void zextInsToMipsIns(Instruction* ins);
 int allocaOffset(int size);
+void MovesToMipsIns(int dst, int srcSource, int srcIndex);
 
 
 //physRegAllcoa.c

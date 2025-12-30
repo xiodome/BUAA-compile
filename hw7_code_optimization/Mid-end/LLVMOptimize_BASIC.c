@@ -304,6 +304,7 @@ void InsertPhiIns() {
                 phi->predVals = malloc(predsSize * sizeof(int));
                 phi->predValsSource = malloc(predsSize * sizeof(int));
                 phi->predLabels = malloc(predsSize * sizeof(int));
+                phi->predBlockIdxs = malloc(predsSize * sizeof(int));
 
                 block->phiInses[block->phiInsSize++] = phi;
             }
@@ -429,6 +430,7 @@ void renameBlock(int blockIdx, int** originVals) {
             for (; IncomingVals[0][idx] != succBlock->phiInses[j]->varNum; idx++);
 
             phiIns* phi = succBlock->phiInses[j];
+            phi->predBlockIdxs[phi->predsSize] = blockIdx;
             phi->predLabels[phi->predsSize] = labelNum;
             phi->predVals[phi->predsSize] = IncomingVals[1][idx];
             phi->predValsSource[phi->predsSize++] = IncomingVals[2][idx];
@@ -445,3 +447,40 @@ void renameBlock(int blockIdx, int** originVals) {
 
 
 
+void eliminatePhi() {   // 消 phi
+    for (CFGIdx = 0; CFGIdx < midEndModule->midEndFunctionsSize; CFGIdx++) {
+        CFG* cfg = midEndModule->CFGs[CFGIdx];
+        for (int blockIdx = 0; blockIdx < cfg->CFGsize; blockIdx++) {
+            CFGBasicBlock* block = cfg->CFGBasicBlocks[blockIdx];
+            if (!block->reachable ||!block->phiInsSize) continue; // 不可达或没有phi直接跳过
+            for (int i = 0; i < block->phiInsSize; i++) {
+                for (int j = 0; j < block->phiInses[i]->predsSize; j++) {   // 找到phi指令的前驱块
+                    CFGBasicBlock* predBlock = cfg->CFGBasicBlocks[block->phiInses[i]->predBlockIdxs[j]];
+                    // 给末尾的br指令加信息
+                    Instruction* brIns = predBlock->instructions[predBlock->instructionsSize - 1];
+                    if (brIns->opCode != LLVM__BR) 
+                        {printf("wrong! block should end with BR, blockIdx:%d\n", block->phiInses[i]->predBlockIdxs[j]); return;}
+                    if (brIns->modifier == INS_NO_MODIFIER) brIns->modifier = 0;    // 用作记录move指令的数量
+
+                    int align = (brIns->valuesSize == 1) ? 2 : 3;
+                    if (align == 2) {   // 无条件跳转
+                        // 每个phi记录2个信息： dst src
+                        brIns->value_Source[1 + align * brIns->modifier] = SOURCE_LOCAL;    // phi 的目标
+                        brIns->value_Index[1 + align * brIns->modifier] = block->phiInses[i]->dst;
+                        brIns->value_Source[2 + align * brIns->modifier] = block->phiInses[i]->predValsSource[j];    // src 源目标
+                        brIns->value_Index[2 + align * brIns->modifier] = block->phiInses[i]->predVals[j]; 
+                    } else { // 条件跳转
+                        // 每个phi记录3个信息： dst src label
+                        brIns->value_Source[3 + align * brIns->modifier] = SOURCE_LOCAL;    // phi 的目标
+                        brIns->value_Index[3 + align * brIns->modifier] = block->phiInses[i]->dst;
+                        brIns->value_Source[4 + align * brIns->modifier] = block->phiInses[i]->predValsSource[j];    // src 源目标
+                        brIns->value_Index[4 + align * brIns->modifier] = block->phiInses[i]->predVals[j]; 
+                        brIns->value_Source[5 + align * brIns->modifier] = SOURCE_LABEL;    // 跳转到的标签
+                        brIns->value_Index[5 + align * brIns->modifier] = midEndModule->midEndFunctions[CFGIdx]->mergedBasicBlocks[blockIdx]->labelNum;
+                    }
+                    brIns->modifier++;
+                }  
+            }
+        }
+    }
+}

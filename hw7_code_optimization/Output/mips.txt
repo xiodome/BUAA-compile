@@ -111,10 +111,9 @@ main_label5:
 	sw $v1, 0($t5)
 	addiu $t6, $sp, 8
 	addi $t4, $t6, 0
-	addiu $sp, $sp, -12
-	sw $s0, 0($sp)
-	sw $t4, 4($sp)
-	sw $t6, 8($sp)
+	addiu $sp, $sp, -8
+	sw $t4, 0($sp)
+	sw $t6, 4($sp)
 	addiu $sp, $sp, -8
 	sw $t4, 4($sp)
 	li $v1, 2
@@ -122,10 +121,9 @@ main_label5:
 	jal sum
 	lw $t4, 4($sp)
 	addiu $sp, $sp, 8
-	lw $t6, 8($sp)
-	lw $t4, 4($sp)
-	lw $s0, 0($sp)
-	addiu $sp, $sp, 12
+	lw $t6, 4($sp)
+	lw $t4, 0($sp)
+	addiu $sp, $sp, 8
 	addi $t3, $v0, 0
 	la $v1, globalVar
 	lw $t2, 0($v1)
@@ -151,10 +149,9 @@ main_label5:
 	syscall
 	addiu $t6, $sp, 8
 	addi $t0, $t6, 0
-	addiu $sp, $sp, -12
-	sw $s0, 0($sp)
-	sw $t3, 4($sp)
-	sw $t0, 8($sp)
+	addiu $sp, $sp, -8
+	sw $t3, 0($sp)
+	sw $t0, 4($sp)
 	addiu $sp, $sp, -12
 	li $v1, 2342
 	sw $v1, 8($sp)
@@ -164,10 +161,9 @@ main_label5:
 	jal caculateFunc
 	lw $t0, 0($sp)
 	addiu $sp, $sp, 12
-	lw $t0, 8($sp)
-	lw $t3, 4($sp)
-	lw $s0, 0($sp)
-	addiu $sp, $sp, 12
+	lw $t0, 4($sp)
+	lw $t3, 0($sp)
+	addiu $sp, $sp, 8
 	addi $fp, $v0, 0
 	la $a0, .str.3
 	li $v0, 4
@@ -178,13 +174,11 @@ main_label5:
 	la $a0, .str.1
 	li $v0, 4
 	syscall
-	addiu $sp, $sp, -8
-	sw $s0, 0($sp)
-	sw $t3, 4($sp)
+	addiu $sp, $sp, -4
+	sw $t3, 0($sp)
 	jal declareFunc
-	lw $t3, 4($sp)
-	lw $s0, 0($sp)
-	addiu $sp, $sp, 8
+	lw $t3, 0($sp)
+	addiu $sp, $sp, 4
 	la $a0, .str.4
 	li $v0, 4
 	syscall
@@ -269,7 +263,7 @@ sum_label11:
 	j sum_label11
 
 sum_label6:
-	addu $v0, $t8, $zero
+	addu $v0, $s0, $zero
 	j sum_tail
 
 sum_tail:

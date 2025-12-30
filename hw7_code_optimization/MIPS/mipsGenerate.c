@@ -560,6 +560,13 @@ void getElementptrInsToMipsIns(Instruction* ins) {
 void brInsToMipsIns(Instruction* ins) {
     MIPSInstruction* mipsIns;
     if (ins->valuesSize == 1) { // 无条件跳转
+        // 完成 phi 的 moves 指令
+        if (ins->modifier && optimizationLevel >= OPTIMIZATION_LEVEL_BASIC) {
+
+
+        }
+
+
         char* label = malloc(192 * sizeof(char));
         sprintf(label, "%s_label%d", mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->funcName, ins->value_Index[0]);
 
@@ -581,11 +588,25 @@ void brInsToMipsIns(Instruction* ins) {
             flushWastedReg(vRegNum);
         }
 
+        // 完成 phi 的 moves 指令   (iftrueLabel 部分)
+        if (ins->modifier && optimizationLevel >= OPTIMIZATION_LEVEL_BASIC) {
+
+
+        }
+
+
         char* iftrueLabel = malloc(192 * sizeof(char));
         sprintf(iftrueLabel, "%s_label%d", mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->funcName, iftrueLabelNum);
 
         mipsIns = newMipsInstruction(MIPS__J, MIPSINS_NO_rs, MIPSINS_NO_rt, MIPSINS_NO_rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, iftrueLabel);
-        addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], mipsIns); 
+        addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], mipsIns);
+        
+        
+        // 完成 phi 的 moves 指令   (iffalseLabel 部分)
+        if (ins->modifier && optimizationLevel >= OPTIMIZATION_LEVEL_BASIC) {
+
+            // 还要修改 beq 指令部分的标签
+        }
     }
 }
 
@@ -636,4 +657,10 @@ int allocaOffset(int size) { // 分配栈帧
         printf("frame full!\n"); return 0; }
     mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->spillOffset += size;
     return offset;  // 返回相对于 $sp 的偏移
+}
+
+
+void MovesToMipsIns(int dst, int srcSource, int srcIndex) { // 只有消 phi 的时候使用
+    // move dst, src
+
 }

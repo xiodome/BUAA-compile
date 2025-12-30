@@ -182,7 +182,7 @@ void otherInsToString(MIPSInstruction* ins, char* string) {
     } else if (opCode == MIPS__LI) {
         sprintf(string, "%s %s, %d", opCode_map[opCode], reg_map[ins->rs], ins->imm);
     } else if (opCode == MIPS__MOVE) {
-        sprintf(string, "%s %s, %s", opCode_map[opCode], reg_map[ins->rs], reg_map[ins->rt]);
+        sprintf(string, "%s %s, %s", opCode_map[opCode], reg_map[ins->rd], reg_map[ins->rs]);
     } else if (opCode == MIPS__SYSCALL) {
         sprintf(string, "%s", opCode_map[opCode]);
     } else if (opCode == MIPS__LABEL) {

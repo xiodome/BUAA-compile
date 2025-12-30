@@ -7,7 +7,7 @@
 
 /*--------------GLOBAL--------------*/
 FILE* TESTFILE = NULL;
-int optimizationLevel = OPTIMIZATION_LEVEL_NONE; // 中端优化等级
+int optimizationLevel = OPTIMIZATION_LEVEL_BASIC; // 中端优化等级
 
 int main() {
     /* 当前工作目录是：E:\gcc15.2.0\mingw64\bin

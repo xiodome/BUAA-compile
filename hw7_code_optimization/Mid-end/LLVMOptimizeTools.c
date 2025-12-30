@@ -99,6 +99,7 @@ void freeCFGs() {
                 free(midEndModule->CFGs[i]->CFGBasicBlocks[j]->instructions);*/
 
             for (int k = 0; k < midEndModule->CFGs[i]->CFGBasicBlocks[j]->phiInsSize; k++) {
+                free(midEndModule->CFGs[i]->CFGBasicBlocks[j]->phiInses[k]->predBlockIdxs);
                 free(midEndModule->CFGs[i]->CFGBasicBlocks[j]->phiInses[k]->predLabels);
                 free(midEndModule->CFGs[i]->CFGBasicBlocks[j]->phiInses[k]->predVals);
                 free(midEndModule->CFGs[i]->CFGBasicBlocks[j]->phiInses[k]->predValsSource);
@@ -261,6 +262,10 @@ void fprintfMem2regInses() {
                 Instruction* instruction = midEndModule->CFGs[j]->CFGBasicBlocks[k]->instructions[l];
                 fprintf(MEM2REG, "  %s\n", temp1 = instructionToString(instruction));
                 free(temp1);
+
+                if (l == midEndModule->CFGs[j]->CFGBasicBlocks[k]->instructionsSize - 1 && 
+                    instruction->opCode == LLVM__BR && instruction->modifier)  // 存 phi 信息的 br 指令
+                    fprintfBrWithPhi(MEM2REG, instruction);
             }
         }
 
@@ -290,7 +295,8 @@ void exchangeMergedBasicBlock() {
 
             // 填标签
             if (j) midBlock->instructions[midBlock->instructionsSize++] = cfgBlock->instructions[0];
-            // 填 phi
+            // 填 phi (不填了)
+            /*
             for (int k = 0; k < cfgBlock->phiInsSize; k++) {
                 phiIns* ins = cfgBlock->phiInses[k];
                 Instruction* phiIns = malloc(sizeof(Instruction));
@@ -304,7 +310,7 @@ void exchangeMergedBasicBlock() {
                     phiIns->value_Source[2 * l + 2] = SOURCE_LABEL; phiIns->value_Index[2 * l + 2] = ins->predLabels[l];
                 }
                 midBlock->instructions[midBlock->instructionsSize++] = phiIns;
-            }
+            }*/
 
             int k = (j == 0) ? 0 : 1;
             for (; k < cfgBlock->instructionsSize; k++) {
@@ -312,5 +318,30 @@ void exchangeMergedBasicBlock() {
             }
                 
         }
+    }
+}
+
+
+void fprintfBrWithPhi(FILE* MEM2REG, Instruction* ins) {
+    int align = (ins->valuesSize == 1) ? 2 : 3;
+    int offset = ins->valuesSize;
+    for (int i = 0; i < ins->modifier; i++) {
+        char string[300], val[256];
+        sprintf(string, "%%%d = move ", ins->value_Index[offset + align * i]);   // dst
+        // src
+        if (ins->value_Source[offset + 1 + align * i] == SOURCE_LOCAL) sprintf(val, "%%%d", ins->value_Index[offset + 1 + align * i]);
+        else if (ins->value_Source[offset + 1 + align * i] == SOURCE_CONSTNUM) sprintf(val, "%d", ins->value_Index[offset + 1 + align * i]);
+        else if (ins->value_Source[offset + 1 + align * i] == SOURCE_GLOBAL) sprintf(val, "@%s", module->globalVars[ins->value_Source[offset + 1 + align * i]]->varName);
+        else if (ins->value_Source[offset + 1 + align * i] == SOURCE_STATIC) sprintf(val, "@%s", module->staticVars[ins->value_Source[offset + 1 + align * i]]->varName);
+        else { // 这种情况是赋值没有覆盖所有分支的情况，出现未定义值，随便赋一个值就行了
+            strcpy(val, "114514"); printf("why phi didn't assign!\n");
+        }
+        strcat(string, val);
+        if (align == 3) {   // label
+            strcpy(val, "");
+            sprintf(val, " %%label%d", ins->value_Index[offset + 2 + align * i]);
+            strcat(string, val);
+        }
+        fprintf(MEM2REG, "  ;%s\n", string);
     }
 }
