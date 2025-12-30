@@ -4,6 +4,8 @@
 
 #include"../global.h"
 
+
+
 /* 可用于分配的寄存器：24个
  * $t0~$t9 $s0~$s7 $a1~$a3 $k0 $fp $gp */
 const int regs[FREEREGSIZE] = {$t0,$t1,$t2,$t3,$t4,$t5,$t6,$t7,$s0,$s1,$s2,$s3,$s4,$s5,$s6,$s7,$t8,$t9,$a1,$a2,$a3,$k0,$gp,$fp};
@@ -80,7 +82,8 @@ void flushWastedReg(int virtRegNum) {   // 若虚拟寄存器生命周期结束�
     VirtReg* virtReg = mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->virtRegs[virtRegNum];
     virtReg->leftCall--;
 
-    if (virtReg->leftCall > 0 ) return; // || virtReg->isInLoop
+    if (virtReg->leftCall > 0 
+        || (optimizationLevel >= OPTIMIZATION_LEVEL_BASIC && virtReg->isInLoop)) return; // || virtReg->isInLoop
 
     if (virtReg->physRegNum >= 0) {
         struct Link* reg = delRegFromQueue(busyQueue, virtReg->physRegNum);

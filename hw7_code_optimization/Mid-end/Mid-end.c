@@ -44,13 +44,12 @@ void LLVMOptimization(int optimizationLevel) {
 
         // 直接替换 mergedBasicBlock
         exchangeMergedBasicBlock();
-        
+        //fprintfLLVMOptimization();
     }
 
 
     fclose(MID_END);
 }
-
 
 // D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\\mid_end.txt
 void fprintfLLVMOptimization() {

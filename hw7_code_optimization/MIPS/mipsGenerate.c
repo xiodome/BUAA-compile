@@ -40,7 +40,8 @@ void mipsFuncHeadGenerate() {
     func->funcHead[func->funcHeadSize++] = save$ra;
     
     for (int i = 0; i < func->funcAramsSize; i++) {
-        if (midEndModule->midEndFunctions[mipsFuncIdx]->functionArams[i] == LLVM__I32_PTR) {
+        if (midEndModule->midEndFunctions[mipsFuncIdx]->functionArams[i] == LLVM__I32_PTR ||
+            optimizationLevel >= OPTIMIZATION_LEVEL_BASIC) { // mem2reg之后要把所有参数都load出来
             VirtReg* virtReg = mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->virtRegs[i];
             int physRegNum = getPhysRegNum(i, 0, 0);    // 把数组lw出来
             MIPSInstruction* lwIns = 
@@ -114,6 +115,23 @@ void calculateInsToMipsIns(Instruction* ins) {  // 运算指令转换
     int rs = -1, rt = -1, rd = getPhysRegNum(ins->value_Index[0], 0, 0); 
     int vRegNum1 = ins->value_Index[0], vRegNum2 = -1, vRegNum3 = -1;    // 生成完指令后要清除
     int imm = -1, pos = -1;   // 立即数要判断是左边(0)还是右边(1)
+
+    // 处理两个常数的情况 直接用 li
+    if (ins->value_Source[1] == SOURCE_CONSTNUM && ins->value_Source[2] == SOURCE_CONSTNUM) {
+        int result;
+        if (ins->opCode == LLVM__ADD) result = ins->value_Index[1] + ins->value_Index[2];
+        else if (ins->opCode == LLVM__SUB) result = ins->value_Index[1] - ins->value_Index[2];
+        else if (ins->opCode == LLVM__MUL) result = ins->value_Index[1] * ins->value_Index[2];
+        else if (ins->opCode == LLVM__DIV) result = ins->value_Index[1] / ins->value_Index[2];
+        else if (ins->opCode == LLVM__REM) result = ins->value_Index[1] % ins->value_Index[2];
+        else printf("calculate unknow opCode:%d\n", ins->opCode);
+
+        MIPSInstruction* liIns = newMipsInstruction(MIPS__LI, rd, MIPSINS_NO_rt, MIPSINS_NO_rd, result, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
+        addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], liIns);
+        flushWastedReg(vRegNum1);
+        return;
+    }
+
     if (ins->value_Source[1] == SOURCE_CONSTNUM) {
         rs = getPhysRegNum(ins->value_Index[2], 1, 0); imm = ins->value_Index[1]; pos = 0; vRegNum3 = ins->value_Index[2]; }
     else if (ins->value_Source[2] == SOURCE_CONSTNUM) {
@@ -121,6 +139,7 @@ void calculateInsToMipsIns(Instruction* ins) {  // 运算指令转换
     else { 
         rs = getPhysRegNum(ins->value_Index[1], 1, 0); rt = getPhysRegNum(ins->value_Index[2], 1, 0); 
         vRegNum2 = ins->value_Index[1]; vRegNum3 = ins->value_Index[2]; }
+
 
     MIPSInstruction* mipsIns;
     int opCode = ins->opCode;
@@ -560,12 +579,16 @@ void getElementptrInsToMipsIns(Instruction* ins) {
 void brInsToMipsIns(Instruction* ins) {
     MIPSInstruction* mipsIns;
     if (ins->valuesSize == 1) { // 无条件跳转
+
         // 完成 phi 的 moves 指令
         if (ins->modifier && optimizationLevel >= OPTIMIZATION_LEVEL_BASIC) {
-
-
+            for (int i = 0; i < ins->modifier; i++) // 只需新增一堆 move 指令即可
+                MovesToMipsIns(ins->value_Index[1 + 2 * i], ins->value_Source[2 + 2 * i], ins->value_Index[2 + 2 * i]);
+            for (int i = 0; i < ins->modifier; i++) {   // 统一flush
+                flushWastedReg(ins->value_Index[1 + 2 * i]);    // dst
+                if (ins->value_Source[2 + 2 * i] == SOURCE_LOCAL) flushWastedReg(ins->value_Index[2 + 2 * i]);
+            }
         }
-
 
         char* label = malloc(192 * sizeof(char));
         sprintf(label, "%s_label%d", mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->funcName, ins->value_Index[0]);
@@ -574,24 +597,30 @@ void brInsToMipsIns(Instruction* ins) {
         addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], mipsIns);
     } 
     else { // 条件跳转 beq + j
-        int rs = -1, vRegNum = -1, iftrueLabelNum;
+        int rs = -1, vRegNum = -1, iftrueLabelNum, iffalseLabelNum;
+        char* iffalseLabel = malloc(192 * sizeof(char));
+        MIPSInstruction* beqIns = NULL;
+
         if (ins->value_Source[0] == SOURCE_CONSTNUM) {  // 见鬼怎么会有常数
             iftrueLabelNum = (ins->value_Index[0] != 0) ? ins->value_Index[1] : ins->value_Index[2];  // 此时跳转的标签已经固定
+            iffalseLabelNum = (ins->value_Index[0] != 0) ? ins->value_Index[2] : ins->value_Index[1];
         } else {
             rs = getPhysRegNum(ins->value_Index[0], 1, 0);  vRegNum = ins->value_Index[0];
             iftrueLabelNum = ins->value_Index[1];
-            char* iffalseLabel = malloc(192 * sizeof(char));
-            sprintf(iffalseLabel, "%s_label%d", mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->funcName, ins->value_Index[2]);
+            iffalseLabelNum = ins->value_Index[2];
+            sprintf(iffalseLabel, "%s_label%d", mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->funcName, iffalseLabelNum);
 
-            MIPSInstruction* beqIns = newMipsInstruction(MIPS__BEQ, rs, $zero, MIPSINS_NO_rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, iffalseLabel);
+            beqIns = newMipsInstruction(MIPS__BEQ, rs, $zero, MIPSINS_NO_rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, iffalseLabel);
             addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], beqIns);
-            flushWastedReg(vRegNum);
+            
         }
 
         // 完成 phi 的 moves 指令   (iftrueLabel 部分)
         if (ins->modifier && optimizationLevel >= OPTIMIZATION_LEVEL_BASIC) {
-
-
+            for (int i = 0; i < ins->modifier; i++) {
+                if (ins->value_Index[5 + 3 * i] != iftrueLabelNum) continue;
+                MovesToMipsIns(ins->value_Index[3 + 3 * i], ins->value_Source[4 + 3 * i], ins->value_Index[4 + 3 * i]);
+            }
         }
 
 
@@ -603,10 +632,40 @@ void brInsToMipsIns(Instruction* ins) {
         
         
         // 完成 phi 的 moves 指令   (iffalseLabel 部分)
-        if (ins->modifier && optimizationLevel >= OPTIMIZATION_LEVEL_BASIC) {
-
-            // 还要修改 beq 指令部分的标签
+        if (ins->modifier && optimizationLevel >= OPTIMIZATION_LEVEL_BASIC && beqIns != NULL) {
+            // 先看看有多少要moves，没有就不生成了
+            int count = 0;
+            for (int i = 0; i < ins->modifier; i++) 
+                if (ins->value_Index[5 + 3 * i] == iffalseLabelNum && ins->value_Source[4 + 3 * i] != -1) 
+                    count++;
+            if (!count) return;
+            // 修改 beq 指令部分的标签
+            char* PhiLabel = malloc(192 * sizeof(char));
+            int fromLabelNum = mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx]->midEndBlock->labelNum;
+            sprintf(PhiLabel, "%s_phi_from%d", iffalseLabel, fromLabelNum);
+            strcpy(beqIns->label, PhiLabel);
+            // 加标签
+            MIPSInstruction* labelIns = newMipsInstruction(MIPS__LABEL, MIPSINS_NO_rs, MIPSINS_NO_rt, MIPSINS_NO_rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, PhiLabel);
+            addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], labelIns);
+            // 处理 moves
+            for (int i = 0; i < ins->modifier; i++) {
+                if (ins->value_Index[5 + 3 * i] != iffalseLabelNum) continue;
+                MovesToMipsIns(ins->value_Index[3 + 3 * i], ins->value_Source[4 + 3 * i], ins->value_Index[4 + 3 * i]);
+            }
+            // 新增跳转指令
+            MIPSInstruction* jIns = newMipsInstruction(MIPS__J, MIPSINS_NO_rs, MIPSINS_NO_rt, MIPSINS_NO_rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, iffalseLabel);
+            addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], jIns);
         }
+
+        // flush
+        if (vRegNum != -1) flushWastedReg(vRegNum);
+        if (ins->modifier && optimizationLevel >= OPTIMIZATION_LEVEL_BASIC) {
+            for (int i = 0; i < ins->modifier; i++) {
+                flushWastedReg(ins->value_Index[3 + 3 * i]);    // dst
+                if (ins->value_Source[4 + 3 * i] == SOURCE_LOCAL) flushWastedReg(ins->value_Index[4 + 3 * i]);
+            }
+        }
+        
     }
 }
 
@@ -661,6 +720,28 @@ int allocaOffset(int size) { // 分配栈帧
 
 
 void MovesToMipsIns(int dst, int srcSource, int srcIndex) { // 只有消 phi 的时候使用
-    // move dst, src
+    int rs = -1, rd = getPhysRegNum(dst, 0, 0);
+    if (srcSource == SOURCE_LOCAL) {        // move dst, src
+        rs = getPhysRegNum(srcIndex, 1, 0);
+        MIPSInstruction* moveIns 
+            = newMipsInstruction(MIPS__MOVE, rs, MIPSINS_NO_rt, rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
+        addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], moveIns);
 
+    } else if (srcSource == SOURCE_CONSTNUM) {
+        MIPSInstruction* liIns = newMipsInstruction(MIPS__LI, rd, MIPSINS_NO_rt, MIPSINS_NO_rd, srcIndex, MIPSINS_NO_offset, MIPSINS_NO_s, NULL);
+        addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], liIns);
+
+    } else if (srcSource == SOURCE_GLOBAL || srcSource == SOURCE_STATIC) { // 需要 la 和 lw
+        Instruction* ins = malloc(sizeof(Instruction)); ins->value_Source[0] = srcSource; ins->value_Index[0] = srcIndex;
+        char* original = valueToString(ins, 1); char* label = original + 1;  free(ins);
+        MIPSInstruction* laIns 
+            = newMipsInstruction(MIPS__LA, $v1, MIPSINS_NO_rt, MIPSINS_NO_rd, MIPSINS_NO_imm, MIPSINS_NO_offset, MIPSINS_NO_s, label);
+        addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], laIns);
+
+        MIPSInstruction* mipsIns 
+            = newMipsInstruction(MIPS__LW, $v1, rd, MIPSINS_NO_rd, MIPSINS_NO_imm, 0, MIPSINS_NO_s, NULL);
+        addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], mipsIns);  
+
+    } else if (srcSource == -1) ;
+    else printf("unknown srcSource:%d\n", srcSource);
 }
