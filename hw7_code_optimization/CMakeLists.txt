@@ -34,6 +34,7 @@ set(SOURCES
     MIPS/toString.c
     MIPS/mipsGenerate.c
     MIPS/physRegAlloca.c
+    MIPS/varAnalysis.c
     Error/error.c
 )
 

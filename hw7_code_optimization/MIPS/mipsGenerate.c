@@ -41,7 +41,7 @@ void mipsFuncHeadGenerate() {
     
     for (int i = 0; i < func->funcAramsSize; i++) {
         if (midEndModule->midEndFunctions[mipsFuncIdx]->functionArams[i] == LLVM__I32_PTR ||
-            optimizationLevel >= OPTIMIZATION_LEVEL_BASIC) { // mem2reg之后要把所有参数都load出来
+            optimizationLevel_midend >= OPTIMIZATION_LEVEL_BASIC) { // mem2reg之后要把所有参数都load出来
             VirtReg* virtReg = mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->virtRegs[i];
             int physRegNum = getPhysRegNum(i, 0, 0);    // 把数组lw出来
             MIPSInstruction* lwIns = 
@@ -581,7 +581,7 @@ void brInsToMipsIns(Instruction* ins) {
     if (ins->valuesSize == 1) { // 无条件跳转
 
         // 完成 phi 的 moves 指令
-        if (ins->modifier && optimizationLevel >= OPTIMIZATION_LEVEL_BASIC) {
+        if (ins->modifier && optimizationLevel_midend >= OPTIMIZATION_LEVEL_BASIC) {
             for (int i = 0; i < ins->modifier; i++) // 只需新增一堆 move 指令即可
                 MovesToMipsIns(ins->value_Index[1 + 2 * i], ins->value_Source[2 + 2 * i], ins->value_Index[2 + 2 * i]);
             for (int i = 0; i < ins->modifier; i++) {   // 统一flush
@@ -616,7 +616,7 @@ void brInsToMipsIns(Instruction* ins) {
         }
 
         // 完成 phi 的 moves 指令   (iftrueLabel 部分)
-        if (ins->modifier && optimizationLevel >= OPTIMIZATION_LEVEL_BASIC) {
+        if (ins->modifier && optimizationLevel_midend >= OPTIMIZATION_LEVEL_BASIC) {
             for (int i = 0; i < ins->modifier; i++) {
                 if (ins->value_Index[5 + 3 * i] != iftrueLabelNum) continue;
                 MovesToMipsIns(ins->value_Index[3 + 3 * i], ins->value_Source[4 + 3 * i], ins->value_Index[4 + 3 * i]);
@@ -632,7 +632,7 @@ void brInsToMipsIns(Instruction* ins) {
         
         
         // 完成 phi 的 moves 指令   (iffalseLabel 部分)
-        if (ins->modifier && optimizationLevel >= OPTIMIZATION_LEVEL_BASIC && beqIns != NULL) {
+        if (ins->modifier && optimizationLevel_midend >= OPTIMIZATION_LEVEL_BASIC && beqIns != NULL) {
             // 先看看有多少要moves，没有就不生成了
             int count = 0;
             for (int i = 0; i < ins->modifier; i++) 
@@ -659,7 +659,7 @@ void brInsToMipsIns(Instruction* ins) {
 
         // flush
         if (vRegNum != -1) flushWastedReg(vRegNum);
-        if (ins->modifier && optimizationLevel >= OPTIMIZATION_LEVEL_BASIC) {
+        if (ins->modifier && optimizationLevel_midend >= OPTIMIZATION_LEVEL_BASIC) {
             for (int i = 0; i < ins->modifier; i++) {
                 flushWastedReg(ins->value_Index[3 + 3 * i]);    // dst
                 if (ins->value_Source[4 + 3 * i] == SOURCE_LOCAL) flushWastedReg(ins->value_Index[4 + 3 * i]);

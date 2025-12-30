@@ -10,8 +10,8 @@ MidEndMoudle* midEndModule = NULL;
 
 char* temp1;
 
-void LLVMOptimization(int optimizationLevel) {
-    if (optimizationLevel >= OPTIMIZATION_LEVEL_NONE) { // 最低级
+void LLVMOptimization(int optimizationLevel_midend) {
+    if (optimizationLevel_midend >= OPTIMIZATION_LEVEL_NONE) { // 最低级
         initialMidEndModule();  // 完成基本块的拆分和合并(翻译为MIPS时必须进行)
 
         //fprintfIsInLoop();
@@ -19,7 +19,7 @@ void LLVMOptimization(int optimizationLevel) {
         printf("Mid-end LEVEL_NONE optimization finished!\n");
     }
 
-    if (optimizationLevel >= OPTIMIZATION_LEVEL_BASIC) { // 基础
+    if (optimizationLevel_midend >= OPTIMIZATION_LEVEL_BASIC) { // 基础
         initialCFGs();
         for(int i = 0; i < midEndModule->midEndFunctionsSize; i++) 
             dfsReachable(i, 0);
@@ -96,9 +96,9 @@ void fprintfLLVMOptimization() {
 }
 
 
-void freeMidEnd(int optimizationLevel) {
-    if (optimizationLevel >= OPTIMIZATION_LEVEL_NONE) freeMergedBlocks();
-    if (optimizationLevel >= OPTIMIZATION_LEVEL_BASIC) freeCFGs();
+void freeMidEnd(int optimizationLevel_midend) {
+    if (optimizationLevel_midend >= OPTIMIZATION_LEVEL_NONE) freeMergedBlocks();
+    if (optimizationLevel_midend >= OPTIMIZATION_LEVEL_BASIC) freeCFGs();
     free(midEndModule);
     midEndModule = NULL;
 }

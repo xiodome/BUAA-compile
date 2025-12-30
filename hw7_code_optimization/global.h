@@ -60,7 +60,7 @@ extern int newVal;
 extern MIPSMoudle* mipsMoudle;
 extern int mipsFuncIdx;
 extern int mipsBlockIdx;
-
+extern AnalysisMoudle* analysisMoudle;
 
 //Back-end
 
@@ -72,6 +72,7 @@ extern int errorCount;
 
 
 // compiler.c
-extern int optimizationLevel;
+extern int optimizationLevel_midend;
+extern int optimizationLevel_backend;
 
 #endif

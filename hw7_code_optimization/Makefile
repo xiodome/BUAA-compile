@@ -9,7 +9,7 @@ SRC = compiler.c 																	\
 	  Mid-end/Mid-end.c Mid-end/LLVMOptimizeTools.c									\
 	  Mid-end/LLVMOptimize_NONE.c Mid-end/LLVMOptimize_BASIC.c						\
 	  MIPS/mips.c MIPS/mipsTools.c MIPS/toString.c MIPS/mipsGenerate.c				\
-	  MIPS/physRegAlloca.c															\
+	  MIPS/physRegAlloca.c MIPS/varAnalysis.c										\
 	  Error/error.c																	\
 
 OBJ = $(SRC:.c=.o)

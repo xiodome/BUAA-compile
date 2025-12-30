@@ -10,6 +10,13 @@ MIPSMoudle* mipsMoudle = NULL;
 
 void Mips() {
     initialMipsMoudle();
+    if (optimizationLevel_backend >= OPTIMIZATION_LEVEL_BASIC) {
+        initialAnalysisMoudle();
+        manageUseAndDef();
+        fprintfVarAnalysis();
+    }
+    
+
     printf("MIPS Part.1 finished!\n");
     MIPSGenerate();
     printf("MIPS Part.2 finished!\n");
@@ -22,7 +29,7 @@ void Mips() {
  *D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\\
  */
 void fprintfMIPS() {
-    MIPS = fopen("mips.txt", "w"); 
+    MIPS = fopen("D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\\mips.txt", "w"); 
     char* temp;
     
     // Data 段

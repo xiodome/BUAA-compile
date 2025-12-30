@@ -209,6 +209,52 @@ struct PhysRegQueue {   // 寄存器队列(分为空闲和占用) 结构： tail
     struct Link* tail;
 };
 
+/*------------------------------------------ 变量分析使用到的模型 ------------------------------------------*/
+typedef struct AnalysisInstruction AnalysisInstruction;
+struct AnalysisInstruction {
+    int* In;
+    int InSize;
+    int* Out;
+    int OutSize;
+    int* Def;
+    int DefSize;
+    int* Use;
+    int UseSize;
+};
+
+
+typedef struct AnalysisBaiscBlock AnalysisBaiscBlock;
+struct AnalysisBaiscBlock {
+    AnalysisInstruction** instructions;
+    int instructionsSize;
+
+    int* In;
+    int InSize;
+    int* Out;
+    int OutSize;
+    int* Def;
+    int DefSize;
+    int* Use;
+    int UseSize;
+};
+
+
+typedef struct AnalysisFunc AnalysisFunc;
+struct AnalysisFunc {
+    AnalysisBaiscBlock** analysisBlocks;
+    int analysisBlocksSize;
+};
+
+
+typedef struct AnalysisMoudle AnalysisMoudle;
+struct AnalysisMoudle {
+    AnalysisFunc** analysisFuncs;
+    int analysisFuncsSize;
+};
+
+
+
+
 //mips.c
 void Mips();
 void fprintfMIPS();
@@ -275,5 +321,14 @@ void addRegToHead(PhysRegQueue* queue, struct Link* reg);
 void addRegToTail(PhysRegQueue* queue, struct Link* reg);
 struct Link* delRegFromQueue(PhysRegQueue* queue, int regNum);
 void freePhysRegQueue(PhysRegQueue** queue);
+
+
+// varAnalysis.c
+void initialAnalysisMoudle();
+void freeAnalysisMoudle();
+void manageUseAndDef();
+void blockAnalysis(int funcIdx);
+void insAnalysis();
+void fprintfVarAnalysis();
 
 #endif

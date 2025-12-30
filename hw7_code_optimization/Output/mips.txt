@@ -82,154 +82,220 @@ main_label5:
 	addi $gp, $fp, 1
 	la $k1, sum
 	sw $gp, 0($k1)
-	subu $t8, $s1, $s2
-	addu $s4, $s2, $s2
+	sw $a3, 1600032($sp)
+	subu $a3, $s1, $s2
+	sw $a2, 1600036($sp)
+	addu $a2, $s2, $s2
 	move $s3, $s3
-	move $s2, $s4
-	move $s1, $t8
+	move $s2, $a2
+	move $s1, $a3
 	j main_label4
 
 main_label6:
-	sne $t7, $s1, 0
-	beq $t7, $zero, main_label9_phi_from6
+	sw $a1, 1600040($sp)
+	sne $a1, $s1, 0
+	beq $a1, $zero, main_label9_phi_from6
 	j main_label8
 main_label9_phi_from6:
-	move $t4, $s3
+	sw $t9, 1600044($sp)
+	move $t9, $s3
 	j main_label9
 
 main_label8:
+	sw $t8, 1600048($sp)
 	la $v1, sum
-	lw $t6, 0($v1)
+	lw $t8, 0($v1)
+	sw $s7, 1600052($sp)
 	addiu $t5, $sp, 0
-	sll $k1, $t6, 2
-	addu $t3, $t5, $k1
+	sll $k1, $t8, 2
+	addu $s7, $t5, $k1
+	sw $k0, 1600056($sp)
 	mult $s1, $s6
-	mflo $t0
-	sw $t0, 0($t3)
-	la $v1, sum
-	lw $t2, 0($v1)
-	addiu $t1, $sp, 800016
-	sll $k1, $t2, 2
-	addu $fp, $t1, $k1
-	mult $s1, $s5
-	mflo $gp
-	sw $gp, 0($fp)
+	mflo $k0
+	sw $k0, 0($s7)
+	sw $s4, 1600060($sp)
 	la $v1, sum
 	lw $s4, 0($v1)
-	addi $t8, $s4, 1
+	sw $s0, 1600064($sp)
+	addiu $t1, $sp, 800016
+	sll $k1, $s4, 2
+	addu $s0, $t1, $k1
+	sw $t6, 1600068($sp)
+	mult $s1, $s5
+	mflo $t6
+	sw $t6, 0($s0)
+	sw $t7, 1600072($sp)
+	la $v1, sum
+	lw $t7, 0($v1)
+	sw $t4, 1600076($sp)
+	addi $t4, $t7, 1
 	la $k1, sum
-	sw $t8, 0($k1)
-	move $t4, $s3
+	sw $t4, 0($k1)
+	move $t9, $s3
 	j main_label9
 
 main_label9:
-	addi $t7, $t4, 1
-	move $k0, $t7
-	move $a3, $s2
-	move $a2, $s6
-	move $a1, $s5
-	move $t9, $s1
+	addi $s3, $t9, 1
+	sw $t2, 1600080($sp)
+	move $t2, $s3
+	sw $t3, 1600084($sp)
+	move $t3, $s2
+	sw $t0, 1600088($sp)
+	move $t0, $s6
+	sw $fp, 1600092($sp)
+	move $fp, $s5
+	sw $gp, 1600096($sp)
+	move $gp, $s1
 	j main_label1
 
 main_label3:
-	li $t6, 1
-	move $t0, $a3
+	li $t0, 1
+	move $fp, $t3
 	j main_label11
 
 main_label11:
 	la $v1, sum
-	lw $t3, 0($v1)
-	sle $t2, $t6, $t3
-	beq $t2, $zero, main_label13
+	lw $gp, 0($v1)
+	sle $t3, $t0, $gp
+	beq $t3, $zero, main_label13
 	j main_label12
 
 main_label12:
+	sw $a2, 1600100($sp)
 	la $v1, V
-	lw $gp, 0($v1)
-	move $fp, $gp
+	lw $a2, 0($v1)
+	sw $a3, 1600104($sp)
+	move $a3, $a2
 	j main_label14
 
 main_label14:
+	sw $a1, 1600108($sp)
 	addiu $t5, $sp, 0
-	sll $k1, $t6, 2
-	addu $s4, $t5, $k1
-	lw $t8, 0($s4)
-	sge $s3, $fp, $t8
-	beq $s3, $zero, main_label16
+	sll $k1, $t0, 2
+	addu $a1, $t5, $k1
+	sw $s7, 1600112($sp)
+	lw $s7, 0($a1)
+	sw $t8, 1600116($sp)
+	sge $t8, $a3, $s7
+	beq $t8, $zero, main_label16
 	j main_label15
 
 main_label15:
+	sw $k0, 1600120($sp)
 	la $v1, dp
-	sll $k1, $fp, 2
-	addu $t4, $v1, $k1
-	la $v1, dp
-	sll $k1, $fp, 2
+	sll $k1, $a3, 2
 	addu $k0, $v1, $k1
-	lw $t7, 0($k0)
-	addiu $t5, $sp, 0
-	sll $k1, $t6, 2
-	addu $s2, $t5, $k1
-	lw $a2, 0($s2)
-	subu $s6, $fp, $a2
+	sw $s0, 1600124($sp)
 	la $v1, dp
-	sll $k1, $s6, 2
-	addu $a1, $v1, $k1
-	lw $s5, 0($a1)
-	addiu $t1, $sp, 800016
-	sll $k1, $t6, 2
-	addu $t9, $t1, $k1
-	lw $s1, 0($t9)
-	addu $a3, $s5, $s1
-	addiu $sp, $sp, -40
-	sw $s7, 0($sp)
-	sw $s0, 4($sp)
-	sw $t0, 8($sp)
-	sw $t2, 12($sp)
-	sw $s3, 16($sp)
-	sw $t4, 20($sp)
-	sw $t7, 24($sp)
-	sw $fp, 28($sp)
-	sw $t6, 32($sp)
-	sw $a3, 36($sp)
+	sll $k1, $a3, 2
+	addu $s0, $v1, $k1
+	lw $t1, 0($s0)
+	sw $s4, 1600128($sp)
+	addiu $t5, $sp, 0
+	sll $k1, $t0, 2
+	addu $s4, $t5, $k1
+	sw $t6, 1600132($sp)
+	lw $t6, 0($s4)
+	sw $t7, 1600136($sp)
+	subu $t7, $a3, $t6
+	sw $t4, 1600140($sp)
+	la $v1, dp
+	sll $k1, $t7, 2
+	addu $t4, $v1, $k1
+	sw $t9, 1600144($sp)
+	lw $t9, 0($t4)
+	sw $t2, 1600056($sp)
+	sw $s3, 1600148($sp)
+	addiu $s3, $sp, 800016
+	sll $k1, $t0, 2
+	addu $t2, $s3, $k1
+	sw $s2, 1600152($sp)
+	lw $s2, 0($t2)
+	sw $s6, 1600156($sp)
+	addu $s6, $t9, $s2
+	addiu $sp, $sp, -96
+	sw $s5, 0($sp)
+	sw $s1, 4($sp)
+	sw $fp, 8($sp)
+	sw $gp, 12($sp)
+	sw $t3, 16($sp)
+	sw $a2, 20($sp)
+	sw $a1, 24($sp)
+	sw $s7, 28($sp)
+	sw $t8, 32($sp)
+	sw $k0, 36($sp)
+	sw $s0, 40($sp)
+	sw $t1, 44($sp)
+	sw $s4, 48($sp)
+	sw $t5, 52($sp)
+	sw $a3, 56($sp)
+	sw $t6, 60($sp)
+	sw $t4, 64($sp)
+	sw $t7, 68($sp)
+	sw $t2, 72($sp)
+	sw $s3, 76($sp)
+	sw $t0, 80($sp)
+	sw $s6, 84($sp)
+	sw $t9, 88($sp)
+	sw $s2, 92($sp)
 	addiu $sp, $sp, -8
-	sw $t7, 4($sp)
-	sw $a3, 0($sp)
+	sw $t1, 4($sp)
+	sw $s6, 0($sp)
 	jal max
-	lw $a3, 0($sp)
-	lw $t7, 4($sp)
+	lw $s6, 0($sp)
+	lw $t1, 4($sp)
 	addiu $sp, $sp, 8
-	lw $a3, 36($sp)
-	lw $t6, 32($sp)
-	lw $fp, 28($sp)
-	lw $t7, 24($sp)
-	lw $t4, 20($sp)
-	lw $s3, 16($sp)
-	lw $t2, 12($sp)
-	lw $t0, 8($sp)
-	lw $s0, 4($sp)
-	lw $s7, 0($sp)
-	addiu $sp, $sp, 40
-	addi $t3, $v0, 0
-	sw $t3, 0($t4)
-	addi $gp, $fp, -1
-	move $fp, $gp
+	lw $s2, 92($sp)
+	lw $t9, 88($sp)
+	lw $s6, 84($sp)
+	lw $t0, 80($sp)
+	lw $s3, 76($sp)
+	lw $t2, 72($sp)
+	lw $t7, 68($sp)
+	lw $t4, 64($sp)
+	lw $t6, 60($sp)
+	lw $a3, 56($sp)
+	lw $t5, 52($sp)
+	lw $s4, 48($sp)
+	lw $t1, 44($sp)
+	lw $s0, 40($sp)
+	lw $k0, 36($sp)
+	lw $t8, 32($sp)
+	lw $s7, 28($sp)
+	lw $a1, 24($sp)
+	lw $a2, 20($sp)
+	lw $t3, 16($sp)
+	lw $gp, 12($sp)
+	lw $fp, 8($sp)
+	lw $s1, 4($sp)
+	lw $s5, 0($sp)
+	addiu $sp, $sp, 96
+	sw $s5, 1600160($sp)
+	addi $s5, $v0, 0
+	sw $s5, 0($k0)
+	sw $s1, 1600164($sp)
+	addi $s1, $a3, -1
+	move $a3, $s1
 	j main_label14
 
 main_label16:
-	addi $s4, $t6, 1
-	move $t6, $s4
+	sw $fp, 1600168($sp)
+	addi $fp, $t0, 1
 	move $t0, $fp
+	sw $gp, 1600172($sp)
+	move $gp, $a3
 	j main_label11
 
 main_label13:
 	la $v1, V
-	lw $t8, 0($v1)
+	lw $gp, 0($v1)
+	sw $t3, 1600176($sp)
 	la $v1, dp
-	sll $k1, $t8, 2
-	addu $k0, $v1, $k1
-	lw $t5, 0($k0)
+	sll $k1, $gp, 2
+	addu $t3, $v1, $k1
+	lw $gp, 0($t3)
 	li $v0, 1
-	addu $a0, $t5, $zero
+	addu $a0, $gp, $zero
 	syscall
 	li $v0, 0
 	j main_tail

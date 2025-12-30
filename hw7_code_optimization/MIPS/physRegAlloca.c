@@ -83,7 +83,7 @@ void flushWastedReg(int virtRegNum) {   // 若虚拟寄存器生命周期结束�
     virtReg->leftCall--;
 
     if (virtReg->leftCall > 0 
-        || (optimizationLevel >= OPTIMIZATION_LEVEL_BASIC && virtReg->isInLoop)) return; // || virtReg->isInLoop
+        || (optimizationLevel_midend >= OPTIMIZATION_LEVEL_BASIC && virtReg->isInLoop)) return; // || virtReg->isInLoop
 
     if (virtReg->physRegNum >= 0) {
         struct Link* reg = delRegFromQueue(busyQueue, virtReg->physRegNum);

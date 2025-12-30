@@ -124,9 +124,9 @@ struct MidEndMoudle {  // 中端模块结构体
 };
 
 // Mid-end.c
-void LLVMOptimization(int optimizationLevel);
+void LLVMOptimization(int optimizationLevel_midend);
 void fprintfLLVMOptimization();
-void freeMidEnd(int optimizationLevel);
+void freeMidEnd(int optimizationLevel_midend);
 void fprintfIsInLoop();
 
 // LLVMOptimize_NONE.c

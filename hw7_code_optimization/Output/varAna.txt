@@ -1,0 +1,864 @@
+=================func:max=================
+-----------------block0-----------------
+	DEF: { 2 }
+	USE: { 0, 1, 2 }
+	IN: { NONE }
+	OUT: { NONE }
+
+>>>ins0: %2 = icmp sgt i32 %0, %1<<<
+		DEF: { 2 }
+		USE: { 0, 1 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins1: br i1 %2, label %label1, label %label2<<<
+		DEF: { NONE }
+		USE: { 2 }
+		IN: { NONE }
+		OUT: { NONE }
+
+-----------------block1-----------------
+	DEF: { NONE }
+	USE: { 0 }
+	IN: { NONE }
+	OUT: { NONE }
+
+>>>ins0: label1:<<<
+		DEF: { NONE }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins1: ret i32 %0<<<
+		DEF: { NONE }
+		USE: { 0 }
+		IN: { NONE }
+		OUT: { NONE }
+
+-----------------block3-----------------
+	DEF: { NONE }
+	USE: { NONE }
+	IN: { NONE }
+	OUT: { NONE }
+
+>>>ins0: label3:<<<
+		DEF: { NONE }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins1: br label %label2<<<
+		DEF: { NONE }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+-----------------block2-----------------
+	DEF: { NONE }
+	USE: { 1 }
+	IN: { NONE }
+	OUT: { NONE }
+
+>>>ins0: label2:<<<
+		DEF: { NONE }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins1: ret i32 %1<<<
+		DEF: { NONE }
+		USE: { 1 }
+		IN: { NONE }
+		OUT: { NONE }
+
+
+
+=================func:main=================
+-----------------block0-----------------
+	DEF: { 0, 1, 2, 3, 1, 1, 1, 1, 1 }
+	USE: { 0, 1 }
+	IN: { NONE }
+	OUT: { NONE }
+
+>>>ins0: %0 = call i32 @getint()<<<
+		DEF: { 0 }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins1: store i32 %0, i32* @N<<<
+		DEF: { NONE }
+		USE: { 0 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins2: %1 = call i32 @getint()<<<
+		DEF: { 1 }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins3: store i32 %1, i32* @V<<<
+		DEF: { NONE }
+		USE: { 1 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins4: %2 = alloca [200004 x i32]<<<
+		DEF: { 2 }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins5: %3 = alloca [200004 x i32]<<<
+		DEF: { 3 }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins6: br label %label1<<<
+		DEF: { NONE }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins7: moves<<<
+		DEF: { 4 }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins8: moves<<<
+		DEF: { 5 }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins9: moves<<<
+		DEF: { 6 }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins10: moves<<<
+		DEF: { 7 }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins11: moves<<<
+		DEF: { 8 }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+-----------------block1-----------------
+	DEF: { 9, 10 }
+	USE: { 4, 9, 10 }
+	IN: { NONE }
+	OUT: { NONE }
+
+>>>ins0: label1:<<<
+		DEF: { NONE }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins1: %9 = load i32, i32* @N<<<
+		DEF: { 9 }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins2: %10 = icmp sle i32 %4, %9<<<
+		DEF: { 10 }
+		USE: { 4, 9 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins3: br i1 %10, label %label2, label %label3<<<
+		DEF: { NONE }
+		USE: { 10 }
+		IN: { NONE }
+		OUT: { NONE }
+
+-----------------block2-----------------
+	DEF: { 11, 12, 13, 4, 4, 4 }
+	USE: { 4, 13 }
+	IN: { NONE }
+	OUT: { NONE }
+
+>>>ins0: label2:<<<
+		DEF: { NONE }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins1: %11 = call i32 @getint()<<<
+		DEF: { 11 }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins2: %12 = call i32 @getint()<<<
+		DEF: { 12 }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins3: %13 = call i32 @getint()<<<
+		DEF: { 13 }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins4: br label %label4<<<
+		DEF: { NONE }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins5: moves<<<
+		DEF: { 14 }
+		USE: { 4 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins6: moves<<<
+		DEF: { 15 }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins7: moves<<<
+		DEF: { 16 }
+		USE: { 13 }
+		IN: { NONE }
+		OUT: { NONE }
+
+-----------------block4-----------------
+	DEF: { 17 }
+	USE: { 15, 16, 17 }
+	IN: { NONE }
+	OUT: { NONE }
+
+>>>ins0: label4:<<<
+		DEF: { NONE }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins1: %17 = icmp sle i32 %15, %16<<<
+		DEF: { 17 }
+		USE: { 15, 16 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins2: br i1 %17, label %label5, label %label6<<<
+		DEF: { NONE }
+		USE: { 17 }
+		IN: { NONE }
+		OUT: { NONE }
+
+-----------------block5-----------------
+	DEF: { 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 4, 4, 4 }
+	USE: { 2, 18, 15, 11, 20, 19, 3, 21, 12, 23, 22, 24, 25, 16, 14, 27, 26 }
+	IN: { NONE }
+	OUT: { NONE }
+
+>>>ins0: label5:<<<
+		DEF: { NONE }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins1: %18 = load i32, i32* @sum<<<
+		DEF: { 18 }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins2: %19 = getelementptr inbounds [200004 x i32], [200004 x i32]* %2, i32 0, i32 %18<<<
+		DEF: { 19 }
+		USE: { 2, 18 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins3: %20 = mul i32 %15, %11<<<
+		DEF: { 20 }
+		USE: { 15, 11 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins4: store i32 %20, i32* %19<<<
+		DEF: { NONE }
+		USE: { 20, 19 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins5: %21 = load i32, i32* @sum<<<
+		DEF: { 21 }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins6: %22 = getelementptr inbounds [200004 x i32], [200004 x i32]* %3, i32 0, i32 %21<<<
+		DEF: { 22 }
+		USE: { 3, 21 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins7: %23 = mul i32 %15, %12<<<
+		DEF: { 23 }
+		USE: { 15, 12 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins8: store i32 %23, i32* %22<<<
+		DEF: { NONE }
+		USE: { 23, 22 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins9: %24 = load i32, i32* @sum<<<
+		DEF: { 24 }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins10: %25 = add i32 1, %24<<<
+		DEF: { 25 }
+		USE: { 24 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins11: store i32 %25, i32* @sum<<<
+		DEF: { NONE }
+		USE: { 25 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins12: %26 = sub i32 %16, %15<<<
+		DEF: { 26 }
+		USE: { 16, 15 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins13: %27 = add i32 %15, %15<<<
+		DEF: { 27 }
+		USE: { 15 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins14: br label %label4<<<
+		DEF: { NONE }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins15: moves<<<
+		DEF: { 14 }
+		USE: { 14 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins16: moves<<<
+		DEF: { 15 }
+		USE: { 27 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins17: moves<<<
+		DEF: { 16 }
+		USE: { 26 }
+		IN: { NONE }
+		OUT: { NONE }
+
+-----------------block6-----------------
+	DEF: { 28, 28 }
+	USE: { 16, 28, 14 }
+	IN: { NONE }
+	OUT: { NONE }
+
+>>>ins0: label6:<<<
+		DEF: { NONE }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins1: %28 = icmp ne i32 %16, 0<<<
+		DEF: { 28 }
+		USE: { 16 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins2: br i1 %28, label %label8, label %label9<<<
+		DEF: { NONE }
+		USE: { 28 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins3: moves<<<
+		DEF: { 37 }
+		USE: { 14 }
+		IN: { NONE }
+		OUT: { NONE }
+
+-----------------block8-----------------
+	DEF: { 29, 30, 31, 32, 33, 34, 35, 36, 9 }
+	USE: { 2, 29, 16, 11, 31, 30, 3, 32, 12, 34, 33, 35, 36, 14 }
+	IN: { NONE }
+	OUT: { NONE }
+
+>>>ins0: label8:<<<
+		DEF: { NONE }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins1: %29 = load i32, i32* @sum<<<
+		DEF: { 29 }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins2: %30 = getelementptr inbounds [200004 x i32], [200004 x i32]* %2, i32 0, i32 %29<<<
+		DEF: { 30 }
+		USE: { 2, 29 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins3: %31 = mul i32 %16, %11<<<
+		DEF: { 31 }
+		USE: { 16, 11 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins4: store i32 %31, i32* %30<<<
+		DEF: { NONE }
+		USE: { 31, 30 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins5: %32 = load i32, i32* @sum<<<
+		DEF: { 32 }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins6: %33 = getelementptr inbounds [200004 x i32], [200004 x i32]* %3, i32 0, i32 %32<<<
+		DEF: { 33 }
+		USE: { 3, 32 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins7: %34 = mul i32 %16, %12<<<
+		DEF: { 34 }
+		USE: { 16, 12 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins8: store i32 %34, i32* %33<<<
+		DEF: { NONE }
+		USE: { 34, 33 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins9: %35 = load i32, i32* @sum<<<
+		DEF: { 35 }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins10: %36 = add i32 1, %35<<<
+		DEF: { 36 }
+		USE: { 35 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins11: store i32 %36, i32* @sum<<<
+		DEF: { NONE }
+		USE: { 36 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins12: br label %label9<<<
+		DEF: { NONE }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins13: moves<<<
+		DEF: { 37 }
+		USE: { 14 }
+		IN: { NONE }
+		OUT: { NONE }
+
+-----------------block9-----------------
+	DEF: { 38, 1, 1, 1, 1, 1 }
+	USE: { 37, 38, 15, 11, 12, 16 }
+	IN: { NONE }
+	OUT: { NONE }
+
+>>>ins0: label9:<<<
+		DEF: { NONE }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins1: %38 = add i32 1, %37<<<
+		DEF: { 38 }
+		USE: { 37 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins2: br label %label1<<<
+		DEF: { NONE }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins3: moves<<<
+		DEF: { 4 }
+		USE: { 38 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins4: moves<<<
+		DEF: { 5 }
+		USE: { 15 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins5: moves<<<
+		DEF: { 6 }
+		USE: { 11 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins6: moves<<<
+		DEF: { 7 }
+		USE: { 12 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins7: moves<<<
+		DEF: { 8 }
+		USE: { 16 }
+		IN: { NONE }
+		OUT: { NONE }
+
+-----------------block3-----------------
+	DEF: { 11, 11 }
+	USE: { 5 }
+	IN: { NONE }
+	OUT: { NONE }
+
+>>>ins0: label3:<<<
+		DEF: { NONE }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins1: br label %label11<<<
+		DEF: { NONE }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins2: moves<<<
+		DEF: { 39 }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins3: moves<<<
+		DEF: { 40 }
+		USE: { 5 }
+		IN: { NONE }
+		OUT: { NONE }
+
+-----------------block11-----------------
+	DEF: { 41, 42 }
+	USE: { 39, 41, 42 }
+	IN: { NONE }
+	OUT: { NONE }
+
+>>>ins0: label11:<<<
+		DEF: { NONE }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins1: %41 = load i32, i32* @sum<<<
+		DEF: { 41 }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins2: %42 = icmp sle i32 %39, %41<<<
+		DEF: { 42 }
+		USE: { 39, 41 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins3: br i1 %42, label %label12, label %label13<<<
+		DEF: { NONE }
+		USE: { 42 }
+		IN: { NONE }
+		OUT: { NONE }
+
+-----------------block12-----------------
+	DEF: { 43, 14 }
+	USE: { 43 }
+	IN: { NONE }
+	OUT: { NONE }
+
+>>>ins0: label12:<<<
+		DEF: { NONE }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins1: %43 = load i32, i32* @V<<<
+		DEF: { 43 }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins2: br label %label14<<<
+		DEF: { NONE }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins3: moves<<<
+		DEF: { 44 }
+		USE: { 43 }
+		IN: { NONE }
+		OUT: { NONE }
+
+-----------------block14-----------------
+	DEF: { 45, 46, 47 }
+	USE: { 2, 39, 45, 44, 46, 47 }
+	IN: { NONE }
+	OUT: { NONE }
+
+>>>ins0: label14:<<<
+		DEF: { NONE }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins1: %45 = getelementptr inbounds [200004 x i32], [200004 x i32]* %2, i32 0, i32 %39<<<
+		DEF: { 45 }
+		USE: { 2, 39 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins2: %46 = load i32, i32* %45<<<
+		DEF: { 46 }
+		USE: { 45 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins3: %47 = icmp sge i32 %44, %46<<<
+		DEF: { 47 }
+		USE: { 44, 46 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins4: br i1 %47, label %label15, label %label16<<<
+		DEF: { NONE }
+		USE: { 47 }
+		IN: { NONE }
+		OUT: { NONE }
+
+-----------------block15-----------------
+	DEF: { 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 14 }
+	USE: { 44, 49, 2, 39, 51, 52, 53, 54, 3, 56, 55, 57, 50, 58, 59, 48, 60 }
+	IN: { NONE }
+	OUT: { NONE }
+
+>>>ins0: label15:<<<
+		DEF: { NONE }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins1: %48 = getelementptr inbounds [2003 x i32], [2003 x i32]* @dp, i32 0, i32 %44<<<
+		DEF: { 48 }
+		USE: { 44 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins2: %49 = getelementptr inbounds [2003 x i32], [2003 x i32]* @dp, i32 0, i32 %44<<<
+		DEF: { 49 }
+		USE: { 44 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins3: %50 = load i32, i32* %49<<<
+		DEF: { 50 }
+		USE: { 49 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins4: %51 = getelementptr inbounds [200004 x i32], [200004 x i32]* %2, i32 0, i32 %39<<<
+		DEF: { 51 }
+		USE: { 2, 39 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins5: %52 = load i32, i32* %51<<<
+		DEF: { 52 }
+		USE: { 51 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins6: %53 = sub i32 %44, %52<<<
+		DEF: { 53 }
+		USE: { 44, 52 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins7: %54 = getelementptr inbounds [2003 x i32], [2003 x i32]* @dp, i32 0, i32 %53<<<
+		DEF: { 54 }
+		USE: { 53 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins8: %55 = load i32, i32* %54<<<
+		DEF: { 55 }
+		USE: { 54 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins9: %56 = getelementptr inbounds [200004 x i32], [200004 x i32]* %3, i32 0, i32 %39<<<
+		DEF: { 56 }
+		USE: { 3, 39 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins10: %57 = load i32, i32* %56<<<
+		DEF: { 57 }
+		USE: { 56 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins11: %58 = add i32 %55, %57<<<
+		DEF: { 58 }
+		USE: { 55, 57 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins12: %59 = call i32 @max(i32 %50, i32 %58)<<<
+		DEF: { 59 }
+		USE: { 50, 58 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins13: store i32 %59, i32* %48<<<
+		DEF: { NONE }
+		USE: { 59, 48 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins14: %60 = sub i32 %44, 1<<<
+		DEF: { 60 }
+		USE: { 44 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins15: br label %label14<<<
+		DEF: { NONE }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins16: moves<<<
+		DEF: { 44 }
+		USE: { 60 }
+		IN: { NONE }
+		OUT: { NONE }
+
+-----------------block16-----------------
+	DEF: { 61, 11, 11 }
+	USE: { 39, 61, 44 }
+	IN: { NONE }
+	OUT: { NONE }
+
+>>>ins0: label16:<<<
+		DEF: { NONE }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins1: %61 = add i32 1, %39<<<
+		DEF: { 61 }
+		USE: { 39 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins2: br label %label11<<<
+		DEF: { NONE }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins3: moves<<<
+		DEF: { 39 }
+		USE: { 61 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins4: moves<<<
+		DEF: { 40 }
+		USE: { 44 }
+		IN: { NONE }
+		OUT: { NONE }
+
+-----------------block13-----------------
+	DEF: { 62, 63, 64, -1 }
+	USE: { 62, 63, 64 }
+	IN: { NONE }
+	OUT: { NONE }
+
+>>>ins0: label13:<<<
+		DEF: { NONE }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins1: %62 = load i32, i32* @V<<<
+		DEF: { 62 }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins2: %63 = getelementptr inbounds [2003 x i32], [2003 x i32]* @dp, i32 0, i32 %62<<<
+		DEF: { 63 }
+		USE: { 62 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins3: %64 = load i32, i32* %63<<<
+		DEF: { 64 }
+		USE: { 63 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins4: call void @putint(i32 %64)<<<
+		DEF: { -1 }
+		USE: { 64 }
+		IN: { NONE }
+		OUT: { NONE }
+
+>>>ins5: ret i32 0<<<
+		DEF: { NONE }
+		USE: { NONE }
+		IN: { NONE }
+		OUT: { NONE }
+
+
+
