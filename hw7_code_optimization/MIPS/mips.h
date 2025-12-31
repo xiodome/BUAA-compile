@@ -238,11 +238,27 @@ struct AnalysisBaiscBlock {
     int UseSize;
 };
 
+typedef struct ConflictGraph ConflictGraph;
+struct ConflictGraph {  // 冲突图
+    int* colors;
+    int unColorsCount;
+    int* flags;
+    int** matrix;   // 用邻接矩阵存储
+    int matrixSize;
+
+    int* allocaStack;
+    int allocaTop;
+    int* unAllocaStack;
+    int unAllocaTop;
+};
+
 
 typedef struct AnalysisFunc AnalysisFunc;
 struct AnalysisFunc {
     AnalysisBaiscBlock** analysisBlocks;
     int analysisBlocksSize;
+
+    ConflictGraph* conflictGraph;
 };
 
 
@@ -325,10 +341,16 @@ void freePhysRegQueue(PhysRegQueue** queue);
 
 // varAnalysis.c
 void initialAnalysisMoudle();
+void initialAnalysisFunc(int FuncIdx);
 void freeAnalysisMoudle();
-void manageUseAndDef();
+void freeAnalysisFunc(int FuncIdx);
+void manageUseAndDef(int funcIdx);
 void blockAnalysis(int funcIdx);
-void insAnalysis();
+void insAnalysis(int funcIdx, int BlockIdx);
+void getConflictGraph(int FuncIdx);
+void simplifyConflictGraph(int FuncIdx);
+void paintReg(int FuncIdx);
+void rewriteIR(int funcIdx);
 void fprintfVarAnalysis();
 
 #endif

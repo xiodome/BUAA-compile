@@ -152,7 +152,7 @@ void initialMipsBasicBlock(int funcIdx) {
 
     for (int i = 0; i < midEndFunc->mergedBasicBlocksSize; i++) {
         if (optimizationLevel_midend == OPTIMIZATION_LEVEL_BASIC && midEndModule->CFGs[funcIdx]->CFGBasicBlocks[i]->reachable != 1) 
-            ;//continue; // 不可达直接跳过
+            continue; // 不可达直接跳过
         if (i != 0 && midEndFunc->mergedBasicBlocks[i]->lastBlockSize == 0) 
             continue; // 不是第一个基本块且没有前驱的直接不翻译了
         MIPSBasicBlock* mipsBlock = malloc(sizeof(MIPSBasicBlock));
@@ -178,8 +178,8 @@ int initialVirtReg(int funcIdx) {   // 返回alloca分配数组总的大小
     int returnSize = 0;
     for (int i = 0; i < mipsFunc->basicBlocksSize; i++) {
         MidEndBasicBlock* midEndBlock = mipsFunc->basicBlocks[i]->midEndBlock;
-        if (optimizationLevel_midend == OPTIMIZATION_LEVEL_BASIC && midEndModule->CFGs[funcIdx]->CFGBasicBlocks[i]->reachable != 1) 
-            ;//continue; // 不可达直接跳过
+        //if (optimizationLevel_midend == OPTIMIZATION_LEVEL_BASIC && midEndModule->CFGs[funcIdx]->CFGBasicBlocks[i]->reachable != 1) 
+            //continue; // 不可达直接跳过
         if (i != 0 && midEndBlock->lastBlockSize == 0) 
             continue; // 不是第一个基本块且没有前驱的直接不翻译了
         
@@ -193,7 +193,7 @@ int initialVirtReg(int funcIdx) {   // 返回alloca分配数组总的大小
                     mipsFunc->virtRegs[idx]->leftCall++; 
                     if (flag) mipsFunc->virtRegs[idx]->isInLoop = 1; }
             } 
-
+            
             if (optimizationLevel_midend >= OPTIMIZATION_LEVEL_BASIC && j == midEndBlock->instructionsSize - 1 // phi 指令
                 && midEndBlock->instructions[j]->opCode == LLVM__BR && midEndBlock->instructions[j]->modifier != -1) {    // move 也算 call
                     int offset = midEndBlock->instructions[j]->valuesSize, align = (offset == 1) ? 2 : 3;
@@ -203,6 +203,7 @@ int initialVirtReg(int funcIdx) {   // 返回alloca分配数组总的大小
                             mipsFunc->virtRegs[midEndBlock->instructions[j]->value_Index[1 + offset + align * l]]->leftCall++;  // src
                     }
                 }
+                
                 /*
             if (optimizationLevel_midend >= OPTIMIZATION_LEVEL_BASIC) {    // 对于在循环内的变量 leftcall+1
                 for (int i = 0; i < mipsFunc->virtRegsSize + 128; i++) { // 初始化虚拟寄存器群

@@ -345,3 +345,38 @@ void fprintfBrWithPhi(FILE* MEM2REG, Instruction* ins) {
         fprintf(MEM2REG, "  ;%s\n", string);
     }
 }
+
+
+
+void flushrewriteIR(int FuncIdx) {
+    MidEndFunction* midFunc = midEndModule->midEndFunctions[FuncIdx];
+    int* varNums = malloc((module->functions[midFunc->llvmFuncIdx]->functionAramIdx + 32) * sizeof(int));
+    memset(varNums, -1, (module->functions[midFunc->llvmFuncIdx]->functionAramIdx + 32) * sizeof(int)); // 初始化为-1
+    // 形参不用变
+    for (int i = 0; i < midFunc->functionAramsSize; i++) varNums[i] = i;
+    int newIdx = midFunc->functionAramsSize; // 新下标
+    
+    // 哈希表 下标为原来的编号，值为新编号
+
+    for (int blockIdx = 0; blockIdx < midFunc->mergedBasicBlocksSize; blockIdx++) { 
+        MidEndBasicBlock* block = midFunc->mergedBasicBlocks[blockIdx];
+        if (!block->lastBlockSize && blockIdx) continue;    // 无前驱就不处理了
+        int idx; 
+        // 处理指令
+        idx = (blockIdx == 0)? 0 : 1;   // 是否跳过标签
+        for (; idx < block->instructionsSize; idx++) {
+            Instruction* ins = block->instructions[idx];
+            if (ins->opCode == LLVM__BR) ins->modifier = INS_NO_MODIFIER; // 重置
+            // 先给编号标值，再回填
+            for (int i = 0; i < ins->valuesSize; i++) { 
+                if (ins->value_Source[i] != SOURCE_LOCAL) continue;
+                if (ins->value_Index[i] < 0) continue;
+                if (varNums[ins->value_Index[i]] == -1) varNums[ins->value_Index[i]] = newIdx++;
+                ins->value_Index[i] = varNums[ins->value_Index[i]];
+            }
+        }
+    }
+
+    module->functions[midFunc->llvmFuncIdx]->functionAramIdx = newIdx;
+    free(varNums);
+}

@@ -13,161 +13,110 @@ declare dso_local void @putstr(i8*) #1
 
 ; func:max
 define dso_local i32 @max(i32 %0, i32 %1) #0 {
-  %3 = alloca i32
-  store i32 %0, i32* %3
-  %4 = alloca i32
-  store i32 %1, i32* %4
-  %5 = load i32, i32* %3
-  %6 = load i32, i32* %4
-  %7 = icmp sgt i32 %5, %6
-  br i1 %7, label %label1, label %label2
+  %2 = icmp sgt i32 %0, %1
+  br i1 %2, label %label1, label %label2
 label1:
-  %8 = load i32, i32* %3
-  ret i32 %8
+  ret i32 %0
 label3:
   br label %label2
 label2:
-  %9 = load i32, i32* %4
-  ret i32 %9
+  ret i32 %1
  }
 
 
 ; func:main
 define dso_local i32 @main() #0 {
+  %0 = call i32 @getint()
+  store i32 %0, i32* @N
   %1 = call i32 @getint()
-  store i32 %1, i32* @N
-  %2 = call i32 @getint()
-  store i32 %2, i32* @V
-  %3 = alloca i32
-  %4 = alloca i32
-  %5 = alloca [200004 x i32]
-  %6 = alloca [200004 x i32]
-  store i32 1, i32* %3
+  store i32 %1, i32* @V
+  %2 = alloca [200004 x i32]
+  %3 = alloca [200004 x i32]
   br label %label1
 label1:
-  %7 = load i32, i32* %3
-  %8 = load i32, i32* @N
-  %9 = icmp sle i32 %7, %8
-  br i1 %9, label %label2, label %label3
+  %9 = load i32, i32* @N
+  %10 = icmp sle i32 %4, %9
+  br i1 %10, label %label2, label %label3
 label2:
-  %10 = alloca i32
   %11 = call i32 @getint()
-  store i32 %11, i32* %10
-  %12 = alloca i32
+  %12 = call i32 @getint()
   %13 = call i32 @getint()
-  store i32 %13, i32* %12
-  %14 = alloca i32
-  %15 = call i32 @getint()
-  store i32 %15, i32* %14
-  store i32 1, i32* %4
   br label %label4
 label4:
-  %16 = load i32, i32* %4
-  %17 = load i32, i32* %14
-  %18 = icmp sle i32 %16, %17
-  br i1 %18, label %label5, label %label6
+  %17 = icmp sle i32 %15, %16
+  br i1 %17, label %label5, label %label6
 label5:
-  %19 = load i32, i32* @sum
-  %20 = getelementptr inbounds [200004 x i32], [200004 x i32]* %5, i32 0, i32 %19
-  %21 = load i32, i32* %4
-  %22 = load i32, i32* %10
-  %23 = mul i32 %21, %22
-  store i32 %23, i32* %20
+  %18 = load i32, i32* @sum
+  %19 = getelementptr inbounds [200004 x i32], [200004 x i32]* %2, i32 0, i32 %18
+  %20 = mul i32 %15, %11
+  store i32 %20, i32* %19
+  %21 = load i32, i32* @sum
+  %22 = getelementptr inbounds [200004 x i32], [200004 x i32]* %3, i32 0, i32 %21
+  %23 = mul i32 %15, %12
+  store i32 %23, i32* %22
   %24 = load i32, i32* @sum
-  %25 = getelementptr inbounds [200004 x i32], [200004 x i32]* %6, i32 0, i32 %24
-  %26 = load i32, i32* %4
-  %27 = load i32, i32* %12
-  %28 = mul i32 %26, %27
-  store i32 %28, i32* %25
-  %29 = load i32, i32* @sum
-  %30 = add i32 1, %29
-  store i32 %30, i32* @sum
-  %31 = load i32, i32* %14
-  %32 = load i32, i32* %4
-  %33 = sub i32 %31, %32
-  store i32 %33, i32* %14
-  %34 = load i32, i32* %4
-  %35 = add i32 %34, %34
-  store i32 %35, i32* %4
+  %25 = add i32 1, %24
+  store i32 %25, i32* @sum
+  %26 = sub i32 %16, %15
+  %27 = add i32 %15, %15
   br label %label4
 label6:
-  %36 = load i32, i32* %14
-  %37 = icmp ne i32 %36, 0
-  br i1 %37, label %label8, label %label9
+  %28 = icmp ne i32 %16, 0
+  br i1 %28, label %label8, label %label9
 label8:
-  %38 = load i32, i32* @sum
-  %39 = getelementptr inbounds [200004 x i32], [200004 x i32]* %5, i32 0, i32 %38
-  %40 = load i32, i32* %14
-  %41 = load i32, i32* %10
-  %42 = mul i32 %40, %41
-  store i32 %42, i32* %39
-  %43 = load i32, i32* @sum
-  %44 = getelementptr inbounds [200004 x i32], [200004 x i32]* %6, i32 0, i32 %43
-  %45 = load i32, i32* %14
-  %46 = load i32, i32* %12
-  %47 = mul i32 %45, %46
-  store i32 %47, i32* %44
-  %48 = load i32, i32* @sum
-  %49 = add i32 1, %48
-  store i32 %49, i32* @sum
+  %29 = load i32, i32* @sum
+  %30 = getelementptr inbounds [200004 x i32], [200004 x i32]* %2, i32 0, i32 %29
+  %31 = mul i32 %16, %11
+  store i32 %31, i32* %30
+  %32 = load i32, i32* @sum
+  %33 = getelementptr inbounds [200004 x i32], [200004 x i32]* %3, i32 0, i32 %32
+  %34 = mul i32 %16, %12
+  store i32 %34, i32* %33
+  %35 = load i32, i32* @sum
+  %36 = add i32 1, %35
+  store i32 %36, i32* @sum
   br label %label9
 label9:
-  %50 = load i32, i32* %3
-  %51 = add i32 1, %50
-  store i32 %51, i32* %3
+  %38 = add i32 1, %37
   br label %label1
 label3:
-  store i32 1, i32* %3
   br label %label11
 label11:
-  %52 = load i32, i32* %3
-  %53 = load i32, i32* @sum
-  %54 = icmp sle i32 %52, %53
-  br i1 %54, label %label12, label %label13
+  %41 = load i32, i32* @sum
+  %42 = icmp sle i32 %39, %41
+  br i1 %42, label %label12, label %label13
 label12:
-  %55 = load i32, i32* @V
-  store i32 %55, i32* %4
+  %43 = load i32, i32* @V
   br label %label14
 label14:
-  %56 = load i32, i32* %4
-  %57 = load i32, i32* %3
-  %58 = getelementptr inbounds [200004 x i32], [200004 x i32]* %5, i32 0, i32 %57
-  %59 = load i32, i32* %58
-  %60 = icmp sge i32 %56, %59
-  br i1 %60, label %label15, label %label16
+  %45 = getelementptr inbounds [200004 x i32], [200004 x i32]* %2, i32 0, i32 %39
+  %46 = load i32, i32* %45
+  %47 = icmp sge i32 %44, %46
+  br i1 %47, label %label15, label %label16
 label15:
-  %61 = load i32, i32* %4
-  %62 = getelementptr inbounds [2003 x i32], [2003 x i32]* @dp, i32 0, i32 %61
-  %63 = load i32, i32* %4
-  %64 = getelementptr inbounds [2003 x i32], [2003 x i32]* @dp, i32 0, i32 %63
-  %65 = load i32, i32* %64
-  %66 = load i32, i32* %4
-  %67 = load i32, i32* %3
-  %68 = getelementptr inbounds [200004 x i32], [200004 x i32]* %5, i32 0, i32 %67
-  %69 = load i32, i32* %68
-  %70 = sub i32 %66, %69
-  %71 = getelementptr inbounds [2003 x i32], [2003 x i32]* @dp, i32 0, i32 %70
-  %72 = load i32, i32* %71
-  %73 = load i32, i32* %3
-  %74 = getelementptr inbounds [200004 x i32], [200004 x i32]* %6, i32 0, i32 %73
-  %75 = load i32, i32* %74
-  %76 = add i32 %72, %75
-  %77 = call i32 @max(i32 %65, i32 %76)
-  store i32 %77, i32* %62
-  %78 = load i32, i32* %4
-  %79 = sub i32 %78, 1
-  store i32 %79, i32* %4
+  %48 = getelementptr inbounds [2003 x i32], [2003 x i32]* @dp, i32 0, i32 %44
+  %49 = getelementptr inbounds [2003 x i32], [2003 x i32]* @dp, i32 0, i32 %44
+  %50 = load i32, i32* %49
+  %51 = getelementptr inbounds [200004 x i32], [200004 x i32]* %2, i32 0, i32 %39
+  %52 = load i32, i32* %51
+  %53 = sub i32 %44, %52
+  %54 = getelementptr inbounds [2003 x i32], [2003 x i32]* @dp, i32 0, i32 %53
+  %55 = load i32, i32* %54
+  %56 = getelementptr inbounds [200004 x i32], [200004 x i32]* %3, i32 0, i32 %39
+  %57 = load i32, i32* %56
+  %58 = add i32 %55, %57
+  %59 = call i32 @max(i32 %50, i32 %58)
+  store i32 %59, i32* %48
+  %60 = sub i32 %44, 1
   br label %label14
 label16:
-  %80 = load i32, i32* %3
-  %81 = add i32 1, %80
-  store i32 %81, i32* %3
+  %61 = add i32 1, %39
   br label %label11
 label13:
-  %82 = load i32, i32* @V
-  %83 = getelementptr inbounds [2003 x i32], [2003 x i32]* @dp, i32 0, i32 %82
-  %84 = load i32, i32* %83
-  call void @putint(i32 %84)
+  %62 = load i32, i32* @V
+  %63 = getelementptr inbounds [2003 x i32], [2003 x i32]* @dp, i32 0, i32 %62
+  %64 = load i32, i32* %63
+  call void @putint(i32 %64)
   ret i32 0
  }
 
