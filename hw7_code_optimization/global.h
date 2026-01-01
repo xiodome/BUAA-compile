@@ -60,7 +60,7 @@ extern int newVal;
 extern MIPSMoudle* mipsMoudle;
 extern int mipsFuncIdx;
 extern int mipsBlockIdx;
-extern AnalysisMoudle* analysisMoudle;
+
 
 //Back-end
 

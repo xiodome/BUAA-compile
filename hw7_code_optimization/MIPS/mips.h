@@ -101,7 +101,7 @@ struct VirtReg {    // 虚拟寄存器
     int isConst;        // 用于数组参数的情况(这时是不能改变的值)
 };
 
-#define FREEREGSIZE 24
+#define FREEREGSIZE 25
 #define PHYSREG_NO_USED -1
 typedef struct PhysReg PhysReg;
 struct PhysReg {    // 物理寄存器
@@ -209,66 +209,6 @@ struct PhysRegQueue {   // 寄存器队列(分为空闲和占用) 结构： tail
     struct Link* tail;
 };
 
-/*------------------------------------------ 变量分析使用到的模型 ------------------------------------------*/
-typedef struct AnalysisInstruction AnalysisInstruction;
-struct AnalysisInstruction {
-    int* In;
-    int InSize;
-    int* Out;
-    int OutSize;
-    int* Def;
-    int DefSize;
-    int* Use;
-    int UseSize;
-};
-
-
-typedef struct AnalysisBaiscBlock AnalysisBaiscBlock;
-struct AnalysisBaiscBlock {
-    AnalysisInstruction** instructions;
-    int instructionsSize;
-
-    int* In;
-    int InSize;
-    int* Out;
-    int OutSize;
-    int* Def;
-    int DefSize;
-    int* Use;
-    int UseSize;
-};
-
-typedef struct ConflictGraph ConflictGraph;
-struct ConflictGraph {  // 冲突图
-    int* colors;
-    int unColorsCount;
-    int* flags;
-    int** matrix;   // 用邻接矩阵存储
-    int matrixSize;
-
-    int* allocaStack;
-    int allocaTop;
-    int* unAllocaStack;
-    int unAllocaTop;
-};
-
-
-typedef struct AnalysisFunc AnalysisFunc;
-struct AnalysisFunc {
-    AnalysisBaiscBlock** analysisBlocks;
-    int analysisBlocksSize;
-
-    ConflictGraph* conflictGraph;
-};
-
-
-typedef struct AnalysisMoudle AnalysisMoudle;
-struct AnalysisMoudle {
-    AnalysisFunc** analysisFuncs;
-    int analysisFuncsSize;
-};
-
-
 
 
 //mips.c
@@ -324,6 +264,7 @@ void retInsToMipsIns(Instruction* ins);
 void zextInsToMipsIns(Instruction* ins);
 int allocaOffset(int size);
 void MovesToMipsIns(int dst, int srcSource, int srcIndex);
+void phiInsToMipsIns(Instruction* ins);
 
 
 //physRegAllcoa.c
@@ -338,19 +279,5 @@ void addRegToTail(PhysRegQueue* queue, struct Link* reg);
 struct Link* delRegFromQueue(PhysRegQueue* queue, int regNum);
 void freePhysRegQueue(PhysRegQueue** queue);
 
-
-// varAnalysis.c
-void initialAnalysisMoudle();
-void initialAnalysisFunc(int FuncIdx);
-void freeAnalysisMoudle();
-void freeAnalysisFunc(int FuncIdx);
-void manageUseAndDef(int funcIdx);
-void blockAnalysis(int funcIdx);
-void insAnalysis(int funcIdx, int BlockIdx);
-void getConflictGraph(int FuncIdx);
-void simplifyConflictGraph(int FuncIdx);
-void paintReg(int FuncIdx);
-void rewriteIR(int funcIdx);
-void fprintfVarAnalysis();
 
 #endif

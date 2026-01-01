@@ -198,18 +198,13 @@ int initialVirtReg(int funcIdx) {   // 返回alloca分配数组总的大小
                 && midEndBlock->instructions[j]->opCode == LLVM__BR && midEndBlock->instructions[j]->modifier != -1) {    // move 也算 call
                     int offset = midEndBlock->instructions[j]->valuesSize, align = (offset == 1) ? 2 : 3;
                     for (int l = 0; l < midEndBlock->instructions[j]->modifier; l++) { // dst 和 src 都算
+                        if (midEndBlock->instructions[j]->value_Source[1 + offset + align * l] == -1) continue; // 114514 直接跳过，因为不会翻译
                         mipsFunc->virtRegs[midEndBlock->instructions[j]->value_Index[offset + align * l]]->leftCall++;  // dst
                         if (midEndBlock->instructions[j]->value_Source[1 + offset + align * l] == SOURCE_LOCAL)
                             mipsFunc->virtRegs[midEndBlock->instructions[j]->value_Index[1 + offset + align * l]]->leftCall++;  // src
                     }
                 }
-                
-                /*
-            if (optimizationLevel_midend >= OPTIMIZATION_LEVEL_BASIC) {    // 对于在循环内的变量 leftcall+1
-                for (int i = 0; i < mipsFunc->virtRegsSize + 128; i++) { // 初始化虚拟寄存器群
-                    if (mipsFunc->virtRegs[i]->isInLoop && mipsFunc->virtRegs[i]->leftCall) mipsFunc->virtRegs[i]->leftCall++;
-                }
-            }*/
+
 
             if (midEndBlock->instructions[j]->opCode == LLVM__ALLOCA && midEndBlock->instructions[j]->type_Size[0] > 1)
                 returnSize += midEndBlock->instructions[j]->type_Size[0];

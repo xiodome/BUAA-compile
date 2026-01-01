@@ -161,6 +161,5 @@ void fprintfMem2regInses();
 char* phiToString(phiIns* ins);
 void exchangeMergedBasicBlock();
 void fprintfBrWithPhi(FILE* MEM2REG, Instruction* ins);
-void flushrewriteIR(int FuncIdx);
 
 #endif

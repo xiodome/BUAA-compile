@@ -379,7 +379,7 @@ void renameBlock(int blockIdx, int** originVals) {
         else if (ins->opCode == LLVM__STORE && ins->value_Source[1] == SOURCE_LOCAL) {
             int varNum = ins->value_Index[1];
             for (int j = 0; j < cfg->varsSize; j++)
-                if (IncomingVals[0][j] == varNum) {
+                if (IncomingVals[0][j] == varNum) { 
                     IncomingVals[1][j] = ins->value_Index[0];
                     IncomingVals[2][j] = ins->value_Source[0];
                 }
@@ -390,14 +390,16 @@ void renameBlock(int blockIdx, int** originVals) {
             for (int j = 0; j < cfg->varsSize; j++)
                 if (IncomingVals[0][j] == varNum) 
                     { IncomingVal = IncomingVals[1][j]; IncomingType = IncomingVals[2][j];}
-            if (IncomingVal == -2) continue;
+            if (IncomingType == -2) continue;
 
             // 替换
             int dst = ins->value_Index[0];
-            for (int j = 0; j < midBlock->instructionsSize; j++) {
+            for (int j = i + 1; j < midBlock->instructionsSize; j++) {
                 Instruction* ins = tempInses[j];
+                if (ins->opCode == LLVM__STORE && ins->value_Index[1] == dst && ins->value_Source[1] == SOURCE_LOCAL) break;
+                if (ins->opCode == LLVM__LOAD && ins->value_Index[0] == dst && ins->value_Source[0] == SOURCE_LOCAL) break;
                 for (int k = 0; k < ins->valuesSize; k++) {
-                    if (ins->value_Index[k] == dst && ins->value_Source[k] == SOURCE_LOCAL) 
+                    if (ins->value_Index[k] == dst && ins->value_Source[k] == SOURCE_LOCAL)  
                         { ins->value_Index[k] = IncomingVal;  ins->value_Source[k] = IncomingType;}
                 }
                     

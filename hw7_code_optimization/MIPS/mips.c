@@ -10,42 +10,11 @@ MIPSMoudle* mipsMoudle = NULL;
 
 void Mips() {
     initialMipsMoudle();
-    if (optimizationLevel_backend >= OPTIMIZATION_LEVEL_BASIC) {
-        initialAnalysisMoudle();
-        
-        for (int i = 0; i < midEndModule->midEndFunctionsSize; i++) {
-            manageUseAndDef(i); 
-            blockAnalysis(i); 
-            for (int j = 0; j < midEndModule->midEndFunctions[i]->mergedBasicBlocksSize; j++) insAnalysis(i, j);
-            getConflictGraph(i);
-            simplifyConflictGraph(i);
-            paintReg(i);
-            int times = 0;
-            while (analysisMoudle->analysisFuncs[i]->conflictGraph->unColorsCount > 0 && times < 0) { times++;
-                //printf("func:%d!\n", i);
-                rewriteIR(i);
-                // 先对整理后的进行flush
-                flushrewriteIR(i);
-                
-                freeAnalysisFunc(i);
-                initialAnalysisFunc(i);
-                manageUseAndDef(i); 
-                blockAnalysis(i);
-                for (int j = 0; j < midEndModule->midEndFunctions[i]->mergedBasicBlocksSize; j++) insAnalysis(i, j);
-                getConflictGraph(i);
-                simplifyConflictGraph(i);
-                paintReg(i);
-            }
-            fprintfLLVMOptimization();
-        }
-            
-        fprintfVarAnalysis();
-    }
     
-
     printf("MIPS Part.1 finished!\n");
     MIPSGenerate();
     printf("MIPS Part.2 finished!\n");
+
 
     fprintfMIPS();
     fclose(MIPS);
@@ -55,7 +24,7 @@ void Mips() {
  *D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\\
  */
 void fprintfMIPS() {
-    MIPS = fopen("D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\\mips.txt", "w"); 
+    MIPS = fopen("mips.txt", "w"); 
     char* temp;
     
     // Data 段

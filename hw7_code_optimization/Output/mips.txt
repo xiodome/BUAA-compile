@@ -1,228 +1,265 @@
 .data
 
-	#全局变量
-	N: .word 0
-	V: .word 0
-	sum: .word 1
-
-	#全局数组
-	dp: .word 0:2003
-
 #破 MARS 没有 .rodata 段
 
-	#全局常量
-	maxn: .word 200004
+	#字符串常量
+	.str.0: .asciiz "^"
+	.str.1: .asciiz " * "
 
 
 .text
 .globl main
 #######main BEGIN#######
 main:
-	addiu $sp, $sp, -1600536
-	sw $ra, 1600532($sp)
+	addiu $sp, $sp, -448
+	sw $ra, 444($sp)
 	li $v0, 5
 	syscall
 	addu $fp, $v0, $zero
-	la $k1, N
-	sw $fp, 0($k1)
-	li $v0, 5
-	syscall
-	addu $gp, $v0, $zero
-	la $k1, V
-	sw $gp, 0($k1)
-	li $k0, 1
+	sw $fp, 0($sp)
+	li $v1, 0
+	sw $v1, 4($sp)
+	li $v1, 1
+	sw $v1, 8($sp)
 	j main_label1
 
 main_label1:
-	la $v1, N
-	lw $t8, 0($v1)
-	sle $s7, $k0, $t8
-	beq $s7, $zero, main_label3
+	lw $gp, 0($sp)
+	lw $k0, 4($sp)
+	lw $a3, 8($sp)
+	lw $a2, 12($sp)
+	sgt $a1, $gp, 1
+	beq $a1, $zero, main_label3
 	j main_label2
 
 main_label2:
-	li $v0, 5
-	syscall
-	addu $s6, $v0, $zero
-	li $v0, 5
-	syscall
-	addu $s5, $v0, $zero
-	li $v0, 5
-	syscall
-	addu $s4, $v0, $zero
-	move $s3, $k0
-	li $s2, 1
-	move $s1, $s4
+	addiu $sp, $sp, -16
+	sw $k0, 0($sp)
+	sw $a3, 4($sp)
+	sw $a2, 8($sp)
+	sw $gp, 12($sp)
+	addiu $sp, $sp, -4
+	sw $gp, 0($sp)
+	jal isPrime
+	lw $gp, 0($sp)
+	addiu $sp, $sp, 4
+	lw $gp, 12($sp)
+	lw $a2, 8($sp)
+	lw $a3, 4($sp)
+	lw $k0, 0($sp)
+	addiu $sp, $sp, 16
+	addi $t9, $v0, 0
+	sne $t8, $t9, 0
+	beq $t8, $zero, main_label5
 	j main_label4
 
 main_label4:
-	sle $s0, $s2, $s1
-	beq $s0, $zero, main_label6
-	j main_label5
-
-main_label5:
-	la $v1, sum
-	lw $t7, 0($v1)
-	addiu $t5, $sp, 0
-	sll $k1, $t7, 2
-	addu $t6, $t5, $k1
-	mult $s2, $s6
-	mflo $t4
-	sw $t4, 0($t6)
-	la $v1, sum
-	lw $t3, 0($v1)
-	addiu $t1, $sp, 800016
-	sll $k1, $t3, 2
-	addu $t2, $t1, $k1
-	mult $s2, $s5
-	mflo $t0
-	sw $t0, 0($t2)
-	la $v1, sum
-	lw $fp, 0($v1)
-	addi $gp, $fp, 1
-	la $k1, sum
-	sw $gp, 0($k1)
-	subu $t8, $s1, $s2
-	addu $s7, $s2, $s2
-	move $s3, $s3
-	move $s2, $s7
-	move $s1, $t8
-	j main_label4
+	seq $s7, $gp, $k0
+	beq $s7, $zero, main_label7
+	j main_label6
 
 main_label6:
-	sne $s4, $s1, 0
-	beq $s4, $zero, main_label9_phi_from6
+	addi $s6, $a3, 1
+	li $v0, 1
+	addu $a0, $k0, $zero
+	syscall
+	la $a0, .str.0
+	li $v0, 4
+	syscall
+	li $v0, 1
+	addu $a0, $s6, $zero
+	syscall
 	j main_label8
-main_label9_phi_from6:
-	move $s0, $s3
-	j main_label9
 
-main_label8:
-	la $v1, sum
-	lw $t7, 0($v1)
-	addiu $t5, $sp, 0
-	sll $k1, $t7, 2
-	addu $t4, $t5, $k1
-	mult $s1, $s6
-	mflo $t6
-	sw $t6, 0($t4)
-	la $v1, sum
-	lw $t3, 0($v1)
-	addiu $t1, $sp, 800016
-	sll $k1, $t3, 2
-	addu $t0, $t1, $k1
-	mult $s1, $s5
-	mflo $t2
-	sw $t2, 0($t0)
-	la $v1, sum
-	lw $fp, 0($v1)
-	addi $gp, $fp, 1
-	la $k1, sum
-	sw $gp, 0($k1)
-	move $s0, $s3
-	j main_label9
-
-main_label9:
-	addi $s7, $s0, 1
-	move $k0, $s7
-	move $a3, $s2
-	move $a2, $s6
-	move $a1, $s5
-	move $t9, $s1
-	j main_label1
-
-main_label3:
-	li $t8, 1
-	move $s4, $a3
+main_label7:
+	sgt $s5, $a3, 1
+	beq $s5, $zero, main_label10
 	j main_label11
 
 main_label11:
-	la $v1, sum
-	lw $t7, 0($v1)
-	sle $t6, $t8, $t7
-	beq $t6, $zero, main_label13
+	sne $s4, $k0, 0
+	beq $s4, $zero, main_label10
+	j main_label9
+
+main_label9:
+	li $v0, 1
+	addu $a0, $k0, $zero
+	syscall
+	la $a0, .str.0
+	li $v0, 4
+	syscall
+	li $v0, 1
+	addu $a0, $a3, $zero
+	syscall
+	la $a0, .str.1
+	li $v0, 4
+	syscall
+	li $v0, 1
+	addu $a0, $gp, $zero
+	syscall
 	j main_label12
 
-main_label12:
-	la $v1, V
-	lw $t4, 0($v1)
-	move $t3, $t4
-	j main_label14
-
-main_label14:
-	addiu $t5, $sp, 0
-	sll $k1, $t8, 2
-	addu $t2, $t5, $k1
-	lw $t0, 0($t2)
-	sge $fp, $t3, $t0
-	beq $fp, $zero, main_label16
+main_label10:
+	seq $s3, $a3, 1
+	beq $s3, $zero, main_label14
 	j main_label15
 
 main_label15:
-	la $v1, dp
-	sll $k1, $t3, 2
-	addu $gp, $v1, $k1
-	la $v1, dp
-	sll $k1, $t3, 2
-	addu $s3, $v1, $k1
-	lw $s0, 0($s3)
-	addiu $t5, $sp, 0
-	sll $k1, $t8, 2
-	addu $k0, $t5, $k1
-	lw $s7, 0($k0)
-	subu $s2, $t3, $s7
-	la $v1, dp
-	sll $k1, $s2, 2
-	addu $a2, $v1, $k1
-	lw $s6, 0($a2)
-	addiu $t1, $sp, 800016
-	sll $k1, $t8, 2
-	addu $a1, $t1, $k1
-	lw $s5, 0($a1)
-	addu $t9, $s6, $s5
-	addiu $sp, $sp, -24
-	sw $s4, 0($sp)
-	sw $gp, 4($sp)
-	sw $s0, 8($sp)
-	sw $t3, 12($sp)
-	sw $t8, 16($sp)
-	sw $t9, 20($sp)
-	addiu $sp, $sp, -8
-	sw $s0, 4($sp)
-	sw $t9, 0($sp)
-	jal max
-	lw $t9, 0($sp)
-	lw $s0, 4($sp)
-	addiu $sp, $sp, 8
-	lw $t9, 20($sp)
-	lw $t8, 16($sp)
-	lw $t3, 12($sp)
-	lw $s0, 8($sp)
-	lw $gp, 4($sp)
-	lw $s4, 0($sp)
-	addiu $sp, $sp, 24
-	addi $s1, $v0, 0
-	sw $s1, 0($gp)
-	addi $a3, $t3, -1
-	move $t3, $a3
-	j main_label14
-
-main_label16:
-	addi $t7, $t8, 1
-	move $t8, $t7
-	move $s4, $t3
-	j main_label11
+	sne $s2, $k0, 0
+	beq $s2, $zero, main_label14
+	j main_label13
 
 main_label13:
-	la $v1, V
-	lw $t6, 0($v1)
-	la $v1, dp
-	sll $k1, $t6, 2
-	addu $t4, $v1, $k1
-	lw $t2, 0($t4)
 	li $v0, 1
-	addu $a0, $t2, $zero
+	addu $a0, $k0, $zero
 	syscall
+	la $a0, .str.1
+	li $v0, 4
+	syscall
+	li $v0, 1
+	addu $a0, $gp, $zero
+	syscall
+	j main_label16
+
+main_label14:
+	seq $s1, $k0, 0
+	beq $s1, $zero, main_label18
+	j main_label17
+
+main_label17:
+	li $v0, 1
+	addu $a0, $gp, $zero
+	syscall
+	j main_label18
+
+main_label18:
+	j main_label16
+
+main_label16:
+	j main_label12
+
+main_label12:
+	j main_label8
+
+main_label8:
+	li $v0, 0
+	j main_tail
+
+main_label5:
+	li $v1, 2
+	sw $v1, 16($sp)
+	j main_label20
+
+main_label20:
+	lw $s0, 16($sp)
+	mult $s0, $s0
+	mflo $t7
+	sle $t6, $t7, $gp
+	beq $t6, $zero, main_label22_phi_from20
+	j main_label21
+main_label22_phi_from20:
+	sw $gp, 20($sp)
+	sw $k0, 24($sp)
+	sw $a3, 28($sp)
+	j main_label22
+
+main_label21:
+	div $gp, $s0
+	mfhi $t5
+	seq $t4, $t5, 0
+	beq $t4, $zero, main_label24
+	j main_label23
+
+main_label23:
+	seq $t3, $k0, $s0
+	beq $t3, $zero, main_label26
+	j main_label25
+
+main_label25:
+	addi $t2, $a3, 1
+	sw $k0, 32($sp)
+	sw $t2, 36($sp)
+	j main_label27
+
+main_label26:
+	sgt $t1, $a3, 1
+	beq $t1, $zero, main_label29
+	j main_label30
+
+main_label30:
+	sne $t0, $k0, 0
+	beq $t0, $zero, main_label29
+	j main_label28
+
+main_label28:
+	li $v0, 1
+	addu $a0, $k0, $zero
+	syscall
+	la $a0, .str.0
+	li $v0, 4
+	syscall
+	li $v0, 1
+	addu $a0, $a3, $zero
+	syscall
+	la $a0, .str.1
+	li $v0, 4
+	syscall
+	j main_label31
+
+main_label29:
+	seq $fp, $a3, 1
+	beq $fp, $zero, main_label33
+	j main_label34
+
+main_label34:
+	sne $a1, $k0, 0
+	beq $a1, $zero, main_label33
+	j main_label32
+
+main_label32:
+	li $v0, 1
+	addu $a0, $k0, $zero
+	syscall
+	la $a0, .str.1
+	li $v0, 4
+	syscall
+	j main_label33
+
+main_label33:
+	j main_label31
+
+main_label31:
+	sw $s0, 32($sp)
+	li $v1, 1
+	sw $v1, 36($sp)
+	j main_label27
+
+main_label27:
+	lw $t9, 32($sp)
+	lw $t8, 36($sp)
+	div $gp, $s0
+	mflo $s7
+	sw $s7, 20($sp)
+	sw $t9, 24($sp)
+	sw $t8, 28($sp)
+	j main_label22
+
+main_label24:
+	addi $s6, $s0, 1
+	sw $s6, 16($sp)
+	j main_label20
+
+main_label22:
+	lw $s5, 20($sp)
+	lw $s4, 24($sp)
+	lw $s3, 28($sp)
+	sw $s5, 0($sp)
+	sw $s4, 4($sp)
+	sw $s3, 8($sp)
+	sw $s0, 12($sp)
+	j main_label1
+
+main_label3:
 	li $v0, 0
 	j main_tail
 
@@ -233,29 +270,48 @@ main_tail:
 
 
 
-#######max BEGIN#######
-max:
-	addiu $sp, $sp, -204
-	sw $ra, 200($sp)
-	lw $fp, 208($sp)
-	lw $gp, 204($sp)
-	sgt $k0, $fp, $gp
-	beq $k0, $zero, max_label2
-	j max_label1
+#######isPrime BEGIN#######
+isPrime:
+	addiu $sp, $sp, -224
+	sw $ra, 220($sp)
+	li $v1, 2
+	sw $v1, 0($sp)
+	j isPrime_label1
 
-max_label1:
-	addu $v0, $fp, $zero
-	j max_tail
+isPrime_label1:
+	lw $fp, 0($sp)
+	mult $fp, $fp
+	mflo $gp
+	lw $a3, 224($sp)
+	sle $k0, $gp, $a3
+	beq $k0, $zero, isPrime_label3
+	j isPrime_label2
 
-max_label2:
-	addu $v0, $gp, $zero
-	j max_tail
+isPrime_label2:
+	div $a3, $fp
+	mfhi $a2
+	seq $a1, $a2, 0
+	beq $a1, $zero, isPrime_label5
+	j isPrime_label4
 
-max_tail:
-	lw $ra, 200($sp)
-	addiu $sp, $sp, 204
+isPrime_label4:
+	li $v0, 0
+	j isPrime_tail
+
+isPrime_label5:
+	addi $t9, $fp, 1
+	sw $t9, 0($sp)
+	j isPrime_label1
+
+isPrime_label3:
+	li $v0, 1
+	j isPrime_tail
+
+isPrime_tail:
+	lw $ra, 220($sp)
+	addiu $sp, $sp, 224
 	jr $ra
-#######max END#######
+#######isPrime END#######
 
 
 
