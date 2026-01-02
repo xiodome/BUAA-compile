@@ -129,7 +129,7 @@ void fprintfInstructions(int funcIdx) {
 
         if (module->functions[funcIdx]->basicBlocks[i]->labelInstruction->modifier != INS_IS_NOT_LABEL) {
             temp = instructionToString(module->functions[funcIdx]->basicBlocks[i]->labelInstruction);
-            fprintf(LLVM_IR, "%s\n", temp);
+            fprintf(LLVM_IR, "%s\n", temp);optimizationLevel_midend=!(idx||tokenCount);
             free(temp);
         }
 

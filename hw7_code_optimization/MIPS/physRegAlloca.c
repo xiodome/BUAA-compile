@@ -96,7 +96,6 @@ void flushWastedReg(int virtRegNum) {   // 若虚拟寄存器生命周期结束�
 }
 
 int getRestoreRegs(int* restoreRegs) {  
-
     int restoreRegsSize = busyQueue->size;
     struct Link* node = busyQueue->tail->next;
     for (int i = 0; i < restoreRegsSize; i++) {

@@ -113,6 +113,25 @@ struct CFG { // 记录每个 function 的 CFG
 #define UNDEFVAL -1
 
 
+typedef struct ExprKey ExprKey;
+struct ExprKey {    // 用于GVN
+    int opCode;  // 只处理 ADD SUB MUL DIV REM ICMP ZEXT 
+    int icmpCond;    // ICMP 的比较类型
+    // zext 只有一个操作数，其余均为两个
+    int resIndex; 
+    int resSource;
+    int op0Index;
+    int op0Source;
+    int op1Index;
+    int op1Source;
+};
+
+typedef struct KeyMap KeyMap;
+struct KeyMap { // 用于常量折叠
+    int value;
+    int source; 
+};
+
 
 
 typedef struct MidEndMoudle MidEndMoudle;
@@ -151,6 +170,8 @@ void getPhis();
 void InsertPhiIns();
 void mem2regRename();
 void renameBlock(int blockIdx, int** originVals);
+void GVN();
+void GVNBlock(int blockIdx, ExprKey** exprKeys, int keySize, KeyMap** KeyMaps);
 void eliminatePhi();
 
 // LLVMOptimizeTools.c
@@ -160,6 +181,9 @@ void fprintfCFGs();
 void fprintfMem2regInses();
 char* phiToString(phiIns* ins);
 void exchangeMergedBasicBlock();
+ExprKey* newExprKey(int opCode, int icmpCond, int rI, int rS, int o0I, int o0S, int o1I, int o1S);
+ExprKey* copyExprKeys(ExprKey* origin);
+int findKey(ExprKey** exprKeys, int keysSize, ExprKey* key, int* result);
 void fprintfBrWithPhi(FILE* MEM2REG, Instruction* ins);
 
 #endif

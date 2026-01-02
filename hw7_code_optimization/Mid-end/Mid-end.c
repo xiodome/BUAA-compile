@@ -17,6 +17,7 @@ void LLVMOptimization(int optimizationLevel_midend) {
         //fprintfIsInLoop();
         fprintfLLVMOptimization();
         printf("Mid-end LEVEL_NONE optimization finished!\n");
+        
     }
 
     if (optimizationLevel_midend >= OPTIMIZATION_LEVEL_BASIC) { // 基础
@@ -32,8 +33,11 @@ void LLVMOptimization(int optimizationLevel_midend) {
         InsertPhiIns();
         
         mem2regRename();
-        
+        //flushInstructionVirtRegs();
+        printf("\t\tmem2reg finish!\n");
+        GVN();
         flushInstructionVirtRegs();
+        printf("\t\tGVN finish!\n");
 
         eliminatePhi();
 

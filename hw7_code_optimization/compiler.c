@@ -23,7 +23,7 @@ int main() {
     
     Lexer();
     printf("Lexer finished!\n");
-
+    
     Parser();
     printf("Parser finished!\n");
 
@@ -32,6 +32,7 @@ int main() {
 
     if (isError == false) {
         LLVM();
+        
         printf("LLVM finished!\n");
 
         LLVMOptimization(optimizationLevel_midend);

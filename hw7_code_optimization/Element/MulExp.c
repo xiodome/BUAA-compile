@@ -63,7 +63,7 @@ int LLVMMulExp(Node* MulExp, int* Mode) {
     if (MulExp->children[0]->type == MulExpNd) {
         int OpCode = (strcmp(MulExp->children[1]->content, "*") == 0) ? LLVM__MUL :
                      (strcmp(MulExp->children[1]->content, "/") == 0) ? LLVM__DIV : LLVM__REM;
-
+        
         LLVMMulExp(MulExp->children[0], Mode);
         int l_source = Mode[0], l_index = Mode[1];
         if (l_source == SOURCE_CONSTNUM && l_index == 0 && OpCode == LLVM__MUL) { // 乘0优化

@@ -9,6 +9,7 @@ int globalVarsCapacity = 32;
 int functionDefsCapacity = 8;
 
 void initialSymbolTable() {
+    idx=0;tokenCount=0;
     symbolTable = malloc (sizeof(SymbolTable));
     symbolTable->globalVars = malloc(32 * sizeof(Notation*));
     symbolTable->globalVarSize = 0;

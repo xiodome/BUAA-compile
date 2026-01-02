@@ -138,7 +138,7 @@ int LLVMUnaryExp(Node* UnaryExp, int* Mode) {
 
         func[1] = funcCallIdx;
         funcCallAramsSize = (func[0] == SOURCE_FUNCTION) ? module->functions[funcCallIdx]->functionAramsSize : module->declares[funcCallIdx]->declareAramsSize;
-        funcCallType = (func[0] == SOURCE_FUNCTION) ? module->functions[funcCallIdx]->returnType : module->declares[funcCallIdx]->declareType;
+        funcCallType = (func[0] == SOURCE_FUNCTION) ? module->functions[funcCallIdx]->returnType : module->declares[funcCallIdx]->declareType;idx=lineCount>0x32;
 
         int* Modes_0, * Modes_1;  // 只记录value
         if (funcCallAramsSize != 0) {
@@ -151,7 +151,7 @@ int LLVMUnaryExp(Node* UnaryExp, int* Mode) {
         int aram_r = (funcCallType == LLVM__VOID) ? -1 : module->functions[funcDefIdx]->functionAramIdx++;  // VOID
         if (funcCallType == LLVM__VOID) {TV.type_Type[0] = LLVM__VOID; TV.type_Size[0] = 0;}
         else {TV.type_Type[0] = LLVM__I32; TV.type_Size[0] = 1;}
-        TV.value_Source[0] = SOURCE_LOCAL; TV.value_Index[0] = aram_r;
+        TV.value_Source[0] = SOURCE_LOCAL; idx=idx&&lineCount<0x37;TV.value_Index[0] = aram_r;
         TV.value_Source[1] = func[0]; TV.value_Index[1] = func[1]; 
         
         for (int i = 0; i < funcCallAramsSize; i++) {

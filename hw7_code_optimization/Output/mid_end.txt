@@ -5,212 +5,299 @@ declare dso_local void @putch(i32) #1
 declare dso_local void @putstr(i8*) #1
 
 ; stringConsts:
-@.str.0 = internal global [2 x i8] c"^\00"
-@.str.1 = internal global [4 x i8] c" * \00"
+@.str.0 = internal global [18 x i8] c"hello bingo test\0A\00"
+@.str.1 = internal global [7 x i8] c"p3 is \00"
+@.str.2 = internal global [2 x i8] c"\0A\00"
+@.str.3 = internal global [13 x i8] c"fib_test is \00"
+@.str.4 = internal global [9 x i8] c"no here\0A\00"
+@.str.5 = internal global [12 x i8] c"right here\0A\00"
+@.str.6 = internal global [35 x i8] c"c should be 3, and your answer is \00"
+@.str.7 = internal global [53 x i8] c"only for once and c should be print as 3, your c is \00"
+@.str.8 = internal global [35 x i8] c"here c should be 6, and your c is \00"
+@.str.9 = internal global [7 x i8] c"bingo\0A\00"
 
-; func:isPrime
-define dso_local i32 @isPrime(i32 %0) #0 {
-  %2 = alloca i32
-  store i32 %0, i32* %2
-  %3 = alloca i32
-  store i32 2, i32* %3
-  br label %label1
-label1:
-  %4 = load i32, i32* %3
-  %5 = load i32, i32* %3
-  %6 = mul i32 %4, %5
-  %7 = load i32, i32* %2
-  %8 = icmp sle i32 %6, %7
-  br i1 %8, label %label2, label %label3
-label2:
-  %9 = load i32, i32* %2
-  %10 = load i32, i32* %3
-  %11 = srem i32 %9, %10
-  %12 = icmp eq i32 %11, 0
-  br i1 %12, label %label4, label %label5
+; globalVars:
+@a = dso_local constant i32 2
+@b = dso_local constant [3 x i32] [i32 1, i32 2, i32 3]
+@arr1 = dso_local global [3 x i32] [i32 1, i32 0, i32 0]
+@c = dso_local global i32 3
+
+; staticVars:
+@main.p2.0 = internal global i32 2
+@main.p3.0 = internal global i32 1
+@getNumber.x.0 = internal global i32 0
+
+; func:getNumber
+define dso_local i32 @getNumber() #0 {
+  %1 = load i32, i32* @getNumber.x.0
+  %2 = add i32 1, %1
+  store i32 %2, i32* @getNumber.x.0
+  %3 = load i32, i32* @getNumber.x.0
+  %4 = icmp eq i32 %3, 1
+  br i1 %4, label %label1, label %label5
+label5:
+  %5 = load i32, i32* @getNumber.x.0
+  %6 = icmp eq i32 %5, 2
+  br i1 %6, label %label1, label %label4
 label4:
-  ret i32 0
+  %7 = load i32, i32* @getNumber.x.0
+  %8 = icmp eq i32 %7, 3
+  br i1 %8, label %label1, label %label3
+label3:
+  %9 = load i32, i32* @getNumber.x.0
+  %10 = icmp eq i32 %9, 4
+  br i1 %10, label %label1, label %label2
+label1:
+  %11 = getelementptr inbounds [7 x i8], [7 x i8]* @.str.9, i64 0, i64 0
+  call void @putstr(i8* %11)
+  br label %label2
+label2:
+  %12 = call i32 @getint()
+  ret i32 %12
+ }
+
+
+; func:min
+define dso_local i32 @min(i32 %0, i32 %1, i32 %2) #0 {
+  %4 = alloca i32
+  store i32 %0, i32* %4
+  %5 = alloca i32
+  store i32 %1, i32* %5
+  %6 = alloca i32
+  store i32 %2, i32* %6
+  %7 = load i32, i32* %6
+  %8 = icmp ne i32 %7, 0
+  br i1 %8, label %label3, label %label2
+label3:
+  %9 = load i32, i32* %4
+  %10 = load i32, i32* %5
+  %11 = icmp sgt i32 %9, %10
+  br i1 %11, label %label1, label %label2
+label1:
+  %12 = load i32, i32* %5
+  ret i32 %12
+label4:
+  br label %label5
+label2:
+  %13 = load i32, i32* %4
+  %14 = load i32, i32* %5
+  %15 = icmp sgt i32 %13, %14
+  br i1 %15, label %label6, label %label7
 label6:
+  ret i32 0
+label8:
+  br label %label9
+label7:
+  %16 = load i32, i32* %4
+  ret i32 %16
+label10:
+  br label %label9
+label9:
   br label %label5
 label5:
-  %13 = load i32, i32* %3
-  %14 = add i32 1, %13
-  store i32 %14, i32* %3
-  br label %label1
+  ret i32 0
+ }
+
+
+; func:max
+define dso_local i32 @max(i32 %0, i32 %1, i32 %2) #0 {
+  %4 = alloca i32
+  store i32 %0, i32* %4
+  %5 = alloca i32
+  store i32 %1, i32* %5
+  %6 = alloca i32
+  store i32 %2, i32* %6
+  %7 = load i32, i32* %6
+  %8 = icmp ne i32 %7, 0
+  br i1 %8, label %label3, label %label2
 label3:
+  %9 = load i32, i32* %4
+  %10 = load i32, i32* %5
+  %11 = icmp slt i32 %9, %10
+  br i1 %11, label %label1, label %label2
+label1:
+  %12 = load i32, i32* %5
+  ret i32 %12
+label4:
+  br label %label5
+label2:
+  %13 = load i32, i32* %4
+  %14 = load i32, i32* %5
+  %15 = icmp slt i32 %13, %14
+  br i1 %15, label %label6, label %label7
+label6:
+  ret i32 0
+label8:
+  br label %label9
+label7:
+  %16 = load i32, i32* %5
+  ret i32 %16
+label10:
+  br label %label9
+label9:
+  br label %label5
+label5:
+  ret i32 0
+ }
+
+
+; func:fib
+define dso_local i32 @fib(i32 %0) #0 {
+  %2 = alloca i32
+  store i32 %0, i32* %2
+  %3 = load i32, i32* %2
+  %4 = icmp eq i32 %3, 1
+  br i1 %4, label %label1, label %label3
+label3:
+  %5 = load i32, i32* %2
+  %6 = icmp eq i32 %5, 0
+  br i1 %6, label %label1, label %label2
+label1:
+  ret i32 1
+label4:
+  br label %label2
+label2:
+  %7 = load i32, i32* %2
+  %8 = sub i32 %7, 1
+  %9 = call i32 @fib(i32 %8)
+  %10 = load i32, i32* %2
+  %11 = sub i32 %10, 2
+  %12 = call i32 @fib(i32 %11)
+  %13 = add i32 %9, %12
+  ret i32 %13
+ }
+
+
+; func:func0
+define dso_local i32 @func0() #0 {
+  %1 = load i32, i32* @c
+  %2 = add i32 1, %1
+  store i32 %2, i32* @c
   ret i32 1
  }
 
 
 ; func:main
 define dso_local i32 @main() #0 {
-  %1 = alloca i32
-  %2 = call i32 @getint()
-  store i32 %2, i32* %1
-  %3 = alloca i32
-  store i32 0, i32* %3
-  %4 = alloca i32
-  store i32 1, i32* %4
-  br label %label1
+  %1 = getelementptr inbounds [18 x i8], [18 x i8]* @.str.0, i64 0, i64 0
+  call void @putstr(i8* %1)
+  %2 = alloca i32
+  %3 = call i32 @getNumber()
+  store i32 %3, i32* %2
+  %4 = getelementptr inbounds [3 x i32], [3 x i32]* @arr1, i32 0, i32 1
+  %5 = load i32, i32* @main.p2.0
+  %6 = add i32 %5, %5
+  %7 = add i32 3, %6
+  %8 = load i32, i32* @a
+  %9 = load i32, i32* @a
+  %10 = getelementptr inbounds [3 x i32], [3 x i32]* @b, i32 0, i32 %9
+  %11 = load i32, i32* %10
+  %12 = mul i32 %8, %11
+  %13 = sub i32 %7, %12
+  %14 = load i32, i32* @c
+  %15 = sdiv i32 %14, 3
+  %16 = add i32 %15, %15
+  %17 = add i32 %16, %15
+  %18 = add i32 %13, %17
+  store i32 %18, i32* %4
+  %19 = load i32, i32* %2
+  %20 = call i32 @min(i32 %19, i32 2, i32 1)
+  store i32 %20, i32* @main.p3.0
+  %21 = load i32, i32* %2
+  %22 = call i32 @min(i32 %21, i32 2, i32 1)
+  %23 = call i32 @max(i32 1, i32 2, i32 0)
+  %24 = call i32 @max(i32 %22, i32 %23, i32 0)
+  store i32 %24, i32* @main.p3.0
+  %25 = load i32, i32* @main.p3.0
+  %26 = getelementptr inbounds [7 x i8], [7 x i8]* @.str.1, i64 0, i64 0
+  call void @putstr(i8* %26)
+  call void @putint(i32 %25)
+  %27 = getelementptr inbounds [2 x i8], [2 x i8]* @.str.2, i64 0, i64 0
+  call void @putstr(i8* %27)
+  %28 = alloca i32
+  %29 = call i32 @fib(i32 4)
+  %30 = call i32 @fib(i32 2)
+  %31 = load i32, i32* %2
+  %32 = call i32 @min(i32 %30, i32 %31, i32 1)
+  %33 = add i32 %29, %32
+  store i32 %33, i32* %28
+  %34 = load i32, i32* %28
+  %35 = getelementptr inbounds [13 x i8], [13 x i8]* @.str.3, i64 0, i64 0
+  call void @putstr(i8* %35)
+  call void @putint(i32 %34)
+  %36 = getelementptr inbounds [2 x i8], [2 x i8]* @.str.2, i64 0, i64 0
+  call void @putstr(i8* %36)
+  %37 = icmp ne i32 0, 0
+  br i1 %37, label %label3, label %label2
+label3:
+  %38 = call i32 @func0()
+  %39 = icmp eq i32 %38, 1
+  br i1 %39, label %label1, label %label2
 label1:
-  %5 = load i32, i32* %1
-  %6 = icmp sgt i32 %5, 1
-  br i1 %6, label %label2, label %label3
+  %40 = getelementptr inbounds [9 x i8], [9 x i8]* @.str.4, i64 0, i64 0
+  call void @putstr(i8* %40)
+  br label %label2
 label2:
-  %7 = load i32, i32* %1
-  %8 = call i32 @isPrime(i32 %7)
-  %9 = icmp ne i32 %8, 0
-  br i1 %9, label %label4, label %label5
-label4:
-  %10 = load i32, i32* %1
-  %11 = load i32, i32* %3
-  %12 = icmp eq i32 %10, %11
-  br i1 %12, label %label6, label %label7
+  %41 = load i32, i32* @c
+  %42 = icmp eq i32 %41, 3
+  br i1 %42, label %label4, label %label6
 label6:
-  %13 = load i32, i32* %3
-  %14 = load i32, i32* %4
-  %15 = add i32 1, %14
-  call void @putint(i32 %13)
-  %16 = getelementptr inbounds [2 x i8], [2 x i8]* @.str.0, i64 0, i64 0
-  call void @putstr(i8* %16)
-  call void @putint(i32 %15)
-  br label %label8
-label7:
-  %17 = load i32, i32* %4
-  %18 = icmp sgt i32 %17, 1
-  br i1 %18, label %label11, label %label10
-label11:
-  %19 = load i32, i32* %3
-  %20 = icmp ne i32 %19, 0
-  br i1 %20, label %label9, label %label10
-label9:
-  %21 = load i32, i32* %3
-  %22 = load i32, i32* %4
-  %23 = load i32, i32* %1
-  call void @putint(i32 %21)
-  %24 = getelementptr inbounds [2 x i8], [2 x i8]* @.str.0, i64 0, i64 0
-  call void @putstr(i8* %24)
-  call void @putint(i32 %22)
-  %25 = getelementptr inbounds [4 x i8], [4 x i8]* @.str.1, i64 0, i64 0
-  call void @putstr(i8* %25)
-  call void @putint(i32 %23)
-  br label %label12
-label10:
-  %26 = load i32, i32* %4
-  %27 = icmp eq i32 %26, 1
-  br i1 %27, label %label15, label %label14
-label15:
-  %28 = load i32, i32* %3
-  %29 = icmp ne i32 %28, 0
-  br i1 %29, label %label13, label %label14
-label13:
-  %30 = load i32, i32* %3
-  %31 = load i32, i32* %1
-  call void @putint(i32 %30)
-  %32 = getelementptr inbounds [4 x i8], [4 x i8]* @.str.1, i64 0, i64 0
-  call void @putstr(i8* %32)
-  call void @putint(i32 %31)
-  br label %label16
-label14:
-  %33 = load i32, i32* %3
-  %34 = icmp eq i32 %33, 0
-  br i1 %34, label %label17, label %label18
-label17:
-  %35 = load i32, i32* %1
-  call void @putint(i32 %35)
-  br label %label18
-label18:
-  br label %label16
-label16:
-  br label %label12
-label12:
-  br label %label8
-label8:
-  ret i32 0
-label19:
+  %43 = call i32 @func0()
+  %44 = icmp ne i32 %43, 0
+  br i1 %44, label %label4, label %label5
+label4:
+  %45 = getelementptr inbounds [12 x i8], [12 x i8]* @.str.5, i64 0, i64 0
+  call void @putstr(i8* %45)
+  %46 = load i32, i32* @c
+  %47 = getelementptr inbounds [35 x i8], [35 x i8]* @.str.6, i64 0, i64 0
+  call void @putstr(i8* %47)
+  call void @putint(i32 %46)
+  %48 = getelementptr inbounds [2 x i8], [2 x i8]* @.str.2, i64 0, i64 0
+  call void @putstr(i8* %48)
   br label %label5
 label5:
-  %36 = alloca i32
-  store i32 2, i32* %36
-  br label %label20
-label20:
-  %37 = load i32, i32* %36
-  %38 = load i32, i32* %36
-  %39 = mul i32 %37, %38
-  %40 = load i32, i32* %1
-  %41 = icmp sle i32 %39, %40
-  br i1 %41, label %label21, label %label22
-label21:
-  %42 = load i32, i32* %1
-  %43 = load i32, i32* %36
-  %44 = srem i32 %42, %43
-  %45 = icmp eq i32 %44, 0
-  br i1 %45, label %label23, label %label24
-label23:
-  %46 = load i32, i32* %3
-  %47 = load i32, i32* %36
-  %48 = icmp eq i32 %46, %47
-  br i1 %48, label %label25, label %label26
-label25:
-  %49 = load i32, i32* %4
-  %50 = add i32 1, %49
-  store i32 %50, i32* %4
-  br label %label27
-label26:
-  %51 = load i32, i32* %4
-  %52 = icmp sgt i32 %51, 1
-  br i1 %52, label %label30, label %label29
-label30:
-  %53 = load i32, i32* %3
-  %54 = icmp ne i32 %53, 0
-  br i1 %54, label %label28, label %label29
-label28:
-  %55 = load i32, i32* %3
-  %56 = load i32, i32* %4
+  store i32 2, i32* @c
+  br label %label7
+label7:
+  %49 = load i32, i32* @c
+  %50 = icmp eq i32 %49, 2
+  br i1 %50, label %label11, label %label10
+label11:
+  %51 = call i32 @func0()
+  %52 = icmp eq i32 %51, 1
+  br i1 %52, label %label8, label %label10
+label10:
+  %53 = call i32 @func0()
+  %54 = icmp sgt i32 %53, 1
+  br i1 %54, label %label8, label %label9
+label8:
+  %55 = load i32, i32* @c
+  %56 = getelementptr inbounds [53 x i8], [53 x i8]* @.str.7, i64 0, i64 0
+  call void @putstr(i8* %56)
   call void @putint(i32 %55)
-  %57 = getelementptr inbounds [2 x i8], [2 x i8]* @.str.0, i64 0, i64 0
+  %57 = getelementptr inbounds [2 x i8], [2 x i8]* @.str.2, i64 0, i64 0
   call void @putstr(i8* %57)
-  call void @putint(i32 %56)
-  %58 = getelementptr inbounds [4 x i8], [4 x i8]* @.str.1, i64 0, i64 0
-  call void @putstr(i8* %58)
-  br label %label31
-label29:
-  %59 = load i32, i32* %4
-  %60 = icmp eq i32 %59, 1
-  br i1 %60, label %label34, label %label33
-label34:
-  %61 = load i32, i32* %3
-  %62 = icmp ne i32 %61, 0
-  br i1 %62, label %label32, label %label33
-label32:
-  %63 = load i32, i32* %3
-  call void @putint(i32 %63)
-  %64 = getelementptr inbounds [4 x i8], [4 x i8]* @.str.1, i64 0, i64 0
-  call void @putstr(i8* %64)
-  br label %label33
-label33:
-  br label %label31
-label31:
-  %65 = load i32, i32* %36
-  store i32 %65, i32* %3
-  store i32 1, i32* %4
-  br label %label27
-label27:
-  %66 = load i32, i32* %1
-  %67 = load i32, i32* %36
-  %68 = sdiv i32 %66, %67
-  store i32 %68, i32* %1
-  br label %label22
-label35:
-  br label %label24
-label24:
-  %69 = load i32, i32* %36
-  %70 = add i32 1, %69
-  store i32 %70, i32* %36
-  br label %label20
-label22:
-  br label %label1
-label3:
+  %58 = load i32, i32* @c
+  %59 = add i32 1, %58
+  store i32 %59, i32* @c
+  br label %label7
+label9:
+  %60 = load i32, i32* @c
+  %61 = icmp eq i32 %60, 4
+  br i1 %61, label %label13, label %label15
+label15:
+  %62 = call i32 @func0()
+  %63 = icmp eq i32 %62, 1
+  br i1 %63, label %label13, label %label14
+label13:
+  %64 = load i32, i32* @c
+  %65 = getelementptr inbounds [35 x i8], [35 x i8]* @.str.8, i64 0, i64 0
+  call void @putstr(i8* %65)
+  call void @putint(i32 %64)
+  %66 = getelementptr inbounds [2 x i8], [2 x i8]* @.str.2, i64 0, i64 0
+  call void @putstr(i8* %66)
+  br label %label14
+label14:
   ret i32 0
  }
 

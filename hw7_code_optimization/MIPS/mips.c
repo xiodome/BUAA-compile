@@ -86,6 +86,14 @@ void fprintfMipsFunc(int funcIdx) {
     for (int i = 0; i < func->basicBlocksSize; i++) {
         for (int j = 0; j < func->basicBlocks[i]->instructionsSize; j++) {
             MIPSInstruction* ins = func->basicBlocks[i]->instructions[j];
+            
+            if (j == func->basicBlocks[i]->instructionsSize - 1 && ins->opCode == MIPS__J) {
+                char nextlabel[192];
+                if (i != func->basicBlocksSize - 1) //下一个基本块的标签
+                    strcpy(nextlabel, func->basicBlocks[i + 1]->instructions[0]->label); 
+                else strcpy(nextlabel, func->funcTail[0]->label);
+                if (strcmp(ins->label, nextlabel) == 0) continue; // 这条j不用了
+            }
             if (ins->opCode != MIPS__LABEL) fprintf(MIPS, "\t"); // 标签不用缩进
             fprintf(MIPS, "%s\n", temp = MIPSInstructionToString(ins));
             //printf("%d %d %s\n", i, j, temp);

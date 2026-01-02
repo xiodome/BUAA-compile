@@ -448,6 +448,195 @@ void renameBlock(int blockIdx, int** originVals) {
 }
 
 
+void GVN() {
+    for (CFGIdx = 0; CFGIdx < midEndModule->midEndFunctionsSize; CFGIdx++) { 
+        int size = module->functions[midEndModule->midEndFunctions[CFGIdx]->llvmFuncIdx]->functionAramIdx + 512; 
+        
+        ExprKey** exprKeys = malloc((size + 8) * sizeof(ExprKey*)); // 仅初始化这个
+        KeyMap** keyMaps = malloc(size * sizeof(KeyMap*)); // 存为常量的变量
+        for (int i = 0; i < size; i++) {  // 初始化
+            keyMaps[i] = malloc(sizeof(KeyMap));
+            keyMaps[i]->source = -1; 
+            keyMaps[i]->value = UNDEFVAL;
+        }
+
+        GVNBlock(0, exprKeys, 0, keyMaps);  // 核心
+       
+        free (exprKeys);
+        for (int i = 0; i < size; i++) free(keyMaps[i]);
+        free(keyMaps);
+    }
+}
+
+
+void GVNBlock(int blockIdx, ExprKey** exprKeys, int keySize, KeyMap** keyMaps) { 
+    // 拷贝
+    int size = module->functions[midEndModule->midEndFunctions[CFGIdx]->llvmFuncIdx]->functionAramIdx + 512; 
+
+    ExprKey** copyKeys = malloc((size + 8) * sizeof(ExprKey*));
+    for (int i = 0; i < keySize; i++) copyKeys[i] = copyExprKeys(exprKeys[i]);
+    int copySize = keySize;
+    KeyMap** copyKeyMaps = malloc(size * sizeof(KeyMap*));
+    for (int i = 0; i < size; i++) {
+        copyKeyMaps[i] = malloc(sizeof(KeyMap));
+        copyKeyMaps[i]->source = keyMaps[i]->source; 
+        copyKeyMaps[i]->value = keyMaps[i]->value;
+    }
+
+
+    CFGBasicBlock* cfgBlock = midEndModule->CFGs[CFGIdx]->CFGBasicBlocks[blockIdx];
+
+    // 先处理 phi
+    for (int i = 0; i < cfgBlock->phiInsSize; i++) { 
+        phiIns* phi = cfgBlock->phiInses[i];
+        // 先换use
+        for (int j = 0; j < phi->predsSize; j++) { 
+            if (phi->predValsSource[j] == -1 || phi->predValsSource[j] != SOURCE_LOCAL) continue; 
+            if (copyKeyMaps[phi->predVals[j]]->source == -1) continue;  // 有才需要替换
+            phi->predValsSource[j] = copyKeyMaps[phi->predVals[j]]->source; 
+            phi->predVals[j] = copyKeyMaps[phi->predVals[j]]->value;
+        }
+        // 再填def
+        copyKeyMaps[phi->dst]->source = SOURCE_LOCAL;
+        copyKeyMaps[phi->dst]->value = phi->dst;
+    }
+
+
+    // 拷贝全部的指令
+    Instruction** copys = malloc(cfgBlock->instructionsSize * sizeof(Instruction*));
+    for (int i = 0; i < cfgBlock->instructionsSize; i++) {  
+        Instruction* ins = cfgBlock->instructions[i];
+        copys[i] = copyInstrution(ins); 
+    }
+
+
+    // 用于存储处理之后的指令
+    Instruction** temps = malloc(cfgBlock->instructionsSize * sizeof(Instruction*));
+    int tempsSize = 0;
+
+    // 遍历处理指令
+    for (int i = 0; i < cfgBlock->instructionsSize; i++) {
+        Instruction* ins = copys[i];
+        // 先换use
+        int start = (ins->opCode == LLVM__STORE || ins->opCode == LLVM__BR || ins->opCode == LLVM__RET || ins->opCode == LLVM__LABEL) ? 0 : 1; // 不换定义的
+
+        for (; start < ins->valuesSize; start++) {
+            if (ins->value_Source[start] != SOURCE_LOCAL) continue; // 虚拟寄存器
+            if (copyKeyMaps[ins->value_Index[start]]->source == -1) continue;  // 有才需要替换
+            ins->value_Source[start] = copyKeyMaps[ins->value_Index[start]]->source; 
+            ins->value_Index[start] = copyKeyMaps[ins->value_Index[start]]->value;
+        }
+
+        // 再看是否为可换的expr
+        if (ins->opCode >= LLVM__CALL && ins->opCode <= LLVM__PHI && ins->opCode != LLVM__ZEXT) {   // 要处理def
+            int hasDef = (ins->opCode != LLVM__STORE && ins->opCode != LLVM__BR && ins->opCode != LLVM__RET && ins->opCode != LLVM__LABEL) ? 1 : 0;
+            if (hasDef && (ins->opCode == LLVM__CALL && ins->type_Type[0] == LLVM__VOID)) hasDef = 0;
+            
+            if (hasDef) { // 有def
+                // 直接填表
+                copyKeyMaps[ins->value_Index[0]]->source = ins->value_Source[0];
+                copyKeyMaps[ins->value_Index[0]]->value = ins->value_Index[0];
+            }
+            temps[tempsSize++] = ins;
+            continue;
+        }
+
+        // 查表
+        if (ins->opCode == LLVM__ZEXT) {
+            if (ins->value_Source[1] == SOURCE_CONSTNUM) {
+                copyKeyMaps[ins->value_Index[0]]->source = SOURCE_CONSTNUM;
+                copyKeyMaps[ins->value_Index[0]]->value = ins->value_Index[1];
+                continue;
+            } else {
+                ExprKey* key = newExprKey(LLVM__ZEXT, -1, ins->value_Index[0], ins->value_Source[0], 
+                    ins->value_Index[1], ins->value_Source[1], -1, -1);
+                int idx;
+                if (findKey(copyKeys, copySize, key, &idx) == 0) { // 找到了
+                    // 当前指令不需要了
+                    copyKeyMaps[ins->value_Index[0]]->source = copyKeys[idx]->resSource;
+                    copyKeyMaps[ins->value_Index[0]]->value = copyKeys[idx]->resIndex;
+                } else {    // 没找到
+                    copyKeys[copySize++] = key; // 新增一项
+                    copyKeyMaps[ins->value_Index[0]]->source = ins->value_Source[0];
+                    copyKeyMaps[ins->value_Index[0]]->value = ins->value_Index[0]; //把自己加入
+                    temps[tempsSize++] = ins;
+                }
+            }
+        } else {
+            if (ins->value_Source[1] == SOURCE_CONSTNUM && ins->value_Source[2] == SOURCE_CONSTNUM) {
+                int result;
+                if (ins->opCode == LLVM__ADD) result = ins->value_Index[1] + ins->value_Index[2];
+                else if (ins->opCode == LLVM__SUB) result = ins->value_Index[1] - ins->value_Index[2];
+                else if (ins->opCode == LLVM__MUL) result = ins->value_Index[1] * ins->value_Index[2];
+                else if (ins->opCode == LLVM__DIV) result = ins->value_Index[1] / ins->value_Index[2];
+                else if (ins->opCode == LLVM__REM) result = ins->value_Index[1] % ins->value_Index[2];
+                else {  // icmp
+                    if (ins->cond == LLVM__EQ) result = (ins->value_Index[1] == ins->value_Index[2]);
+                    else if (ins->cond == LLVM__NE) result = (ins->value_Index[1] != ins->value_Index[2]);
+                    else if (ins->cond == LLVM__SGT) result = (ins->value_Index[1] > ins->value_Index[2]);
+                    else if (ins->cond == LLVM__SGE) result = (ins->value_Index[1] >= ins->value_Index[2]);
+                    else if (ins->cond == LLVM__SLT) result = (ins->value_Index[1] < ins->value_Index[2]);
+                    else if (ins->cond == LLVM__SLE) result = (ins->value_Index[1] <= ins->value_Index[2]);
+                }
+                copyKeyMaps[ins->value_Index[0]]->source = SOURCE_CONSTNUM;
+                copyKeyMaps[ins->value_Index[0]]->value = result;
+                continue;
+            } else {
+                ExprKey* key = newExprKey(ins->opCode, ins->cond, ins->value_Index[0], ins->value_Source[0], 
+                    ins->value_Index[1], ins->value_Source[1], ins->value_Index[2], ins->value_Source[2]);
+                int idx;
+                if (findKey(copyKeys, copySize, key, &idx) == 0) { // 找到了
+                    // 当前指令不需要了
+                    copyKeyMaps[ins->value_Index[0]]->source = copyKeys[idx]->resSource;
+                    copyKeyMaps[ins->value_Index[0]]->value = copyKeys[idx]->resIndex;
+                } else {    // 没找到
+                    copyKeys[copySize++] = key; // 新增一项
+                    copyKeyMaps[ins->value_Index[0]]->source = ins->value_Source[0];
+                    copyKeyMaps[ins->value_Index[0]]->value = ins->value_Index[0]; //把自己加入
+                    temps[tempsSize++] = ins;
+                }
+            }
+        }
+    }
+
+    // 拷贝处理完的指令
+    for (int i = 0; i < cfgBlock->instructionsSize; i++) free(cfgBlock->instructions[i]);
+    free(cfgBlock->instructions); 
+    free(copys);
+    cfgBlock->instructionsSize = tempsSize;
+    cfgBlock->instructions = malloc((tempsSize + 32) * sizeof(Instruction*));
+    for (int i = 0; i < tempsSize; i++) cfgBlock->instructions[i] = temps[i];
+
+
+    // 给后继块的 phi 填参数
+    CFG* cfg = midEndModule->CFGs[CFGIdx];
+    for (int i = 0; i < cfg->succsColSize[blockIdx]; i++) {
+        CFGBasicBlock* succBlock = cfg->CFGBasicBlocks[cfg->succs[blockIdx][i]];
+        for (int j = 0; j < succBlock->phiInsSize; j++) {
+            phiIns* phi = succBlock->phiInses[j];
+            for (int k = 0; k < phi->predsSize; k++) {
+                if (phi->predValsSource[k] == -1 || phi->predValsSource[k] != SOURCE_LOCAL) continue;
+                if (copyKeyMaps[phi->predVals[k]]->source == -1) continue;
+                phi->predValsSource[k] = copyKeyMaps[phi->predVals[k]]->source;
+                phi->predVals[k] = copyKeyMaps[phi->predVals[k]]->value;
+            }
+        }
+    }
+
+    // 递归 Dominator Tree 子节点
+    for (int i = 0; i < midEndModule->CFGs[CFGIdx]->CFGsize; i++) {
+        if (!cfgBlock->DomTreeChildren[i]) continue;
+        GVNBlock(i, copyKeys, copySize, copyKeyMaps);
+    }
+    
+    for (int i = 0; i < copySize; i++) free(copyKeys[i]);
+    free(copyKeys);
+    for (int i = 0; i < size; i++) free(copyKeyMaps[i]);
+    free(copyKeyMaps);
+}
+
+
+
 
 void eliminatePhi() {   // 消 phi
     for (CFGIdx = 0; CFGIdx < midEndModule->midEndFunctionsSize; CFGIdx++) {

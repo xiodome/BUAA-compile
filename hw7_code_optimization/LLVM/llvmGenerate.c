@@ -272,11 +272,11 @@ void dealStmtInside(FuncInside* inside) { // 语句
                     TV.type_Type[0] = TV.type_Type[1] = LLVM__I8_ARRAY; 
                     TV.type_Size[0] = TV.type_Size[1] = module->stringConsts[value_index[i]]->stringSize;
                     TV.type_Type[2] = TV.type_Type[3] = LLVM__I64; 
-                    TV.type_Size[2] = TV.type_Size[3] = 1;
+                    TV.type_Size[2] = TV.type_Size[3] = 1; 
                     TV.value_Source[0] = SOURCE_LOCAL; TV.value_Index[0] = aram_t;
                     TV.value_Source[1] = SOURCE_STRINGCONST; TV.value_Index[1] = value_index[i];
                     TV.value_Source[2] = TV.value_Source[3] = SOURCE_CONSTNUM; 
-                    TV.value_Index[2] = TV.value_Index[3] = 0; 
+                    TV.value_Index[2] = TV.value_Index[3] = 0;
                     instruction = newInstrution(LLVM__GETELEMENTPTR, INS_FIRST_FORM, 4, 4, INS_NO_COND, LLVM__inbounds, NULL);
                     addInstructionToBasicBlock(module->functions[funcDefIdx]->basicBlocks[funcBasicBlockIdx], instruction);
 
