@@ -1,386 +1,6 @@
 ================ CFG of Function #0 ================
-funcName = getNumber
-CFGsize = 6
-CFG vars:
-	NONE
-
-
-
-BasicBlock 0:
-reachable: 1
-DEFs: NONE
-PHIs: NONE
-  Preds (0): None
-  Succs (2): 4 1 
-doms: 0
-immDom: -1
-domTree: childCount:3
-	children: 1 4 5
-DF: None
-
-BasicBlock 1:
-reachable: 1
-DEFs: NONE
-PHIs: NONE
-  Preds (1): 0 
-  Succs (2): 4 2 
-doms: 0 1
-immDom: 0
-domTree: childCount:1
-	children: 2
-DF: 4 5
-
-BasicBlock 2:
-reachable: 1
-DEFs: NONE
-PHIs: NONE
-  Preds (1): 1 
-  Succs (2): 4 3 
-doms: 0 1 2
-immDom: 1
-domTree: childCount:1
-	children: 3
-DF: 4 5
-
-BasicBlock 3:
-reachable: 1
-DEFs: NONE
-PHIs: NONE
-  Preds (1): 2 
-  Succs (2): 4 5 
-doms: 0 1 2 3
-immDom: 2
-domTree: childCount:0
-	children: None
-DF: 4 5
-
-BasicBlock 4:
-reachable: 1
-DEFs: NONE
-PHIs: NONE
-  Preds (4): 0 1 2 3 
-  Succs (1): 5 
-doms: 0 4
-immDom: 0
-domTree: childCount:0
-	children: None
-DF: 5
-
-BasicBlock 5:
-reachable: 1
-DEFs: NONE
-PHIs: NONE
-  Preds (2): 3 4 
-  Succs (0): None
-doms: 0 5
-immDom: 0
-domTree: childCount:0
-	children: None
-DF: None
-
-====================================================
-
-================ CFG of Function #1 ================
-funcName = min
-CFGsize = 11
-CFG vars:
-	4
-		DEF blocks:{ 0 }
-		PHI blocks:{ NONE }
-	5
-		DEF blocks:{ 0 }
-		PHI blocks:{ NONE }
-	6
-		DEF blocks:{ 0 }
-		PHI blocks:{ NONE }
-
-
-BasicBlock 0:
-reachable: 1
-DEFs: 4 5 6
-PHIs: NONE
-  Preds (0): None
-  Succs (2): 1 4 
-doms: 0
-immDom: -1
-domTree: childCount:2
-	children: 1 4
-DF: None
-
-BasicBlock 1:
-reachable: 1
-DEFs: NONE
-PHIs: NONE
-  Preds (1): 0 
-  Succs (2): 2 4 
-doms: 0 1
-immDom: 0
-domTree: childCount:1
-	children: 2
-DF: 4
-
-BasicBlock 2:
-reachable: 1
-DEFs: NONE
-PHIs: NONE
-  Preds (1): 1 
-  Succs (0): None
-doms: 0 1 2
-immDom: 1
-domTree: childCount:0
-	children: None
-DF: None
-
-BasicBlock 3:
-reachable: 0
-DEFs: NONE
-PHIs: NONE
-  Preds (0): None
-  Succs (1): 10 
-doms: 3
-immDom: -1
-domTree: childCount:0
-	children: None
-DF: None
-
-BasicBlock 4:
-reachable: 1
-DEFs: NONE
-PHIs: NONE
-  Preds (2): 0 1 
-  Succs (2): 5 7 
-doms: 0 4
-immDom: 0
-domTree: childCount:2
-	children: 5 7
-DF: None
-
-BasicBlock 5:
-reachable: 1
-DEFs: NONE
-PHIs: NONE
-  Preds (1): 4 
-  Succs (0): None
-doms: 0 4 5
-immDom: 4
-domTree: childCount:0
-	children: None
-DF: None
-
-BasicBlock 6:
-reachable: 0
-DEFs: NONE
-PHIs: NONE
-  Preds (0): None
-  Succs (1): 9 
-doms: 6
-immDom: -1
-domTree: childCount:0
-	children: None
-DF: None
-
-BasicBlock 7:
-reachable: 1
-DEFs: NONE
-PHIs: NONE
-  Preds (1): 4 
-  Succs (0): None
-doms: 0 4 7
-immDom: 4
-domTree: childCount:0
-	children: None
-DF: None
-
-BasicBlock 8:
-reachable: 0
-DEFs: NONE
-PHIs: NONE
-  Preds (0): None
-  Succs (1): 9 
-doms: 8
-immDom: -1
-domTree: childCount:0
-	children: None
-DF: None
-
-BasicBlock 9:
-reachable: 0
-DEFs: NONE
-PHIs: NONE
-  Preds (2): 6 8 
-  Succs (1): 10 
-doms: 0 1 2 3 4 5 6 7 8 9 10
-immDom: 10
-domTree: childCount:1
-	children: 10
-DF: None
-
-BasicBlock 10:
-reachable: 0
-DEFs: NONE
-PHIs: NONE
-  Preds (2): 3 9 
-  Succs (0): None
-doms: 0 1 2 3 4 5 6 7 8 9 10
-immDom: 9
-domTree: childCount:1
-	children: 9
-DF: None
-
-====================================================
-
-================ CFG of Function #2 ================
-funcName = max
-CFGsize = 11
-CFG vars:
-	4
-		DEF blocks:{ 0 }
-		PHI blocks:{ NONE }
-	5
-		DEF blocks:{ 0 }
-		PHI blocks:{ NONE }
-	6
-		DEF blocks:{ 0 }
-		PHI blocks:{ NONE }
-
-
-BasicBlock 0:
-reachable: 1
-DEFs: 4 5 6
-PHIs: NONE
-  Preds (0): None
-  Succs (2): 1 4 
-doms: 0
-immDom: -1
-domTree: childCount:2
-	children: 1 4
-DF: None
-
-BasicBlock 1:
-reachable: 1
-DEFs: NONE
-PHIs: NONE
-  Preds (1): 0 
-  Succs (2): 2 4 
-doms: 0 1
-immDom: 0
-domTree: childCount:1
-	children: 2
-DF: 4
-
-BasicBlock 2:
-reachable: 1
-DEFs: NONE
-PHIs: NONE
-  Preds (1): 1 
-  Succs (0): None
-doms: 0 1 2
-immDom: 1
-domTree: childCount:0
-	children: None
-DF: None
-
-BasicBlock 3:
-reachable: 0
-DEFs: NONE
-PHIs: NONE
-  Preds (0): None
-  Succs (1): 10 
-doms: 3
-immDom: -1
-domTree: childCount:0
-	children: None
-DF: None
-
-BasicBlock 4:
-reachable: 1
-DEFs: NONE
-PHIs: NONE
-  Preds (2): 0 1 
-  Succs (2): 5 7 
-doms: 0 4
-immDom: 0
-domTree: childCount:2
-	children: 5 7
-DF: None
-
-BasicBlock 5:
-reachable: 1
-DEFs: NONE
-PHIs: NONE
-  Preds (1): 4 
-  Succs (0): None
-doms: 0 4 5
-immDom: 4
-domTree: childCount:0
-	children: None
-DF: None
-
-BasicBlock 6:
-reachable: 0
-DEFs: NONE
-PHIs: NONE
-  Preds (0): None
-  Succs (1): 9 
-doms: 6
-immDom: -1
-domTree: childCount:0
-	children: None
-DF: None
-
-BasicBlock 7:
-reachable: 1
-DEFs: NONE
-PHIs: NONE
-  Preds (1): 4 
-  Succs (0): None
-doms: 0 4 7
-immDom: 4
-domTree: childCount:0
-	children: None
-DF: None
-
-BasicBlock 8:
-reachable: 0
-DEFs: NONE
-PHIs: NONE
-  Preds (0): None
-  Succs (1): 9 
-doms: 8
-immDom: -1
-domTree: childCount:0
-	children: None
-DF: None
-
-BasicBlock 9:
-reachable: 0
-DEFs: NONE
-PHIs: NONE
-  Preds (2): 6 8 
-  Succs (1): 10 
-doms: 0 1 2 3 4 5 6 7 8 9 10
-immDom: 10
-domTree: childCount:1
-	children: 10
-DF: None
-
-BasicBlock 10:
-reachable: 0
-DEFs: NONE
-PHIs: NONE
-  Preds (2): 3 9 
-  Succs (0): None
-doms: 0 1 2 3 4 5 6 7 8 9 10
-immDom: 9
-domTree: childCount:1
-	children: 9
-DF: None
-
-====================================================
-
-================ CFG of Function #3 ================
 funcName = fib
-CFGsize = 5
+CFGsize = 7
 CFG vars:
 	2
 		DEF blocks:{ 0 }
@@ -390,102 +10,6 @@ CFG vars:
 BasicBlock 0:
 reachable: 1
 DEFs: 2
-PHIs: NONE
-  Preds (0): None
-  Succs (2): 2 1 
-doms: 0
-immDom: -1
-domTree: childCount:2
-	children: 1 2
-DF: None
-
-BasicBlock 1:
-reachable: 1
-DEFs: NONE
-PHIs: NONE
-  Preds (1): 0 
-  Succs (2): 2 4 
-doms: 0 1
-immDom: 0
-domTree: childCount:1
-	children: 4
-DF: 2
-
-BasicBlock 2:
-reachable: 1
-DEFs: NONE
-PHIs: NONE
-  Preds (2): 0 1 
-  Succs (0): None
-doms: 0 2
-immDom: 0
-domTree: childCount:0
-	children: None
-DF: None
-
-BasicBlock 3:
-reachable: 0
-DEFs: NONE
-PHIs: NONE
-  Preds (0): None
-  Succs (1): 4 
-doms: 3
-immDom: -1
-domTree: childCount:0
-	children: None
-DF: None
-
-BasicBlock 4:
-reachable: 1
-DEFs: NONE
-PHIs: NONE
-  Preds (2): 1 3 
-  Succs (0): None
-doms: 0 1 4
-immDom: 1
-domTree: childCount:0
-	children: None
-DF: None
-
-====================================================
-
-================ CFG of Function #4 ================
-funcName = func0
-CFGsize = 1
-CFG vars:
-	NONE
-
-
-
-BasicBlock 0:
-reachable: 1
-DEFs: NONE
-PHIs: NONE
-  Preds (0): None
-  Succs (0): None
-doms: 0
-immDom: -1
-domTree: childCount:0
-	children: None
-DF: None
-
-====================================================
-
-================ CFG of Function #5 ================
-funcName = main
-CFGsize = 15
-CFG vars:
-	2
-		DEF blocks:{ 0 }
-		PHI blocks:{ NONE }
-	28
-		DEF blocks:{ 0 }
-		PHI blocks:{ NONE }
-
-
-BasicBlock 0:
-reachable: 1
-DEFs: 2 28
 PHIs: NONE
   Preds (0): None
   Succs (2): 1 3 
@@ -500,35 +24,35 @@ reachable: 1
 DEFs: NONE
 PHIs: NONE
   Preds (1): 0 
-  Succs (2): 2 3 
+  Succs (0): None
 doms: 0 1
 immDom: 0
-domTree: childCount:1
-	children: 2
-DF: 3
-
-BasicBlock 2:
-reachable: 1
-DEFs: NONE
-PHIs: NONE
-  Preds (1): 1 
-  Succs (1): 3 
-doms: 0 1 2
-immDom: 1
 domTree: childCount:0
 	children: None
-DF: 3
+DF: None
+
+BasicBlock 2:
+reachable: 0
+DEFs: NONE
+PHIs: NONE
+  Preds (0): None
+  Succs (1): 3 
+doms: 2
+immDom: -1
+domTree: childCount:0
+	children: None
+DF: None
 
 BasicBlock 3:
 reachable: 1
 DEFs: NONE
 PHIs: NONE
-  Preds (3): 0 1 2 
-  Succs (2): 5 4 
+  Preds (2): 0 2 
+  Succs (2): 4 6 
 doms: 0 3
 immDom: 0
-domTree: childCount:3
-	children: 4 5 6
+domTree: childCount:2
+	children: 4 6
 DF: None
 
 BasicBlock 4:
@@ -536,129 +60,105 @@ reachable: 1
 DEFs: NONE
 PHIs: NONE
   Preds (1): 3 
-  Succs (2): 5 6 
+  Succs (0): None
 doms: 0 3 4
 immDom: 3
 domTree: childCount:0
 	children: None
-DF: 5 6
+DF: None
 
 BasicBlock 5:
-reachable: 1
+reachable: 0
 DEFs: NONE
 PHIs: NONE
-  Preds (2): 3 4 
+  Preds (0): None
   Succs (1): 6 
-doms: 0 3 5
-immDom: 3
+doms: 5
+immDom: -1
 domTree: childCount:0
 	children: None
-DF: 6
+DF: None
 
 BasicBlock 6:
 reachable: 1
 DEFs: NONE
 PHIs: NONE
-  Preds (2): 4 5 
-  Succs (1): 7 
+  Preds (2): 3 5 
+  Succs (0): None
 doms: 0 3 6
 immDom: 3
-domTree: childCount:1
-	children: 7
+domTree: childCount:0
+	children: None
 DF: None
 
-BasicBlock 7:
-reachable: 1
-DEFs: NONE
-PHIs: NONE
-  Preds (2): 6 10 
-  Succs (2): 8 9 
-doms: 0 3 6 7
-immDom: 6
-domTree: childCount:3
-	children: 8 9 10
-DF: 7
+====================================================
 
-BasicBlock 8:
-reachable: 1
-DEFs: NONE
-PHIs: NONE
-  Preds (1): 7 
-  Succs (2): 10 9 
-doms: 0 3 6 7 8
-immDom: 7
-domTree: childCount:0
-	children: None
-DF: 9 10
+================ CFG of Function #1 ================
+funcName = main
+CFGsize = 4
+CFG vars:
+	1
+		DEF blocks:{ 0 2 }
+		PHI blocks:{ 1 }
+	2
+		DEF blocks:{ 0 }
+		PHI blocks:{ NONE }
+	3
+		DEF blocks:{ 0 }
+		PHI blocks:{ NONE }
+	4
+		DEF blocks:{ 0 }
+		PHI blocks:{ NONE }
+	27
+		DEF blocks:{ 0 }
+		PHI blocks:{ NONE }
 
-BasicBlock 9:
+
+BasicBlock 0:
 reachable: 1
-DEFs: NONE
+DEFs: 1 2 3 4 27
 PHIs: NONE
-  Preds (2): 7 8 
-  Succs (2): 10 11 
-doms: 0 3 6 7 9
-immDom: 7
+  Preds (0): None
+  Succs (1): 1 
+doms: 0
+immDom: -1
 domTree: childCount:1
-	children: 11
-DF: 10
-
-BasicBlock 10:
-reachable: 1
-DEFs: NONE
-PHIs: NONE
-  Preds (2): 8 9 
-  Succs (1): 7 
-doms: 0 3 6 7 10
-immDom: 7
-domTree: childCount:0
-	children: None
-DF: 7
-
-BasicBlock 11:
-reachable: 1
-DEFs: NONE
-PHIs: NONE
-  Preds (1): 9 
-  Succs (2): 13 12 
-doms: 0 3 6 7 9 11
-immDom: 9
-domTree: childCount:3
-	children: 12 13 14
+	children: 1
 DF: None
 
-BasicBlock 12:
+BasicBlock 1:
 reachable: 1
 DEFs: NONE
+PHIs:
+		varNum:1 varType:0 predsSize:2
+  Preds (2): 0 2 
+  Succs (2): 2 3 
+doms: 0 1
+immDom: 0
+domTree: childCount:2
+	children: 2 3
+DF: 1
+
+BasicBlock 2:
+reachable: 1
+DEFs: 1
 PHIs: NONE
-  Preds (1): 11 
-  Succs (2): 13 14 
-doms: 0 3 6 7 9 11 12
-immDom: 11
+  Preds (1): 1 
+  Succs (1): 1 
+doms: 0 1 2
+immDom: 1
 domTree: childCount:0
 	children: None
-DF: 13 14
+DF: 1
 
-BasicBlock 13:
+BasicBlock 3:
 reachable: 1
 DEFs: NONE
 PHIs: NONE
-  Preds (2): 11 12 
-  Succs (1): 14 
-doms: 0 3 6 7 9 11 13
-immDom: 11
-domTree: childCount:0
-	children: None
-DF: 14
-
-BasicBlock 14:
-reachable: 1
-DEFs: NONE
-PHIs: NONE
-  Preds (2): 12 13 
+  Preds (1): 1 
   Succs (0): None
-doms: 0 3 6 7 9 11 14
-immDom: 11
+doms: 0 1 3
+immDom: 1
 domTree: childCount:0
 	children: None
 DF: None

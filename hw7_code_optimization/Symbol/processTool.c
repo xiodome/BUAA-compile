@@ -140,9 +140,9 @@ int canVarUsed(char* VarName, int* where) { // 变量是否能使用，有则返
 }
 
 int hasFunc(char *FuncName) { // 函数是否已定义，有则返回下标，没有则返回-1
-        for (int i = symbolTable->functionDefSize - 1; i >= 0; i--) {
-            if (strcmp(FuncName, symbolTable->functionDefs[i]->name) == 0) return i;
-        } 
+    for (int i = symbolTable->functionDefSize - 1; i >= 0; i--) {
+        if (strcmp(FuncName, symbolTable->functionDefs[i]->name) == 0) return i;
+    } 
     for (int i = symbolTable->globalVarSize - 1; i >= 0; i--) { // 函数不能和全局变量同名
         if (strcmp(FuncName, symbolTable->globalVars[i]->name) == 0) return HASGLOBALVAR;
     }

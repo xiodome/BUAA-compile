@@ -324,7 +324,7 @@ void exchangeMergedBasicBlock() {
 
 
 
-ExprKey* newExprKey(int opCode, int icmpCond, int rI, int rS, int o0I, int o0S, int o1I, int o1S) {
+ExprKey* newExprKey(int opCode, int icmpCond, int rI, int rS, int o0I, int o0S, int o1I, int o1S, int o2I, int o2S) {
     ExprKey* key = malloc(sizeof(ExprKey));
     key->opCode = opCode;
     key->icmpCond = icmpCond;
@@ -335,12 +335,14 @@ ExprKey* newExprKey(int opCode, int icmpCond, int rI, int rS, int o0I, int o0S, 
     key->op0Source = o0S;
     key->op1Index = o1I;
     key->op1Source = o1S;
+    key->op2Index = o2I;
+    key->op2Source = o2S;
     return key;
 }
 
 ExprKey* copyExprKeys(ExprKey* origin) {
     return newExprKey(origin->opCode, origin->icmpCond, origin->resIndex,
-         origin->resSource, origin->op0Index, origin->op0Source, origin->op1Index, origin->op1Source);
+         origin->resSource, origin->op0Index, origin->op0Source, origin->op1Index, origin->op1Source, origin->op2Index, origin->op2Source);
 }
 
 int findKey(ExprKey** exprKeys, int keysSize, ExprKey* key, int* result) {  // 查找当前指令的key是否在keys里
@@ -348,40 +350,46 @@ int findKey(ExprKey** exprKeys, int keysSize, ExprKey* key, int* result) {  // �
     for (int i = 0; i < keysSize; i++) {
         if (key->opCode != exprKeys[i]->opCode) continue;
         if (key->opCode == LLVM__ZEXT) {    // 只用比较第一个操作数
-            if (key->op0Source == exprKeys[i]->op0Source && key->op0Index == exprKeys[i]->op0Source) 
+            if (key->op0Source == exprKeys[i]->op0Source && key->op0Index == exprKeys[i]->op0Index) 
                 {flag = 0; *result = i; break;} 
 
         } else if (key->opCode == LLVM__SUB || key->opCode == LLVM__DIV || key->opCode == LLVM__REM) {
-            if (key->op0Source == exprKeys[i]->op0Source && key->op0Index == exprKeys[i]->op0Source &&
-                key->op1Source == exprKeys[i]->op1Source && key->op1Index == exprKeys[i]->op1Source) // 两个操作数都要相同
+            if (key->op0Source == exprKeys[i]->op0Source && key->op0Index == exprKeys[i]->op0Index &&
+                key->op1Source == exprKeys[i]->op1Source && key->op1Index == exprKeys[i]->op1Index) // 两个操作数都要相同
                 {flag = 0; *result = i; break;}
 
         } else if (key->opCode == LLVM__ADD || key->opCode == LLVM__MUL) {
-            if ((key->op0Source == exprKeys[i]->op0Source && key->op0Index == exprKeys[i]->op0Source &&
-                key->op1Source == exprKeys[i]->op1Source && key->op1Index == exprKeys[i]->op1Source) ||
-                (key->op0Source == exprKeys[i]->op1Source && key->op0Index == exprKeys[i]->op1Source &&
-                key->op1Source == exprKeys[i]->op0Source && key->op1Index == exprKeys[i]->op0Source))   // 可交换
+            if ((key->op0Source == exprKeys[i]->op0Source && key->op0Index == exprKeys[i]->op0Index &&
+                key->op1Source == exprKeys[i]->op1Source && key->op1Index == exprKeys[i]->op0Index) ||
+                (key->op0Source == exprKeys[i]->op1Source && key->op0Index == exprKeys[i]->op0Index &&
+                key->op1Source == exprKeys[i]->op0Source && key->op1Index == exprKeys[i]->op1Index))   // 可交换
                 {flag = 0; *result = i; break;}
 
         } else if (key->opCode == LLVM__ICMP) {
             if (key->icmpCond == exprKeys[i]->icmpCond &&
-               key->op0Source == exprKeys[i]->op0Source && key->op0Index == exprKeys[i]->op0Source &&
-               key->op1Source == exprKeys[i]->op1Source && key->op1Index == exprKeys[i]->op1Source) //  比较类型同，操作数同
+               key->op0Source == exprKeys[i]->op0Source && key->op0Index == exprKeys[i]->op0Index &&
+               key->op1Source == exprKeys[i]->op1Source && key->op1Index == exprKeys[i]->op1Index) //  比较类型同，操作数同
                 {flag = 0; *result = i; break;}
 
             if (key->icmpCond == exprKeys[i]->icmpCond && (key->icmpCond ==  LLVM__EQ || key->icmpCond == LLVM__NE) &&
-                ((key->op0Source == exprKeys[i]->op0Source && key->op0Index == exprKeys[i]->op0Source &&
-                key->op1Source == exprKeys[i]->op1Source && key->op1Index == exprKeys[i]->op1Source) ||
-                (key->op0Source == exprKeys[i]->op1Source && key->op0Index == exprKeys[i]->op1Source &&
-                key->op1Source == exprKeys[i]->op0Source && key->op1Index == exprKeys[i]->op0Source))) // 可交换(== !=)
+                ((key->op0Source == exprKeys[i]->op0Source && key->op0Index == exprKeys[i]->op0Index &&
+                key->op1Source == exprKeys[i]->op1Source && key->op1Index == exprKeys[i]->op1Index) ||
+                (key->op0Source == exprKeys[i]->op1Source && key->op0Index == exprKeys[i]->op1Index &&
+                key->op1Source == exprKeys[i]->op0Source && key->op1Index == exprKeys[i]->op0Index))) // 可交换(== !=)
                 {flag = 0; *result = i; break;}
             
             if (((key->icmpCond == LLVM__SGT && exprKeys[i]->icmpCond == LLVM__SLT) ||  // a > b == b < a
                  (key->icmpCond == LLVM__SLT && exprKeys[i]->icmpCond == LLVM__SGT) ||  // a < b == b > a
                  (key->icmpCond == LLVM__SGE && exprKeys[i]->icmpCond == LLVM__SLE) ||  // a >= b == b <= a
                  (key->icmpCond == LLVM__SLE && exprKeys[i]->icmpCond == LLVM__SGE)) && // a <= b == b >= a
-                (key->op0Source == exprKeys[i]->op1Source && key->op0Index == exprKeys[i]->op1Source &&
-                key->op1Source == exprKeys[i]->op0Source && key->op1Index == exprKeys[i]->op0Source))
+                (key->op0Source == exprKeys[i]->op1Source && key->op0Index == exprKeys[i]->op1Index &&
+                key->op1Source == exprKeys[i]->op0Source && key->op1Index == exprKeys[i]->op0Index))
+                {flag = 0; *result = i; break;} 
+
+        } else if (key->opCode == LLVM__GETELEMENTPTR) {
+            if (key->op0Source == exprKeys[i]->op0Source && key->op0Index == exprKeys[i]->op0Index &&
+                key->op1Source == exprKeys[i]->op1Source && key->op1Index == exprKeys[i]->op1Index &&
+                (key->op2Source == exprKeys[i]->op2Source && key->op2Index == exprKeys[i]->op2Index))
                 {flag = 0; *result = i; break;} 
 
         } else printf("unknown key opcode:%d\n", key->opCode);

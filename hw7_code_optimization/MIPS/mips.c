@@ -24,7 +24,7 @@ void Mips() {
  *D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\\
  */
 void fprintfMIPS() {
-    MIPS = fopen("mips.txt", "w"); 
+    MIPS = fopen("D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\\mips.txt", "w"); 
     char* temp;
     
     // Data 段
@@ -79,14 +79,17 @@ void fprintfMipsFunc(int funcIdx) {
 
 
     // 函数序言
-    for (int i = 0; i < func->funcHeadSize; i++) //
-        { fprintf(MIPS, "\t%s\n", temp = MIPSInstructionToString(func->funcHead[i])); free(temp); }
+    for (int i = 0; i < func->funcHeadSize; i++) { 
+        if (funcIdx == mipsMoudle->Text->mipsFuncsSize - 1 && i == 1) continue; // main不用存$ra
+        fprintf(MIPS, "\t%s\n", temp = MIPSInstructionToString(func->funcHead[i])); free(temp); 
+        }
 
     // 函数主体
     for (int i = 0; i < func->basicBlocksSize; i++) {
         for (int j = 0; j < func->basicBlocks[i]->instructionsSize; j++) {
             MIPSInstruction* ins = func->basicBlocks[i]->instructions[j];
-            
+            if (ins == NULL) continue;
+
             if (j == func->basicBlocks[i]->instructionsSize - 1 && ins->opCode == MIPS__J) {
                 char nextlabel[192];
                 if (i != func->basicBlocksSize - 1) //下一个基本块的标签

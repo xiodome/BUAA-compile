@@ -527,8 +527,8 @@ void GVNBlock(int blockIdx, ExprKey** exprKeys, int keySize, KeyMap** keyMaps) {
             ins->value_Index[start] = copyKeyMaps[ins->value_Index[start]]->value;
         }
 
-        // 再看是否为可换的expr
-        if (ins->opCode >= LLVM__CALL && ins->opCode <= LLVM__PHI && ins->opCode != LLVM__ZEXT) {   // 要处理def
+        // 再看是否为可换的expr 
+        if (ins->opCode >= LLVM__CALL && ins->opCode <= LLVM__PHI && ins->opCode != LLVM__ZEXT && ins->opCode != LLVM__GETELEMENTPTR) {   // 要处理def
             int hasDef = (ins->opCode != LLVM__STORE && ins->opCode != LLVM__BR && ins->opCode != LLVM__RET && ins->opCode != LLVM__LABEL) ? 1 : 0;
             if (hasDef && (ins->opCode == LLVM__CALL && ins->type_Type[0] == LLVM__VOID)) hasDef = 0;
             
@@ -549,7 +549,7 @@ void GVNBlock(int blockIdx, ExprKey** exprKeys, int keySize, KeyMap** keyMaps) {
                 continue;
             } else {
                 ExprKey* key = newExprKey(LLVM__ZEXT, -1, ins->value_Index[0], ins->value_Source[0], 
-                    ins->value_Index[1], ins->value_Source[1], -1, -1);
+                    ins->value_Index[1], ins->value_Source[1], -1, -1, -1, -1);
                 int idx;
                 if (findKey(copyKeys, copySize, key, &idx) == 0) { // 找到了
                     // 当前指令不需要了
@@ -562,6 +562,24 @@ void GVNBlock(int blockIdx, ExprKey** exprKeys, int keySize, KeyMap** keyMaps) {
                     temps[tempsSize++] = ins;
                 }
             }
+        } else if (ins->opCode == LLVM__GETELEMENTPTR) {
+            int o2I = -1, o2S = -1;
+            if (ins->valuesSize == 4)
+                {o2I = ins->value_Index[3]; o2S = ins->value_Source[3];}
+            ExprKey* key = newExprKey(LLVM__GETELEMENTPTR, -1, ins->value_Index[0], ins->value_Source[0], 
+                    ins->value_Index[1], ins->value_Source[1], ins->value_Index[2], ins->value_Source[2], o2I, o2S);
+            int idx;
+            
+            if (findKey(copyKeys, copySize, key, &idx) == 0) { // 找到了
+                    // 当前指令不需要了
+                    copyKeyMaps[ins->value_Index[0]]->source = copyKeys[idx]->resSource;
+                    copyKeyMaps[ins->value_Index[0]]->value = copyKeys[idx]->resIndex;
+                } else {    // 没找到
+                    copyKeys[copySize++] = key; // 新增一项
+                    copyKeyMaps[ins->value_Index[0]]->source = ins->value_Source[0];
+                    copyKeyMaps[ins->value_Index[0]]->value = ins->value_Index[0]; //把自己加入
+                    temps[tempsSize++] = ins;
+                }
         } else {
             if (ins->value_Source[1] == SOURCE_CONSTNUM && ins->value_Source[2] == SOURCE_CONSTNUM) {
                 int result;
@@ -582,8 +600,29 @@ void GVNBlock(int blockIdx, ExprKey** exprKeys, int keySize, KeyMap** keyMaps) {
                 copyKeyMaps[ins->value_Index[0]]->value = result;
                 continue;
             } else {
+                if (ins->value_Source[1] == SOURCE_CONSTNUM || ins->value_Source[2] == SOURCE_CONSTNUM) {
+                    int pos = (ins->value_Source[1] == SOURCE_CONSTNUM) ? 0 : 1; // 常数在左边还是右边
+                    int imm = ins->value_Index[pos + 1];
+                    if (imm == 0 && (ins->opCode == LLVM__ADD || (ins->opCode == LLVM__SUB && pos == 1))) { // +-0
+                        copyKeyMaps[ins->value_Index[0]]->source = ins->value_Source[2 - pos];
+                        copyKeyMaps[ins->value_Index[0]]->value = ins->value_Index[2 - pos];
+                        continue;
+                    } else if (imm == 0 && (ins->opCode == LLVM__MUL || (ins->opCode == LLVM__DIV && pos == 0))) { // 0/
+                        copyKeyMaps[ins->value_Index[0]]->source = SOURCE_CONSTNUM;
+                        copyKeyMaps[ins->value_Index[0]]->value = 0;
+                        continue;
+                    } else if (imm == 1 && (ins->opCode == LLVM__MUL || (ins->opCode == LLVM__DIV && pos == 1))) { // 1
+                        copyKeyMaps[ins->value_Index[0]]->source = ins->value_Source[2 - pos];
+                        copyKeyMaps[ins->value_Index[0]]->value = ins->value_Index[2 - pos];  
+                        continue;
+                    } else if (imm == -1 && (ins->opCode == LLVM__REM && pos == 1)) {   // %-1
+                        copyKeyMaps[ins->value_Index[0]]->source = SOURCE_CONSTNUM;
+                        copyKeyMaps[ins->value_Index[0]]->value = 0;
+                        continue;
+                    }
+                }
                 ExprKey* key = newExprKey(ins->opCode, ins->cond, ins->value_Index[0], ins->value_Source[0], 
-                    ins->value_Index[1], ins->value_Source[1], ins->value_Index[2], ins->value_Source[2]);
+                    ins->value_Index[1], ins->value_Source[1], ins->value_Index[2], ins->value_Source[2], -1, -1);
                 int idx;
                 if (findKey(copyKeys, copySize, key, &idx) == 0) { // 找到了
                     // 当前指令不需要了
@@ -605,7 +644,9 @@ void GVNBlock(int blockIdx, ExprKey** exprKeys, int keySize, KeyMap** keyMaps) {
     free(copys);
     cfgBlock->instructionsSize = tempsSize;
     cfgBlock->instructions = malloc((tempsSize + 32) * sizeof(Instruction*));
-    for (int i = 0; i < tempsSize; i++) cfgBlock->instructions[i] = temps[i];
+    for (int i = 0; i < tempsSize; i++) {
+        cfgBlock->instructions[i] = temps[i];
+    }
 
 
     // 给后继块的 phi 填参数

@@ -115,7 +115,7 @@ struct CFG { // 记录每个 function 的 CFG
 
 typedef struct ExprKey ExprKey;
 struct ExprKey {    // 用于GVN
-    int opCode;  // 只处理 ADD SUB MUL DIV REM ICMP ZEXT 
+    int opCode;  // 只处理 ADD SUB MUL DIV REM ICMP ZEXT GETELEMENTPTR
     int icmpCond;    // ICMP 的比较类型
     // zext 只有一个操作数，其余均为两个
     int resIndex; 
@@ -124,6 +124,8 @@ struct ExprKey {    // 用于GVN
     int op0Source;
     int op1Index;
     int op1Source;
+    int op2Index;
+    int op2Source;
 };
 
 typedef struct KeyMap KeyMap;
@@ -181,7 +183,7 @@ void fprintfCFGs();
 void fprintfMem2regInses();
 char* phiToString(phiIns* ins);
 void exchangeMergedBasicBlock();
-ExprKey* newExprKey(int opCode, int icmpCond, int rI, int rS, int o0I, int o0S, int o1I, int o1S);
+ExprKey* newExprKey(int opCode, int icmpCond, int rI, int rS, int o0I, int o0S, int o1I, int o1S, int o2I, int o2S);
 ExprKey* copyExprKeys(ExprKey* origin);
 int findKey(ExprKey** exprKeys, int keysSize, ExprKey* key, int* result);
 void fprintfBrWithPhi(FILE* MEM2REG, Instruction* ins);

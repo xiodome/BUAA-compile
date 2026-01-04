@@ -57,7 +57,7 @@ int processMulExp(Node* MulExp, int* Mode) { //返回类型
     return mulExpType;
 }
 
-int LLVMMulExp(Node* MulExp, int* Mode) {
+int     LLVMMulExp(Node* MulExp, int* Mode) {
     Instruction* instruction;
 
     if (MulExp->children[0]->type == MulExpNd) {
