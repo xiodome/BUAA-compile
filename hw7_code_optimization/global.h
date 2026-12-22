@@ -1,6 +1,8 @@
 #ifndef GLOBAL_H
 #define GLOBAL_H
 
+#include "driver.h"
+
 #include"Lexer/lexer.h"
 #include"Parser/parser.h"
 #include"Error/error.h"
@@ -24,7 +26,7 @@ extern FILE* ERROR;
 extern token* tokens;
 extern int tokenCount;
 extern int lineCount;
-extern char ch;
+extern int ch;
 
 //Parser
 extern Node* CompUnit;
@@ -73,5 +75,25 @@ extern int errorCount;
 // compiler.c
 extern int optimizationLevel_midend;
 extern int optimizationLevel_backend;
+extern int enableGVN;
+extern int enableBackendCleanup;
+extern int dumpLiveness;
+extern int dumpGraphColor;
+extern int useGraphRegalloc;
+
+typedef struct IRMetrics {
+    unsigned long long instructions, loads, stores, allocas, phis, arithmetic;
+} IRMetrics;
+
+typedef struct CompilerMetrics {
+    IRMetrics irBefore, irAfter;
+    unsigned long long registerEvictions, spillStores, spillReloads, allocatorStackLoads;
+    unsigned long long elidedCallSaves, elidedCallRestores, elidedFallthroughJumps;
+    unsigned long long graphSpilledValues, graphColoredValues;
+    unsigned long long graphCalleeSaveStores, graphCalleeSaveRestores;
+    unsigned long long graphPhiStores, graphPhiLoads;
+} CompilerMetrics;
+
+extern CompilerMetrics compilerMetrics;
 
 #endif

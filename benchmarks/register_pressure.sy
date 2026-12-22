@@ -1,0 +1,11 @@
+int main() {
+    int a0=getint(), a1=getint(), a2=getint(), a3=getint(), a4=getint();
+    int a5=getint(), a6=getint(), a7=getint(), a8=getint(), a9=getint();
+    int a10=getint(), a11=getint(), a12=getint(), a13=getint(), a14=getint();
+    int a15=getint(), a16=getint(), a17=getint(), a18=getint(), a19=getint();
+    int a20=getint(), a21=getint(), a22=getint(), a23=getint(), a24=getint();
+    int a25=getint(), a26=getint();
+    int s = a0+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12+a13+a14+a15+a16+a17+a18+a19+a20+a21+a22+a23+a24+a25+a26;
+    printf("%d\n", s);
+    return 0;
+}

@@ -48,19 +48,20 @@ token tokenMap[MAXTOKENTYPE] = {
 };
 
 int nowLine = -1;
-
-int commentType = NO_COMMENT;
-
-int tokenCapacity = 0; // 当前已分配容量
+int tokenCapacity = 0;
 
 void setToken(int TkCodeVal, char* TkCode, char* TkName) {
-    // 如果空间不够，就扩容（例如每次扩大一倍）
+    if (tokenCount >= MAXTOKENCOUNT && TkCodeVal != -1)
+        sourceError(nowLine, "too many tokens");
     if (tokenCount >= tokenCapacity) {
-        tokenCapacity = (tokenCapacity == 0) ? 8 : tokenCapacity * 2;
-        tokens = realloc(tokens, tokenCapacity * sizeof(token));
-        if (tokens == NULL) {
-            printf("Token Memory allocation failed!\n");
+        int capacity = tokenCapacity == 0 ? 8 : tokenCapacity * 2;
+        token *grown = realloc(tokens, (size_t)capacity * sizeof(token));
+        if (!grown) {
+            fprintf(stderr, "compiler: token allocation failed\n");
+            exit(COMPILE_IO_ERROR);
         }
+        tokens = grown;
+        tokenCapacity = capacity;
     }
     tokens[tokenCount].tkCodeVal = TkCodeVal;
     strcpy(tokens[tokenCount].tkCode, TkCode);
@@ -69,21 +70,14 @@ void setToken(int TkCodeVal, char* TkCode, char* TkName) {
     tokenCount++;
 }
 
-void dealComment() { //处理注释
-    if (ch == '/') { 
-            nowLine = lineCount;
-            ch = newGetc(); /********/
-            if (ch == '/') { commentType = LINE_COMMENT; }
-            else if (ch == '*') { commentType = BLOCK_COMMENT; }
-            else { //不构成注释 应为除号 此时ch指向除号下一个字符
-                setToken(DIV, "DIV", "/");
-            }
-        }
-        skipComment(commentType); //处理完后ch指向第一个非注释符
-        commentType = NO_COMMENT;
+static void appendChar(char *buf, size_t *index, int character) {
+    if (*index >= MAXTOKENSIZE - 1)
+        sourceError(nowLine, "token too long");
+    buf[(*index)++] = (char) character;
+    buf[*index] = '\0';
 }
 
-void dealIdent(char* buf) { //处理全英文的标识符
+void dealIdent(char *buf) {
     for (int i = 0; i < CONIDENTEND; i++) {
         if (strcmp(buf, tokenMap[i].tkName) == 0) {
             setToken(tokenMap[i].tkCodeVal, tokenMap[i].tkCode, buf);
@@ -93,157 +87,98 @@ void dealIdent(char* buf) { //处理全英文的标识符
     setToken(IDENFR, "IDENFR", buf);
 }
 
-Buf* initialBuf() {
-    Buf* buf = malloc(sizeof(*buf));
-    strcpy(buf->buf, "");
-    buf->hasDigit = false;
-    return buf;
-}
-
 void skipSpace() {
-    while(1) {       
-        if (ch == ' ' || ch == '\n' || ch == '\t') {
-            ch = newGetc();
-        } else {
-            break;
-        }
-    }
+    while (isspace(ch)) ch = newGetc();
 }
 
 void skipComment(int commentType) {
-    switch (commentType) {
-    case NO_COMMENT: 
-        break;
-
-    case LINE_COMMENT: 
-        while (ch != '\n' && ch != EOF) {
-            ch = newGetc();
-        }
-        if (ch != EOF) {
-            ch = newGetc(); // 读入下一行的第一个字符
-        }
-        break;
-
-    case BLOCK_COMMENT: 
-        int commentDepth = 1;
-        char lastCh = newGetc();
-        ch = newGetc();
-        while (commentDepth) {
-            if (ch == EOF) {
-                printf("comment does not finish!\n");
+    if (commentType == LINE_COMMENT) {
+        while (ch != '\n' && ch != EOF) ch = newGetc();
+        if (ch != EOF) ch = newGetc();
+    } else if (commentType == BLOCK_COMMENT) {
+        int last = 0;
+        while ((ch = newGetc()) != EOF) {
+            if (last == '*' && ch == '/') {
+                ch = newGetc();
                 return;
             }
-
-            if (lastCh == '*' && ch == '/') commentDepth--;
-            lastCh = ch;
-            ch = newGetc(); /*****************/
+            last = ch;
         }
-        break;
-
-    default:
-        printf("wrong comment type!\n");
-        return;
-        break;
+        sourceError(nowLine, "unterminated block comment");
     }
+}
+
+void dealComment() {
+    nowLine = lineCount;
+    ch = newGetc();
+    if (ch == '/') skipComment(LINE_COMMENT);
+    else if (ch == '*') skipComment(BLOCK_COMMENT);
+    else setToken(DIV, "DIV", "/");
 }
 
 void skipStringConst() {
-    Buf* buf = initialBuf();
-    int index = 0;
-    
-    buf->buf[index++] = ch;
-    while ((ch = newGetc()) != '"') { /************/
-        nowLine = lineCount;
-        if (ch == EOF) {
-            free(buf);
-            return;
-        }
-        buf->buf[index++] = ch;
+    char buf[MAXTOKENSIZE] = {0};
+    size_t index = 0;
+    nowLine = lineCount;
+    appendChar(buf, &index, ch);
+    while ((ch = newGetc()) != '"') {
+        if (ch == EOF || ch == '\n') sourceError(nowLine, "unterminated string");
+        appendChar(buf, &index, ch);
     }
-    buf->buf[index++] = ch;
-    buf->buf[index] = '\0';
-    
-    setToken(STRCON, "STRCON", buf->buf);
-    free(buf);
-
-    ch = newGetc(); /*****************/
+    appendChar(buf, &index, ch);
+    setToken(STRCON, "STRCON", buf);
+    ch = newGetc();
 }
 
 void skipIntConst() {
-    Buf* buf = initialBuf();
-    int index = 0;
-
-    buf->buf[index++] = ch;
-    ch = newGetc();
-    while (isdigit(ch)) {  
-        nowLine = lineCount;  
-        buf->buf[index++] = ch;
-        ch = newGetc(); /*****************/
-    }
-    buf->buf[index] = '\0';
-
-    if (buf->buf[0] == '0' && index > 1) {
-        free(buf);
-        printf("intconst should not begin with 0!\n");
-        return;
-    }
-
-    setToken(INTCON, "INTCON", buf->buf);
-    free(buf);
+    char buf[MAXTOKENSIZE] = {0};
+    size_t index = 0;
+    nowLine = lineCount;
+    do {
+        appendChar(buf, &index, ch);
+        ch = newGetc();
+    } while (isdigit(ch));
+    if (buf[0] == '0' && index > 1) sourceError(nowLine, "integer constant has leading zero");
+    setToken(INTCON, "INTCON", buf);
 }
 
 void skipIdent() {
-    Buf* buf = initialBuf();
-    int index = 0;
-
+    char buf[MAXTOKENSIZE] = {0};
+    size_t index = 0;
     nowLine = lineCount;
-    buf->buf[index++] = ch;   
-    ch = newGetc();
-    while (isdigit(ch) || isalpha(ch) || ch == '_') {    
-        buf->buf[index++] = ch;
-        if (isdigit(ch)) buf->hasDigit = true;
-        ch = newGetc(); /*****************/
-    }
-    buf->buf[index] = '\0';
-
-    if (buf->hasDigit == true) { //有数字的不是固定标识符
-        setToken(IDENFR, "IDENFR", buf->buf);
-    } else {
-        dealIdent(buf->buf);
-    } 
-    free(buf);
+    do {
+        appendChar(buf, &index, ch);
+        ch = newGetc();
+    } while (isdigit(ch) || isalpha(ch) || ch == '_');
+    dealIdent(buf);
 }
 
 void skipSymbol() {
     nowLine = lineCount;
-    char lastCh = ch;
-    ch = newGetc(); /************/
+    int previous = ch;
+    ch = newGetc();
     if (ch != EOF) {
-        char str1[3] = {lastCh, ch, '\0'};  //处理双目运算符
+        char pair[3] = {(char)previous, (char)ch, '\0'};
         for (int i = CONIDENTEND; i < DOUBLEEND; i++) {
-            if (strcmp(str1, tokenMap[i].tkName) == 0) {
-                setToken(tokenMap[i].tkCodeVal, tokenMap[i].tkCode, str1);
-                ch = newGetc(); //跳到下一个ch
+            if (strcmp(pair, tokenMap[i].tkName) == 0) {
+                setToken(tokenMap[i].tkCodeVal, tokenMap[i].tkCode, pair);
+                ch = newGetc();
                 return;
             }
         }
     }
-
-    char str2[2] = {lastCh, '\0'};
-    //error a
-    if (lastCh == '&' || lastCh == '|') {
-        int i = (lastCh == '&')? AND : OR;
-        setToken(tokenMap[i].tkCodeVal, tokenMap[i].tkCode, str2);
-
-        isError = true;
-        setErrors(lineCount, 'a');
+    char single[2] = {(char)previous, '\0'};
+    if (previous == '&' || previous == '|') {
+        int i = previous == '&' ? AND : OR;
+        setToken(tokenMap[i].tkCodeVal, tokenMap[i].tkCode, single);
+        setErrors(nowLine, 'a');
         return;
     }
-
-    for (int i = DOUBLEEND; i < MAXTOKENTYPE; i++) { //处理单目运算符
-        if (strcmp(str2, tokenMap[i].tkName) == 0) {
-            setToken(tokenMap[i].tkCodeVal, tokenMap[i].tkCode, str2);
+    for (int i = DOUBLEEND; i < MAXTOKENTYPE; i++) {
+        if (strcmp(single, tokenMap[i].tkName) == 0) {
+            setToken(tokenMap[i].tkCodeVal, tokenMap[i].tkCode, single);
             return;
         }
     }
+    sourceError(nowLine, "unrecognized character");
 }

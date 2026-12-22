@@ -26,7 +26,7 @@ void dealConstInitVal(Node* ConstInitVal) {
         Node* ConstExp = initialNode(ConstExpNd, "<ConstExp>", ConstInitVal, "");
         dealConstExp(ConstExp);
     } else {
-        printf("unknown ConstInitVal type! idx:%d\n", idx);
+        parserError("invalid ConstInitVal");
     }
 }
 

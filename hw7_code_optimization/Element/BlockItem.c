@@ -14,7 +14,7 @@ void dealBlockItem(Node* BlockItem) {
         Node* Stmt = initialNode(StmtNd, "<Stmt>", BlockItem, "");
         dealStmt(Stmt);
     } else {
-        printf("unknown BlockItem type! idx:%d\n", idx);
+        parserError("invalid BlockItem");
     }
 }
 

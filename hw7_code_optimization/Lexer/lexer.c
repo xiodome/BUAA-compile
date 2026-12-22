@@ -10,63 +10,50 @@ FILE* LEXER = NULL;
 token* tokens = NULL;
 int tokenCount = 0;
 int lineCount = 1;
-char ch = '\0';
+int ch = '\0';
 
 void Lexer() {
     loop();
     
     if (isError == true) {
         fprintfErrors();
-        fprintfLexer();
+        //fprintfLexer();
     } else {
         fprintfLexer();
     }
 }
 
-int getcUsed = 0;
-char newGetc() {
-    char temp = getc(TESTFILE);
-    getcUsed++;
-    if (temp == '\n') lineCount++;
-    return temp;
+int newGetc() {
+    int next = getc(TESTFILE);
+    if (next == '\n') lineCount++;
+    return next;
 }
 
 /*
- *D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\\
  */
 void fprintfLexer() {
-    LEXER = fopen("D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\\lexer.txt", "w");
-    if (LEXER == NULL) {
-        printf("can't open lexer.txt!\n");
-    }
+    LEXER = openDump("lexer.txt");
         
     for (int i = 0; i < tokenCount; i++) {
         fprintf(LEXER, "%s %s\n", tokens[i].tkCode, tokens[i].tkName);
     }
-    fclose(LEXER);
+    closeOutput(LEXER);
 }
 
 void loop() {
     ch = newGetc();
     while (ch != EOF) {
-        getcUsed = 0;
-        /*----------skip space----------*/
-        skipSpace(); //处理完后ch指向第一个非空白符
-        /*----------skip comment----------*/
-        dealComment();     
-        /*----------skip StringConst----------*/
-        if (ch == '"') skipStringConst(); //处理完后ch指向第一个非字符串符
-        /*----------skip IntConst----------*/
-        if (isdigit(ch)) skipIntConst(); //处理完后ch指向第一个非常数符
-        /*----------skip Ident----------*/
-        //标识符分两种，定义的标识符和固定标识符
-        if (isalpha(ch) || ch == '_') skipIdent(); //处理完后ch指向第一个非标识符符
-        /*----------skip symbol----------*/
-        //不处理除号/，除号在注释处单独处理
-        if (ch != '/') skipSymbol(); //此处处理完指向下一个字符  
-
-        if (getcUsed == 0) ch = newGetc(); //若是没有前进的话自动更新
+        skipSpace();
+        if (ch == EOF) break;
+        if (ch == '/') dealComment();
+        else if (ch == '"') skipStringConst();
+        else if (isdigit(ch)) skipIntConst();
+        else if (isalpha(ch) || ch == '_') skipIdent();
+        else skipSymbol();
     }
+    /* One initialized sentinel; it is not part of the token output. */
+    setToken(-1, "EOF", "");
+    tokenCount--;
 }
 
 void freeLexer() {

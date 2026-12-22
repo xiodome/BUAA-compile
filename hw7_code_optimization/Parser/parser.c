@@ -15,22 +15,18 @@ void Parser() {
 
     if (isError == true) {
         fprintfErrors();
-        fprintfParser();
+        //fprintfParser();
     } else {
         fprintfParser();
     }   
 }
 
 /*
- *D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\\
  */
 void fprintfParser() {
-    PARSER = fopen("D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\\parser.txt", "w");
-    if (PARSER == NULL) {
-        printf("can't open parser.txt!\n");
-    }   
+    PARSER = openDump("parser.txt");
     traverse(CompUnit);
-    fclose(PARSER);
+    closeOutput(PARSER);
 }
 
 void traverse(Node* node) {
@@ -41,8 +37,8 @@ void traverse(Node* node) {
     if (node->childCount == 0) { //no children
         fprintf(PARSER, "%s %s\n", node->TkCode, node->content);
     } else {
-        //if (needPrintf(node)) fprintf(PARSER, "%s\n", node->content);
-        fprintf(PARSER, "%s\n", node->content);
+        if (needPrintf(node)) fprintf(PARSER, "%s\n", node->content);
+        //fprintf(PARSER, "%s\n", node->content);
     }
 }
 

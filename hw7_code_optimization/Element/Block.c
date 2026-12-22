@@ -8,8 +8,11 @@
 void dealBlock(Node* Block) {
     dealToken(Block, LBRACE, "{");
     while (tokens[idx].tkCodeVal != RBRACE) { //loop till }
+        if (idx >= tokenCount) parserError("expected closing brace");
+        int previous = idx;
         Node* BlockItem = initialNode(BlockItemNd, "<BlockItem>", Block, "");
         dealBlockItem(BlockItem);
+        if (idx == previous) parserError("unable to parse block item");
     }
 
     dealToken(Block, RBRACE, "}");

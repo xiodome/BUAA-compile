@@ -11,6 +11,16 @@ bool isError = false;
 Error* errors = NULL;
 int errorCount = 0;
 
+_Noreturn void sourceError(int line, const char *message) {
+    fprintf(stderr, "compiler: line %d: %s\n", line, message);
+    fprintfErrors();
+    exit(COMPILE_SOURCE_ERROR);
+}
+
+_Noreturn void parserError(const char *message) {
+    sourceError(idx < tokenCount ? tokens[idx].tkLine : lineCount, message);
+}
+
 int errorCapacity = 0; // 当前已分配容量
 
 void setErrors(int ErrorLine, char ErrorCode) {
@@ -31,20 +41,16 @@ void setErrors(int ErrorLine, char ErrorCode) {
 }
 
 /*
- *D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\\
  */
 void fprintfErrors() {
-    ERROR = fopen("D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\\error.txt", "w");
-    if (ERROR == NULL) {
-        printf("can't open error.txt!\n");
-    }
+    ERROR = openDiagnostics();
 
-    qsort(errors, errorCount, sizeof(Error), cmp);
+    if (errorCount > 1) qsort(errors, errorCount, sizeof(Error), cmp);
 
     for (int i = 0; i < errorCount; i++) {
         fprintf(ERROR, "%d %c\n", errors[i].errorLine, errors[i].errorCode);
     }
-    fclose(ERROR);
+    closeOutput(ERROR);
 }
 
 void freeError() {
@@ -52,6 +58,7 @@ void freeError() {
     errors = NULL;
     isError = false;
     errorCount = 0;
+    errorCapacity = 0;
 }
 
 int cmp(const void *a, const void *b) {

@@ -10,12 +10,50 @@ MidEndMoudle* midEndModule = NULL;
 
 char* temp1;
 
+static void countIRInstruction(IRMetrics *metrics, const Instruction *instruction) {
+    if (instruction->opCode == LLVM__LABEL) return;
+    metrics->instructions++;
+    if (instruction->opCode == LLVM__LOAD) metrics->loads++;
+    if (instruction->opCode == LLVM__STORE) metrics->stores++;
+    if (instruction->opCode == LLVM__ALLOCA) metrics->allocas++;
+    if (instruction->opCode == LLVM__PHI) metrics->phis++;
+    if (instruction->opCode >= LLVM__ADD && instruction->opCode <= LLVM__REM) metrics->arithmetic++;
+}
+
+static void countBaselineIR(void) {
+    for (int i = 0; i < midEndModule->midEndFunctionsSize; ++i) {
+        MidEndFunction *function = midEndModule->midEndFunctions[i];
+        for (int j = 0; j < function->mergedBasicBlocksSize; ++j) {
+            MidEndBasicBlock *block = function->mergedBasicBlocks[j];
+            for (int k = 0; k < block->instructionsSize; ++k)
+                countIRInstruction(&compilerMetrics.irBefore, block->instructions[k]);
+        }
+    }
+    compilerMetrics.irAfter = compilerMetrics.irBefore;
+}
+
+static void countOptimizedIR(void) {
+    compilerMetrics.irAfter = (IRMetrics){0};
+    for (int i = 0; i < midEndModule->midEndFunctionsSize; ++i) {
+        CFG *cfg = midEndModule->CFGs[i];
+        for (int j = 0; j < cfg->CFGsize; ++j) {
+            CFGBasicBlock *block = cfg->CFGBasicBlocks[j];
+            if (!block->reachable) continue;
+            compilerMetrics.irAfter.phis += block->phiInsSize;
+            compilerMetrics.irAfter.instructions += block->phiInsSize;
+            for (int k = 0; k < block->instructionsSize; ++k)
+                countIRInstruction(&compilerMetrics.irAfter, block->instructions[k]);
+        }
+    }
+}
+
 void LLVMOptimization(int optimizationLevel_midend) {
     if (optimizationLevel_midend >= OPTIMIZATION_LEVEL_NONE) { // 最低级
         initialMidEndModule();  // 完成基本块的拆分和合并(翻译为MIPS时必须进行)
 
         //fprintfIsInLoop();
         fprintfLLVMOptimization();
+        countBaselineIR();
         printf("Mid-end LEVEL_NONE optimization finished!\n");
         
     }
@@ -35,9 +73,12 @@ void LLVMOptimization(int optimizationLevel_midend) {
         mem2regRename();
         //flushInstructionVirtRegs();
         printf("\t\tmem2reg finish!\n");
-        GVN();
+        if (enableGVN) {
+            GVN();
+            printf("\t\tGVN finish!\n");
+        }
         flushInstructionVirtRegs();
-        printf("\t\tGVN finish!\n");
+        countOptimizedIR();
 
         eliminatePhi();
 
@@ -52,12 +93,11 @@ void LLVMOptimization(int optimizationLevel_midend) {
     }
 
 
-    fclose(MID_END);
+    closeOutput(MID_END);
 }
 
-// D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\\mid_end.txt
 void fprintfLLVMOptimization() {
-    MID_END = fopen("D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\\mid_end.txt", "w");
+    MID_END = openDump("mid_end.txt");
     
     fprintfLLVMNotInstructions(MID_END);
     fprintf(MID_END, "\n");
@@ -109,7 +149,7 @@ void freeMidEnd(int optimizationLevel_midend) {
 
 
 void fprintfIsInLoop() {
-    FILE* ISINLOOP = fopen("D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\\isInLoop.txt", "w");
+    FILE* ISINLOOP = openDump("isInLoop.txt");
 
     for (int i = 0, j = 0; i < module->functionsSize; i++) {
         if (module->functions[i]->isCalled == 0) continue;
@@ -126,7 +166,7 @@ void fprintfIsInLoop() {
         j++;
     }
 
-    fclose(ISINLOOP);
+    closeOutput(ISINLOOP);
 }
 
 

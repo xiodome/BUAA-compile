@@ -1,28 +1,33 @@
 CC = gcc
-CFLAGS = -g -Wall -I. -I..
-SRC = compiler.c 																	\
-	  $(wildcard Element/*.c)														\
-	  Lexer/lexer.c Lexer/skip.c 													\
-	  Parser/parser.c Parser/dealTool.c Parser/chooseType.c							\
-	  Symbol/symbol.c Symbol/processTool.c                      					\
-	  LLVM/llvm.c LLVM/llvmTools.c LLVM/toString.c LLVM/llvmGenerate.c				\
-	  Mid-end/Mid-end.c Mid-end/LLVMOptimizeTools.c									\
-	  Mid-end/LLVMOptimize_NONE.c Mid-end/LLVMOptimize_BASIC.c						\
-	  MIPS/mips.c MIPS/mipsTools.c MIPS/toString.c MIPS/mipsGenerate.c				\
-	  MIPS/physRegAlloca.c 															\
-	  Error/error.c																	\
+CFLAGS ?= -std=c11 -g -Wall
+CPPFLAGS ?= -I.
+PYTHON ?= python
+BUILD = build-make
+ifeq ($(OS),Windows_NT)
+    EXE = .exe
+endif
+TARGET = $(BUILD)/Compiler$(EXE)
+SRC = compiler.c driver.c $(wildcard Element/*.c Lexer/*.c Parser/*.c Symbol/*.c LLVM/*.c Mid-end/*.c MIPS/*.c Error/*.c)
+OBJ = $(addprefix $(BUILD)/,$(SRC:.c=.o))
+DEP = $(OBJ:.o=.d)
 
-OBJ = $(SRC:.c=.o)
-TARGET = Compiler.exe
+.PHONY: all run test clean
+all: $(TARGET)
 
 $(TARGET): $(OBJ)
-	$(CC) $(CFLAGS) -o $@ $^
+	$(CC) $(LDFLAGS) -o "$@" $(OBJ) $(LDLIBS)
 
-%.o: %.c
-	$(CC) $(CFLAGS) -c $< -o $@
+$(BUILD)/%.o: %.c
+	cmake -E make_directory "$(@D)"
+	$(CC) $(CPPFLAGS) $(CFLAGS) -MMD -MP -c "$<" -o "$@"
 
-run:
-	./$(TARGET)
+-include $(DEP)
+
+run: $(TARGET)
+	./$(TARGET) ../examples/demo.sy -O1 -o "$(BUILD)/demo/demo.s" --dump-dir "$(BUILD)/demo/ir" --error-file "$(BUILD)/demo/error.txt"
+
+test: $(TARGET)
+	$(PYTHON) ../tests/run_tests.py --compiler "$(TARGET)" --compile-only
 
 clean:
-	del /S /Q *.o $(TARGET)
+	cmake -E rm -f $(OBJ) $(DEP) "$(TARGET)"

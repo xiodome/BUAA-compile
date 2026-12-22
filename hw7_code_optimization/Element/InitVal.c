@@ -26,7 +26,7 @@ void dealInitVal(Node* InitVal) {
         Node* Exp = initialNode(ExpNd, "<Exp>", InitVal, "");
         dealExp(Exp);
     } else {
-        printf("unknown InitVal type! idx:%d", idx);
+        parserError("invalid InitVal");
     }
 }
 

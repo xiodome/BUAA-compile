@@ -13,7 +13,7 @@ void dealDecl(Node* Decl) {
         Node* VarDecl = initialNode(VarDeclNd, "<VarDecl>", Decl, "");
         dealVarDecl(VarDecl);
     } else {
-        printf("unknown Decl type! idx:%d\n", idx);
+        parserError("invalid Decl");
     }
 }
 

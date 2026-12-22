@@ -129,6 +129,7 @@ void initialText() {
 
         // 函数序言和函数尾声
         func->funcHeadSize = 0;
+        func->funcTailSize = 0;
         func->funcHead = calloc((func->funcAramsSize + 8), sizeof(MIPSInstruction*));
         func->funcTail = calloc(8, sizeof(MIPSInstruction*));
         
@@ -172,6 +173,7 @@ int initialVirtReg(int funcIdx) {   // 返回alloca分配数组总的大小
         VirtReg* vreg = malloc(sizeof(VirtReg));
         vreg->isInLoop = 0; vreg->leftCall = 0; vreg->offset = -1; vreg->physRegNum = VIRTREG_NO_USED; vreg->virtRegNum= i;
         vreg->isConst = 0;
+        vreg->wasLRUSpilled = 0;
         mipsFunc->virtRegs[i] = vreg;
     }
     // 遍历指令,对所有虚拟寄存器进行处理

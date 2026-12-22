@@ -240,7 +240,7 @@ void dealStmtInside(FuncInside* inside) { // 语句
         case LLVM__LVALSTMT:
             dealLValStmtInside(inside->node->children[0], inside->node->children[2]);
             break;
-        case LLVM__PRINTFSTMT:
+        case LLVM__PRINTFSTMT:;
             int ExpCount = getPrintfStmtExpCount(inside->node);
             int ExpIdx = 0;
             char* str = inside->node->children[2]->content;

@@ -3,6 +3,8 @@
 #include<stdio.h>
 
 #include"../global.h"
+#include "liveness.h"
+#include "graphColor.h"
 
 /*--------------GLOBAL--------------*/
 FILE* MIPS = NULL;
@@ -10,21 +12,35 @@ MIPSMoudle* mipsMoudle = NULL;
 
 void Mips() {
     initialMipsMoudle();
+    if (dumpLiveness) {
+        FILE *report = openDump("liveness.json");
+        int ok = writeLivenessReport(report, mipsMoudle->Text,
+                                     optimizationLevel_midend >= OPTIMIZATION_LEVEL_BASIC);
+        closeOutput(report);
+        if (!ok) exit(COMPILE_INTERNAL_ERROR);
+    }
+    if (dumpGraphColor) {
+        FILE *report = openDump("regalloc.json");
+        int ok = writeGraphColorReport(report, mipsMoudle->Text,
+                                       optimizationLevel_midend >= OPTIMIZATION_LEVEL_BASIC);
+        closeOutput(report);
+        if (!ok) exit(COMPILE_INTERNAL_ERROR);
+    }
     
     printf("MIPS Part.1 finished!\n");
-    MIPSGenerate();
+    if (useGraphRegalloc) graphMIPSGenerate();
+    else MIPSGenerate();
     printf("MIPS Part.2 finished!\n");
 
 
     fprintfMIPS();
-    fclose(MIPS);
+    closeOutput(MIPS);
 }
 
 /*
- *D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\\
  */
 void fprintfMIPS() {
-    MIPS = fopen("D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\\mips.txt", "w"); 
+    MIPS = openAssembly();
     char* temp;
     
     // Data 段
@@ -80,7 +96,7 @@ void fprintfMipsFunc(int funcIdx) {
 
     // 函数序言
     for (int i = 0; i < func->funcHeadSize; i++) { 
-        if (funcIdx == mipsMoudle->Text->mipsFuncsSize - 1 && i == 1) continue; // main不用存$ra
+        if (!useGraphRegalloc && funcIdx == mipsMoudle->Text->mipsFuncsSize - 1 && i == 1) continue; // main不用存$ra
         fprintf(MIPS, "\t%s\n", temp = MIPSInstructionToString(func->funcHead[i])); free(temp); 
         }
 
@@ -90,12 +106,12 @@ void fprintfMipsFunc(int funcIdx) {
             MIPSInstruction* ins = func->basicBlocks[i]->instructions[j];
             if (ins == NULL) continue;
 
-            if (j == func->basicBlocks[i]->instructionsSize - 1 && ins->opCode == MIPS__J) {
+            if (enableBackendCleanup && j == func->basicBlocks[i]->instructionsSize - 1 && ins->opCode == MIPS__J) {
                 char nextlabel[192];
                 if (i != func->basicBlocksSize - 1) //下一个基本块的标签
                     strcpy(nextlabel, func->basicBlocks[i + 1]->instructions[0]->label); 
                 else strcpy(nextlabel, func->funcTail[0]->label);
-                if (strcmp(ins->label, nextlabel) == 0) continue; // 这条j不用了
+                if (strcmp(ins->label, nextlabel) == 0) { compilerMetrics.elidedFallthroughJumps++; continue; } // 这条j不用了
             }
             if (ins->opCode != MIPS__LABEL) fprintf(MIPS, "\t"); // 标签不用缩进
             fprintf(MIPS, "%s\n", temp = MIPSInstructionToString(ins));
@@ -106,6 +122,14 @@ void fprintfMipsFunc(int funcIdx) {
     }
 
     // 函数尾声
+    if (useGraphRegalloc) {
+        for (int i = 0; i < func->funcTailSize; ++i) {
+            if (i) fprintf(MIPS, "\t");
+            fprintf(MIPS, "%s\n", temp = MIPSInstructionToString(func->funcTail[i]));
+            free(temp);
+        }
+        return;
+    }
     fprintf(MIPS, "%s\n", temp = MIPSInstructionToString(func->funcTail[0])); free(temp);
     fprintf(MIPS, "\t%s\n", temp = MIPSInstructionToString(func->funcTail[1])); free(temp);
     fprintf(MIPS, "\t%s\n", temp = MIPSInstructionToString(func->funcTail[2])); free(temp);
@@ -169,7 +193,7 @@ void freeMIPS() {
         // 函数序言和函数尾声
         for (int j = 0; j < func->funcHeadSize; j++)
             if (func->funcHead[j] != NULL) free(func->funcHead[j]);
-        for (int j = 0; j < 8; j++) 
+        for (int j = 0; j < (useGraphRegalloc ? func->funcTailSize : 8); j++)
             if (func->funcTail[j] != NULL) free(func->funcTail[j]);
         free(func->funcHead);
         free(func->funcTail);

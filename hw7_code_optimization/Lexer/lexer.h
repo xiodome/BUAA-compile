@@ -73,7 +73,7 @@ struct Buf {
 
 
 //lexer.c
-char newGetc();
+int newGetc();
 void fprintfLexer();
 void loop();
 void freeLexer();
@@ -81,7 +81,6 @@ void Lexer();
 
 //skip.c
 void setToken(int TkCoke, char* Code, char* TkName);
-Buf* initialBuf();
 void dealComment();
 void dealIdent(char* buf);
 

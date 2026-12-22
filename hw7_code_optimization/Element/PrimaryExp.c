@@ -27,7 +27,7 @@ void dealPrimaryExp(Node* PrimaryExp) {
         Node* Number = initialNode(NumberNd, "<Number>", PrimaryExp, "");
         dealNumber(Number);
     } else {
-        printf ("unknown PrimaryExp type! idx:%d\n", idx);
+        parserError("invalid PrimaryExp");
     }
 }
 

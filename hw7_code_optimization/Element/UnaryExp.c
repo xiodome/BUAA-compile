@@ -36,7 +36,7 @@ void dealUnaryExp(Node* UnaryExp) {
         Node* TempUnaryExp = initialNode(UnaryExpNd, "<UnaryExp>", UnaryExp, "");
         dealUnaryExp(TempUnaryExp);
     } else {
-        printf("unkown UnaryExp type! idx:%d\n", idx);
+        parserError("invalid UnaryExp");
     }
 }
 

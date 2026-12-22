@@ -120,7 +120,7 @@ bool isFuncRParams() {
 bool isLValStmt() {
     if (tokens[idx].tkCodeVal == IDENFR && (idx + 1 < tokenCount)) {
         int i = idx + 1;
-        while(tokens[i].tkCodeVal != SEMICN) {
+        while (i < tokenCount && tokens[i].tkCodeVal != SEMICN && tokens[i].tkCodeVal != RBRACE) {
             if (tokens[i].tkCodeVal == ASSIGN) return true;
             i++;
         }
@@ -134,7 +134,7 @@ bool isEmptyStmt() {
     if (tokens[idx].tkCodeVal != IDENFR) return false;
     if (tokens[idx].tkCodeVal == IDENFR && (idx + 1 < tokenCount)) {
         int i = idx + 1;
-        while(tokens[i].tkCodeVal != SEMICN) {
+        while (i < tokenCount && tokens[i].tkCodeVal != SEMICN && tokens[i].tkCodeVal != RBRACE) {
             if (tokens[i].tkCodeVal == ASSIGN) return false;
             i++;
         }

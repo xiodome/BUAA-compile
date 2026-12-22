@@ -23,11 +23,10 @@ void LLVM() {
 }
 
 /*
- *D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\\
  */
 char* temp;
 void fprintfLLVM() {
-    LLVM_IR = fopen("D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\\llvm_ir.txt", "w");
+    LLVM_IR = openDump("llvm_ir.txt");
     
     //fprintf(LLVM_IR, "source_filename = \"main.c\"\n");  
     //fprintf(LLVM_IR, "target datalayout = \"e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-f80:128-n8:16:32:64-S128\"\n"); 
@@ -53,7 +52,7 @@ void fprintfLLVM() {
         fprintf(LLVM_IR, "\n\n"); 
     }
     
-    fclose(LLVM_IR);
+    closeOutput(LLVM_IR);
 }
 
 
@@ -129,7 +128,7 @@ void fprintfInstructions(int funcIdx) {
 
         if (module->functions[funcIdx]->basicBlocks[i]->labelInstruction->modifier != INS_IS_NOT_LABEL) {
             temp = instructionToString(module->functions[funcIdx]->basicBlocks[i]->labelInstruction);
-            fprintf(LLVM_IR, "%s\n", temp);optimizationLevel_midend=!(idx||tokenCount);
+            fprintf(LLVM_IR, "%s\n", temp);
             free(temp);
         }
 

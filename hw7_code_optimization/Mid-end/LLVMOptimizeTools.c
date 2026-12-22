@@ -136,7 +136,7 @@ void freeCFGs() {
 
 
 void fprintfCFGs() {
-    FILE* fp = fopen("D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\\CFG.txt", "w");
+    FILE* fp = openDump("CFG.txt");
 
     for (int i = 0; i < midEndModule->midEndFunctionsSize; i++) {
         CFG* cfg = midEndModule->CFGs[i];
@@ -224,15 +224,14 @@ void fprintfCFGs() {
 
         fprintf(fp, "====================================================\n\n");
     }
-    fclose(fp);
+    closeOutput(fp);
 }
 
 
 
 void fprintfMem2regInses() {
-    // D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\\mem2reg.txt
     // llvm_ir.txt
-    FILE* MEM2REG = fopen("D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\\mem2reg.txt", "w");
+    FILE* MEM2REG = openDump("mem2reg.txt");
     
     fprintfLLVMNotInstructions(MEM2REG);
     fprintf(MEM2REG, "\n");
@@ -274,6 +273,7 @@ void fprintfMem2regInses() {
         fprintf(MEM2REG, "\n\n");
         j++;
     }
+    closeOutput(MEM2REG);
 }
 
 

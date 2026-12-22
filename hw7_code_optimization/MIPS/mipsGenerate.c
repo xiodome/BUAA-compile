@@ -375,19 +375,21 @@ void callInsToMipsIns(Instruction* ins) { // %result = call [ret attrs] <type> <
     }
 
 
-    for (int i = 0; i < swSize; i++) {
+    for (int i = 0; enableBackendCleanup && i < swSize; i++) {
         for (int j = 0; j < callSize; j++) {
             if (callRegs[j] == mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx]->instructions[swRegs[i]]->rt) {
                 mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx]->instructions[swRegs[i]] = NULL;
+                compilerMetrics.elidedCallSaves++;
                 break;
             }
         }
     }
 
-    for (int i = 0; i < lwSize; i++) {
+    for (int i = 0; enableBackendCleanup && i < lwSize; i++) {
         for (int j = 0; j < callSize; j++) {
             if (callRegs[j] == mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx]->instructions[lwRegs[i]]->rt) {
                 mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx]->instructions[lwRegs[i]] = NULL;
+                compilerMetrics.elidedCallRestores++;
                 break;
             }
         }

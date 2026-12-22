@@ -92,6 +92,7 @@ struct MIPSBasicBlock {
 #define VIRTREG_NO_USED -2
 typedef struct VirtReg VirtReg;
 struct VirtReg {    // 虚拟寄存器
+    int wasLRUSpilled;  // Metric only: last eviction emitted a spill store.
     int virtRegNum;     // 虚拟寄存器编号
     int physRegNum;     // mips中寄存器编号(-1在栈上)
     int offset;         // 在栈上时的偏移
@@ -123,6 +124,7 @@ struct MIPSFunc {
     int virtRegsSize;       // 实际上是可知的
 
     int funcHeadSize;
+    int funcTailSize;
     MIPSInstruction** funcHead; // 函数序言(大小为已知的3)
     MIPSInstruction** funcTail; // 函数尾声(大小为已知的4)
 
@@ -249,6 +251,7 @@ void otherInsToString(MIPSInstruction* ins, char* string);
 
 //MIPSGenerate.c
 void MIPSGenerate();
+void graphMIPSGenerate(void);
 void mipsFuncHeadGenerate();
 void mipsFuncTailGenerate();
 void mainFuncTailGenerate();

@@ -17,8 +17,9 @@ void dealCompUnit(Node* CompUnit) {
     if (isMainFuncDef()) {
         Node* MainFuncDef = initialNode(MainFuncDefNd, "<MainFuncDef>", CompUnit, "");
         dealMainFuncDef(MainFuncDef);
+        if (idx != tokenCount) parserError("unexpected tokens after main function");
     } else {
-        printf("no MainFuncDef!\n");
+        parserError("expected main function");
     }
 }
 
@@ -38,7 +39,7 @@ int processCompUnit(Node* CompUnit) {
 int LLVMCompUnit(Node* CompUnit) {  // 倒序处理，方便删除无用函数
     funcDefIdx = symbolTable->functionDefSize - 1; //反向处理，从main开始
     module->functions[funcDefIdx]->isCalled = 1; // main 函数肯定被调用过
-    int i = CompUnit->childCount - 1;tokenCount=lineCount>0xc8;tokenCount=tokenCount&&lineCount<0xd7;
+    int i = CompUnit->childCount - 1;
     LLVMMainFuncDef(CompUnit->children[i--]);
     funcDefIdx--;
     

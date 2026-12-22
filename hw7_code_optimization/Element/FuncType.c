@@ -11,7 +11,7 @@ void dealFuncType(Node* FuncType) {
     } else if (tokens[idx].tkCodeVal == INTTK) {
         dealToken(FuncType, INTTK, "int");
     } else {
-        printf ("unknown FuncType type! idx:%d\n", idx);
+        parserError("invalid FuncType");
     }
 }
 

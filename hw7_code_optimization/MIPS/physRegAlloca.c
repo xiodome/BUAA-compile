@@ -37,6 +37,8 @@ int getPhysRegNum(int virtRegNum, int needLoad, int offset) { // 获取虚拟寄
 int allocaPhysReg(int virtRegNum, int needLoad, int offset) { // 空闲队列的方法(LRU)
     VirtReg* virtReg = mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->virtRegs[virtRegNum];
     int physRegNum;
+    int wasLRUSpilled = virtReg->wasLRUSpilled;
+    virtReg->wasLRUSpilled = 0;
 
     if (freeQueue->size != 0) { // 还有空闲的寄存器
         physRegNum = freeQueue->head->last->PhysRegNum;
@@ -47,6 +49,7 @@ int allocaPhysReg(int virtRegNum, int needLoad, int offset) { // 空闲队列的
         virtReg->physRegNum = physRegNum;
         physReg->virtRegNum = virtRegNum;   
     } else {    // 无空闲寄存器，选择最久没用的寄存器(LRU)
+        compilerMetrics.registerEvictions++;
         physRegNum = busyQueue->tail->next->PhysRegNum;
         struct Link* oldestReg = delRegFromQueue(busyQueue, physRegNum);
         addRegToHead(busyQueue, oldestReg);
@@ -59,7 +62,10 @@ int allocaPhysReg(int virtRegNum, int needLoad, int offset) { // 空闲队列的
         oldVirtReg->physRegNum = ON_STACK; // 旧的虚拟寄存器入栈
         if (oldVirtReg->offset == -1) oldVirtReg->offset = allocaOffset(MIPS_WORD); // 分配栈空间
         // 生成 sw 指令: sw $physReg oldVirtReg->offset($sp)
-        if (oldVirtReg->isConst !=  1) { // 只有是可变的情况才存 
+        oldVirtReg->wasLRUSpilled = 0;
+        if (oldVirtReg->isConst !=  1) {
+            oldVirtReg->wasLRUSpilled = 1;
+            compilerMetrics.spillStores++; // Count the spill store emitted by LRU.
             MIPSInstruction* ins = 
                 newMipsInstruction(MIPS__SW, $sp, physRegNum, MIPSINS_NO_rd, MIPSINS_NO_imm, oldVirtReg->offset + offset, MIPSINS_NO_s, NULL);
             addMipsInstructionToMipsBasicBlock(mipsMoudle->Text->mipsFuncs[mipsFuncIdx]->basicBlocks[mipsBlockIdx], ins);
@@ -68,7 +74,9 @@ int allocaPhysReg(int virtRegNum, int needLoad, int offset) { // 空闲队列的
         physReg->virtRegNum = virtRegNum;
     }
 
-    if (virtReg->offset != -1 && needLoad) { // 要分配空间的寄存器若已在栈上且要load，则需要 load
+    if (virtReg->offset != -1 && needLoad) {
+        compilerMetrics.allocatorStackLoads++;
+        if (wasLRUSpilled) compilerMetrics.spillReloads++; // 要分配空间的寄存器若已在栈上且要load，则需要 load
         // 生成 lw 指令: lw $physReg virtReg->offset($sp)
         MIPSInstruction* ins = 
             newMipsInstruction(MIPS__LW, $sp, physRegNum, MIPSINS_NO_rd, MIPSINS_NO_imm, virtReg->offset + offset, MIPSINS_NO_s, NULL);

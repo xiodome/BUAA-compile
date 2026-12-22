@@ -34,7 +34,7 @@ void dealStmt(Node* Stmt) {
         Node* PrintfStmt = initialNode(PrintfStmtNd, "<PrintfStmt>", Stmt, "");
         dealPrintfStmt(PrintfStmt);
     } else {
-        printf("unkown Stmt type! idx:%d\n", idx);
+        parserError("invalid Stmt");
     } 
 }
 

@@ -18,23 +18,19 @@ void Symbol() {
         fprintfErrors();
         //fprintfSymbol();
     } else {
-        //fprintfSymbol();
+        fprintfSymbol();
     } 
 }
 
 /*
- *D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\\
  */
 void fprintfSymbol() {
-    SYMBOL = fopen("D:\\Workspace\\github\\BUAA-compile\\hw7_code_optimization\\Output\\symbol.txt", "w");
-    if (SYMBOL == NULL) {
-        printf("can't open symbol.txt!\n");
-    }   
+    SYMBOL = openDump("symbol.txt");
 
     int serial = 1;
     for (int i = 0; i < symbolTable->globalVarSize; i++) {
         fprintf(SYMBOL, "%d %s %s\n", serial, symbolTable->globalVars[i]->name, symbolTable->globalVars[i]->type);
-        fprintfValues(symbolTable->globalVars[i]);
+        //fprintfValues(symbolTable->globalVars[i]);
     }
     for (int i = 0; i < symbolTable->functionDefSize - 1; i++) { // main 函数不用
         fprintf(SYMBOL, "%d %s %s\n", serial, symbolTable->functionDefs[i]->name, symbolTable->functionDefs[i]->type);
@@ -44,13 +40,13 @@ void fprintfSymbol() {
         for (int j = 0; j < symbolTable->funcSymMap[i]->mapSize; j++) {
             for (int k = 0; k < symbolTable->funcSymMap[i]->mapColSize[j]; k++) {
                 fprintf(SYMBOL, "%d %s %s\n", serial, symbolTable->funcSymMap[i]->ntMap[j][k]->name, symbolTable->funcSymMap[i]->ntMap[j][k]->type);
-                fprintfValues(symbolTable->funcSymMap[i]->ntMap[j][k]);
+                //fprintfValues(symbolTable->funcSymMap[i]->ntMap[j][k]);
             }
             serial++;
         }
     }
 
-    fclose(SYMBOL);
+    closeOutput(SYMBOL);
 }
 
 void fprintfValues(Notation* nt) {
@@ -87,6 +83,7 @@ void freeSymbol() {
         free(symbolTable->funcSymMap);
     }
 
+    free(symbolTable);
     symbolTable = NULL;
 }
 
